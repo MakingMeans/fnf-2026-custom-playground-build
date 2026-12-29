@@ -102,6 +102,26 @@ static bool isRunning(const wchar_t *exe) {
 	return found;
 }
 
+// donde esta el .exe de ese programa, si esta abierto (el primero que se llame asi)
+static std::wstring runningPath(const wchar_t *exe) {
+	std::wstring path;
+	HANDLE list = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+	if (list == INVALID_HANDLE_VALUE) return path;
+	PROCESSENTRY32W entry;
+	entry.dwSize = sizeof(entry);
+	for (BOOL more = Process32FirstW(list, &entry); more && path.empty(); more = Process32NextW(list, &entry)) {
+		if (_wcsicmp(entry.szExeFile, exe) != 0) continue;
+		HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, entry.th32ProcessID);
+		if (!process) continue;
+		wchar_t buffer[1024];
+		DWORD size = 1024;
+		if (QueryFullProcessImageNameW(process, 0, buffer, &size)) path.assign(buffer, size);
+		CloseHandle(process);
+	}
+	CloseHandle(list);
+	return path;
+}
+
 // ---- el icono del .exe (Raymond, 24/12/2026): se cambia en una copia, con las funciones de recursos de Windows
 
 struct IconGroup { std::wstring name; WORD id; WORD lang; };
@@ -479,6 +499,16 @@ class Native
 			::hx::ExitGCFreeZone()
 		', path);
 		#end
+	}
+
+	/** Donde esta ese programa (`algo.exe`), si esta abierto; vacio si no. */
+	public static function programPath(exe:String):String
+	{
+		var path:String = '';
+		#if (cpp && windows)
+		untyped __cpp__('{0} = ::String::create(runningPath({1}.wchar_str()).c_str())', path, exe);
+		#end
+		return path;
 	}
 
 	/** Steam esta abierto. */

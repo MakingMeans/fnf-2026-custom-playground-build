@@ -15,10 +15,8 @@ import openfl.filters.ShaderFilter;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
 import shaders.RainShader;
 import states.stages.DustinStage.DustinZoomSprite;
+import states.stages.objects.SyncedVideo;
 import substates.GameOverSubstate;
-#if VIDEOS_ALLOWED
-import hxvlc.flixel.FlxVideoSprite;
-#end
 
 /**
  * El callejon de servicio de Dad Battle de ANIMANIA! v0.6 (serviceEnterance + data/songs/dadbattle/*.script; portada el
@@ -29,9 +27,9 @@ import hxvlc.flixel.FlxVideoSprite;
  *    (su modchart). La del jugador entra en el pulso 37 y se mueve despues del solo.
  *  - Las notas del solo ("solotime"): aparecen ya cerca, fallarlas no cuesta nada y acertarlas da 800 puntos.
  *  - En el pulso 223 el video del solo tapa el juego; al acabar BF deja de estar enfadado, el padre pasa a su otra pose,
- *    la luz roja se apaga, entran unos rayos de luz y (con los shaders) los dos se iluminan por detras hacia el final.
- * Lo que no esta: el borde de luz de V-Slice (DropShadowShader) es aqui un halo detras de cada uno, porque sus dibujos son
- * atlas de Animate. Los campos, sin valor inicial: create() se llama desde el constructor de BaseStage.
+ *    la luz roja se apaga y entran unos rayos de luz.
+ * Lo que su codigo pide pero su motor no llega a pintar (28/12/2026, visto en su video), aqui tampoco: la capa "holygrad" de
+ * despues del solo, el borde de luz de los dos (DropShadowShader) y las luces de la farola. Los campos, sin valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
 @:access(flixel.FlxBasic)
@@ -41,6 +39,12 @@ class AnimaniaDadStage extends AnimaniaStage
 	/** Donde esta la fila del rival (su yOffset) antes del pulso 31 y despues. */
 	static inline final DAD_Y:Float = -100;
 	static inline final SOLO_BEAT:Int = 223;
+	/**
+	 * El video del solo en ms de cancion, medido fotograma a fotograma en el del mod (28/12/2026): sale en el pulso 223, quieto; se mueve desde
+	 * SOLO_START y el juego vuelve en SOLO_END. Con VLC abriendolo en el momento entraba 0,3 s tarde, y el pulso 284 lo cortaba 0,5 s antes.
+	 */
+	static inline final SOLO_START:Float = 74500;
+	static inline final SOLO_END:Float = 95130;
 
 	var redOverlay:FlxSprite;
 	var mists:Array<FlxBackdrop>;
@@ -61,16 +65,11 @@ class AnimaniaDadStage extends AnimaniaStage
 	var lightChange:Int;
 	var gfSpot:FlxObject;
 
-	var holyShader:ErrorHandledRuntimeShader;
-	var holy:HolyValue;
 	var godrays:AnimaniaParallax;
 	var godShader:ErrorHandledRuntimeShader;
 	var danger:FlxSprite;
 	var dangerShader:ErrorHandledRuntimeShader;
 	var dangerTime:Float;
-
-	var bfRim:AnimaniaEcho;
-	var dadRim:AnimaniaEcho;
 
 	var line:AnimaniaWorldStrums;
 	var lineBusy:Bool;
@@ -78,9 +77,7 @@ class AnimaniaDadStage extends AnimaniaStage
 	var mods:ArrowMods;
 
 	var camVideo:FlxCamera;
-	#if VIDEOS_ALLOWED
-	var video:FlxVideoSprite;
-	#end
+	var video:SyncedVideo;
 	var videoOn:Bool;
 	var soloDone:Bool;
 	var black:FlxSprite;
@@ -110,21 +107,6 @@ class AnimaniaDadStage extends AnimaniaStage
 		Paths.music('animania/gameOver');
 		Paths.music('animania/gameOverEnd');
 
-		if (ClientPrefs.data.shaders)
-		{
-			// la capa de luz de despues del solo: "overlay", que OpenFL no tiene en GPU
-			holyShader = play.createRuntimeShader('vslice-overlay');
-			var graphic = Paths.image(ALLEY + 'holygrad');
-			if (holyShader != null && graphic != null)
-			{
-				holy = new HolyValue();
-				holyShader.setSampler2D('overlayTex', graphic.bitmap);
-				holyShader.setFloatArray('imgRect', [-500, -200, 2464, 1126]);
-				holyShader.setFloat('blendMode', 0);
-				holyShader.setFloat('overlayAlpha', 0);
-				addFilter(holyShader);
-			}
-		}
 	}
 
 	// ------------------------------------------------------------------ montaje
@@ -164,23 +146,31 @@ class AnimaniaDadStage extends AnimaniaStage
 		var low:Bool = ClientPrefs.data.lowQuality;
 		var clear:Bool = play.distractionsHidden();
 		place(parallax('skybox', -1250, -750, 3610 / 2527, 2197 / 1538, 0.5, 0.6, 0.7), -1);
-		var city = atlas('city far', 'city far', -1700, -1300);
-		city.scrollFactor.set(0.6, 0.7);
-		place(city, 2);
+		// a dos imagenes, ya desenfocadas y a la mitad (tools/ports/animania.py, city_far): sus esquinas, en el simbolo del atlas
+		for (part in ([['city_far', -1160, -460], ['city_glow', 900, -320]] : Array<Array<Dynamic>>))
+		{
+			var city = new FlxSprite(-1700 + 1127.2 + part[1], -1300 + 428.8 + part[2]).loadGraphic(Paths.image(ALLEY + part[0]));
+			city.scale.set(2, 2);
+			city.updateHitbox();
+			city.scrollFactor.set(0.6, 0.7);
+			city.antialiasing = ClientPrefs.data.antialiasing;
+			if (part[0] == 'city_glow') city.blend = BlendMode.ADD;
+			place(city, part[0] == 'city_glow' ? 2.1 : 2);
+		}
 		var bottom = parallax('bottom_overlay', -1500, 500, 2, 2.5, 1, 0.4, 0.5);
 		bottom.blend = BlendMode.MULTIPLY;
 		place(bottom, 37);
 		if (low) return;
 
-		var pillar = atlas('pillar', 'pillar', -1320, -350);
+		var pillar = AnimaniaStage.fromCorner(atlas('pillar', 'pillar', -1320, -350), -184.2, -159.7);
 		pillar.scrollFactor.set(0.9, 0.9);
 		place(pillar, 9);
 		if (!clear)
 		{
-			var boxes = atlas('fg boxes', 'fg boxes', 400, 520, 'ass');
+			var boxes = AnimaniaStage.fromCorner(atlas('fg boxes', 'fg boxes', 400, 520, 'ass'), -739.7, -68.3);
 			boxes.scrollFactor.set(1.1, 1.1);
 			place(boxes, 30);
-			var drops = atlas('rain spritemap', 'rain spritemap', -1650, 270);
+			var drops = AnimaniaStage.fromCorner(atlas('rain spritemap', 'rain spritemap', -1650, 270), 4.4, -227.2);
 			drops.scrollFactor.set(1.1, 1.1);
 			place(drops, 22);
 		}
@@ -228,18 +218,11 @@ class AnimaniaDadStage extends AnimaniaStage
 
 		if (shadersOn && !ClientPrefs.data.lowQuality)
 		{
-			place(new AnimaniaEcho(boyfriend, true, 900), 21);
-			place(new AnimaniaEcho(dad, true, 885), 21);
+			place(new AnimaniaEcho(boyfriend, 900), 21);
+			place(new AnimaniaEcho(dad, 885), 21);
 		}
 		if (shadersOn)
 		{
-			bfRim = new AnimaniaEcho(boyfriend, false, 0);
-			bfRim.rimColor = 0xFFFFF56D;
-			dadRim = new AnimaniaEcho(dad, false, 0);
-			bfRim.strength = dadRim.strength = 0;
-			place(bfRim, 21.5);
-			place(dadRim, 21.5);
-
 			godrays = new AnimaniaParallax((FlxG.width - FlxG.width * 1.5) / 2, 0);
 			godrays.makeGraphic(Std.int(FlxG.width * 1.5), FlxG.height, FlxColor.BLACK);
 			godShader = play.createRuntimeShader('animania-godlight');
@@ -306,9 +289,8 @@ class AnimaniaDadStage extends AnimaniaStage
 		boyfriend.recalculateDanceIdle();
 		boyfriend.dance();
 
-		play.healthBar.alpha = 0;
-		iconBf.alpha = iconDad.alpha = 0;
 		buildDanger();
+		for (obj in hudGroup()) obj.alpha = 0;
 		buildSoloNotes();
 		buildMods();
 		buildVideo();
@@ -410,33 +392,15 @@ class AnimaniaDadStage extends AnimaniaStage
 		camVideo = new FlxCamera();
 		camVideo.bgColor = 0;
 		insertCamera(camVideo, camGame);
-		video = new FlxVideoSprite();
-		video.antialiasing = ClientPrefs.data.antialiasing;
-		video.cameras = [camVideo];
-		video.scrollFactor.set();
-		video.visible = false;
-		video.bitmap.onFormatSetup.add(function()
+		video = new SyncedVideo('animania/dadbattle-solo', camVideo, function(v)
 		{
-			if (video == null || video.bitmap == null || video.bitmap.bitmapData == null) return;
-			video.setGraphicSize(FlxG.width, FlxG.height);
-			video.updateHitbox();
-			video.screenCenter();
-			// OJO (ver DustinStage): pausar dentro de onFormatSetup podia bloquear el juego; al final del fotograma
-			FlxG.signals.postUpdate.addOnce(function()
-			{
-				if (video == null || video.bitmap == null || videoOn) return;
-				video.pause();
-				video.bitmap.time = 0;
-			});
+			v.setGraphicSize(FlxG.width, FlxG.height);
+			v.updateHitbox();
+			v.screenCenter();
 		});
-		video.bitmap.onEndReached.add(function() FlxG.signals.postUpdate.addOnce(endSolo));
-		if (video.load(Paths.video('animania/dadbattle-solo')))
-		{
-			video.volumeAdjust = 0; // el video no tiene que sonar: la musica sigue
-			video.play();
-		}
-		else trace('animania: no se pudo cargar videos/animania/dadbattle-solo');
-		add(video);
+		if (video.sprite == null) return;
+		video.sprite.visible = false;
+		add(video.sprite);
 		#end
 	}
 
@@ -445,24 +409,19 @@ class AnimaniaDadStage extends AnimaniaStage
 	{
 		if (soloDone || videoOn) return;
 		videoOn = true;
-		FlxTween.tween(play.timeBar, {alpha: 0}, 1, {ease: FlxEase.sineIn});
-		FlxTween.tween(play.timeTxt, {alpha: 0}, 1, {ease: FlxEase.sineIn});
+		fadeSongLine(false);
 		setHealthVisible(false);
 		#if VIDEOS_ALLOWED
-		if (video == null) return;
-		var at:Int = play.videoAt(video);
-		if (at < 0)
-		{
-			endSolo(); // empezando a mitad: ya habria acabado
-			return;
-		}
-		video.stop();
-		video.visible = true;
-		video.play();
-		video.volumeAdjust = 0;
-		video.bitmap.time = at;
-		video.bitmap.rate = play.playbackRate;
+		if (video.sprite != null) video.sprite.visible = true;
 		#end
+	}
+
+	function updateSolo(elapsed:Float)
+	{
+		if (!videoOn) return;
+		if (!video.started && Conductor.songPosition >= SOLO_START - 20) video.start(SOLO_START);
+		video.update(elapsed);
+		if (Conductor.songPosition >= SOLO_END) endSolo();
 	}
 
 	function endSolo()
@@ -471,11 +430,8 @@ class AnimaniaDadStage extends AnimaniaStage
 		soloDone = true;
 		videoOn = false;
 		#if VIDEOS_ALLOWED
-		if (video != null)
-		{
-			video.visible = false;
-			video.stop();
-		}
+		if (video.sprite != null) video.sprite.visible = false;
+		video.stop();
 		#end
 		if (ClientPrefs.data.flashing) camGame.flash(FlxColor.WHITE, 1);
 		setHealthVisible(true);
@@ -488,26 +444,28 @@ class AnimaniaDadStage extends AnimaniaStage
 			FlxTween.cancelTweensOf(redOverlay);
 			FlxTween.tween(redOverlay, {alpha: 0}, 8, {startDelay: 1, ease: FlxEase.sineInOut});
 		}
-		if (holy != null)
-		{
-			FlxTween.tween(holy, {value: 0.6}, 3, {startDelay: 2, ease: FlxEase.sineInOut});
-			FlxTween.tween(holy, {value: 0}, 6, {startDelay: 20.75, ease: FlxEase.sineInOut});
-		}
 		if (godrays != null)
 		{
 			FlxTween.tween(godrays, {alpha: 0.1}, 3, {startDelay: 2, ease: FlxEase.sineInOut});
 			FlxTween.tween(godrays, {alpha: 0}, 6, {startDelay: 20.75, ease: FlxEase.sineInOut});
 		}
-		FlxTween.tween(play.timeBar, {alpha: 0.8}, 1, {ease: FlxEase.sineOut});
-		FlxTween.tween(play.timeTxt, {alpha: 0.8}, 1, {ease: FlxEase.sineOut});
+		fadeSongLine(true);
 	}
 
 	function setHealthVisible(on:Bool)
 	{
 		var shown:Bool = on && hudShown();
-		play.healthBar.visible = shown;
-		iconBf.visible = iconDad.visible = shown;
-		if (danger != null) danger.visible = shown;
+		for (obj in hudGroup()) if (!digits.contains(obj)) obj.visible = shown;
+		for (d in digits) d.alpha = shown ? 1 : 0; // si se ve o no lo dice la puntuacion
+		fc.visible = shown && fc.status != 'Break';
+	}
+
+	/** Lo que el mod lleva en el grupo de su barra de vida, que entra y se va junto; el cartel de FC sale solo, con la primera nota. */
+	function hudGroup():Array<FlxSprite>
+	{
+		var all:Array<FlxSprite> = [play.healthBar, iconBf, iconDad, scoreLabel];
+		if (danger != null) all.push(danger);
+		return all.concat(digits);
 	}
 
 	// ------------------------------------------------------------------ pulsos
@@ -523,9 +481,11 @@ class AnimaniaDadStage extends AnimaniaStage
 		switch (beat)
 		{
 			case 31:
-				var alpha:Float = ClientPrefs.data.healthBarAlpha;
-				for (obj in ([play.healthBar, iconBf, iconDad] : Array<Dynamic>))
-					FlxTween.tween(obj, {alpha: alpha}, 0.75 / play.playbackRate, {ease: FlxEase.backOut});
+				for (obj in hudGroup())
+				{
+					var bar:Bool = obj == play.healthBar || obj == iconBf || obj == iconDad;
+					FlxTween.tween(obj, {alpha: bar ? ClientPrefs.data.healthBarAlpha : 1}, 0.75 / play.playbackRate, {ease: FlxEase.backOut});
+				}
 				if (!ClientPrefs.data.lowQuality)
 				{
 					var half:Float = Conductor.crochet / 2000 / play.playbackRate;
@@ -535,27 +495,15 @@ class AnimaniaDadStage extends AnimaniaStage
 			case SOLO_BEAT:
 				startSolo();
 			case 284:
-				endSolo(); // por si el video no ha avisado
 				rainMult = 0.4;
-				rim(0.33, 3, 2);
-			case 348:
-				rim(0, 4, 0);
 			case 384:
-				FlxTween.tween(play.healthBar, {y: play.healthBar.y + 50, alpha: 0}, 0.6 / play.playbackRate, {ease: FlxEase.sineIn});
-				for (icon in [iconBf, iconDad]) FlxTween.tween(icon, {alpha: 0}, 0.6 / play.playbackRate, {ease: FlxEase.sineIn});
-				if (danger != null) FlxTween.tween(danger, {alpha: 0}, 0.6 / play.playbackRate, {ease: FlxEase.sineIn});
-				FlxTween.tween(play.timeBar, {alpha: 0}, 1, {ease: FlxEase.sineIn});
-				FlxTween.tween(play.timeTxt, {alpha: 0}, 1, {ease: FlxEase.sineIn});
+				FlxTween.tween(play.healthBar, {y: play.healthBar.y + 50}, 0.6 / play.playbackRate, {ease: FlxEase.sineIn});
+				FlxTween.cancelTweensOf(fc);
+				for (obj in hudGroup().concat([fc])) FlxTween.tween(obj, {alpha: 0}, 0.6 / play.playbackRate, {ease: FlxEase.sineIn});
+				fadeSongLine(false);
 			case 392:
 				FlxTween.tween(black, {alpha: 1}, 2.5 / play.playbackRate, {ease: FlxEase.sineOut});
 		}
-	}
-
-	/** El halo de luz: 0 apagado; 0.33 como el del mod. */
-	function rim(to:Float, time:Float, delay:Float)
-	{
-		for (echo in [bfRim, dadRim])
-			if (echo != null) FlxTween.tween(echo, {strength: to}, time, {startDelay: delay, ease: FlxEase.sineInOut});
 	}
 
 	// ------------------------------------------------------------------ iconos del padre
@@ -751,6 +699,7 @@ class AnimaniaDadStage extends AnimaniaStage
 		if (mods != null) mods.update(elapsed);
 		hideOpponentLine();
 		if (play.paused) return;
+		updateSolo(elapsed);
 		updateSoloNotes();
 
 		if (lineBusy && dad.getAnimationName().startsWith('idle'))
@@ -802,13 +751,6 @@ class AnimaniaDadStage extends AnimaniaStage
 			danger.setPosition(play.healthBar.x + 24, play.healthBar.y + 3);
 		}
 		if (godShader != null) godShader.setFloat('iTime', FlxG.game.ticks / 1000);
-		if (holyShader != null && holy != null)
-		{
-			holyShader.setFloatArray('camSize', [camGame.width, camGame.height]);
-			holyShader.setFloatArray('camScroll', [0, 0]);
-			holyShader.setFloat('camZoom', 0.5 + 0.5 * camGame.zoom);
-			holyShader.setFloat('overlayAlpha', holy.value);
-		}
 	}
 
 	/** La fila del rival no se ve en el HUD: la dibuja `line` en el mundo. */
@@ -847,9 +789,7 @@ class AnimaniaDadStage extends AnimaniaStage
 			boyfriend.shader = null;
 			if (camVideo != null) camVideo.visible = false;
 		}
-		#if VIDEOS_ALLOWED
-		if (video != null && videoOn) video.pause();
-		#end
+		if (video != null) video.onSubState(true, SubState);
 	}
 
 	override function closeSubState()
@@ -857,9 +797,7 @@ class AnimaniaDadStage extends AnimaniaStage
 		super.closeSubState();
 		for (s in [rainSound, carSound]) if (s != null) s.resume();
 		for (i in 0...ride.length) if (!carFree[i]) ride[i].resume();
-		#if VIDEOS_ALLOWED
-		if (video != null && videoOn) video.resume();
-		#end
+		if (video != null) video.onSubState(false);
 	}
 
 	override function destroy()
@@ -867,16 +805,9 @@ class AnimaniaDadStage extends AnimaniaStage
 		for (s in sounds()) if (s != null) s.stop();
 		if (mods != null) mods.stop();
 		if (lineTween != null) lineTween.cancel();
+		if (video != null) video.destroy();
 		super.destroy();
 	}
-}
-
-/** Un numero que se puede mover con un tween (la fuerza de la capa de luz). */
-class HolyValue
-{
-	public var value:Float = 0;
-
-	public function new() {}
 }
 
 /** `zoomFactor` con el `initialZoom` de los props del mod: la escala va de initialZoom al zoom de la camara segun zoomFactor. */
@@ -906,58 +837,39 @@ class AnimaniaParallax extends DustinZoomSprite
 	}
 }
 
-/** Vuelve a dibujar un personaje cambiado: su reflejo en el suelo o el halo de luz que lo rodea. */
+/** El reflejo de un personaje en el suelo: lo vuelve a dibujar del reves. */
 class AnimaniaEcho extends FlxBasic
 {
-	public var strength:Float = 1;
-	public var rimColor:FlxColor = FlxColor.WHITE;
-
 	var char:Character;
-	var reflection:Bool;
 	/** Donde pisa: sobre ahi se refleja. */
 	var floor:Float;
 
-	public function new(char:Character, reflection:Bool, floor:Float)
+	public function new(char:Character, floor:Float)
 	{
 		super();
 		this.char = char;
-		this.reflection = reflection;
 		this.floor = floor;
 	}
 
 	override function draw()
 	{
-		if (char == null || !char.visible || char.alpha <= 0 || strength <= 0.005) return;
+		if (char == null || !char.visible || char.alpha <= 0) return;
 		var x:Float = char.x;
 		var y:Float = char.y;
 		var scaleY:Float = char.scale.y;
 		var alpha:Float = char.alpha;
 		var color:FlxColor = char.color;
-		var shader = char.shader;
-		if (reflection)
-		{
-			var pivot:Float = char.y - char.offset.y + char.origin.y;
-			char.scale.y = -0.75 * scaleY;
-			char.y += (floor - pivot) * 1.75;
-			char.alpha = alpha * 0.3 * strength;
-			char.color = 0xFF6A6A84;
-		}
-		else
-		{
-			// 20 px hacia arriba y a la izquierda (los 115 grados del mod), detras de su dibujo
-			char.x -= 8.5;
-			char.y -= 18;
-			char.shader = null;
-			char.setColorTransform(0, 0, 0, alpha * strength, rimColor.red, rimColor.green, rimColor.blue, 0);
-		}
+		var pivot:Float = char.y - char.offset.y + char.origin.y;
+		char.scale.y = -0.75 * scaleY;
+		char.y += (floor - pivot) * 1.75;
+		char.alpha = alpha * 0.3;
+		char.color = 0xFF6A6A84;
 		char.draw();
-		if (!reflection) char.setColorTransform(1, 1, 1, alpha, 0, 0, 0, 0);
 		char.x = x;
 		char.y = y;
 		char.scale.y = scaleY;
 		char.alpha = alpha;
 		char.color = color;
-		char.shader = shader;
 	}
 }
 

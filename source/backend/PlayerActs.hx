@@ -330,6 +330,12 @@ class PlayerActs
 			}
 		}
 		if (taken('box', OfferingBox.installed())) return 'shop_gone';
+		// la guia de objetos de su tienda (29/12/2026): lo cuenta ella, una vez, cuando ya hay algo que mirar
+		if (!was('guideTold') && FlxG.save.data.offeringBox != null && OfferingBox.installed() && ItemGuide.seen().length >= 3)
+		{
+			mark('guideTold');
+			return 'item_guide';
+		}
 
 		// buscar un programa abierto cuesta mas: de vez en cuando
 		if (was('steamShut') && !was('steamBack') && haxe.Timer.stamp() > steamAt)

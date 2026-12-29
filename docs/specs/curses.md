@@ -1,9 +1,9 @@
 # Las maldiciones de Raymond, los rezos y el hueco de carta
 
-> Estado: hecho, pendiente de la prueba del usuario (**lo de Raymond lo va a revisar él**) · Última revisión: 26/12/2026
+> Estado: hecho, pendiente de la prueba del usuario (**lo de Raymond lo va a revisar él**) · Última revisión: 29/12/2026
 > Detalle de sus charlas: `raymond.md` · Cartas: `cards.md` · Tienda: `shops.md`
 
-Desde el cuarto encuentro con Raymond, cada charla de castillo deja una maldición. Se acumulan. Cada una se quita de dos maneras: **ofreciendo un objeto** en el inventario (uno corriente falla el 20 % de las veces; uno único, nunca) o pagando un rezo a quien sepa quitarla (cada dueño de tienda quita solo las suyas, `shops.md`). El séptimo encuentro es aparte: susto,
+Desde el cuarto encuentro con Raymond, cada charla de castillo deja una maldición, **siempre** (él, 29/12/2026). Se acumulan. Cada una se quita de dos maneras: **ofreciendo un objeto** en el inventario (uno corriente falla el 20 % de las veces; uno único, nunca) o pagando un rezo a quien sepa quitarla (cada dueño de tienda quita solo las suyas, `shops.md`). El séptimo encuentro es aparte: susto,
 pantallazo negro y la carta más usada bajo llave.
 
 ## Archivos
@@ -13,15 +13,15 @@ pantallazo negro y la carta más usada bajo llave.
 | `assets/shared/data/descriptions.json` | El nombre y lo que hace cada una (`curses`; `backend/Descriptions`, 28/12/2026). Se editan en `dialogos.bat` |
 | `source/backend/Curses.hx` | La lista (`ALL`), las que se llevan (`mine`, `give`, `lift`), la ofrenda (`offer`, `offerings`, `OFFER_FAIL`), la carta más usada (`favorite`, `countCard`), cuál toca (`next`) y las que valen en la canción (`startSong`, `on`) |
 | `source/objects/CurseEffects.hx` | Lo que hacen durante la canción el veneno, el tajo, la EXP por fallo y la vuelta de las flechas; la lista de abajo a la derecha y los dibujos (`icon`) |
-| `source/backend/RaymondCastles.hx` | Qué encuentro es (`number`), qué maldición deja (`FIRST_CURSE`, `SEVENTH`, `giveCurse`) y las frases que se añaden |
+| `source/backend/RaymondCastles.hx` | Qué encuentro es (`number`), qué maldición deja (`FIRST_CURSE`, `SEVENTH`, `giveCurse`) y las frases que se añaden (`castLines`) |
 | `source/states/RaymondState.hx` | El cartel de la maldición (`showCurse`) y el séptimo encuentro (`seventh`) |
 | `source/substates/InventorySubState.hx` | La página CURSES y la ofrenda (`openOffer`, `makeOffer`, `afterOffer`) |
-| `source/backend/Shops.hx`, `source/states/ShopState.hx` | Quién quita cada una (`heals`, `healers`) y la opción PRAY |
+| `source/backend/Shops.hx`, `source/states/ShopState.hx` | Quién quita cada una rezando (`heals`) y la opción PRAY |
 | `assets/shared/images/raymond/curses.png` | Los nueve dibujos, de 16x16, en el orden de `ALL`. Los redibujó GPT (24/12/2026); los originales, en `tools/remaster/maldiciones/`, y los pone `tools/apply_remaster.py` |
 
 ## Datos
 
-- Partida: `curses` (ids), `curseLast` (la última que cayó), `offeringTold` (ya vio la hoja del tutorial con la ofrenda), `cursedCard` (la carta bajo llave), `cardUses` (canciones con cada carta), `raymondCursedAt` (mundo de la última charla que dejó una: no se repite).
+- Partida: `curses` (ids), `curseLast` (la última que cayó), `offeringTold` (ya vio la hoja del tutorial con la ofrenda), `cursedCard` (la carta bajo llave; el campo se queda, en `null`, al quitarla: así se sabe que el robo ya pasó, `Curses.everRobbed`), `cardUses` (canciones con cada carta), `raymondCursedAt` (mundo de la última charla que dejó una: no se repite).
 - El hueco de carta es el objeto `card_pocket` de la tienda (`Cards.POCKET`), 600 EXP. **No es `card_slot`**, que `Cards.refundSlot` borra al abrir el juego y devuelve.
 - Las frases, en `assets/shared/data/raymond/script.json` y en el archivo de cada tienda (`assets/shared/data/gaster_shop/gaster_wN.json`).
 
@@ -40,10 +40,15 @@ pantallazo negro y la carta más usada bajo llave.
 | Curse of the Deaf | No se oyen las voces. En las canciones que no las llevan aparte (36 del mapa), la música suena como tras una pared (`CurseEffects.muffle`) |
 
 - **Llegar a Broken Reality con una maldición** (él, 25/12/2026): Raymond ni deja cantar, toma el alma (escena `cursed`). La primera vez, el final secreto `ending5` con sus viñetas y los créditos; después, solo la escena. Se vuelve al mapa, con la maldición puesta.
-- Encuentros: del 1 al 3, la charla de siempre; del 4 en adelante, una maldición al azar de las que no se llevan; el 7, siempre «Robbed». Después del 7, «Robbed» también puede volver a caer.
+- Encuentros: del 1 al 3, la charla de siempre; del 4 en adelante, una maldición al azar de las que no se llevan (la primera de la partida es siempre «Blind»); el 7, «Robbed» con su susto. Después del 7, «Robbed» también puede volver a caer.
 - El encuentro se cuenta por castillos finales ya hablados, no por el número del mundo.
-- Si se llega con alguna maldición encima, Raymond lo comenta. Solo caen las que ya se puedan quitar, con la tienda de quien la quita abierta (`Curses.canPray`); si no hay ninguna, no deja nada.
-- **Nunca la misma dos veces seguidas** (26/12/2026; `curseLast` en la partida), salvo que sea la única que se pueda quitar.
+- **Cae siempre, haya o no una tienda abierta que la quite** (él, 29/12/2026: «las maldiciones ya me las puedo quitar sacrificando ítems desde cualquier lugar»). Hasta entonces solo caían las que quitara una tienda ya abierta, y el robo dependía de la de Infemme. Las ramas (`Curses.next`):
+  - Ya lleva la que tocaría: cae otra distinta. Con todas puestas a la vez, no cae ninguna y ella lo dice (`curse_full`).
+  - Sin ninguna carta, «Robbed» no entra en el sorteo. En el séptimo, después de su frase (`seventh_none`) vuelve la luz y deja otra (`RaymondState.seventhGift`).
+  - **El robo atrasado**: quien pasó el séptimo sin él lo tiene en su siguiente castillo, sin repetir el susto. Quien ya lo tuvo no lo vuelve a tener por esto, aunque se lo quitara.
+- Si se llega con alguna maldición encima, Raymond lo comenta.
+- **Nunca la misma dos veces seguidas** (26/12/2026; `curseLast` en la partida), salvo que sea la única que falte.
+- La maldición cae con la primera frase de `curse_<id>`, sea cual sea: hasta el 29/12/2026 dependía de una marca (`curse`) que una de las tres de Blind no llevaba, y a veces la anunciaba y no caía nada.
 - PRAY: 400 EXP cada rezo, una a una y con pregunta. **Quién quita cada una** (decisión del usuario, 24/12/2026): Gaster, Blind; Infemme, Sick, Hasty, Injured, Indebted y Robbed; Tetoling, Beggar y Deaf; Spongephanes, Wicked. La opción no sale hasta la primera maldición. Todos menos Gaster piden ganarse su ayuda antes (duelo o quiz).
 - **La ofrenda** (decisión del usuario, 26/12/2026; `Curses.offer`). En la página CURSES del inventario, elegir una maldición abre la lista de lo que se puede ofrecer:
   - **Todos los objetos** (él, 28/12/2026; antes, los únicos no salían). Los únicos (`unique`) van con marco azul y «ONE OF A KIND», y su pregunta avisa en azul de que no vuelven. Los que están en uso, también, con el aviso «You're using it right now.».
@@ -81,6 +86,7 @@ A mano y con sonido, `tools/bat/raymond-escenas.bat`: `m1` a `m9`, `j1` a `j9`, 
 
 | Fecha | Cambio |
 |---|---|
+| 29/12/2026 | Una maldición en cada castillo desde el cuarto y el robo en el séptimo, siempre, sin mirar las tiendas; el robo atrasado, en el siguiente; arreglada la que se anunciaba y no caía |
 | 28/12/2026 | Se pueden ofrecer los objetos únicos, que no fallan nunca; con los corrientes, el fallo sube del 15 al 20 % |
 | 26/12/2026 | Se quitan ofreciendo un objeto corriente, con un 15 % de fallo; ya no por ganar tres canciones |
 | 25/12/2026 | Se van también al ganar tres canciones con ellas encima |

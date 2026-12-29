@@ -136,7 +136,7 @@ class Achievements {
 		own('star_power_120');
 		own('star_power_200');
 		own('star_power_350');
-		own('star_power_437');
+		own('star_power_436');
 		// muertes en canciones (del mapa y de Freeplay; no las del danmaku): PlayState.countDeath
 		own('death_1');
 		own('death_10', false, 10);
@@ -160,7 +160,7 @@ class Achievements {
 		return Std.int(Math.max(1, substates.VocaloidGameOver.list(who).length));
 
 	/** Los escalones de star power con logro (`star_power_<n>`); los mira OverworldState.checkAchievements. */
-	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120, 200, 350, 437];
+	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120, 200, 350, 436];
 
 	public static var achievements:Map<String, Achievement> = new Map<String, Achievement>();
 	public static var variables:Map<String, Float> = [];
@@ -244,6 +244,28 @@ class Achievements {
 	}
 
 	static var _lastUnlock:Int = -999;
+	/** Dados ya, pero sin sonido ni aviso: salen con `showHeld`. */
+	static var held:Array<String> = [];
+
+	/** Lo da ya, por si se cierra el juego, y guarda su aviso para despues (los finales, hasta los creditos). */
+	public static function unlockQuiet(name:String)
+	{
+		if (!achievements.exists(name) || isUnlocked(name)) return;
+		achievementsUnlocked.push(name);
+		held.push(name);
+		Achievements.save();
+		FlxG.save.flush();
+	}
+
+	/** Los avisos guardados. */
+	public static function showHeld()
+	{
+		if (held.length < 1) return;
+		FlxG.sound.play(Paths.sound('touhou/extend'), 0.5);
+		_lastUnlock = openfl.Lib.getTimer();
+		for (name in held.splice(0, held.length)) startPopup(name);
+	}
+
 	public static function unlock(name:String, autoStartPopup:Bool = true):String {
 		if(!achievements.exists(name))
 		{

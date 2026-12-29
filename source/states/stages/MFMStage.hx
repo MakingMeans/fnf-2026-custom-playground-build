@@ -11,6 +11,7 @@ import openfl.filters.ShaderFilter;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
 import shaders.RainShader;
 import states.stages.objects.BorderFlames;
+import states.stages.objects.CinemaBars;
 
 /**
  * Mid-Fight Masses: Repented (V-Slice, API 0.6.3, de st4rcannon y GENZU): Casanova, Parish, Worship, Zavodila y Gospel
@@ -28,6 +29,7 @@ import states.stages.objects.BorderFlames;
  *  - stages/churchDeath.hxc (Gospel): borde rojo en los tres personajes (DropShadowShader: 45 grados en BF y GF, 135
  *    y umbral 0,3 en el rival; color #FF4040 y AdjustColor -45 de brillo y 15 de saturacion).
  *    De la casa (W4): llamas en los bordes que suben cuando baja la vida (BorderFlames; con la carta verde, no).
+ *  - De la casa (29/12/2026, pedido por el): en los momentos de calma de Worship, Zavodila y Gospel, barras negras y colores apagados (CINEMA).
  *  - characters/ruv.hxc: la camara tiembla con cada nota de Ruv. characters/sarvente-demon.hxc: cada nota suya
  *    quita 0,018 de vida (si hay mas de 0,1) y flota arriba y abajo (y = -1000 + sin(t) * 100).
  */
@@ -58,6 +60,19 @@ class MFMStage extends VSliceStage
 
 	/** Gospel (W4, 23/12/2026): llamas en los bordes, mas altas cuanta menos vida. */
 	var flames:BorderFlames;
+
+	/**
+	 * Barras negras y gris (CinemaBars), en pulsos: cuando entran y cuando se van. Son las partes en que la musica baja y la camara va despacio:
+	 *  - Worship (116): Sarvente se cansa mientras la camara se acerca; la vuelta tranquila del principio; y el final.
+	 *  - Zavodila (132): el puente, el silencio de antes del golpe (dos compases) y el ultimo tramo, que se va cerrando.
+	 *  - Gospel (141): la calma de la mitad, que se abre con el golpe, y el final a solas con las voces.
+	 */
+	static final CINEMA:Map<String, Array<Array<Float>>> = [
+		'worship' => [[66, 82], [130, 146], [186, 194]],
+		'zavodila' => [[96, 128], [224, 231], [256, 287]],
+		'gospel' => [[160, 191], [288, 319]]
+	];
+	var cinema:CinemaBars;
 
 	var pentagram:FlxSprite;
 	/** y del demonio al crearlo, antes de que su script lo mueva: en V-Slice su punto de camara no se mueve con el. */
@@ -214,6 +229,7 @@ class MFMStage extends VSliceStage
 			addRim(dad, 135, 0.3);
 		}
 		if (songName == 'gospel') flames = new BorderFlames(play);
+		if (CINEMA.exists(songName)) cinema = new CinemaBars(play, CINEMA.get(songName), cam -> insertCamera(cam, camGame));
 	}
 
 	/** El punto de camara de V-Slice (cameraFocusPoint) se calcula al colocar el personaje: el demonio flota y su camara no. */
@@ -270,6 +286,7 @@ class MFMStage extends VSliceStage
 	{
 		super.updatePost(elapsed);
 		if (flames != null) flames.update(elapsed);
+		if (cinema != null) cinema.update();
 		if (mists.length > 1)
 		{
 			mistTimer += elapsed;
@@ -288,6 +305,12 @@ class MFMStage extends VSliceStage
 		for (i in 0...rimChars.length) updateRim(rimChars[i], rimShaders[i]);
 		if (dad != null && dad.curCharacter == 'mfm-sarvente-demon')
 			dad.y = -1000 + Math.sin(Conductor.songPosition / 1000) * 100;
+	}
+
+	override function destroy()
+	{
+		if (cinema != null) cinema.destroy();
+		super.destroy();
 	}
 
 	override function stepHit()

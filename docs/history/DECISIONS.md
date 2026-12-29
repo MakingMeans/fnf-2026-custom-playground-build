@@ -700,3 +700,50 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Los dos diálogos que cambiaron por una errata (`script/after` y `script/castle_2`) se quedan corregidos | 28/12/2026 |
 | Las descripciones de cartas, objetos y logros también se editan en `dialogos.bat` | 28/12/2026 |
 | Cornered: las flechas amarillas de Undyne avisan un poco antes que en el mod (0,5 s antes de tocarlas, no 0,34) | 28/12/2026 |
+| En la pelea contra MariSAD, la cámara se queda quieta con la sala entera a la vista: única excepción a BF en el centro | 28/12/2026 |
+| Los primeros Master Spark de MariSAD funcionan de verdad; solo se le estropea el último, y ahí se corta el audio y suena a avería | 28/12/2026 |
+| Con ciertos ataques de MariSAD sale el retrato de Marisa con el nombre de la carta, como en los danmakus | 28/12/2026 |
+| Mapa (M): el cuadro amarillo del mundo elegido, también en los del mapa principal | 28/12/2026 |
+| Broken Reality, de 9 a **10** | 28/12/2026 |
+| Créditos: de los mundos que no se han visto no sale ni la imagen ni el título; con interrogantes | 28/12/2026 |
+| Finales: cada imagen puede llevar dos textos o más | 28/12/2026 |
+| Los niveles de plataformas míos, más largos y con más dinámicas; nada que se pueda saltar porque sí | 28/12/2026 |
+| Toda sesión de este proyecto, con Opus, nunca con Sonnet; solo en este proyecto | 28/12/2026 |
+| Hojas de dibujo: el lápiz, menos grueso, para que «requiera un poco de esfuerzo» | 28/12/2026 |
+| Encuentro de los dibujos con MariSAD: **un evento del camino entre Ballistic y Mesmerizer (W14), no un nodo**. Cae del cielo, le hace moverse (lo mueve el jugador con las flechas), le cae un rayo y BF se despierta en la cápsula, un tubo de cristal | 28/12/2026 |
+| En él, todos los dibujos seguidos al 90 %; cada fallo quita 40 estrellas, **solo del contador del desafío**, y al perder se repite desde el principio, con diálogos que lo comentan | 28/12/2026 |
+| Quien absorbe el Star Power es Buggy, la única IA que puede: la cuerda va de la cápsula a su boca. Al quedarse a cero, Raymond le llama, ataca y sale el mismo final que al perder Star Gamble | 28/12/2026 |
+| El castillo de ese encuentro es un escenario con público, sin los dibujos colgados. Música, *Suwa Foughten Field* (cambiada después, ver abajo). La abuela sale solo ahí, la última | 28/12/2026 |
+| Buggy, el recuperado del vídeo con los ajustes necesarios y nada más; el público, de las hojas de Toads (GlacialSiren484, hay que citarle) y Koopas que pasó él; MariSAD y Raymond, recoloreados de sus hojas limpias | 28/12/2026 |
+| Maquetas de ese encuentro, aprobadas: se programa | 28/12/2026 |
+| El paso fijo se quita **solo en las diez canciones de Friday Night Dustin'**, para que la cámara, los fundidos y los ataques sigan a la música aunque bajen los FPS. En lo demás se queda (27/12) | 28/12/2026 |
+| La release espera a los cinco niveles de plataformas: sale todo junto | 28/12/2026 |
+| Los logros de los finales saltan al empezar los créditos, después de las imágenes con sus textos | 28/12/2026 |
+| El público del teatro de MariSAD está siempre en movimiento | 28/12/2026 |
+| Paranoia: la quería como Overhead (sin salto y con el dibujo de esquivar), pero solo si ese dibujo existe. El BF de Virtual Boy no lo tiene, ni aquí ni en el mod, así que **sigue saltando** | 28/12/2026 |
+| Los cinco niveles de plataformas nuevos (The Uprising, Cataclysm, World of Chaos, Hakurei II y Black Switch), **probados y aprobados por él**: «me encantaron». Las dos carreras contra MariSAD se rediseñan con la misma filosofía | 28/12/2026 |
+| La release espera también a las dos carreras rediseñadas: «Que espere» | 28/12/2026 |
+| Pelea contra MariSAD: la capa con la pluma solo sale en el ataque de la pluma; en los suyos de Touhou, otra animación de su hoja (el giro o parecida). Maqueta antes de programarlo | 28/12/2026 |
+| Teatro de MariSAD: la música del hub de *Power Star Archives* antes de empezar y, dibujando, *CACO_PHONY* (29/12, tras oír también *2MUCH2BEAR*), en lugar de *Suwa Foughten Field*; Buggy se ríe cada vez que se traga Star Power; Raymond sale quemada al ganar; MariSAD solo corre al irse | 28/12/2026 |
+| En el teatro, el bucle de *CACO_PHONY* tiene que encajar y el final de la canción suena al acabar, cuadrado con la escena | 29/12/2026 |
+| La maqueta de la pelea la hace la sesión de plataformas | 29/12/2026 |
+| Pelea contra MariSAD (maqueta en `.claude/maquetas-pelea/`): **la embestida se queda como estaba, con la capa** (él, al ver el vídeo: «me gusta más la embestida original, de resto las nuevas están perfectas»); sin capa, en la lluvia de estrellas salta y señala, sin girar; y en el Master Spark desde arriba gira, cada vez más deprisa | 29/12/2026 |
+| Para la noche del 29/12 (`PLAN_NOCHE_2026-12-29.md`): las notas de error de Override quitan un 25 % y la mirilla de Monitoring un 50 %; **Crossed Out y Nightmare, fuera del juego**, y Choma en su nodo con mecánicas nuevas (su código abre la versión del mod); Scarlet sin 6 teclas, que van a Butcher Vanity; Casanova, 40 en su misión; danmakus entre Easy y Normal, con el escenario y la música de la fase de cada jefa y pocas bombas; The Uprising no se toca | 29/12/2026 |
+| **Un nodo rojo tiene siempre dos caminos**: el normal, al ganar, y el secreto, con todas sus estrellas. Los siete que abrían los dos a la vez se corrigen; Mortal Dash «sigue siendo rojo ya que su camino secreto es la tienda» | 29/12/2026 |
+| Hellbent (W13) y Fate - Gotta Go (Star Road) cambian de mundo, «pero funcionan igual» | 29/12/2026 |
+| Que un camino secreto se haya abierto ya desde el otro lado no se dice en el menú: siempre «Opens a secret path» | 29/12/2026 |
+| Dificultades: Godspeed y Scarlet, 8; Worship y Dismantle, 4; I'm Talking to You, 3 | 29/12/2026 |
+| Misiones: Beathoven, combo completo; Last Course, 10 fallos; Casanova, 40; I'm Talking to You, sin la de la carta azul: **436 estrellas** | 29/12/2026 |
+| Listas: Override, Monitoring, Bad Apple y Endless con sus remixes, Trick or Trouble, Lunadial, Scarlet, Casanova, Bake no Hana, Beathoven, Worship, Mondaylovania, Last Course, Dismantle e I'm Talking to You. Ultra Field y Godspeed, casi | 29/12/2026 |
+| Danmakus: fuera por completo los trajes Kourindou y PC-98, y fuera los mid-bosses (ese tiempo, otra carta o fase de la jefa) | 29/12/2026 |
+| Maldiciones: desde el cuarto encuentro, una **siempre** en cada castillo, y el robo de la carta también: «esa regla vieja ya no aplica», porque las ofrendas quitan cualquiera | 29/12/2026 |
+| Wallpaper Engine: Raymond lo para para que se vea su fondo, y vuelve al deshacer la broma | 29/12/2026 |
+| Cinco objetos nuevos (los provisionales): R Key, Diplopia, Plan C, Steam Sale y Old Twitter, con los efectos propuestos | 29/12/2026 |
+| Tiendas: en todas, hueco de carta y seis fijos (Super Mushroom, 1-Up, P-Balloon, Starman, Star Shard, Skip Ticket), y unos seis que sirvan en los mundos cercanos. Los trajes que se ven ahí, los dibujos de GPT | 29/12/2026 |
+| OfferingBox.exe: una guía técnica de todos los objetos, con sus dibujos y estrategias | 29/12/2026 |
+| Freeplay: la carta se puede llevar con sus pegas o sin ellas | 29/12/2026 |
+| Menú de trajes de MariSAD: maqueta A | 29/12/2026 |
+| La visión de EXIT del menú principal: tres maquetas para que elija | 29/12/2026 |
+| De las tres, **la A**: BF llega a la puerta de un nivel, con Raymond dentro si ya se la conoce | 29/12/2026 |
+| Todo lo que dicte para un plan se apunta en `docs/LISTA_DE_PEDIDOS.md` en el momento, como una lista, y se tacha al hacerlo | 29/12/2026 |
+| **La release sale ya, sin esperar a las carreras nuevas**: quiere jugar y probar más canciones. Las carreras y la animación de la pelea, en la siguiente (anula el «Que espere» del 28/12) | 29/12/2026 |

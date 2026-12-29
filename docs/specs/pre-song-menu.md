@@ -57,9 +57,11 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   estrella del danmaku. Con 4 filas ya cabía (`buildStars`, paso 46); con 5 (Silly Billy, 23/12/2026), paso 38.
 - Con todas las estrellas, el nodo abre su camino secreto o da su objeto o su key item (`keyItem`, `items.md`; 23/12/2026). Un nodo sin misiones sigue con la salida secreta de antes (`secretMode`).
 - **Si da las dos cosas, se ven las dos**, una encima de la otra (él, 27/12/2026; antes solo el camino): *The Uprising* (Heart Locket) y *Crucify* (Bible), con «ALL STARS» arriba; *Scarlet*, la nota con «BEAT IT» y el camino con «ALL STARS» (`buildBothPrizes`).
-- **Si ese camino ya está abierto desde la otra orilla** (el río de W3 a W6; `OverworldData.secretOpenAlready`), el menú dice «Road already open!», la lista de niveles, «(already open)», y el mapa lo explica. Sus estrellas siguen contando para el star power (él, 25/12/2026).
+- **Que ya se llegue desde el otro lado no quita el secreto** (él, 29/12/2026: el menú decía «Road already open!» en Godspeed sin haberla jugado, porque su estrella se había abierto desde el Star Road): el menú y la lista de niveles dicen siempre «Opens a secret path», y el mapa explica que solo se ha usado desde el otro lado (`OverworldData.secretOpenAlready`).
+- **Lo que una canción solo lleva en el mapa** va en su nodo (29/12/2026, Choma): `mechanics`, que el menú suma a las de `freeplay.json`, y `together`, su dificultad ahí.
 - La dificultad son cuadritos de un solo color según el nivel, de verde (1) a rojo (10).
-- **Un nodo con dos canciones** (`nextSong`; Fate y Gotta Go, 27/12/2026): el menú suma la duración y la EXP, enseña la dificultad del conjunto (`together`; si no, la mayor), las mecánicas de las dos y la precisión de cada una. Las misiones miran las dos juntas. **Hasta que se llega a la segunda, no se dice** (28/12/2026; `backend/SecondSong`, partida `secondSongs`): el menú es el de la primera, y las misiones enseñan su texto `before` («???» la que hablaría de las dos).
+- **La segunda, escondida en todas partes** hasta descubrirla (`SecondSong.known`): también en Freeplay (sale como cerrada) y en los créditos largos (solo el nombre de la primera), desde el 29/12/2026.
+- **Un nodo con dos canciones** (`nextSong`; Fate y Gotta Go, 27/12/2026, en W13 desde el 29/12): el menú suma la duración y la EXP, enseña la dificultad del conjunto (`together`; si no, la mayor), las mecánicas de las dos y la precisión de cada una. Las misiones miran las dos juntas. **Hasta que se llega a la segunda, no se dice** (28/12/2026; `backend/SecondSong`, partida `secondSongs`): el menú es el de la primera, y las misiones enseñan su texto `before` («???» la que hablaría de las dos).
 - **EXP** = segundos × multiplicador por dificultad (×0,5 con 1, ×1 con 5, ×1,5 con 10), por canción: el remix da la suya. Repetir da el 20 %, y entonces la de la primera vez
   sale tachada.
 - Abajo a la derecha, sin texto, de 0 a 3 objetos en uso y de 0 a 2 cartas.
@@ -106,3 +108,4 @@ y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se a
 | 21/12/2026 | Modo «solo mirar» (`viewOnly`) para la lista de niveles: sin PLAY, solo BACK |
 | 27/12/2026 | Misión `platform` y el menú antes del nivel de plataformas en los castillos amarillos |
 | 27/12/2026 | Weathergirl: `own` 60, la peor de sus dos hojas de dibujo (`PlayState.ownScore`, de `SketchPages`). Promenade: `combo` 100. La café, la roja y el Task Manager ya no gastan la estrella |
+| 29/12/2026 | Fuera «Road already open!»: el secreto se anuncia siempre. Misiones cambiadas por él: Beathoven (`fc`), Last Course (`misses` 10), Casanova (`sloppy` 40) e I'm Talking to You (sin la carta azul): 436 estrellas |

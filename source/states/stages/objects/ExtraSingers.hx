@@ -18,6 +18,8 @@ typedef ExtraSinger =
 	var holdUntil:Float;
 	var suffix:String;
 	var dance:Bool;
+	/** Largas en marcha y cuando toca su siguiente trozo (`repeats`). */
+	@:optional var holds:Array<{note:ExtraSingerNote, next:Float}>;
 }
 
 /**
@@ -41,6 +43,11 @@ class ExtraSingers
 	 * nota corta una animacion especial; puesto, las que no son LOCK si se cortan, como en Codename (18/12/2026).
 	 */
 	public var isLocked:Character->Bool = null;
+	/**
+	 * Quien vuelve a empezar su animacion en cada trozo (un paso) de una nota larga, como hace Codename con todos los que cantan y Psych con BF y el
+	 * rival. Sin ponerlo, nadie: el golpe de Mattpants (Rempalago) se quedaba en su ultimo dibujo, sin el rayo (29/12/2026).
+	 */
+	public var repeats:Character->Bool = null;
 
 	public function new() {}
 
@@ -87,18 +94,48 @@ class ExtraSingers
 			while (singer.next < singer.notes.length && singer.notes[singer.next].time <= pos)
 			{
 				var note:ExtraSingerNote = singer.notes[singer.next++];
-				if (note.type == 'No Animation') continue;
-				var base:String = SING_ANIMS[note.data % 4];
-				var anim:String = base + singer.suffix + (note.type == 'Alt Animation' ? '-alt' : '');
-				if (!char.hasAnimation(anim)) anim = base + singer.suffix;
-				if (!char.hasAnimation(anim)) anim = base;
-				if (!char.hasAnimation(anim) || (char.specialAnim && (isLocked == null || isLocked(char)))) continue;
-				char.playAnim(anim, true);
-				char.holdTimer = 0;
+				if (note.type == 'No Animation' || !sing(singer, note)) continue;
 				singer.holdUntil = Math.max(singer.holdUntil, note.time + note.length);
+				if (note.length <= Conductor.stepCrochet || repeats == null || !repeats(char)) continue;
+				if (singer.holds == null) singer.holds = [];
+				singer.holds.push({note: note, next: note.time + Conductor.stepCrochet});
 			}
+			if (singer.holds != null) repeatHolds(singer, pos);
 			// durante una nota larga no vuelve al idle (como el rival: PlayState le pone holdTimer = 0 en cada trozo)
 			if (pos < singer.holdUntil && char.getAnimationName().startsWith('sing')) char.holdTimer = 0;
+		}
+	}
+
+	/** Su animacion de esa nota, desde el principio. False si no la tiene o si otra (LOCK) manda. */
+	function sing(singer:ExtraSinger, note:ExtraSingerNote):Bool
+	{
+		var char:Character = singer.char;
+		var base:String = SING_ANIMS[note.data % 4];
+		var anim:String = base + singer.suffix + (note.type == 'Alt Animation' ? '-alt' : '');
+		if (!char.hasAnimation(anim)) anim = base + singer.suffix;
+		if (!char.hasAnimation(anim)) anim = base;
+		if (!char.hasAnimation(anim) || (char.specialAnim && (isLocked == null || isLocked(char)))) return false;
+		char.playAnim(anim, true);
+		char.holdTimer = 0;
+		return true;
+	}
+
+	/** Los trozos de las largas en marcha (en Codename, uno por paso mientras queden mas de 10 ms). */
+	function repeatHolds(singer:ExtraSinger, pos:Float)
+	{
+		var i:Int = singer.holds.length;
+		while (--i >= 0)
+		{
+			var hold = singer.holds[i];
+			var end:Float = hold.note.time + hold.note.length - 10;
+			var due:Bool = false;
+			while (hold.next <= pos && hold.next < end)
+			{
+				due = true;
+				hold.next += Conductor.stepCrochet;
+			}
+			if (due) sing(singer, hold.note);
+			if (hold.next >= end) singer.holds.splice(i, 1);
 		}
 	}
 

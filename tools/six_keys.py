@@ -12,8 +12,9 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-#: Solo canciones faciles o relativamente faciles, con Rempalago de modelo (el usuario, 24/12/2026: fuera Rabbit Hole, Night of Nights, OEEA y Lunadial).
-SONGS = {'scarlet': 75.0, 'paracetamol': 130.4, 'casanova': 79.5, 'pop-a-corn': 134.2, 'miku': 104.6}  # en un hueco cada una
+#: Solo canciones faciles o relativamente faciles, con Rempalago de modelo (el usuario, 24/12/2026: fuera Rabbit Hole, Night of Nights, OEEA y Lunadial). Scarlet vuelve a su
+#: chart de cuatro teclas y las suyas pasan a Butcher Vanity (el, 29/12/2026).
+SONGS = {'butcher-vanity': 130.0, 'paracetamol': 130.4, 'casanova': 79.5, 'pop-a-corn': 134.2, 'miku': 104.6}  # en un hueco cada una
 
 
 def player(song):
@@ -80,3 +81,8 @@ if __name__ == '__main__':
     if '--ver' not in sys.argv:
         with open(os.path.join(ROOT, 'assets', 'shared', 'data', 'six_keys.json'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('{\n' + ',\n'.join('\t%s: {\n\t\t"from": %d,\n\t\t"notes": %s\n\t}' % (json.dumps(s), d['from'], json.dumps(d['notes'], separators=(',', ':'))) for s, d in data.items()) + '\n}\n')
+    # quien las enciende es el codigo: las dos listas tienen que ser la misma (29/12/2026: al pasar las de Scarlet a Butcher Vanity se quedo sin cambiar)
+    code = open(os.path.join(ROOT, 'source', 'states', 'stages', 'extras', 'SongExtras.hx'), encoding='utf-8').read()
+    line = [l for l in code.splitlines() if 'new SixKeysExtra(song)' in l][0]
+    there = set(line.split(':')[0].replace('case', '').replace("'", '').replace(' ', '').strip().split('|'))
+    assert there == set(SONGS), 'SongExtras.hx enciende las 6 teclas en %s, y los datos son de %s' % (sorted(there), sorted(SONGS))

@@ -22,7 +22,7 @@
 		{"at": 16, "enemy": "moth", "path": "rise", "x": [192], "y": 300, "hp": 70, "patterns": ["SH7_WHEEL"]},
 		{"at": 20, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "patterns": ["SH7_COIL"]},
 		{"at": 25, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH7_CANNON"]},
-		{"at": 27, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["SH7_RING"]},
+		{"at": 27, "enemy": "fairy_green", "gift": "bomb", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["SH7_RING"]},
 		{"at": 29, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.4, "hp": 10, "patterns": ["SH7_RING"]},
 		{"at": 32, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["SH7_WISP"]},
 		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.7, "patterns": ["SH7_WISP"]},
@@ -31,9 +31,6 @@
 		{"at": 46, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 10, "gap": 0.2, "patterns": ["SH7_SPARK"]},
 		{"at": 50, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 70, "patterns": ["SH7_WHEEL"]}
 	],
-	"midboss": {"at": 24.5, "boss": "rumiadark", "name": "Rumia's Shadow", "color": "#9A5CFF", "phases": [
-		{"bar": 0, "name": "Dark Sign \"The Shape Under the Bed\"", "hp": 350, "time": 32, "drift": 70, "every": 5.1, "moveAt": 2.0, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH7_GLOOM", "SH7_BITE"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "neutral", "text": "Close the door. You're letting the light in."},
@@ -62,6 +59,7 @@
 		{"bar": 0, "hp": 350, "time": 32, "drift": 45, "every": 3.1, "moveAt": 2.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_DOLLS", "SH7_THREADS"]},
 		{"bar": 0, "name": "Puppet Sign \"Small Lights on Long Strings\"", "hp": 400, "time": 40, "drift": 60, "every": 4.6, "moveAt": 2.0, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 0, "bossLight": 50}, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH7_PARADE", "SH7_LAMPLIGHT"]},
 		{"bar": 1, "hp": 360, "time": 32, "drift": 40, "every": 3.3, "moveAt": 2.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_GUNNERS", "SH7_LACE"]},
-		{"bar": 1, "name": "Grand Puppet \"Two Giants, One Pair of Hands\"", "hp": 450, "time": 44, "drift": 30, "every": 5.8, "moveAt": 2.0, "partners": [{"boss": "alicedoll", "x": -72, "y": 14, "patterns": ["SH7_GIANT_L"]}, {"boss": "alicedoll", "x": 72, "y": 14, "mirror": true, "patterns": ["SH7_GIANT_R"]}], "keep": true, "drops": {"point": 6, "bomb": 1}, "patterns": ["SH7_STRINGS"]}
+		{"bar": 1, "name": "Doll Sign \"Tea for Five Porcelain Guests\"", "hp": 390, "time": 36, "drift": 36, "every": 5.2, "moveAt": 3.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH7_GUESTS", "SH7_SUGAR"]},
+		{"bar": 2, "name": "Grand Puppet \"Two Giants, One Pair of Hands\"", "hp": 450, "time": 44, "drift": 30, "every": 5.8, "moveAt": 2.0, "partners": [{"boss": "alicedoll", "x": -72, "y": 14, "patterns": ["SH7_GIANT_L"]}, {"boss": "alicedoll", "x": 72, "y": 14, "mirror": true, "patterns": ["SH7_GIANT_R"]}], "keep": true, "drops": {"point": 6}, "patterns": ["SH7_STRINGS"]}
 	]
 }

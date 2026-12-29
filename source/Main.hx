@@ -99,6 +99,7 @@ class Main extends Sprite
 		// los castillos con el danmaku ya ganado reciben su estrella «Beat the danmaku» (una vez; en las pruebas, sobre la copia en memoria)
 		backend.OverworldData.migrateDanmakuStars();
 		backend.OverworldData.migrateStars(); // y las del 27/12/2026
+		backend.OverworldData.migrateSwaps(); // Hellbent, Fate - Gotta Go y Choma, y los nodos rojos (29/12/2026)
 		backend.Cards.refundSlot(); // el segundo hueco de carta ya no existe
 		if (isTestRun()) backend.Curses.fromArgs(); // -cursed, -no-slot
 		backend.Raymond.boot(); // el icono del .exe, segun por donde vaya su historia

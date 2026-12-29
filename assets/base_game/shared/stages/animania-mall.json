@@ -486,7 +486,8 @@
 					4.0
 				],
 				"factor": 0.25,
-				"image": "animania/mall/fg-snow-grad"
+				"image": "animania/mall/fg-snow-grad",
+				"tint": "#C03286"
 			},
 			{
 				"name": "snowfg",
@@ -611,7 +612,8 @@
 			"dad": [
 				-550,
 				-650
-			]
+			],
+			"gf": [-300, -500]
 		},
 		"ratingsOffset": [
 			-630,

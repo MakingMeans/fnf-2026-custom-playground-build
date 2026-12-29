@@ -25,7 +25,7 @@
 		{"at": 29, "enemy": "minispirit", "path": "straight", "x": [226, 30], "y": -16, "count": 8, "gap": 0.25, "patterns": ["SH4_SPARK"]},
 		{"at": 32, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 2, "gap": 0.8, "patterns": ["SH4_WISP"]},
 		{"at": 32, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 2, "gap": 0.8, "patterns": ["SH4_WISP"]},
-		{"at": 36, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH4_BLOOM"]},
+		{"at": 36, "enemy": "mandragora", "gift": "bomb", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH4_BLOOM"]},
 		{"at": 39, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 5, "gap": 0.4, "hp": 9, "patterns": ["SH4_PAIR"]},
 		{"at": 39, "enemy": "fairy_blue", "path": "turn-left", "x": [226, 166], "y": -16, "count": 5, "gap": 0.4, "hp": 9, "patterns": ["SH4_PAIR"]},
 		{"at": 43, "enemy": "spirit_purple", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.6, "patterns": ["SH4_COIL"]},
@@ -55,9 +55,9 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 320, "time": 30, "drift": 56, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH4_FLAMES", "SH4_CART"]},
+		{"bar": 0, "hp": 320, "time": 30, "drift": 56, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH4_FLAMES", "SH4_CART"]},
 		{"bar": 0, "name": "Cat Sign \"The Long Way Round the Bowl\"", "hp": 340, "time": 34, "drift": 44, "every": 4.68, "moveAt": 1.5, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH4_ZIGZAG", "SH4_POUNCE"]},
-		{"bar": 1, "hp": 340, "time": 32, "drift": 50, "every": 2.6, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH4_TOSS", "SH4_SPARKS"]},
-		{"bar": 1, "name": "Cart Sign \"Last Run of the Night Shift\"", "hp": 380, "time": 42, "move": "ellipse", "partners": [{"frames": "fairy_red_", "x": 62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": 62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_red_", "x": -62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": -62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}], "drops": {"point": 5, "bomb": 1}, "patterns": ["SH4_EMBERS"]}
+		{"bar": 1, "hp": 340, "time": 32, "drift": 50, "every": 2.6, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH4_TOSS", "SH4_SPARKS"]},
+		{"bar": 1, "name": "Cart Sign \"Last Run of the Night Shift\"", "hp": 380, "time": 42, "move": "ellipse", "partners": [{"frames": "fairy_red_", "x": 62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": 62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_red_", "x": -62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": -62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}], "drops": {"point": 5}, "patterns": ["SH4_EMBERS"]}
 	]
 }

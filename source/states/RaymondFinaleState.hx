@@ -24,7 +24,7 @@ import objects.UndertaleUI;
  *   'cursed'    llegar a Broken Reality con una maldicion: le toma el alma. La primera vez, 'ending5'; despues, vuelta al mapa
  *   'ending4', 'ending5'   los dos finales malos secretos (perder contra Buggy, y el de la maldicion)
  *   'bow'       lo que se ve tras Daisuki, antes de los creditos
- * **Los finales son como la intro de Undertale** (el usuario, 25/12/2026): una vineta de pocos colores por frase (PICTURES), lo que ella dice debajo y, con la
+ * **Los finales son como la intro de Undertale** (el usuario, 25/12/2026): vinetas de pocos colores, con una frase o varias cada una (28/12/2026), lo que ella dice debajo y, con la
  * ultima, el rotulo del final. Desde el 26/12/2026, las vinetas son las suyas de Gemini (images/raymond/vignettes); las de antes, en images/raymond/endings.
  */
 class RaymondFinaleState extends RaymondState
@@ -719,16 +719,10 @@ class RaymondFinaleState extends RaymondState
 	// ------------------------------------------------------------------ los finales
 
 	/**
-	 * Que vinetas acompanan a cada frase de cada final (images/raymond/vignettes), una lista por frase: habla con la ultima, y las de antes pasan solas, sin texto
-	 * (con ENTER, antes). Si hay mas frases que listas, se queda la ultima vineta.
+	 * La vineta de cada frase de un final (images/raymond/vignettes) va en su cuarto dato de script.json: `art:nombre`, o `art:una,otra` si alguna pasa antes sola, sin
+	 * texto (con ENTER, antes). Si es la que ya esta, o no dice ninguna, solo cambia lo que dice: asi una vineta lleva los textos que hagan falta.
 	 */
-	static final PICTURES:Map<String, Array<Array<String>>> = [
-		'ending1' => [['ending1_a'], ['ending1_b']], 'ending1_cheat' => [['ending1_hospital'], ['ending1_vending']],
-		'ending2' => [['ending2_pose'], ['ending2_grab', 'ending2_take']], 'ending2_cheat' => [['ending2_mate'], ['ending2_flip']],
-		'ending2_keys' => [['ending2_grave'], ['ending2_selfie']],
-		'ending3' => [['ending3_pet'], ['ending3_night']], 'ending3_cheat' => [['ending3_five'], ['ending3_hand']],
-		'ending4' => [['ending4_drink'], ['ending4_alone'], ['ending4_hand']], 'ending5' => [['ending5_a'], ['ending5_b']]
-	];
+	static inline final ART:String = 'art:';
 	/** Las que pasan sin texto despues de la ultima frase, antes del rotulo. */
 	static final LATER:Map<String, Array<String>> = ['ending2_keys' => ['ending2_grab', 'ending2_take']];
 	/** El final bueno, sin una palabra: estas y, con el rotulo, 'good_mic'. Con las seis almas sueltas, las otras. Tras Daisuki, 'good_bow'. */
@@ -742,25 +736,24 @@ class RaymondFinaleState extends RaymondState
 	static inline final PICTURE_HEIGHT:Int = 432;
 	static inline final SILENT:Float = 2.6;
 
-	/** Las vinetas del final que se esta contando; null fuera de los finales. */
-	var pictures:Array<Array<String>> = null;
-	var turned:Int = 0;
+	/** Se esta contando un final: las frases traen su vineta. */
+	var telling:Bool = false;
 	var art:FlxSprite;
 	var artName:String = '';
 	var caption:RaymondDialogue;
 
-	/** En los finales, con cada frase cambia la vineta: se apaga la de antes, sale la nueva y entonces habla. */
+	/** En los finales, si la frase trae otra vineta, se apaga la de antes, sale la nueva y entonces habla. */
 	override function next()
 	{
-		if (pictures == null || queue.length < 1)
+		var act:String = telling && queue.length > 0 ? queue[0].act : '';
+		var turn:Array<String> = act.startsWith(ART) ? act.substr(ART.length).split(',') : [];
+		if (turn.length < 1 || turn[turn.length - 1] == artName)
 		{
 			super.next();
 			return;
 		}
 		mode = WAIT;
 		caption.empty();
-		var turn:Array<String> = turned < pictures.length ? pictures[turned] : pictures[pictures.length - 1].slice(-1);
-		turned++;
 		pass(turn.slice(0, -1), turnTo.bind(turn[turn.length - 1], 0.5, speak));
 	}
 
@@ -846,7 +839,7 @@ class RaymondFinaleState extends RaymondState
 		short = bad > 3 && RaymondFinale.seen(bad) > 0;
 		tricked = !good && RaymondFinale.badEnding(bad);
 		#if debug if (!good && bad < 4 && Sys.args().contains('-raymond-trick')) tricked = true; #end
-		#if ACHIEVEMENTS_ALLOWED Achievements.unlock(good ? 'raymond_good' : 'raymond_bad$bad'); #end
+		#if ACHIEVEMENTS_ALLOWED Achievements.unlockQuiet(good ? 'raymond_good' : 'raymond_bad$bad'); #end // su aviso, al empezar los creditos
 		delay(1.4, function()
 		{
 			var words:String = tricked ? '${name}_cheat' : name == 'ending2' && RaymondFinale.missingKeys().length > 0 ? 'ending2_keys' : name;
@@ -858,7 +851,7 @@ class RaymondFinaleState extends RaymondState
 				pass(freed ? GOOD_SOULS : GOOD, picture.bind(name, good), 3.4);
 				return;
 			}
-			pictures = PICTURES.get(words);
+			telling = true;
 			add(caption = new RaymondDialogue(PICTURE_X, PICTURE_Y + 452, 768, 172, false));
 			caption.corner = true;
 			play(Raymond.lines(words), function()

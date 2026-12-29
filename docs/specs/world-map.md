@@ -81,6 +81,7 @@ Cuatro hojas (`OverworldTutorialSubState`, `atlas` a `atlas-marks`; 25/12): qué
 
 ## Historial
 
+- 28/12/2026 (tarde): el mundo elegido lleva su cuadro amarillo también cuando es de los ocho del mapa principal (antes solo los de los recuadros). Ahí rodea su tierra, no su dibujo entero, que pisa el de los vecinos (`WorldPicture.shore`).
 - 28/12/2026: la dificultad media de cada mundo; ocho pistas nuevas para los secretos de Crucify, Overhead, W2X, el Star Road y W13 (dieciocho en total); los recuadros del Star Road y de W4, que asomaban por fuera, en su sitio.
 - 25/12/2026: hecho. Forma elegida por el usuario: la carta (A) con las nubes de la D sobre lo no visto.
 - 25/12/2026: abre al momento, con aviso mientras dibuja, y solo repinta lo que ha cambiado.

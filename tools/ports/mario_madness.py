@@ -110,6 +110,7 @@ PARANOIA_CROPS = {
     'front-pipes': (0, 684, 3840, 1735),
     'main-platform': (310, 1431, 3447, 2160),
     'corner-pipes': (0, 0, 1787, 438),
+    'platform': (132, 845, 3679, 1767),
 }
 
 SONG_DATA = {
@@ -414,7 +415,8 @@ SONG_DATA = {
             'characters/Mr_Virtual_V2_Assets': 'characters/paranoia/Mr_Virtual_V2_Assets',
             'characters/Mr_Virtual_V2_DIALOGUE': 'characters/paranoia/Mr_Virtual_V2_DIALOGUE',
         },
-        'icons': {'bfv': 'paranoia-bf', 'v': 'paranoia-mrv', 'gfv': 'paranoia-mrv-gf'},
+        # bfvsad: el de BF desde los 106 s. El fondo «TOO LATE» (images/paranoia/too-late.png) sale a mano de images/toolate.bmp, a 64 colores
+        'icons': {'bfv': 'paranoia-bf', 'v': 'paranoia-mrv', 'gfv': 'paranoia-mrv-gf', 'bfvsad': 'paranoia-bf-sad'},
         # Escenario pixel ("stageUI": "paranoia-pixel"): flechas de Virtual Boy en pixelUI/paranoia/ (ParanoiaStage pone
         # PlayState.daPixelZoom a 3.5, como el mod) y calificaciones en paranoiaUI/<nombre>-pixel
         'chart': {'arrowSkin': 'paranoia/Virtual_NOTE_assets', 'splashSkin': 'paranoia/noteSplashes'},
@@ -425,7 +427,7 @@ SONG_DATA = {
             'shared/images/mario/virtual/%s.png' % name: 'images/paranoia/%s.png' % new for name, new in (
                 ('Wall Bg', 'wall-bg'), ('Back Pipes', 'back-pipes'), ('Back Platform', 'back-platform'),
                 ('Front Pipes', 'front-pipes'), ('Main Platform', 'main-platform'),
-                ('Corner top Left Pipes', 'corner-pipes'), ('headbg', 'headbg'),
+                ('Corner top Left Pipes', 'corner-pipes'), ('headbg', 'headbg'), ('Platform', 'platform'),
                 ('MrVGameover1', 'gameover-bf'), ('MrVGameover2', 'gameover-head'), ('MrVGameover3', 'gameover-hand'),
                 ('MrVGameover4', 'gameover-continue'))}, **{
             'shared/images/mario/virtual/v_koopa_thorny.%s' % ext: 'images/paranoia/koopa.%s' % ext for ext in ('png', 'xml')}, **{

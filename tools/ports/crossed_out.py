@@ -489,6 +489,8 @@ def write_icons():
 
 NOTE_SKINS = ['NOTE_assets', 'NOTE_assetsCHOMA', 'CUPNOTE_assets', 'DARKNOTE_assets', 'BLUENOTE_assets', 'ORANGENOTE_assets',
               'bounceONOTE_assets', 'PARRYNOTE_assets', 'INKNOTE_assets', 'SINNOTE_assets']
+SPLASH_OFFSETS = {'noteSplashes': [(-38, -40), (-34, -44), (-38, -40), (-31, -39)], 'blueSplashes': [(-36, -44)] * 4,
+                  'orangeSplashes': [(-36, -44)] * 4, 'sinSplashes': [(-42, -27)] * 4}
 SPLASHES = ['noteSplashes', 'blueSplashes', 'orangeSplashes', 'bounceSplashes', 'parrySplashes', 'sinSplashes']
 
 
@@ -499,6 +501,10 @@ def write_notes():
         image('UI', 'noteData/notes/' + name, rename={'bluee': 'blue'} if name.startswith('bounceO') else None)
     for name in SPLASHES:
         image('UI', 'noteData/splashes/' + name)
+    # el centro del aro, en el centro de la flecha (29/12/2026; medido con .claude/lineas/centro_splash.py): sin esto salian 35 px a la izquierda y 43 arriba
+    for name, offsets in SPLASH_OFFSETS.items():
+        with open(dst('images', 'crossedout', 'UI', 'noteData', 'splashes', name + '.txt'), 'w', newline='\n') as f:
+            f.write('note splash\n24 24\n' + '\n'.join('%d %d' % o for o in offsets) + '\n')
 
 
 def write_mechanics():
@@ -576,6 +582,46 @@ def write_videos():
                      os.path.join(VIDEO_DIR, IMG, name + '.mp4'))
 
 
+def embedded_font(name):
+    """Una fuente que el exe lleva dentro (TTF u OTF), por el nombre que lleva en su tabla `name`."""
+    data = open(EXE, 'rb').read()
+    for sign in (b'OTTO', b'\x00\x01\x00\x00'):
+        at_ = data.find(sign)
+        while at_ >= 0:
+            count = struct.unpack('>H', data[at_ + 4:at_ + 6])[0]
+            tables = [(data[at_ + 12 + 16 * k:at_ + 16 + 16 * k],) + struct.unpack('>II', data[at_ + 20 + 16 * k:at_ + 28 + 16 * k])
+                      for k in range(count)] if 6 < count < 30 and at_ + 12 + 16 * count < len(data) else []
+            names = [t for t in tables if t[0] == b'name']
+            if names:
+                start, size = at_ + names[0][1], names[0][2]
+                if name.encode() in data[start:start + size].replace(b'\0', b''):
+                    return data[at_:at_ + max(t[1] + t[2] for t in tables)]
+            at_ = data.find(sign, at_ + 4)
+    raise SystemExit('No encuentro la fuente %s en el exe' % name)
+
+
+def write_gameovers():
+    """Los game over del mod, uno por acto (`states/stages/objects/IndieGameOvers.hx`)."""
+    image('cup', 'BF_Ghost', keep=['thrtr instance 1'])
+    for key in ('NewCupheadrunAnim', 'buttons', 'cuphead_death', 'cuphead_death2', 'death'):
+        image('cup', key)
+    for key in ('Soul_ded', 'Soul_dedBlue', 'gameover'):
+        image('sans', key)
+    image('bendy', 'restart')
+    for lib, name in (('cup', 'death'), ('cup', 'select'), ('sans', 'utDie'), ('sans', 'snd_txtsans'), ('sans', 'snd_txtsansNM'),
+                      ('bendy', 'jumpscare'), ('bendy', 'click')):
+        print(lib, name, cn.convert_audio(os.path.join(ASSETS, lib, 'sounds', name + '.ogg'),
+                                          os.path.join(SHARED, 'sounds', IMG, lib, name + '.ogg')))
+    for path in ('shared/music/sans/GameOverSans', 'shared/music/sans/gameOverNormal', 'shared/music/sans/gameOverEnd',
+                 'bendy/sounds/heartbeat'):
+        name = path.split('/')[-1] + '.ogg'
+        print(name, cn.convert_audio(os.path.join(ASSETS, *path.split('/')) + '.ogg', os.path.join(SHARED, 'music', IMG, name)))
+    for name, out in (('Cuphead Memphis', 'indiecross-memphis.otf'), ('Comic Sans UT', 'indiecross-sans.ttf')):
+        with open(os.path.join(ROOT, 'assets', 'fonts', out), 'wb') as f:
+            f.write(embedded_font(name))
+    cn.copy_file(os.path.join(ASSETS, 'videos', 'inGame', 'bendyDeath.mp4'), os.path.join(VIDEO_DIR, IMG, 'bendyDeath.mp4'))
+
+
 def write_stage():
     for name, zoom in (('crossed-out', 0.61), ('crossed-out-nightmare', 0.61), ('choma', 0.9)):
         cn.write_json(dst('stages', name + '.json'), {
@@ -620,6 +666,8 @@ def main():
     if not ONLY or 'sfx' in ONLY:
         write_sounds()
         write_videos()
+    if not ONLY or 'gameover' in ONLY:
+        write_gameovers()
     if not ONLY or 'week' in ONLY:
         write_week()
     if not ONLY or 'chart' in ONLY:

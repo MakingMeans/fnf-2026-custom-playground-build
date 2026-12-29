@@ -132,9 +132,12 @@ class TrapExtra extends SongExtra
 	var type:String;
 	var image:String;
 	var sound:String;
+	var damage:Null<Float>;
 
-	public function new(type:String, image:String, sound:String)
+	/** `damage`: lo que quita tocar una (la barra entera es 2); sin el, lo de TrapNotes. */
+	public function new(type:String, image:String, sound:String, ?damage:Float)
 	{
+		this.damage = damage;
 		this.type = type;
 		this.image = image;
 		this.sound = sound;
@@ -144,7 +147,9 @@ class TrapExtra extends SongExtra
 	override function createPost()
 	{
 		Paths.sound(sound);
-		TrapNotes.add(play, type, image, SongExtras.notes(songName, 'traps'));
+		var notes = SongExtras.notes(songName, 'traps');
+		if (damage == null) TrapNotes.add(play, type, image, notes);
+		else TrapNotes.add(play, type, image, notes, damage);
 	}
 
 	override function noteMiss(note:Note)

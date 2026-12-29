@@ -65,6 +65,7 @@ echo   f18 Broken Reality con una maldicion      f19 Final secreto de Buggy    f
 echo   f21 Final bueno, con las seis almas        f22 Lo de despues de Daisuki (el lazo)
 echo   f23 El incendio de W13 llegando por la estrella (BF anda solo)
 echo   f24 Entre Fate y Gotta Go (juega el bot)   f25 Los idiomas (Options, Language: elige otro)
+echo   s1  El teatro de MariSAD (W14)   s2  La segunda vez   s3  El ultimo acto   s4  Sin estrellas   s5  Ganar   s6  Desde el mapa
 echo   t1 a t3  sus trampas: la primera vez, aunque lo tengas todo, sale ese final malo
 echo   v1 a v3  y la vuelta desde el nodo, cuando ya no puede
 echo.
@@ -167,6 +168,12 @@ for %%c in (w1 w2 w4 w5 w8 w9 w10 wl uprising cataclysm chaos hakurei) do (
   if /i "%PICK%"=="%%c all" set "ARGS=-practice -platform %%c -platform-solid all"
 )
 if /i "%PICK%"=="camino" set "ARGS=-practice -platform hakurei -platform-at 160"
+if /i "%PICK%"=="s1" set "ARGS=-raymond show"
+if /i "%PICK%"=="s2" set "ARGS=-raymond show -show-tries 1"
+if /i "%PICK%"=="s3" set "ARGS=-raymond show -show-from 30"
+if /i "%PICK%"=="s4" set "ARGS=-raymond show -show-from 1 -show-stars 40"
+if /i "%PICK%"=="s5" set "ARGS=-raymond show -show-win"
+if /i "%PICK%"=="s6" set "ARGS=-practice -overworld world14 -event w14-show -show-tries 0"
 if /i "%PICK%"=="t1" set "ARGS=-raymond survive -raymond-phase 9 -power 200"
 if /i "%PICK%"=="t2" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -raymond-seen 1"
 if /i "%PICK%"=="t3" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -raymond-seen 12"

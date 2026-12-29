@@ -10,7 +10,7 @@
 			"text": "There. No, wait.\nTHERE!"
 		},
 		{
-			"text": "Welcome to my closet!\nI am all of them."
+			"text": "Welcome to my closet!\nI am all of them. \nALL THE TETOS!"
 		}
 	],
 	"return": [
@@ -498,6 +498,15 @@
 		},
 		"outfit_marisa_green": {
 			"text": "I made it GREEN. Why?!\nMarisa wears it in the\ncastles. Only looks!"
+		},
+		"one_up": {
+			"text": "You fall, you get UP!\nWith half your health!\nOnly once!"
+		},
+		"two_faced_coin": {
+			"text": "Win, and it flips!\nDOUBLE EXP...\nor nothing at ALL!"
+		},
+		"diplopia": {
+			"text": "Two of EVERYTHING! It\nturns into a copy of an\nitem you carry!"
 		}
 	},
 	"words": {

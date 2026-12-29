@@ -157,6 +157,7 @@ class CatPatellaStage extends GorefieldStage
 		overlay.alpha = 0;
 		keepScreenSize(overlay);
 		add(overlay);
+		addRatings(250, 250); // patella.hx
 
 		saturationShader = makeShader('gorefield-saturation', ['sat' => 1.0]);
 
@@ -260,7 +261,7 @@ class CatPatellaStage extends GorefieldStage
 					{
 						if (strum == null) continue;
 						var baseY:Float = strumBaseY.exists(strum) ? strumBaseY.get(strum) : strum.y;
-						strum.angle -= 180;
+						strum.angle -= ClientPrefs.data.downScroll ? -180 : 180;
 						FlxTween.tween(strum, {y: baseY, angle: 0}, s * 4, {ease: FlxEase.cubeOut, startDelay: 0.1 * i});
 					}
 			case 637 | 638 | 639 | 640: // el negro parpadea
@@ -271,6 +272,7 @@ class CatPatellaStage extends GorefieldStage
 			case 655:
 				moveCamOffset(dad, DAD_CAM_FIX, 0);
 			case 694 | 696 | 698 | 700 | 702 | 704:
+				play.vocals.volume = 1; // el mod la vuelve a abrir aqui, aunque se venga de fallar
 				camGame.shake(0.02 * Math.max(shakeAmount, 0.05), beat / 4 / 2);
 				shakeAmount -= 0.15;
 				if (step == 694)
@@ -321,6 +323,11 @@ class CatPatellaStage extends GorefieldStage
 			spr.active = spr.visible = false;
 		frame.active = frame.visible = bones.active = bones.visible = true;
 		placeSansChars();
+		if (ratings != null)
+		{
+			ratings.x -= 330;
+			ratings.y -= 275;
+		}
 		camFollow.setPosition(802, 295);
 		camGame.snapToTarget();
 	}

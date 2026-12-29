@@ -24,6 +24,7 @@ import states.PlatformState;
  * El puente y el fuego, de momento solo en los niveles de prueba (`test_*`): los de los castillos los disena el.
  */
 @:access(states.PlatformState)
+@:access(objects.platform.PlatformRace)
 class PlatformEvent
 {
 	public static inline final FIRE_MUSIC:String = 'platform/cataclysm_fire';
@@ -290,7 +291,8 @@ class PlatformEvent
 			{
 				if (!first)
 				{
-					order();
+					state.her.flipX = true;
+					PlatformDuet.play(state, 'race_again', state.her, race.her, order); // ya se conocen los tres (el, 28/12/2026)
 					return;
 				}
 				state.her.flipX = true; // la primera vez, le discute a la casera

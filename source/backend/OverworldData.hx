@@ -86,7 +86,8 @@ typedef OverworldNodeFile =
 	                               // su cancion la primera vez (states/DanmakuSelectState.hx)
 	@:optional var remix:String;  // 'level': la otra version de su cancion; se abre al superar la normal (menu previo)
 	@:optional var nextSong:String; // 'level': otra cancion que va detras de la suya, sin pasar por el mapa (Fate y Gotta Go, en el Star Road: 27/12/2026)
-	@:optional var together:Int; // con `nextSong`: la dificultad de las dos seguidas, cuando ya se sabe que son dos (backend/SecondSong)
+	@:optional var together:Int; // la dificultad del nodo, si no es la de su cancion: con `nextSong`, la de las dos seguidas, cuando ya se sabe que son dos (backend/SecondSong)
+	@:optional var mechanics:Array<String>; // lo que su cancion lleva solo en el mapa (Choma, 29/12/2026): el menu previo lo suma a lo de `freeplay.json`
 	@:optional var missions:Array<OverworldMission>; // 'level': sus estrellas, ademas de la de superar la cancion. Con alguna,
 	                               // la salida secreta la sacan todas las estrellas y no `secretMode`
 	@:optional var item:String;   // 'level': el objeto que da con todas las estrellas, una sola vez (backend/Items.hx)
@@ -146,6 +147,7 @@ typedef OverworldPathFile =
 	var unlockedBy:String;          // id del nodo que lo abre al completarse ('' = abierto con sus extremos; '*' =
 	                                // completar cualquiera de los dos, para un camino al que se llega por ambos lados)
 	var secret:Bool;                // lo abre la salida secreta de `unlockedBy`, no superarlo sin mas
+	@:optional var secretFrom:String; // con '*': desde esa punta hace falta su salida secreta; desde la otra, basta con superarla (29/12/2026)
 	var road:Bool;                  // se dibuja como carretera de SMW (ancha, con plataforma en sus nodos) en vez de puntitos
 	var move:String;                // como lo recorre BF: 'walk' | 'swim' (nada donde no hay suelo) | 'climb' (trepa)
 	var style:String;               // dibujo de la carretera: '' = la de SMW (franja, escalera, puntitos) | 'rainbow' = arcoiris (Star Road)
@@ -725,7 +727,7 @@ class OverworldData
 	{
 		if (node == null || node.type != 'level') return false;
 		if (node.secretUnlocks != null && node.secretUnlocks.length > 0) return true;
-		return Lambda.exists(file.paths, p -> p.secret && p.unlockedBy == node.id);
+		return Lambda.exists(file.paths, p -> p.secret && p.unlockedBy == node.id || p.secretFrom == node.id);
 	}
 
 	/**
@@ -810,6 +812,54 @@ class OverworldData
 		if (!isCompleted('world3', old)) return;
 		setCompleted('world3', old, false, false);
 		setCompleted('world3', 'w3-3' + STAR + 'fc');
+	}
+
+	/**
+	 * Al abrir la partida (Main), lo que cambio el 29/12/2026. Una vez: Hellbent y Fate - Gotta Go cambian de mundo, y lo ganado va con la cancion; y Choma ocupa
+	 * el sitio de Crossed Out, que hay que ganar de nuevo. Los caminos que ya estuvieran abiertos no se cierran: el nodo queda como saltado, y su salida
+	 * secreta, sacada. Siempre: un nivel con todas sus estrellas tiene su salida secreta (la partida de antes de que la tuviera).
+	 */
+	public static function migrateSwaps()
+	{
+		var data:Dynamic = FlxG.save.data;
+		if (data == null) return;
+		if (Reflect.field(data, 'songsMoved') != true)
+		{
+			var fate:Array<String> = takeOut('worlds', 'ws-5');
+			var hellbent:Array<String> = takeOut('world13', 'castillo-isla');
+			putIn('worlds', 'ws-5', hellbent, fate);
+			putIn('world13', 'castillo-isla', fate, hellbent);
+			putIn('world2x', 'x2-3', [], takeOut('world2x', 'x2-3'));
+			Reflect.setField(data, 'songsMoved', true);
+		}
+		for (world in listWorlds())
+		{
+			var file:OverworldFile = loadCached(world);
+			if (file == null) continue;
+			for (node in file.nodes)
+				if (hasSecret(file, node) && node.missions != null && node.missions.length > 0 && !isSecretCompleted(world, node.id) && allStars(world, node))
+					setCompleted(world, node.id + SECRET, true, false);
+		}
+		FlxG.save.flush();
+	}
+
+	/** Quita del progreso lo que haya de ese nodo y lo devuelve: '' (superado), '#secret', '#star-...'. */
+	static function takeOut(world:String, id:String):Array<String>
+	{
+		var progress:Map<String, Bool> = getProgress();
+		var root:String = '$world::$id';
+		var out:Array<String> = [for (key => value in progress) if (value && (key == root || key.startsWith('$root#'))) key.substr(root.length)];
+		for (end in out) progress.remove(root + end);
+		return out;
+	}
+
+	/** Le pone lo de la cancion que llega (`mine`) sin cerrar los caminos que abrio la que se va (`before`). */
+	static function putIn(world:String, id:String, mine:Array<String>, before:Array<String>)
+	{
+		var progress:Map<String, Bool> = getProgress();
+		for (end in mine) if (end != SECRET) progress.set('$world::$id$end', true);
+		if (before.contains(SECRET)) progress.set('$world::$id$SECRET', true);
+		if (!mine.contains('') && (before.contains('') || before.contains(SKIPPED))) progress.set('$world::$id$SKIPPED', true);
 	}
 
 	/** La mision «Beat the danmaku» del nodo (solo la de un castillo con `danmaku`), o null. */
@@ -1271,7 +1321,7 @@ class OverworldData
 				for (name in songsOf(node))
 				{
 					var song:String = Paths.formatToSongPath(name);
-					if (reached) open.set(song, true);
+					if (reached && (name == node.song || SecondSong.known(node))) open.set(song, true); // la segunda, al descubrirla (backend/SecondSong)
 					else locked.set(song, true);
 				}
 				// el remix, al superar la normal: lo mismo que en el menu previo
@@ -1348,7 +1398,12 @@ class OverworldData
 			for (id in [pth.a, pth.b])
 			{
 				var end:OverworldNodeFile = findNode(file, id);
-				if (end != null && (ignore == null || !ignore.contains(id)) && opensNormal(world, end, ignore)) return true;
+				if (end == null || (ignore != null && ignore.contains(id))) continue;
+				if (pth.secretFrom == id)
+				{
+					if ((ignore == null || !ignore.contains(id + SECRET)) && isSecretCompleted(world, id)) return true;
+				}
+				else if (opensNormal(world, end, ignore)) return true;
 			}
 			return false;
 		}
@@ -2497,6 +2552,8 @@ class OverworldData
 			{
 				if (!Lambda.exists(file.nodes, n -> (n.id == pth.a || n.id == pth.b) && canBeCompleted(n)))
 					note(pth.a, 'Camino ${pth.a} <-> ${pth.b}: lo abre completar uno de sus dos nodos, pero ninguno se completa.');
+				if (pth.secretFrom != null && pth.secretFrom != pth.a && pth.secretFrom != pth.b)
+					note(pth.a, 'Camino ${pth.a} <-> ${pth.b}: es secreto desde "${pth.secretFrom}", que no es ninguna de sus puntas.');
 			}
 			else if (pth.unlockedBy != null && pth.unlockedBy.length > 0)
 			{

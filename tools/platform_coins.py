@@ -1,6 +1,7 @@
 """Las monedas de los niveles de plataformas: no dan nada, dicen por donde se va (el, 26/12/2026; docs/specs/platforming.md).
 
     python tools/platform_coins.py --proponer [nivel ...]   # las saca del recorrido de la solucion (antes, check.py y camera.py) y las deja en tools/platform_coins.json
+    python tools/platform_coins.py --proponer <nivel> --separadas 14   # mas lejos un grupo de otro: los cinco niveles largos
     python tools/platform_coins.py --poner [nivel ...]      # las del json, al nivel y a las builds; a uno `edited` (suyo), solo si se nombra, y con copia antes
     python tools/platform_coins.py --ver [nivel ...]        # el nivel en letras, con ellas
 
@@ -14,7 +15,7 @@ LEVELS = os.path.join(ROOT, 'assets', 'shared', 'data', 'platform')
 PATHS = os.path.join(ROOT, '.claude', 'plataformas', 'camara')
 LIST = os.path.join(ROOT, 'tools', 'platform_coins.json')
 BUILDS = [os.path.join(ROOT, 'export', kind, 'windows', 'bin', 'assets', 'shared', 'data', 'platform') for kind in ('debug', 'release')]
-GAP = 8  # casillas, como poco, entre el centro de un grupo y el de otro
+GAP = 8  # casillas, como poco, entre el centro de un grupo y el de otro (con --separadas N, otras: en los cinco niveles largos van a 14, y asi salen tan juntas como en los suyos)
 
 
 def every():
@@ -44,13 +45,14 @@ def propose(name):
     def free(x, y):
         return 0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] == '.' and (x, y) not in busy and not any(abs(x - a) < 2 and abs(y - b) < 2 for a, b in coins)
 
-    def group(cells, apart=GAP):
+    def group(cells, apart=None):
         """Todas o casi todas, juntas y lejos del grupo de antes: una suelta no dice nada."""
         cells = [(int(x), int(y)) for x, y in cells]
         good = []
         for c in cells:
             if free(*c) and not any(abs(c[0] - a) < 2 and abs(c[1] - b) < 2 for a, b in good): good.append(c)
         if len(good) < 2 or len(good) < len(cells) - 1: return
+        apart = apart or GAP
         x, y = sum(c[0] for c in good) / len(good), sum(c[1] for c in good) / len(good)
         if any((x - a) ** 2 + (y - b) ** 2 < apart ** 2 for a, b in centers): return
         centers.append((x, y)); coins.extend(good)
@@ -116,6 +118,8 @@ def put(name):
 
 if __name__ == '__main__':
     names = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if '--separadas' in sys.argv:
+        GAP = int(sys.argv[sys.argv.index('--separadas') + 1]); names.remove(str(GAP))
     if '--proponer' in sys.argv:
         found = listed()
         for name in names or every():

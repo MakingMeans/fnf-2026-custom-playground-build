@@ -98,6 +98,7 @@ class UltraFieldStage extends GorefieldStage
 		add(frame);
 		black = solid(-640, -360, 2560, 1440, FlxColor.BLACK, 0);
 		add(black);
+		addRatings();
 
 		ultraNotes();
 		camHUD.alpha = 0;

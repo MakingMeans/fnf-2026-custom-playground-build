@@ -64,6 +64,10 @@ class StaffRollState extends MusicBeatState
 	static inline final LETTER_X:Float = 162;
 	static inline final LETTER_W:Float = 955;
 	static inline final CARD_GAP:Float = 244;
+	/** Lo que miden las capturas (tools/build_staff_roll.py) y el nombre de la que no se ensena. */
+	static inline final CARD_W:Int = 519;
+	static inline final CARD_H:Int = 295;
+	static inline final UNSEEN:String = '?';
 	/** El orden del viaje: W14, el ultimo; el Lost World, entre W2X y W3X, porque su tuberia lleva a W3X. */
 	static final WORLDS:Array<String> = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '1x', '2x', 's', 'l', '3x', '14'];
 	static final NUMBERS:Array<String> = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
@@ -167,6 +171,7 @@ class StaffRollState extends MusicBeatState
 		}
 		#end
 		place(0);
+		#if ACHIEVEMENTS_ALLOWED if (!fromMenu) new flixel.util.FlxTimer().start(0.8, _ -> Achievements.showHeld()); #end // el logro del final (el, 28/12/2026)
 	}
 
 	/** Lo que Freeplay aun ensena cerrado. */
@@ -285,12 +290,14 @@ class StaffRollState extends MusicBeatState
 			if (file == null) continue;
 			var from:Float = y;
 			var name:String = file.displayName != null ? file.displayName : 'world$world';
-			var list:Array<String> = ['=' + name.substr(name.indexOf(' ') + 1)];
+			var been:Bool = OverworldData.isWorldVisited('world$world');
+			var list:Array<String> = ['=' + (been ? name.substr(name.indexOf(' ') + 1) : '???')];
 			for (node in file.nodes)
-				if (node.type == 'level' && node.song != null && node.song != '' && !node.song.startsWith('tutorial')) list = list.concat(song(node.song, node.name));
+				if (node.type == 'level' && node.song != null && node.song != '' && !node.song.startsWith('tutorial')) list = list.concat(been ? song(node.song, backend.SecondSong.nameOf(node)) : ['???', '*???']);
 			list.push('');
 			y = put(list, y);
-			zones.push({names: Reflect.field(pictureNames, world), from: from, to: y});
+			var names:Array<String> = Reflect.field(pictureNames, world);
+			zones.push({names: names.map(name -> been && !locked.exists(name) ? name : UNSEEN), from: from, to: y}); // la que va con «???» tampoco se ensena
 		}
 		zones[0].from = 1100; // las de W1 empiezan con el rodillo
 		y = put(group(text.offMap), y);
@@ -518,6 +525,11 @@ class StaffRollState extends MusicBeatState
 	function picture(name:String, i:Int):FlxSprite
 	{
 		var spr:FlxSprite = new FlxSprite();
+		if (name == UNSEEN)
+		{
+			spr.loadGraphic(unseen());
+			return pinned(spr, i);
+		}
 		var path:String = Paths.getPath('images/staffroll/cards/$name.jpg', IMAGE);
 		var card:BitmapData = sys.FileSystem.exists(path) ? BitmapData.fromFile(path) : null;
 		if (card != null)
@@ -528,6 +540,24 @@ class StaffRollState extends MusicBeatState
 			spr.loadGraphic(flixel.graphics.FlxGraphic.fromBitmapData(framed, true));
 			spr.graphic.destroyOnNoUse = true;
 		}
+		return pinned(spr, i);
+	}
+
+	/** La captura de un mundo al que no se ha llegado (el, 28/12/2026): el mismo hueco, a oscuras y con un interrogante. */
+	function unseen():BitmapData
+	{
+		var card:BitmapData = new BitmapData(CARD_W + 4, CARD_H + 4, true, 0);
+		card.fillRect(new openfl.geom.Rectangle(2, 2, CARD_W, CARD_H), RULE);
+		card.fillRect(new openfl.geom.Rectangle(5, 5, CARD_W - 6, CARD_H - 6), 0xFF0C0608);
+		var mark:FlxText = write('?', 150, RULE);
+		mark.drawFrame(true);
+		card.copyPixels(mark.pixels, mark.pixels.rect, new Point((card.width - mark.pixels.width) / 2, (card.height - mark.pixels.height) / 2), null, null, true);
+		mark.destroy();
+		return card;
+	}
+
+	function pinned(spr:FlxSprite, i:Int):FlxSprite
+	{
 		spr.scrollFactor.set();
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		spr.angle = i % 2 == 0 ? 3 : -3;

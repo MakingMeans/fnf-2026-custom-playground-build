@@ -42,8 +42,6 @@ CROPS = {
     'cat-patella': (730, 360, 720),
     'cataclysm': (653, 360, 720),
     'choma': (215, 537, 330),
-    'crossed-out': (170, 440, 340),
-    'crossed-out-nightmare': (170, 440, 340),
     'crucify-(yuri-mix)': (470, 360, 720),
     'demise': (560, 400, 600),
     'dictator': (640, 400, 640),
@@ -130,7 +128,7 @@ RIVALS = {
 # 20/12/2026: el rival del chart (None) o el que se diga, y su animacion; las que no estan se quedan con la captura (sin
 # rival en sprites, con atlas de Animate o que se ven peor: atrocity, termination, test, future-sound, glitcher, world-of-chaos)
 AUTO = {song: (None, 'idle') for song in (
-    'abandoned', 'cat-patella', 'cataclysm', 'choma', 'crossed-out', 'crossed-out-nightmare', 'demise', 'dictator', 'epiphany',
+    'abandoned', 'cat-patella', 'cataclysm', 'choma', 'demise', 'dictator', 'epiphany',
     'flowering-night', 'godrays', 'golden-land', 'ievan-polkka-bf-mix', 'last-course', 'let-there-be-light',
     'mario-sing-and-game-rythm-9', 'markov', 'mondaylovania', 'mortal-dash', 'no-hero-remix', 'no-party', 'paranoia', 'parasite',
     'perfect-math', 'promenade', 'scarlet', 'shotgun-shell', 'silly-billy', 'space-girl', 'suffering-siblings', 'ultra-field',

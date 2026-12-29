@@ -105,6 +105,10 @@ class FlintstoneStage extends BikiniStage
 		bgCam.visible = camGame.visible;
 	}
 
+	/** wave.hx copia tambien el golpe de zoom en la camara del fondo. */
+	override function bopCams():Array<FlxCamera>
+		return bgCam != null ? [camGame, bgCam] : [camGame];
+
 	override function buildStageShaders()
 	{
 		green = makeShader('bikini-greenPixel', ['strength' => 0.0]);

@@ -6,9 +6,9 @@ import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import objects.Character;
 import objects.Note;
-import objects.VideoSprite;
 import openfl.filters.ShaderFilter;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
+import states.stages.objects.SyncedVideo;
 import substates.GameOverCustom;
 import substates.GameOverSubstate;
 
@@ -19,7 +19,7 @@ import substates.GameOverSubstate;
  *    velocidad, con el cielo fijo. GOD y BF (con Metal Sonic detras) flotan con un seno; GOD se acerca cuanto menos vida tienes.
  *  - godEvents: fireappear (sale el fuego y vuelve el HUD), godBye/godAPPEAR (GOD se va y vuelve), cinematic/goacceleration/
  *    cinematicend (los personajes pasan corriendo mientras el fondo se para y vuelve a arrancar), cinematica (el video de
- *    "good speed" encima, sin sonido) y exeSpeak/exeSpeakShort (pantalla en negro con una frase en rojo; mientras tanto
+ *    "good speed" encima, sin sonido y sin poder saltarlo, como en el mod; las notas que tapa su final las toca el bot) y exeSpeak/exeSpeakShort (pantalla en negro con una frase en rojo; mientras tanto
  *    juega el bot: cpuAssist).
  *  - Barra de vida del mod (healthBar.hx): una cadena entre dos banderas que se acorta con la vida, con BF a 2, sin
  *    curar y quitando x0.7; el HUD de Psych va escondido. La vida baja sola un poco (0.0015/s). Sin dano por las notas del rival.
@@ -81,9 +81,19 @@ class GodspeedStage extends SonicStage
 	var cameraAngle:Float;
 	var dadAngle:Float;
 
+	/** El video de "good speed" (ms de cancion): su evento, lo que dura y hasta cuando toca el bot (0,9 s despues, con lo que tapaba ya visto). */
+	static inline final VIDEO_AT:Float = 249474;
+	static inline final VIDEO_TIME:Float = 16890;
+	static inline final VIDEO_BOT:Float = 267260;
+	/** Las notas de BF hasta aqui son del bot: la larga de 267,16 la acaba el aunque ya haya devuelto el control. */
+	static inline final VIDEO_NOTES:Float = 267500;
+
 	// video
-	var video:VideoSprite;
-	var videoPlaying:Bool;
+	var video:SyncedVideo;
+	var videoDone:Bool;
+	/** El bot juega por el video (el de exeSpeak va con sus temporizadores). */
+	var videoBot:Bool;
+	var camVideo:FlxCamera;
 
 	override function create()
 	{
@@ -94,10 +104,11 @@ class GodspeedStage extends SonicStage
 		healthDamage = 0; // HealthStuff.lua: godspeed esta en su lista negra (el rival no quita vida)
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		pauseMini = 'godspeed';
+		sectionZoom = [0.6, 0.45]; // GodStage.onSectionHit del exe: mas cerca cuando canta BF
 		GameOverSubstate.custom = new GodspeedGameOver();
 		GameOverSubstate.deathSoundName = ''; // gameOver.hx: 'empty'
 		inCinematic = isEndingCine = false;
-		assist = wasBot = scoreHidden = videoPlaying = false;
+		assist = wasBot = scoreHidden = videoDone = videoBot = false;
 		sine = 0;
 		godOffsetX = 0;
 		bloomX = targetBloom = hwsX = 0;
@@ -153,12 +164,16 @@ class GodspeedStage extends SonicStage
 		}
 	}
 
+	/** Los dibujos que el mod guarda encogidos, y cuanto (el septimo dato de su image_trims.json). */
+	static final SHRUNK:Map<String, Float> = ['mount1' => 1.3361, 'mount2' => 1.1113, 'floor' => 1.4257];
+
 	/** Un fondo que se repite en horizontal y corre con su velocidad (FlxBackdrop de god.lua). */
 	function layer(image:String, spacing:Float, scale:Float, scroll:Float, velocity:Float, maxVelocity:Float, x:Float, y:Float,
 			color:FlxColor = FlxColor.WHITE, front:Bool = false):FlxBackdrop
 	{
-		var back:FlxBackdrop = new FlxBackdrop(Paths.image(IMAGES + 'stage/' + image), FlxAxes.X, spacing);
-		back.scale.set(scale, scale);
+		var shrunk:Float = SHRUNK.exists(image) ? SHRUNK[image] : 1;
+		var back:FlxBackdrop = new FlxBackdrop(Paths.image(IMAGES + 'stage/' + image), FlxAxes.X, spacing / shrunk);
+		back.scale.set(scale * shrunk, scale * shrunk);
 		back.updateHitbox();
 		back.scrollFactor.set(scroll, scroll);
 		back.velocity.x = velocity;
@@ -356,6 +371,7 @@ class GodspeedStage extends SonicStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		updateVideo(elapsed);
 		sine += elapsed * 2;
 		updatePositions(elapsed);
 
@@ -505,13 +521,7 @@ class GodspeedStage extends SonicStage
 					if (back.maxVelocity.x < 10000) back.acceleration.x = -back.maxVelocity.x;
 
 			case 'cinematica':
-				#if VIDEOS_ALLOWED
-				if (!videoPlaying)
-				{
-					videoPlaying = true;
-					video = play.startVideo(IMAGES + 'good-speed', true, true); // el mod no dejaba saltarlo; aqui, manteniendo ESPACIO
-				}
-				#end
+				// lo lleva updateVideo: se abre unos segundos antes para que salga (y acabe) en su sitio
 
 			case 'exeSpeak':
 				speak(Conductor.crochet / 250);
@@ -519,6 +529,68 @@ class GodspeedStage extends SonicStage
 			case 'exeSpeakShort':
 				speak(Conductor.crochet / 500);
 		}
+	}
+
+	/**
+	 * El video de en medio. Abriendolo en su evento salia unas decimas tarde y acababa encima de las primeras notas de BF (266,37 s, justo cuando termina):
+	 * ahora va a la par de la musica y, mientras se ve y 0,9 s mas, toca el bot (el, 29/12/2026). No se puede saltar, como en el mod.
+	 */
+	function updateVideo(elapsed:Float)
+	{
+		var pos:Float = Conductor.songPosition;
+		#if VIDEOS_ALLOWED
+		if (!videoDone && video == null && pos > VIDEO_AT - 5000 && pos < VIDEO_AT + VIDEO_TIME - 1000)
+		{
+			// por debajo del HUD, como en el mod: las flechas (con `fireappear`) vuelven medio segundo antes de que acabe
+			camVideo = new FlxCamera();
+			camVideo.bgColor = 0;
+			FlxG.cameras.add(camVideo, false);
+			FlxG.cameras.list.remove(camVideo);
+			FlxG.cameras.list.insert(FlxG.cameras.list.indexOf(camHUD), camVideo);
+			FlxG.game.setChildIndex(camVideo.flashSprite, FlxG.game.getChildIndex(camHUD.flashSprite));
+			video = new SyncedVideo(IMAGES + 'good-speed', camVideo, function(v)
+			{
+				v.setGraphicSize(FlxG.width, FlxG.height);
+				v.updateHitbox();
+				v.screenCenter();
+			});
+			if (video.sprite != null)
+			{
+				video.sprite.visible = false;
+				play.add(video.sprite);
+			}
+		}
+		if (video != null && !videoDone)
+		{
+			if (!video.started && pos >= VIDEO_AT - 20) video.start(VIDEO_AT);
+			video.update(elapsed);
+			videoDone = pos > VIDEO_AT + VIDEO_TIME; // no con `video.ended`: VLC avisa un par de decimas antes, y se queda en su ultimo dibujo
+			if (video.sprite != null) video.sprite.visible = video.started && video.ready && !videoDone;
+			if (videoDone) video.stop();
+		}
+		#end
+		var wanted:Bool = pos >= VIDEO_AT && pos < VIDEO_BOT;
+		if (wanted != videoBot)
+		{
+			videoBot = wanted;
+			if (wanted)
+			{
+				assist = true;
+				wasBot = play.cpuControlled;
+				play.cpuControlled = true;
+			}
+			else
+			{
+				assist = false;
+				play.cpuControlled = wasBot;
+			}
+		}
+		// lo que le quede a la ultima nota larga del bot, con el control ya devuelto
+		if (!videoBot && pos >= VIDEO_BOT && pos < VIDEO_NOTES + 1500)
+			for (note in play.notes)
+				if (note != null && note.exists && note.mustPress && note.isSustainNote && !note.wasGoodHit && !note.blockHit && note.strumTime <= pos && note.parent != null
+					&& note.parent.wasGoodHit && note.parent.strumTime >= VIDEO_AT && note.parent.strumTime < VIDEO_NOTES)
+					play.goodNoteHit(note);
 	}
 
 	inline function movers():Array<FlxSprite>
@@ -573,22 +645,13 @@ class GodspeedStage extends SonicStage
 		return StringTools.trim(line.replace('$', '\n'));
 	}
 
-	override function openSubState(SubState:flixel.FlxSubState)
-	{
-		#if VIDEOS_ALLOWED
-		if (videoPlaying && video != null && play.videoCutscene == video && !Std.isOfType(SubState, GameOverSubstate)) video.pause();
-		#end
-	}
+	override function openSubState(SubState:flixel.FlxSubState) if (video != null) video.onSubState(true, SubState);
 
-	override function closeSubState()
-	{
-		#if VIDEOS_ALLOWED
-		if (videoPlaying && video != null && play.videoCutscene == video) video.resume();
-		#end
-	}
+	override function closeSubState() if (video != null) video.onSubState(false);
 
 	override function destroy()
 	{
+		if (video != null) video.destroy();
 		Paths.forceGPUCaching = false;
 		super.destroy();
 	}

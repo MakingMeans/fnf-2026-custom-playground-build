@@ -2523,13 +2523,17 @@ class OverworldState extends MusicBeatState
 
 	/** Tras perder contra Buggy o salir de su cancion: BF, en el nodo de Godspeed, antes del puente. */
 	public static function putBeforeFall()
+		putAt(FALL_WORLD, FALL_FROM);
+
+	/** BF, en ese nodo la proxima vez que se abra el mapa. */
+	public static function putAt(world:String, node:String)
 	{
 		var stack:Array<Array<String>> = worldStack;
-		curWorld = FALL_WORLD;
-		curNodeId = FALL_FROM;
+		curWorld = world;
+		curNodeId = node;
 		if (Main.isTestRun()) return;
 		var saved:Dynamic = FlxG.save.data.overworldPosition;
-		FlxG.save.data.overworldPosition = {world: FALL_WORLD, node: FALL_FROM, stack: saved != null && saved.stack != null ? saved.stack : [for (entry in stack) entry.copy()]};
+		FlxG.save.data.overworldPosition = {world: world, node: node, stack: saved != null && saved.stack != null ? saved.stack : [for (entry in stack) entry.copy()]};
 	}
 
 	/** El temblor mueve solo el dibujo, en pixeles enteros del mapa: la camara sigue donde estaba. */
@@ -4043,7 +4047,7 @@ class OverworldState extends MusicBeatState
 		if (entry == null || curWorld != entry.world) return false; // con `-event-from`, BF esta aun en el otro mundo
 		FlxG.autoPause = false;
 		eventWait += FlxG.elapsed;
-		var isle:Bool = Sys.args().contains('-event-isle'); // el incendio de W13, de la estrella a Hellbent
+		var isle:Bool = Sys.args().contains('-event-isle'); // el incendio de W13, de la estrella a Fate - Gotta Go
 		var from:String = isle ? 'estrella' : entry.from;
 		if (eventWait > 1) walkAlong(pathBetween(from, isle ? 'castillo-isla' : entry.to), OverworldData.findNode(worldFile, from));
 		return true;

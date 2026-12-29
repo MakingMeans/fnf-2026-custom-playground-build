@@ -1176,6 +1176,7 @@ class HeatwaveStage extends DustinStage
 				boxClose();
 				darkenHud(1, 0, 2);
 			case 1984:
+				game.sawMechanic('soul');
 				darkenHud(0, 1, 1);
 				attack();
 				invisTimer = INVIS_TIME * 3;

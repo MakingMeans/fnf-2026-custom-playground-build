@@ -134,9 +134,6 @@ class SuperBad extends MarioStage
 
 		for (note in unspawnNotes)
 		{
-			// el mod: 0.023 de vida por acierto y 0.0475 por fallo
-			note.hitHealth = 0.023;
-			note.missHealth = 0.0475;
 			if (note.noteType == 'Bad Poison')
 			{
 				note.texture = 'mario_madness/badMario_NOTE_assets';
@@ -629,7 +626,6 @@ class BadDayGameOver extends MarioGameOver
 	var stage:SuperBad;
 	var badMario:BGSprite;
 	var badPoof:BGSprite;
-	var followStarted:Bool = false;
 
 	public function new(stage:SuperBad)
 	{
@@ -650,8 +646,6 @@ class BadDayGameOver extends MarioGameOver
 		bf.x += -85 - (bf.positionArray[0] - playBf.positionArray[0]);
 		bf.y += -85 - (bf.positionArray[1] - playBf.positionArray[1]);
 		super.create();
-		// la cámara empieza a seguirle en el fotograma 12 de 'firstDeath'
-		FlxG.camera.target = null;
 
 		badMario = new BGSprite('bad-day/HUD_Mario_Blue', bf.x - 270, bf.y + 70, 1, 1, ['mario walk'], true);
 		badMario.animation.addByIndices('stand', 'mario walk', [0], '', 12, true);
@@ -675,17 +669,6 @@ class BadDayGameOver extends MarioGameOver
 		badPoof.animation.play('poof');
 
 		new FlxTimer().start(1, function(_) stomps());
-	}
-
-	override function update(elapsed:Float)
-	{
-		super.update(elapsed);
-		var bf = sub.boyfriend;
-		if (!followStarted && bf.getAnimationName() == 'firstDeath' && bf.animation.curAnim != null && bf.animation.curAnim.curFrame >= 12)
-		{
-			followStarted = true;
-			FlxG.camera.follow(sub.camFollow, LOCKON, 0.01);
-		}
 	}
 
 	override function confirm()

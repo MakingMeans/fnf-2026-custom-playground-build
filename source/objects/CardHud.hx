@@ -107,6 +107,15 @@ class CardHud extends FlxSpriteGroup
 		time = Math.max(time, seconds);
 	}
 
+	/** Un objeto que se queda avisando hasta el final (Plan C: el siguiente fallo mata): no se esconde y late en rojo. Se llama cada fotograma. */
+	public function alarm(id:String)
+	{
+		var item = Lambda.find(items, entry -> entry.id == id && entry.spent);
+		if (item == null) return;
+		time = Math.max(time, 0.5);
+		item.spr.color = FlxColor.interpolate(0xFFD03030, 0xFFFFA0A0, 0.5 + 0.5 * Math.sin(Conductor.songPosition / Conductor.crochet * Math.PI));
+	}
+
 	/** La carta hace su efecto: salta a la vista. `spent` = se gasta en esta cancion (se queda en gris). */
 	public function use(id:String, ?spent:Bool = false)
 	{

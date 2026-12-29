@@ -18,7 +18,7 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-43,
+				-52,
 				-11
 			]
 		},
@@ -29,8 +29,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-11,
-				0
+				-14,
+				4
 			]
 		},
 		{
@@ -51,8 +51,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-11,
-				-1
+				-14,
+				3
 			]
 		},
 		{
@@ -62,7 +62,7 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-43,
+				-52,
 				-11
 			]
 		},
@@ -105,8 +105,8 @@
 	"sing_duration": 4,
 	"healthicon": "bf",
 	"position": [
-		-106,
-		-299
+		-89,
+		-120
 	],
 	"camera_position": [
 		0,

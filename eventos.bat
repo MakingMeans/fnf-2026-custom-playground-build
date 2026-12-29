@@ -113,7 +113,8 @@ echo   pasos     Los pasos en la nieve (W11)
 echo   puente    La caida del puente (W12)
 echo   buggy     Buggy: Star Gamble
 echo   incendio  El incendio (W13)
-echo   isla      El incendio, camino de Hellbent (W13)
+echo   isla      El incendio, camino de Fate - Gotta Go (W13)
+echo   teatro    El teatro de MariSAD: los 38 dibujos (W14)
 echo   steam     Raymond cierra Steam (W14)
 echo   suerte    Las estrellas de la suerte (Lost World)
 goto choose
@@ -148,7 +149,7 @@ echo   k2        Los ocho candados
 echo   k3        Raymond echa a Gaster
 echo   k4        Gaster abre en W0
 echo   k5        El segundo codigo
-echo   fate      Fate y Gotta Go, con Raymond entre medias (Star Road)
+echo   fate      Fate y Gotta Go, con Raymond entre medias (W13)
 goto choose
 
 :group8
@@ -249,7 +250,8 @@ if /i "%PICK%"=="pasos" set "DO=Ve a la izquierda, hacia Young Girl A."
 if /i "%PICK%"=="puente" set "DO=Ve a la derecha, por el puente. En esta cambia tu fondo de pantalla. Despues, Buggy y Star Gamble."
 if /i "%PICK%"=="buggy" set "DO=Nada: es la partida que se cerro a mitad de esa cancion."
 if /i "%PICK%"=="incendio" set "DO=Ve a la izquierda, hacia Thermal Shock. Se queda ardiendo para siempre."
-if /i "%PICK%"=="isla" set "DO=Ve a la derecha, hacia Hellbent. Es el mismo: si ya ha saltado, no se repite."
+if /i "%PICK%"=="isla" set "DO=Ve a la derecha, hacia Fate - Gotta Go. Es el mismo: si ya ha saltado, no se repite."
+if /i "%PICK%"=="teatro" set "DO=Ve a la derecha, hacia Mesmerizer."
 if /i "%PICK%"=="steam" set "DO=Nada: sale al llegar."
 if /i "%PICK%"=="suerte" set "DO=Sube, hacia el castillo."
 if /i "%PICK%"=="boton" set "DO=ENTER en el interruptor."
@@ -266,7 +268,7 @@ if /i "%PICK%"=="k2" set "DO=Abre la carpeta (opcion C): OfferingBox.exe trae lo
 if /i "%PICK%"=="k3" set "DO=ENTER en la tienda: los siete primeros ya estan puestos."
 if /i "%PICK%"=="k4" set "DO=ENTER en su tienda nueva."
 if /i "%PICK%"=="k5" set "DO=build_ritual.txt, en la carpeta (opcion C), explica el codigo. Se escribe en CODES, en el menu principal."
-if /i "%PICK%"=="fate" set "DO=ENTER en el nodo rojo. Al acabar Fate habla Raymond, y sigue Gotta Go."
+if /i "%PICK%"=="fate" set "DO=ENTER en el castillo. Al acabar Fate habla Raymond, y sigue Gotta Go."
 if /i "%PICK%"=="f1" set "DO=ENTER en el castillo. Al ganarla, ella."
 if /i "%PICK%"=="maldito" set "DO=ENTER en el castillo: ni te deja cantar."
 if /i "%PICK%"=="f2" set "DO=La primera vez ella hace trampa."

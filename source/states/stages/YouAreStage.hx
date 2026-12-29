@@ -360,6 +360,7 @@ class YouAreStage extends DustinStage
 		skipIntro = new HoldToSkip(skipIntroVideo, overlayCam);
 		add(skipIntro);
 		skipEnd = new HoldToSkip(skipEndVideo, overlayCam);
+		skipIntro.fades = skipEnd.fades = true; // en el mod no hay aviso en estos dos: que no se quede puesto encima del video
 		skipEnd.visible = skipEnd.active = false;
 		add(skipEnd);
 		refreshFilters();

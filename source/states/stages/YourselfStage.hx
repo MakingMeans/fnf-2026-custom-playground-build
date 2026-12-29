@@ -86,6 +86,13 @@ class YourselfStage extends SonicStage
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		hudFrame = 'yourself/hud';
 		play.songCard = false;
+		// YourselfStage.onStepHit del exe: la camara de los dos, retocada en estos pasos
+		stepSpeed = function(step:Int):Float return step == 768 ? 1000000 : 1;
+		cueAt(768, function() customCameraZoom('OGZoom', 0.65));
+		cueAt(1344, function() bfCam.set(boyfriend.getMidpoint().x, 1250));
+		cueAt(1472, function() bfCam.set(2090, 1190));
+		cueAt(1984, function() dadCam.set(dad.getMidpoint().x, dad.getMidpoint().y));
+		cueAt(2048, function() dadCam.set(1350, 1150));
 		pieces = [];
 		room = [];
 		clones = [];
@@ -635,11 +642,12 @@ class YourselfStage extends SonicStage
 		if (Math.isNaN(value)) return;
 		switch (name)
 		{
-			case 'cameraSpeed': play.cameraSpeed = value;
+			case 'cameraSpeed': // la pone el exe en cada paso (stepSpeed)
 			case 'camZoomingMult': play.camZoomingMult = value;
 			case 'camZoomingDecay': play.camZoomingDecay = value;
 			case 'camVideo.alpha':
-				if (value == 0) dropVideo(breaking);
+				// a los 59 s tambien la pone a 0, mucho antes de su hora: pararlo ahi lo dejaba sin salir en toda la cancion (29/12/2026)
+				if (value == 0 && breaking != null && breaking.started) dropVideo(breaking);
 			case 'camGame.alpha': camGame.alpha = value;
 			case 'camHUD.alpha':
 				FlxTween.cancelTweensOf(camHUD, ['alpha']);
@@ -832,6 +840,7 @@ class YourselfGameOver extends GameOverCustom
 	{
 		super();
 		endFadeTime = 4;
+		wholeLastFrame = true;
 	}
 
 	override function create()

@@ -291,7 +291,7 @@ class PlatformWorld
 
 	/**
 	 * Lo que se puede mandar, numerado: tools/platform_check busca con estos numeros y el juego (-platform-demo) los lee igual. 0-7, andar, correr y saltar; 8-15,
-	 * las ocho direcciones volando (desde arriba, como las agujas); 16 y 17, solo arriba y solo abajo (para dirigir un bloque).
+	 * las ocho direcciones volando (desde arriba, como las agujas); 16 y 17, solo arriba y solo abajo (para dirigir un bloque); 18, bajar por una tabla; 19, correr a la izquierda.
 	 * Cada uno: izquierda, derecha, saltar, correr, arriba, abajo.
 	 */
 	public static final ACTS:Array<Array<Bool>> = [
@@ -299,7 +299,7 @@ class PlatformWorld
 		[false, false, false, false, false, false], [false, false, true, false, false, false], [true, false, false, false, false, false], [true, false, true, true, false, false],
 		[false, false, false, false, true, false], [false, true, false, false, true, false], [false, true, false, false, false, false], [false, true, false, false, false, true],
 		[false, false, false, false, false, true], [true, false, false, false, false, true], [true, false, false, false, false, false], [true, false, false, false, true, false],
-		[false, false, false, false, true, false], [false, false, false, false, false, true], [false, false, true, false, false, true]];
+		[false, false, false, false, true, false], [false, false, false, false, false, true], [false, false, true, false, false, true], [true, false, false, true, false, false]];
 
 	static final COLORS:Map<String, String> = ['y' => 'yellow', 'g' => 'green', 'r' => 'red', 'b' => 'blue', 'o' => 'orange', 'p' => 'purple', 'n' => 'brown', 'k' => 'black'];
 

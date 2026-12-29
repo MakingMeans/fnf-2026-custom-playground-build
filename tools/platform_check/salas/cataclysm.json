@@ -1,0 +1,1189 @@
+{
+ "height": 88,
+ "rooms": [
+  {
+   "name": "boca",
+   "asks": "pisar lo que se cae y seguir",
+   "box": [
+    0,
+    40,
+    1,
+    30
+   ],
+   "entry": [
+    3,
+    8
+   ],
+   "out": [
+    33,
+    8,
+    4
+   ],
+   "via": [],
+   "sky": true
+  },
+  {
+   "name": "cadena",
+   "asks": "tres que se caen, sin pararse",
+   "box": [
+    28,
+    82,
+    0,
+    30
+   ],
+   "entry": [
+    33,
+    8
+   ],
+   "out": [
+    75,
+    8,
+    4
+   ],
+   "via": [
+    1,
+    2,
+    3
+   ],
+   "sky": true
+  },
+  {
+   "name": "negro",
+   "asks": "los bloques del interruptor negro",
+   "box": [
+    68,
+    116,
+    0,
+    30
+   ],
+   "entry": [
+    75,
+    8
+   ],
+   "out": [
+    108,
+    8,
+    4
+   ],
+   "via": [
+    [
+     87,
+     8
+    ],
+    [
+     97,
+     8
+    ]
+   ],
+   "sky": true,
+   "solid": [
+    "black"
+   ],
+   "own": [
+    77,
+    106
+   ],
+   "dir": 1
+  },
+  {
+   "name": "chimenea",
+   "asks": "saltar de lo que arranca justo cuando llega",
+   "box": [
+    108,
+    146,
+    1,
+    78
+   ],
+   "entry": [
+    113,
+    8
+   ],
+   "out": [
+    138,
+    64,
+    9
+   ],
+   "via": [
+    [
+     130,
+     19,
+     2,
+     1
+    ],
+    [
+     121,
+     30,
+     2,
+     1
+    ],
+    [
+     120,
+     38,
+     2,
+     1
+    ],
+    [
+     129,
+     47,
+     2,
+     1
+    ],
+    [
+     126,
+     55,
+     2,
+     1
+    ]
+   ],
+   "own": [
+    114,
+    140
+   ],
+   "dir": 1
+  },
+  {
+   "name": "tirones",
+   "asks": "coger el segundo tiron volando desde el primero",
+   "box": [
+    134,
+    194,
+    57,
+    88
+   ],
+   "entry": [
+    138,
+    64
+   ],
+   "out": [
+    184,
+    74,
+    9
+   ],
+   "via": [
+    [
+     153,
+     64
+    ],
+    [
+     173,
+     68
+    ]
+   ],
+   "own": [
+    141,
+    180
+   ],
+   "dir": 1
+  },
+  {
+   "name": "casetes",
+   "asks": "un color, lo que cede y el otro color",
+   "box": [
+    182,
+    238,
+    61,
+    88
+   ],
+   "entry": [
+    191,
+    68
+   ],
+   "out": [
+    230,
+    68,
+    10
+   ],
+   "via": [
+    [
+     202,
+     68
+    ],
+    [
+     211,
+     68
+    ],
+    [
+     220,
+     68
+    ]
+   ],
+   "own": [
+    192,
+    228
+   ],
+   "dir": 1
+  },
+  {
+   "name": "bajada",
+   "asks": "caer sobre el que baja en picado y saltar cuando llega",
+   "box": [
+    196,
+    250,
+    31,
+    88
+   ],
+   "entry": [
+    231,
+    68
+   ],
+   "out": [
+    206,
+    36,
+    11
+   ],
+   "via": [
+    [
+     239,
+     50
+    ],
+    [
+     230,
+     39
+    ]
+   ],
+   "own": [
+    208,
+    248
+   ],
+   "dir": 1
+  },
+  {
+   "name": "flecha",
+   "asks": "dirigir el bloque, y saltar de el y volver",
+   "box": [
+    158,
+    228,
+    25,
+    53
+   ],
+   "entry": [
+    206,
+    36
+   ],
+   "out": [
+    160,
+    36,
+    11
+   ],
+   "via": [
+    [
+     191,
+     34
+    ],
+    [
+     179,
+     38
+    ],
+    [
+     170,
+     42
+    ]
+   ],
+   "own": [
+    163,
+    206
+   ],
+   "dir": -1
+  },
+  {
+   "name": "horno",
+   "asks": "un interruptor pateando y otro al compas",
+   "box": [
+    134,
+    168,
+    34,
+    55
+   ],
+   "entry": [
+    161,
+    36
+   ],
+   "out": [
+    138,
+    34,
+    4
+   ],
+   "via": [],
+   "own": [
+    140,
+    163
+   ],
+   "dir": -1,
+   "kick": true,
+   "fall": true,
+   "sky": true
+  },
+  {
+   "name": "prensas",
+   "asks": "caer, y salir antes de que aplasten",
+   "box": [
+    130,
+    184,
+    0,
+    40
+   ],
+   "entry": [
+    140,
+    8
+   ],
+   "out": [
+    180,
+    8,
+    7
+   ],
+   "via": [
+    [
+     153,
+     8
+    ],
+    [
+     162,
+     8
+    ],
+    [
+     171,
+     8
+    ]
+   ],
+   "own": [
+    144,
+    178,
+    0,
+    30
+   ],
+   "dir": 1,
+   "sky": true
+  },
+  {
+   "name": "todo",
+   "asks": "el tronco que se hunde, el color y el tiron",
+   "box": [
+    174,
+    240,
+    0,
+    26
+   ],
+   "entry": [
+    181,
+    8
+   ],
+   "out": [
+    236,
+    8,
+    7
+   ],
+   "via": [
+    [
+     193,
+     8
+    ],
+    [
+     202,
+     9
+    ],
+    [
+     214,
+     10
+    ]
+   ],
+   "own": [
+    184,
+    232
+   ],
+   "dir": 1
+  },
+  {
+   "name": "fuego",
+   "asks": "andar",
+   "box": [
+    246,
+    265,
+    0,
+    88
+   ],
+   "entry": [
+    250,
+    8
+   ],
+   "out": [
+    261,
+    8,
+    5
+   ],
+   "via": [],
+   "entero": true
+  },
+  {
+   "name": "derrumbe",
+   "asks": "la cadena de lo que se cae, corriendo",
+   "box": [
+    254,
+    323,
+    0,
+    34
+   ],
+   "entry": [
+    261,
+    8
+   ],
+   "out": [
+    318,
+    9,
+    5
+   ],
+   "via": [
+    [
+     273,
+     8
+    ],
+    [
+     282,
+     9
+    ],
+    [
+     292,
+     9
+    ],
+    [
+     301,
+     10
+    ]
+   ],
+   "sky": true,
+   "own": [
+    265,
+    315
+   ],
+   "dir": 1
+  },
+  {
+   "name": "garganta",
+   "asks": "saltar corto bajo el techo, y los negros",
+   "box": [
+    309,
+    387,
+    0,
+    34
+   ],
+   "entry": [
+    316,
+    9
+   ],
+   "out": [
+    382,
+    8,
+    5
+   ],
+   "via": [
+    [
+     344,
+     9
+    ],
+    [
+     355,
+     9
+    ],
+    [
+     365,
+     9
+    ]
+   ],
+   "sky": true,
+   "own": [
+    320,
+    379
+   ],
+   "dir": 1,
+   "solid": [
+    "black"
+   ]
+  },
+  {
+   "name": "lanzado",
+   "asks": "del muelle a un tiron, de ese al otro, y a la orilla",
+   "box": [
+    373,
+    460,
+    0,
+    34
+   ],
+   "entry": [
+    380,
+    8
+   ],
+   "out": [
+    455,
+    10,
+    5
+   ],
+   "via": [
+    [
+     392,
+     16,
+     2,
+     1
+    ],
+    [
+     402,
+     16,
+     2,
+     1
+    ],
+    [
+     418,
+     15,
+     2,
+     1
+    ],
+    [
+     428,
+     15,
+     2,
+     1
+    ]
+   ],
+   "sky": true,
+   "own": [
+    384,
+    452
+   ],
+   "dir": 1
+  },
+  {
+   "name": "subida",
+   "asks": "saltar dentro del aire caliente sin perder la carrera",
+   "box": [
+    446,
+    481,
+    0,
+    34
+   ],
+   "entry": [
+    453,
+    10
+   ],
+   "out": [
+    476,
+    20,
+    5
+   ],
+   "via": [],
+   "sky": true,
+   "own": [
+    457,
+    473
+   ],
+   "dir": 1
+  },
+  {
+   "name": "cuesta",
+   "asks": "cuesta abajo por lo que cede y lo que se cae",
+   "box": [
+    467,
+    528,
+    0,
+    34
+   ],
+   "entry": [
+    474,
+    20
+   ],
+   "out": [
+    523,
+    12,
+    5
+   ],
+   "via": [
+    [
+     486,
+     19
+    ],
+    [
+     496,
+     17
+    ],
+    [
+     506,
+     15
+    ]
+   ],
+   "sky": true,
+   "own": [
+    478,
+    520
+   ],
+   "dir": 1
+  },
+  {
+   "name": "interruptores",
+   "asks": "uno arriba y otro abajo, sin frenar",
+   "box": [
+    514,
+    574,
+    0,
+    34
+   ],
+   "entry": [
+    521,
+    12
+   ],
+   "out": [
+    569,
+    12,
+    5
+   ],
+   "via": [],
+   "sky": true,
+   "own": [
+    525,
+    566
+   ],
+   "dir": 1
+  },
+  {
+   "name": "escalones",
+   "asks": "subir por lo que cede, sin pararse en ninguno",
+   "box": [
+    560,
+    617,
+    0,
+    46
+   ],
+   "entry": [
+    567,
+    12
+   ],
+   "out": [
+    612,
+    26,
+    5
+   ],
+   "via": [
+    [
+     577,
+     15
+    ],
+    [
+     584,
+     18
+    ],
+    [
+     591,
+     21
+    ],
+    [
+     598,
+     24
+    ]
+   ],
+   "sky": true,
+   "own": [
+    571,
+    609
+   ],
+   "dir": 1
+  },
+  {
+   "name": "salto",
+   "asks": "saltar el barranco a la carrera",
+   "box": [
+    603,
+    641,
+    0,
+    46
+   ],
+   "entry": [
+    610,
+    26
+   ],
+   "out": [
+    636,
+    12,
+    5
+   ],
+   "via": [],
+   "sky": true,
+   "own": [
+    614,
+    633
+   ],
+   "dir": 1
+  },
+  {
+   "name": "recta",
+   "asks": "lo que se cae, lo que cede y lo que arranca, y la puerta",
+   "box": [
+    627,
+    715,
+    0,
+    34
+   ],
+   "entry": [
+    634,
+    12
+   ],
+   "out": [
+    710,
+    13,
+    5
+   ],
+   "via": [
+    [
+     646,
+     12
+    ],
+    [
+     656,
+     13
+    ],
+    [
+     666,
+     13,
+     2,
+     1
+    ],
+    [
+     674,
+     13,
+     2,
+     1
+    ]
+   ],
+   "sky": true,
+   "own": [
+    638,
+    707
+   ],
+   "dir": 1
+  }
+ ],
+ "why": [
+  {
+   "thing": 0,
+   "why": "libre: ensena que se caen, con suelo debajo; quien se para, baja y vuelve a subir"
+  },
+  {
+   "thing": 1,
+   "why": "el primero de verdad: a seis casillas"
+  },
+  {
+   "thing": 2,
+   "why": "el segundo, un escalon mas arriba"
+  },
+  {
+   "thing": 3,
+   "why": "el tercero, a siete: hay que traer la carrera de los otros dos"
+  },
+  {
+   "cell": [
+    86,
+    80
+   ],
+   "why": "el primero de los negros: sin el interruptor no estan, y 27 casillas no las cruza ningun salto"
+  },
+  {
+   "cell": [
+    96,
+    80
+   ],
+   "why": "el segundo: sin el interruptor no estan, y 27 casillas no las cruza ningun salto"
+  },
+  {
+   "cell": [
+    105,
+    80
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "thing": 4,
+   "why": "el tiron que sube a la repisa: de una pared a la otra hay dieciseis casillas y pateando no se llega"
+  },
+  {
+   "thing": 5,
+   "why": "el que sube pegado a la pared: hay que salir hacia la otra repisa"
+  },
+  {
+   "thing": 6,
+   "why": "el que tuerce a la izquierda: hay que girar en el aire hacia la galeria"
+  },
+  {
+   "cell": [
+    144,
+    29
+   ],
+   "why": "el fondo de la galeria: no hay donde pararse"
+  },
+  {
+   "thing": 7,
+   "why": "hacia delante: es lo unico que llega al segundo"
+  },
+  {
+   "thing": 8,
+   "why": "hacia arriba: se coge volando y lanza a la repisa"
+  },
+  {
+   "cell": [
+    196,
+    25
+   ],
+   "why": "el foso de los casetes"
+  },
+  {
+   "cell": [
+    201,
+    20
+   ],
+   "why": "el primer color"
+  },
+  {
+   "thing": 9,
+   "why": "cede: aqui no se espera a que cambie, hay que salir contando"
+  },
+  {
+   "cell": [
+    219,
+    20
+   ],
+   "why": "el otro color: sale mientras se cruza lo que cede"
+  },
+  {
+   "cell": [
+    227,
+    20
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    209,
+    54
+   ],
+   "why": "el fondo del pozo y de la galeria de en medio"
+  },
+  {
+   "thing": 10,
+   "why": "se cae sobre el, baja en picado y lanza hacia la izquierda: la galeria no se cruza de otra forma"
+  },
+  {
+   "cell": [
+    164,
+    60
+   ],
+   "why": "el fondo de la garganta"
+  },
+  {
+   "thing": 11,
+   "why": "el bloque con flecha: la garganta mide treinta y nueve casillas"
+  },
+  {
+   "cell": [
+    190,
+    51
+   ],
+   "why": "obliga a bajar"
+  },
+  {
+   "cell": [
+    178,
+    51
+   ],
+   "why": "y ahora a subir"
+  },
+  {
+   "cell": [
+    169,
+    48
+   ],
+   "why": "aqui BF no cabe y el bloque si: se salta por encima y se vuelve a caer en el"
+  },
+  {
+   "cell": [
+    175,
+    47
+   ],
+   "why": "cuelga justo antes: de un salto largo no se llega a la roca, hay que ir en el bloque hasta ella"
+  },
+  {
+   "cell": [
+    175,
+    46
+   ],
+   "why": "estorbo: la piedra de esos pinchos"
+  },
+  {
+   "cell": [
+    169,
+    49
+   ],
+   "why": "estorbo: lo que obliga a soltar el bloque y volver a el"
+  },
+  {
+   "cell": [
+    171,
+    49
+   ],
+   "why": "y no se patea: si no, el ultimo tercio de la garganta se hacia sin el bloque"
+  },
+  {
+   "thing": 12,
+   "why": "el de la chimenea: de pared en pared"
+  },
+  {
+   "cell": [
+    147,
+    48
+   ],
+   "why": "el primer escalon del otro"
+  },
+  {
+   "cell": [
+    142,
+    44
+   ],
+   "why": "el segundo: sale cuando el primero se va"
+  },
+  {
+   "thing": 13,
+   "why": "el de los casetes: catorce casillas, y solo se sube de color en color"
+  },
+  {
+   "cell": [
+    149,
+    42
+   ],
+   "why": "aqui no se patea: este lado va al compas"
+  },
+  {
+   "cell": [
+    142,
+    40
+   ],
+   "why": "ni en esta"
+  },
+  {
+   "thing": 14,
+   "why": "la compuerta, al fondo: se ve al entrar"
+  },
+  {
+   "thing": 15,
+   "why": "se cae: a seis casillas"
+  },
+  {
+   "thing": 16,
+   "why": "estorbo: aplasta lo que se quede encima del que se cae; bajar con el bloque y volver a subir la esquiva, pero no ahorra nada"
+  },
+  {
+   "thing": 17,
+   "why": "se cae: a seis, y el de arriba cae a contrapie del anterior"
+  },
+  {
+   "thing": 18,
+   "why": "estorbo: aplasta lo que se quede encima del que se cae; bajar con el bloque y volver a subir la esquiva, pero no ahorra nada"
+  },
+  {
+   "thing": 19,
+   "why": "se cae: a seis, y otras cinco hasta la orilla"
+  },
+  {
+   "thing": 20,
+   "why": "estorbo: aplasta lo que se quede encima del que se cae; bajar con el bloque y volver a subir la esquiva, pero no ahorra nada"
+  },
+  {
+   "cell": [
+    177,
+    80
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "thing": 21,
+   "why": "el tronco se hunde con BF encima: cuanto mas se tarda, mas bajo se salta"
+  },
+  {
+   "cell": [
+    201,
+    79
+   ],
+   "why": "el color: se espera, si acaso, en el tronco, y ahi se paga"
+  },
+  {
+   "thing": 22,
+   "why": "el tiron, lo ultimo: lleva a la orilla"
+  },
+  {
+   "thing": 23,
+   "why": "la cadena, ahora con el fuego detras: una vez cada uno"
+  },
+  {
+   "thing": 24,
+   "why": "la cadena, ahora con el fuego detras: una vez cada uno"
+  },
+  {
+   "thing": 25,
+   "why": "la cadena, ahora con el fuego detras: una vez cada uno"
+  },
+  {
+   "thing": 26,
+   "why": "la cadena, ahora con el fuego detras: una vez cada uno"
+  },
+  {
+   "cell": [
+    328,
+    78
+   ],
+   "why": "con este techo, saltar a tope es caer en lo siguiente"
+  },
+  {
+   "cell": [
+    337,
+    78
+   ],
+   "why": "con este techo, saltar a tope es caer en lo siguiente"
+  },
+  {
+   "cell": [
+    354,
+    79
+   ],
+   "why": "el segundo hueco del interruptor negro: hacen falta los dos"
+  },
+  {
+   "cell": [
+    364,
+    79
+   ],
+   "why": "el segundo hueco del interruptor negro: hacen falta los dos"
+  },
+  {
+   "cell": [
+    373,
+    80
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    384,
+    79
+   ],
+   "why": "el muelle: al bloque de arriba no se llega saltando"
+  },
+  {
+   "thing": 27,
+   "why": "el tiron: se cae en el desde el muelle y lanza hasta el siguiente"
+  },
+  {
+   "thing": 28,
+   "why": "el segundo tiron: se coge volando, y lanza hasta la otra orilla"
+  },
+  {
+   "cell": [
+    467,
+    68
+   ],
+   "why": "la pared: diez casillas, que solo se suben con el aire"
+  },
+  {
+   "thing": 29,
+   "why": "cede"
+  },
+  {
+   "thing": 30,
+   "why": "se cae"
+  },
+  {
+   "thing": 31,
+   "why": "cede: el ultimo antes de la orilla"
+  },
+  {
+   "cell": [
+    514,
+    76
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "thing": 32,
+   "why": "el de arriba: salto entero, y se coge en lo mas alto"
+  },
+  {
+   "thing": 33,
+   "why": "el de abajo: saltar la zanja es lo facil, pero hay que bajar a por el"
+  },
+  {
+   "cell": [
+    547,
+    80
+   ],
+   "why": "la zanja: se cruza de un salto, y ese es el error"
+  },
+  {
+   "thing": 34,
+   "why": "la compuerta: se abre en lo que se tarda en llegar desde la zanja"
+  },
+  {
+   "cell": [
+    561,
+    68
+   ],
+   "why": "estorbo: la roca que sujeta la compuerta; por arriba no se pasa"
+  },
+  {
+   "thing": 35,
+   "why": "el primer escalon: cede"
+  },
+  {
+   "thing": 36,
+   "why": "el segundo"
+  },
+  {
+   "thing": 37,
+   "why": "el tercero"
+  },
+  {
+   "thing": 38,
+   "why": "el ultimo: de aqui, a la orilla"
+  },
+  {
+   "cell": [
+    603,
+    62
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    615,
+    75
+   ],
+   "why": "el pie del barranco: dejarse caer pegado a la pared no vale, hay que saltar"
+  },
+  {
+   "thing": 39,
+   "why": "se cae"
+  },
+  {
+   "thing": 40,
+   "why": "cede"
+  },
+  {
+   "thing": 41,
+   "why": "arranca, y su lanzamiento es lo unico que llega a la orilla de la puerta"
+  },
+  {
+   "cell": [
+    692,
+    75
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    700,
+    74
+   ],
+   "why": "el ultimo salto, a la carrera y con la puerta delante"
+  }
+ ]
+}

@@ -757,6 +757,10 @@
 		"outfit_reimu_black": {
 			"text": "BLACK, FOR REIMU. ONLY\nCLOTH. AND YES, I KNOW\nWHO IT LOOKS LIKE.",
 			"face": "talk"
+		},
+		"steam_sale": {
+			"text": "USE IT ON THE MAP.\nTHE NEXT THING YOU BUY\nCOSTS HALF. ANYWHERE.",
+			"face": "talk"
 		}
 	},
 	"words": {

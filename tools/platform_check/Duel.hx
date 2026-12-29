@@ -87,16 +87,18 @@ class Duel
 			var to:Float = Math.abs(s.x / 256 + 5 - (world.buttonAt()[0] * 16 + 16));
 			return -1000000 + to + (to < 40 ? Math.max(0, s.y / 256 - (world.buttonAt()[1] - 1) * 16 + 20) : 0);
 		}
+		if (f.act == PlatformBoss.ATTACK && f.attack == PlatformBoss.SPARK) // detras de ella
+			return f.life * 10000 - 45 + Math.abs(f.x / 256 + (f.right ? -28 : 28) - s.x / 256 - 5) * 0.5;
 		return f.life * 10000 + (f.act == PlatformBoss.REST ? far * 2 : f.act == PlatformBoss.HIDE ? -far : 0) - Math.min(90, far) * (f.act == PlatformBoss.REST ? 0 : 0.5);
 	}
 
 	/**
 	 * Un jugador corriente: ve lo que habia hace `slow` pasos, decide cada pocos pasos y, `clumsy` de cada mil veces, hace otra cosa. Juega hasta ganar o hasta
-	 * `limit` intentos.
+	 * `limit` intentos. `tape`: ahi se apunta lo que pulsa en cada paso (`duel.py --grabar`).
 	 */
-	public static function player(world:PlatformWorld, from:PlatformState, slow:Int, clumsy:Int, seed:Int, limit:Int):Record
+	public static function player(world:PlatformWorld, from:PlatformState, slow:Int, clumsy:Int, seed:Int, limit:Int, ?tape:Array<Int>):Record
 	{
-		var out:Record = {tries: 1, seconds: 0, hits: [0, 0, 0, 0, 0, 0, 0, 0], lost: 0};
+		var out:Record = {tries: 1, seconds: 0, hits: [for (_ in 0...PlatformBoss.ATTACKS) 0], lost: 0};
 		var dice:Int = seed * 7919 + 13;
 		function roll(sides:Int):Int
 		{
@@ -126,6 +128,7 @@ class Duel
 			keys = PlatformWorld.ACTS[act];
 			var hearts:Int = f.hearts, kind:Int = f.attack;
 			world.step(keys[0], keys[1], keys[2], keys[3], false, false, false);
+			tape?.push(act);
 			f = world.state.fight;
 			if (f.hearts < hearts) out.hits[kind]++;
 			if (world.state.dead)
@@ -174,6 +177,7 @@ class Duel
 			if (g.hearts > f.hearts) score += 200;
 			else if (food != null) score -= Math.abs(food.x / 256 - him);
 			if (f.act == PlatformBoss.REST || f.act == PlatformBoss.CHASE) score -= Math.abs(off - (now.air == 0 ? 40 : 0));
+			else if (f.act == PlatformBoss.ATTACK && f.attack == PlatformBoss.SPARK) score -= Math.abs(f.x / 256 + (f.right ? -34 : 34) - him); // ve hacia donde apunta: detras de ella
 			else score -= Math.abs(Math.min(off, 110) - 110) * 0.5;
 			if (score > most)
 			{

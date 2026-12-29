@@ -52,36 +52,6 @@ COPIES = [
 # Lo que dice Gaster en cada tienda, en ingles (lo que ve el jugador va en ingles; como en el mod: mayusculas y
 # frases cortas). Caras: idle, talk, focus, surprised, scary, goofy (las de su atlas).
 DIALOGUES = {
-    # mundo 1: al final del camino que abre la llave escondida en Bad Day. Hoy ningun nodo la abre
-    'gaster_w1': {
-        'first': [
-            {'text': 'WELCOME.', 'face': 'talk'},
-            {'text': 'YOU HAVE FOUND A PATH\nTHAT SHOULD NOT BE HERE.', 'face': 'focus'},
-            {'text': 'INTERESTING.\nVERY INTERESTING.', 'face': 'surprised'},
-            {'text': 'THAT KEY WAS NOT THERE\nBY ACCIDENT.', 'face': 'talk'},
-            {'text': 'THERE ARE MORE KEYS.\nONE IN EVERY WORLD.', 'face': 'focus'},
-            {'text': 'WHAT YOU CHOOSE TO OPEN\nWILL DECIDE HOW IT ALL ENDS.', 'face': 'scary'},
-            {'text': 'SEEK ME IN THE NEXT WORLD.', 'face': 'focus'},
-        ],
-        'return': [
-            {'text': 'WELCOME BACK.', 'face': 'talk'},
-            {'text': 'SEEK ME IN THE NEXT WORLD.', 'face': 'focus'},
-        ],
-    },
-    # W2, el desierto desechado: ningun nodo la abre hoy
-    'gaster_w2': {
-        'first': [
-            {'text': 'AH. YOU CAME.', 'face': 'talk'},
-            {'text': 'THE SAND REMEMBERS\nEVERY STEP YOU TAKE.', 'face': 'focus'},
-            {'text': 'MOST OF THEM\nLEAD NOWHERE.', 'face': 'goofy'},
-            {'text': 'YOURS, HOWEVER...', 'face': 'surprised'},
-            {'text': 'YOURS LEAD DOWN.\nFAR BELOW THIS DESERT.', 'face': 'scary'},
-        ],
-        'return': [
-            {'text': 'STILL WALKING?', 'face': 'talk'},
-            {'text': 'THE WAY DOWN IS BEYOND\nTHE CASTLE ON THE CLIFF.', 'face': 'focus'},
-        ],
-    },
     # W3, el subterraneo (07/12/2026): al final del puente en arco, que la abre al superar w3-4
     'gaster_w3': {
         'first': [
@@ -107,20 +77,6 @@ DIALOGUES = {
         'return': [
             {'text': 'LOST IN THE WOODS?', 'face': 'talk'},
             {'text': 'THE BRIDGE PAST THE CASTLE\nLEADS FURTHER IN.', 'face': 'focus'},
-        ],
-    },
-    # W4, el infierno: hoy no la abre ningun nodo
-    'gaster_w4': {
-        'first': [
-            {'text': "HOT, ISN'T IT?", 'face': 'goofy'},
-            {'text': 'THIS PLACE BURNS AWAY\nALL THAT IS NOT NEEDED.', 'face': 'focus'},
-            {'text': 'AND YET, HERE YOU ARE.', 'face': 'surprised'},
-            {'text': 'THE KEYS YOU CARRY\nDO NOT MELT.', 'face': 'talk'},
-            {'text': 'REMEMBER THAT.', 'face': 'scary'},
-        ],
-        'return': [
-            {'text': 'STILL NOT ASHES?', 'face': 'goofy'},
-            {'text': 'THE CASTLE ACROSS THE LONG\nBRIDGE GUARDS THE WAY OUT.', 'face': 'focus'},
         ],
     },
     # W5, la fortaleza: en el trozo de la izquierda, al que se llega por las tuberias moradas; la abre w5-7

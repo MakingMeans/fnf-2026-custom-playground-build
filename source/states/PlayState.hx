@@ -434,8 +434,6 @@ class PlayState extends MusicBeatState
 			case 'gorefield-patella': new CatPatellaStage(); //Cat Patella (Gorefield, Codename Engine)
 			case 'secretbg': new SecretStage(); //Dictator (Mario's Madness)
 			case 'demiseport': new DemiseStage(); //Demise (Mario's Madness)
-			case 'crossed-out': new CrossedOutStage(); //Crossed Out (Indie Cross: Crossed Out)
-			case 'crossed-out-nightmare': new CrossedOutNightmareStage(); //Crossed Out Nightmare (Indie Cross: Crossed Out)
 			case 'choma': new ChomaStage(); //Choma (Indie Cross: Crossed Out)
 			case 'pf-concert': new FantasyGirlStage(); //Fantasy Girl 01 (Hatsune Miku: Project Funkin)
 			case 'pf-concert2': new FutureSoundStage(); //Future Sound (Hatsune Miku: Project Funkin)
@@ -2016,7 +2014,31 @@ class PlayState extends MusicBeatState
 	 * 24/12/2026: igual en todas las canciones). El escenario recibe `noteMiss` igual: el que cobre algo propio, que lo pregunte antes.
 	 */
 	public function ignoredLong(note:Note):Bool
-		return note != null && guitarHeroSustains && note.parent == null && note.tail.length > 0 && note.missed && note.noteType != Note.BLACK_NOTE;
+		return looseHolds ? note != null && note.extraData.get('free') == true : note != null && guitarHeroSustains && note.parent == null && note.tail.length > 0 && note.missed && note.noteType != Note.BLACK_NOTE;
+
+	/**
+	 * Notas largas de Codename (Friday Night Dustin', 28/12/2026; apagado en las demas canciones; lo pone el escenario, sin las de Guitar Hero): cada trozo
+	 * va por su cuenta. Se puede volver a coger la larga tras soltarla, o cogerla sin haber tocado su cabeza; cada trozo cogido cura y cada trozo soltado quita
+	 * vida. Cada vez que se suelta cuenta un solo fallo (en el mod, uno por trozo) y la que se deja pasar entera sigue sin contar (suyo, 24/12/2026).
+	 */
+	public var looseHolds:Bool = false;
+	/**
+	 * La posicion de la cancion sigue al reloj de verdad y no a la suma de pasos fijos de flixel (Friday Night Dustin', 28/12/2026; apagado en las demas).
+	 * Con el paso fijo, por debajo de los FPS puestos el juego va a camara lenta y las notas llegaban tarde; en Codename siguen siempre a la musica.
+	 */
+	public var musicClock:Bool = false;
+	var clockAt:Float = 0;
+
+	/** Segundos de verdad desde el fotograma anterior. Tras una pausa o un paron, la cancion salta a donde va la musica. */
+	function musicTick(elapsed:Float):Float
+	{
+		var now:Float = haxe.Timer.stamp();
+		var passed:Float = now - clockAt;
+		clockAt = now;
+		if (passed >= 0 && passed <= 0.25) return passed;
+		if (!startingSong && FlxG.sound.music != null && FlxG.sound.music.playing) Conductor.songPosition = FlxG.sound.music.time + Conductor.offset;
+		return elapsed;
+	}
 
 	/**
 	 * La vida por nota de Psych 0.4 a 0.7: 0.023 por acierto, 0.0475 por fallo, y cada trozo de nota larga tambien cura (en
@@ -2831,7 +2853,11 @@ class PlayState extends MusicBeatState
 
 	/** Lo que multiplican los objetos lo que cura una nota (Fire Flower, Glow Stick, Leek, Dark Emerald). */
 	public function noteHeal(note:Note):Float
-		return flowerHeal(note) * (special != null ? special.healMultiplier(note) : 1);
+		return flowerHeal(note) * (special != null ? special.healMultiplier(note) : 1)
+			* (ratingHeal != null && note.extraData.get('judged') == true && ratingHeal.exists(note.rating) ? ratingHeal.get(note.rating) : 1);
+
+	/** Canciones en las que cada calificacion cura distinto (Bikini Horrors: objects/CodenameFeel): por cuanto se multiplica. null: todas igual. */
+	public var ratingHeal:Map<String, Float> = null;
 
 	/** Una nota que lleva el escenario (las de ESPACIO): cuenta para los objetos como las demas. `note.rating` ya esta puesto. */
 	public function stageNoteHit(note:Note)
@@ -2853,6 +2879,70 @@ class PlayState extends MusicBeatState
 		}
 		if (switchTime > 0) Items.switchXP += Items.P_SWITCH_EXP * Items.count(Items.P_SWITCH);
 		if (note.rating == 'sick' && songLength - Conductor.songPosition <= Items.GRAY_SECONDS * 1000) Items.lateSicks++;
+		if (++Items.tweetNotes % Items.TWEET_NOTES == 0 && Items.count(Items.OLD_TWITTER) > 0) // Old Twitter: otro tuit, 20 EXP al ganar
+		{
+			FlxG.sound.play(Paths.sound('danmaku/item'), 0.5);
+			if (cardHud != null) cardHud.pingItem(Items.OLD_TWITTER);
+		}
+	}
+
+	/**
+	 * Plan C (29/12/2026): los que ya han saltado, los segundos sin poder perder que quedan y, cuando acaban, la condena: el siguiente fallo que no se
+	 * coma otro objeto (goma, anillo) mata. Los fallos se miran en el contador, que asi valen tambien los que apunta cada escenario por su cuenta.
+	 */
+	var plansUsed:Int = 0;
+	var planTime:Float = 0;
+	var planDoom:Bool = false;
+	/** Al acabar los 30 s, medio segundo mas: un contador que ya estaba en su tope mataria en ese instante, sin fallo ninguno. */
+	var planGrace:Float = 0;
+	/** Los fallos que habia al empezar la condena (-1: se apuntan ahora) y los que se ha comido un objeto. */
+	var planMisses:Int = -1;
+	var eatenMisses:Int = 0;
+
+	/** Sin 1-Up ni jeringa: salta un Plan C si queda alguno. */
+	function planSaves():Bool
+	{
+		if (plansUsed >= Items.count(Items.PLAN_C)) return false;
+		plansUsed++;
+		planTime = Items.PLAN_SECONDS;
+		planDoom = false;
+		health = 1;
+		if (itemRevive != null) itemRevive();
+		itemShield = Math.max(itemShield, planTime);
+		FlxG.sound.play(Paths.sound('touhou/extend'));
+		if (ClientPrefs.data.flashing) camOther.flash(0x80E84848, 0.5);
+		if (cardHud != null) cardHud.flickerItem(Items.PLAN_C, planTime);
+		return true;
+	}
+
+	function updatePlan(elapsed:Float)
+	{
+		if (planTime > 0)
+		{
+			if (!itemsWorking()) return;
+			var before:Int = Math.ceil(planTime);
+			planTime -= elapsed;
+			if (planTime > 0) // los cinco ultimos segundos hacen tic
+			{
+				if (Math.ceil(planTime) < before && planTime <= 5) FlxG.sound.play(Paths.sound('danmaku/timeout'), 0.5);
+				return;
+			}
+			planDoom = true;
+			planGrace = 0.5;
+			planMisses = -1;
+			FlxG.sound.play(Paths.sound('danmaku/timeout2'), 0.8);
+			if (ClientPrefs.data.flashing) camOther.flash(0x60E02020, 0.4);
+		}
+		if (planGrace > 0) planGrace -= elapsed;
+		if (!planDoom || endingSong || isDead) return;
+		if (cardHud != null) cardHud.alarm(Items.PLAN_C);
+		iconP1.color = FlxColor.interpolate(0xFFFFA0A0, 0xFFFF3030, 0.5 + 0.5 * Math.sin(Conductor.songPosition / Conductor.crochet * Math.PI));
+		var now:Int = songMisses - eatenMisses;
+		if (planMisses < 0 || now < planMisses || itemShield > 0) planMisses = now; // con el Starman, un fallo tampoco mata
+		if (now <= planMisses || practiceMode || noDeath) return;
+		planDoom = false;
+		iconP1.color = FlxColor.WHITE;
+		if (!planSaves()) loseNow();
 	}
 
 	/** Fire Flower: cuanto mas cura esta nota (un SICK!, el doble por cada flor). */
@@ -2892,6 +2982,7 @@ class PlayState extends MusicBeatState
 			starTime -= elapsed;
 			iconP1.color = starTime > 0 ? FlxColor.fromHSB((starTime * 720) % 360, 0.55, 1) : Curses.on('sick') ? objects.CurseEffects.SICK_COLOR : FlxColor.WHITE;
 		}
+		if (planTime > 0 || planDoom) updatePlan(elapsed);
 		var cereals:Int = Items.count(Items.CEREAL);
 		if (cereals > 0 && itemHealRate > 0 && itemsWorking() && health < 2) health = Math.min(2, health + itemHealRate * cereals * elapsed);
 
@@ -2927,7 +3018,13 @@ class PlayState extends MusicBeatState
 	public function itemSavesLife():Bool
 	{
 		if (gaveUp || practiceMode || isDead || endingSong) return false;
-		if (!Items.spendLife()) return tapeOn && substates.RewindSubState.save(this); // sin 1-Up, la jeringa de Return by Death
+		if (planTime > 0 || planGrace > 0) // en los 30 s del Plan C no se muere de ninguna manera: las canciones que cuentan golpes (Ursed) no miran itemShield
+		{
+			if (health <= 0) health = 1;
+			if (itemRevive != null) itemRevive();
+			return true;
+		}
+		if (!Items.spendLife()) return tapeOn && substates.RewindSubState.save(this) || planSaves(); // sin 1-Up, la jeringa de Return by Death y, lo ultimo, el Plan C
 		livesSpent++;
 		health = 1;
 		if (itemRevive != null) itemRevive();
@@ -3037,10 +3134,11 @@ class PlayState extends MusicBeatState
 
 		if (startedCountdown && !paused)
 		{
-			Conductor.songPosition += elapsed * 1000 * playbackRate;
+			var tick:Float = musicClock ? musicTick(elapsed) : elapsed;
+			Conductor.songPosition += tick * 1000 * playbackRate;
 			if (Conductor.songPosition >= Conductor.offset)
 			{
-				Conductor.songPosition = FlxMath.lerp(FlxG.sound.music.time + Conductor.offset, Conductor.songPosition, Math.exp(-elapsed * 5));
+				Conductor.songPosition = FlxMath.lerp(FlxG.sound.music.time + Conductor.offset, Conductor.songPosition, Math.exp(-tick * 5));
 				var timeDiff:Float = Math.abs((FlxG.sound.music.time + Conductor.offset) - Conductor.songPosition);
 				if (timeDiff > 1000 * playbackRate)
 					Conductor.songPosition = Conductor.songPosition + 1000 * FlxMath.signOf(timeDiff);
@@ -4472,6 +4570,7 @@ class PlayState extends MusicBeatState
 		if (eraseMiss())
 		{
 			missSpared = true;
+			eatenMisses++;
 			if (!endingSong && erasedMisses <= Items.ERASER_MISSES) forgivenMisses++;
 			return;
 		}
@@ -4480,6 +4579,7 @@ class PlayState extends MusicBeatState
 		{
 			damage = 0;
 			missSpared = true;
+			eatenMisses++;
 			if (!endingSong) forgivenMisses++;
 		}
 		else if (curses != null && !endingSong) curses.missed();
@@ -4510,6 +4610,8 @@ class PlayState extends MusicBeatState
 		missSpared = false;
 		// una flecha negra larga sin pulsar cuenta un solo fallo: el de su cabeza
 		if (note != null && note.noteType == Note.BLACK_NOTE && note.isSustainNote && note.parent != null && !note.parent.wasGoodHit) return;
+		var sameDrop:Bool = looseHolds && note != null && looseMiss(note);
+		if (sameDrop && (note.noteType == Note.BLACK_NOTE || !heldBefore(note))) return;
 
 		// score and data
 		var subtract:Float = pressMissDamage;
@@ -4564,6 +4666,13 @@ class PlayState extends MusicBeatState
 		if ((noHealing || scarceHealing) && Cards.on('orange')) subtract *= 0.5;
 		// carta amarilla: donde la vida es un contador en pantalla, un fallo no cuesta nada o cuesta el doble
 		if (rollMisses && subtract > 0) subtract *= backend.CardLife.roll();
+		if (sameDrop) // sigue soltada: quita vida, pero el fallo ya esta contado (y si se lo comio un objeto, ni eso)
+		{
+			if (note.parent.extraData.get('spared') != true) health -= subtract * healthLoss;
+			missAnimation(direction, note, 0);
+			vocals.volume = 0;
+			return;
+		}
 
 		if(instakillOnMiss)
 		{
@@ -4579,7 +4688,9 @@ class PlayState extends MusicBeatState
 		if (eraseMiss())
 		{
 			missSpared = true;
+			eatenMisses++;
 			if (!endingSong && erasedMisses <= Items.ERASER_MISSES) forgivenMisses++; // con varias gomas, solo la primera
+			if (looseHolds && note != null && note.parent != null) note.parent.extraData.set('spared', true);
 			vocals.volume = 0;
 			return;
 		}
@@ -4588,9 +4699,11 @@ class PlayState extends MusicBeatState
 		{
 			subtract = 0;
 			missSpared = true;
+			eatenMisses++;
 			if (!endingSong) forgivenMisses++;
 		}
 		else if (curses != null && !endingSong) curses.missed(); // maldicion del endeudado: cada fallo, su EXP
+		if (looseHolds && note != null && note.parent != null) note.parent.extraData.set('spared', missSpared);
 
 		health -= subtract * healthLoss;
 		songScore -= 10;
@@ -4598,6 +4711,36 @@ class PlayState extends MusicBeatState
 		totalPlayed++;
 		RecalculateRating(true);
 
+		missAnimation(direction, note, lastCombo);
+		vocals.volume = 0;
+	}
+
+	/**
+	 * Un trozo de larga (o su cabeza) que se ha dejado pasar con `looseHolds`. true: no cuenta como un fallo mas, porque la larga no se ha tocado en
+	 * absoluto (`heldBefore`) o porque es la misma vez que ya se solto.
+	 */
+	function looseMiss(note:Note):Bool
+	{
+		var head:Note = note.isSustainNote ? note.parent : note;
+		if (head == null || head.tail.length < 1 || note.hitCausesMiss || (note == head && note.noteType == Note.BLACK_NOTE)) return false;
+		var at:Int = head.tail.indexOf(note);
+		var free:Bool = !heldBefore(note) || (at >= 0 && (at > 0 ? head.tail[at - 1] : head).missed);
+		note.missed = true;
+		if (free) note.extraData.set('free', true);
+		return free;
+	}
+
+	/** Si esa nota larga se ha llegado a tocar: su cabeza o algun trozo. */
+	function heldBefore(note:Note):Bool
+	{
+		var head:Note = note.isSustainNote ? note.parent : note;
+		if (head.wasGoodHit) return true;
+		for (piece in head.tail) if (piece.wasGoodHit) return true;
+		return false;
+	}
+
+	function missAnimation(direction:Int, note:Note, lastCombo:Int)
+	{
 		// play character anims
 		var char:Character = boyfriend;
 		if((note != null && note.gfNote) || (SONG.notes[curSection] != null && SONG.notes[curSection].gfSection)) char = gf;
@@ -4616,7 +4759,6 @@ class PlayState extends MusicBeatState
 				gf.specialAnim = true;
 			}
 		}
-		vocals.volume = 0;
 	}
 
 	function opponentNoteHit(note:Note):Void

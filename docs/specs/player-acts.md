@@ -46,6 +46,7 @@ El juego nunca impide cerrar ni castiga por hacerlo: alguien se da cuenta y lo d
 | Deja otra cosa en su carpeta | Pregunta si es un regalo. No la abre ni la nombra | `gift` |
 | Tira las cartas de los castillos | Dice cuántas faltan | `letters_gone` |
 | Tira su programa (o lo aparta el antivirus) | Tiene otro | `shop_gone` |
+| (Nada: con tres objetos ya vistos) | Cuenta que su tienda explica los objetos y dónde está (`offering-box.md`) | `item_guide` |
 | Quita sus notas del escritorio o su fondo | Una queja por cada cosa, una vez | `desk_clean`, `picture_gone` |
 | Usa `UNDO_EVERYTHING.bat` | Lo sabe (el `.bat` deja una marca) | `undone`, `undone_early` |
 | Vuelve a abrir Steam otro día | Lo nota, una vez | `steam_back` |

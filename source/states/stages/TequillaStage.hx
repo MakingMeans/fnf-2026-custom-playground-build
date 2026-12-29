@@ -154,6 +154,10 @@ class TequillaStage extends DustinStage
 		setupArrows();
 	}
 
+	/** No es de Friday Night Dustin': se juega como el resto. */
+	override function modFeel():Bool
+		return false;
+
 	/** things.hx: fallar quita el doble. Las notas ya traen su color. */
 	override function setupNotes()
 	{

@@ -14,6 +14,16 @@ class GameOverCustom
 	/** Tras confirmar: segundos hasta el fundido a negro y duración del fundido. */
 	public var endFadeDelay:Float = 0.7;
 	public var endFadeTime:Float = 2;
+	/**
+	 * true = al confirmar, la musica del game over sigue sonando y es esta clase quien la corta y pone la final con `sub.playEnd()`
+	 * (en Sonic.exe, cuando acaba la animacion de confirmar y salta el destello rojo).
+	 */
+	public var lateEnd:Bool = false;
+	/**
+	 * true = con un atlas de Animate, la animacion no acaba hasta que se ha visto entero su ultimo fotograma (`sub.animationOver()`), como en el mod de
+	 * Sonic.exe. La libreria de aqui la da por acabada nada mas llegar a el: en Too Slow no se veian las manos cerrarse antes del destello.
+	 */
+	public var wholeLastFrame:Bool = false;
 
 	public function new() {}
 

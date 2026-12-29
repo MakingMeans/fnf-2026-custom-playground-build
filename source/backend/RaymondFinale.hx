@@ -197,8 +197,9 @@ class RaymondFinale
 	}
 
 	/** El estado de una escena de Raymond, sea de la primera sesion o de estas. */
-	public static function scene0(scene:String):RaymondState
+	public static function scene0(scene:String):flixel.FlxState
 	{
+		if (scene == 'show') return new states.DrawingShowState(); // el encuentro de W14 (backend/DrawingShow), solo desde las pruebas
 		if (scene == 'fall')
 		{
 			return new states.RaymondFallState(states.RaymondFallState.unfinished);

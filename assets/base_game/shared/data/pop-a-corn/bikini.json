@@ -16,9 +16,9 @@
 	},
 	"events": [
 		"Camera Movement",
-		"Saturation Effect",
-		"Contrast Effect",
 		"Bloom Effect",
+		"Contrast Effect",
+		"Saturation Effect",
 		"Set Default Cam Zoom",
 		"Camera Modulo Change",
 		"BPM Change",

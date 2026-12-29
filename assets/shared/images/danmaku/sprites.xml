@@ -391,14 +391,6 @@
 	<SubTexture name="lean_marisa_green_1" x="937" y="2119" width="53" height="80"/>
 	<SubTexture name="lean_marisa_green_2" x="992" y="2119" width="53" height="80"/>
 	<SubTexture name="lean_marisa_green_3" x="1047" y="2119" width="53" height="80"/>
-	<SubTexture name="lean_marisa_kourindou_0" x="167" y="2201" width="53" height="80"/>
-	<SubTexture name="lean_marisa_kourindou_1" x="222" y="2201" width="53" height="80"/>
-	<SubTexture name="lean_marisa_kourindou_2" x="277" y="2201" width="53" height="80"/>
-	<SubTexture name="lean_marisa_kourindou_3" x="332" y="2201" width="53" height="80"/>
-	<SubTexture name="lean_marisa_pc98_0" x="1487" y="2201" width="53" height="80"/>
-	<SubTexture name="lean_marisa_pc98_1" x="1542" y="2201" width="53" height="80"/>
-	<SubTexture name="lean_marisa_pc98_2" x="1597" y="2201" width="53" height="80"/>
-	<SubTexture name="lean_marisa_pc98_3" x="1652" y="2201" width="53" height="80"/>
 	<SubTexture name="lean_marisa_purple_0" x="1597" y="2037" width="53" height="80"/>
 	<SubTexture name="lean_marisa_purple_1" x="1652" y="2037" width="53" height="80"/>
 	<SubTexture name="lean_marisa_purple_2" x="1707" y="2037" width="53" height="80"/>
@@ -419,14 +411,6 @@
 	<SubTexture name="lean_reimu_green_1" x="1872" y="1709" width="53" height="80"/>
 	<SubTexture name="lean_reimu_green_2" x="1927" y="1709" width="53" height="80"/>
 	<SubTexture name="lean_reimu_green_3" x="1982" y="1709" width="53" height="80"/>
-	<SubTexture name="lean_reimu_kourindou_0" x="387" y="1873" width="53" height="80"/>
-	<SubTexture name="lean_reimu_kourindou_1" x="442" y="1873" width="53" height="80"/>
-	<SubTexture name="lean_reimu_kourindou_2" x="497" y="1873" width="53" height="80"/>
-	<SubTexture name="lean_reimu_kourindou_3" x="552" y="1873" width="53" height="80"/>
-	<SubTexture name="lean_reimu_pc98_0" x="1707" y="1873" width="53" height="80"/>
-	<SubTexture name="lean_reimu_pc98_1" x="1762" y="1873" width="53" height="80"/>
-	<SubTexture name="lean_reimu_pc98_2" x="1817" y="1873" width="53" height="80"/>
-	<SubTexture name="lean_reimu_pc98_3" x="1872" y="1873" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_blue_0" x="717" y="2037" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_blue_1" x="772" y="2037" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_blue_2" x="827" y="2037" width="53" height="80"/>
@@ -439,14 +423,6 @@
 	<SubTexture name="leanr_marisa_green_1" x="1377" y="2119" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_green_2" x="1432" y="2119" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_green_3" x="1487" y="2119" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_kourindou_0" x="607" y="2201" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_kourindou_1" x="662" y="2201" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_kourindou_2" x="717" y="2201" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_kourindou_3" x="772" y="2201" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_pc98_0" x="1927" y="2201" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_pc98_1" x="1982" y="2201" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_pc98_2" x="2" y="2283" width="53" height="80"/>
-	<SubTexture name="leanr_marisa_pc98_3" x="57" y="2283" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_purple_0" x="2" y="2119" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_purple_1" x="57" y="2119" width="53" height="80"/>
 	<SubTexture name="leanr_marisa_purple_2" x="112" y="2119" width="53" height="80"/>
@@ -467,14 +443,6 @@
 	<SubTexture name="leanr_reimu_green_1" x="277" y="1791" width="53" height="80"/>
 	<SubTexture name="leanr_reimu_green_2" x="332" y="1791" width="53" height="80"/>
 	<SubTexture name="leanr_reimu_green_3" x="387" y="1791" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_kourindou_0" x="827" y="1873" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_kourindou_1" x="882" y="1873" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_kourindou_2" x="937" y="1873" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_kourindou_3" x="992" y="1873" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_pc98_0" x="112" y="1955" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_pc98_1" x="167" y="1955" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_pc98_2" x="222" y="1955" width="53" height="80"/>
-	<SubTexture name="leanr_reimu_pc98_3" x="277" y="1955" width="53" height="80"/>
 	<SubTexture name="magic_circle" x="2" y="332" width="245" height="245"/>
 	<SubTexture name="mandragora_hidden_0" x="1157" y="2424" width="53" height="53"/>
 	<SubTexture name="mandragora_screaming_0" x="1568" y="2283" width="59" height="59"/>
@@ -514,14 +482,6 @@
 	<SubTexture name="marisa_humo_1" x="279" y="2645" width="24" height="24"/>
 	<SubTexture name="marisa_humo_2" x="305" y="2645" width="24" height="24"/>
 	<SubTexture name="marisa_humo_3" x="331" y="2645" width="24" height="24"/>
-	<SubTexture name="marisa_kourindou_00" x="1542" y="2119" width="53" height="80"/>
-	<SubTexture name="marisa_kourindou_01" x="1597" y="2119" width="53" height="80"/>
-	<SubTexture name="marisa_kourindou_02" x="1652" y="2119" width="53" height="80"/>
-	<SubTexture name="marisa_kourindou_03" x="1707" y="2119" width="53" height="80"/>
-	<SubTexture name="marisa_kourindou_04" x="1762" y="2119" width="53" height="80"/>
-	<SubTexture name="marisa_kourindou_05" x="1817" y="2119" width="53" height="80"/>
-	<SubTexture name="marisa_kourindou_06" x="1872" y="2119" width="53" height="80"/>
-	<SubTexture name="marisa_kourindou_07" x="1927" y="2119" width="53" height="80"/>
 	<SubTexture name="marisa_laser_0" x="1637" y="724" width="18" height="124"/>
 	<SubTexture name="marisa_laser_1" x="1637" y="724" width="18" height="124"/>
 	<SubTexture name="marisa_laser_2" x="1637" y="724" width="18" height="124"/>
@@ -540,14 +500,6 @@
 	<SubTexture name="marisa_orbe_b_1" x="1858" y="2616" width="27" height="27"/>
 	<SubTexture name="marisa_orbe_b_2" x="1887" y="2616" width="27" height="27"/>
 	<SubTexture name="marisa_orbe_b_3" x="1916" y="2616" width="27" height="27"/>
-	<SubTexture name="marisa_pc98_00" x="827" y="2201" width="53" height="80"/>
-	<SubTexture name="marisa_pc98_01" x="882" y="2201" width="53" height="80"/>
-	<SubTexture name="marisa_pc98_02" x="937" y="2201" width="53" height="80"/>
-	<SubTexture name="marisa_pc98_03" x="992" y="2201" width="53" height="80"/>
-	<SubTexture name="marisa_pc98_04" x="1047" y="2201" width="53" height="80"/>
-	<SubTexture name="marisa_pc98_05" x="1102" y="2201" width="53" height="80"/>
-	<SubTexture name="marisa_pc98_06" x="1157" y="2201" width="53" height="80"/>
-	<SubTexture name="marisa_pc98_07" x="1212" y="2201" width="53" height="80"/>
 	<SubTexture name="marisa_purple_00" x="937" y="2037" width="53" height="80"/>
 	<SubTexture name="marisa_purple_01" x="992" y="2037" width="53" height="80"/>
 	<SubTexture name="marisa_purple_02" x="1047" y="2037" width="53" height="80"/>
@@ -695,14 +647,6 @@
 	<SubTexture name="reimu_green_05" x="1432" y="1709" width="53" height="80"/>
 	<SubTexture name="reimu_green_06" x="1487" y="1709" width="53" height="80"/>
 	<SubTexture name="reimu_green_07" x="1542" y="1709" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_00" x="1762" y="1791" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_01" x="1817" y="1791" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_02" x="1872" y="1791" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_03" x="1927" y="1791" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_04" x="1982" y="1791" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_05" x="2" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_06" x="57" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_kourindou_07" x="112" y="1873" width="53" height="80"/>
 	<SubTexture name="reimu_ofuda_0" x="1133" y="2616" width="27" height="27"/>
 	<SubTexture name="reimu_ofuda_1" x="1133" y="2616" width="27" height="27"/>
 	<SubTexture name="reimu_ofuda_2" x="1133" y="2616" width="27" height="27"/>
@@ -711,14 +655,6 @@
 	<SubTexture name="reimu_ofuda_r_1" x="1974" y="2616" width="27" height="27"/>
 	<SubTexture name="reimu_ofuda_r_2" x="2003" y="2616" width="27" height="27"/>
 	<SubTexture name="reimu_orbe_0" x="2" y="579" width="143" height="143"/>
-	<SubTexture name="reimu_pc98_00" x="1047" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_pc98_01" x="1102" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_pc98_02" x="1157" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_pc98_03" x="1212" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_pc98_04" x="1267" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_pc98_05" x="1322" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_pc98_06" x="1377" y="1873" width="53" height="80"/>
-	<SubTexture name="reimu_pc98_07" x="1432" y="1873" width="53" height="80"/>
 	<SubTexture name="reimu_sello_azul_0" x="1310" y="1186" width="107" height="107"/>
 	<SubTexture name="reimu_sello_azul_1" x="1419" y="1186" width="107" height="107"/>
 	<SubTexture name="reimu_sello_azul_10" x="438" y="1295" width="107" height="107"/>
@@ -912,14 +848,6 @@
 	<SubTexture name="turn_marisa_green_1" x="717" y="2119" width="53" height="80"/>
 	<SubTexture name="turn_marisa_green_2" x="772" y="2119" width="53" height="80"/>
 	<SubTexture name="turn_marisa_green_3" x="827" y="2119" width="53" height="80"/>
-	<SubTexture name="turn_marisa_kourindou_0" x="1982" y="2119" width="53" height="80"/>
-	<SubTexture name="turn_marisa_kourindou_1" x="2" y="2201" width="53" height="80"/>
-	<SubTexture name="turn_marisa_kourindou_2" x="57" y="2201" width="53" height="80"/>
-	<SubTexture name="turn_marisa_kourindou_3" x="112" y="2201" width="53" height="80"/>
-	<SubTexture name="turn_marisa_pc98_0" x="1267" y="2201" width="53" height="80"/>
-	<SubTexture name="turn_marisa_pc98_1" x="1322" y="2201" width="53" height="80"/>
-	<SubTexture name="turn_marisa_pc98_2" x="1377" y="2201" width="53" height="80"/>
-	<SubTexture name="turn_marisa_pc98_3" x="1432" y="2201" width="53" height="80"/>
 	<SubTexture name="turn_marisa_purple_0" x="1377" y="2037" width="53" height="80"/>
 	<SubTexture name="turn_marisa_purple_1" x="1432" y="2037" width="53" height="80"/>
 	<SubTexture name="turn_marisa_purple_2" x="1487" y="2037" width="53" height="80"/>
@@ -940,14 +868,6 @@
 	<SubTexture name="turn_reimu_green_1" x="1652" y="1709" width="53" height="80"/>
 	<SubTexture name="turn_reimu_green_2" x="1707" y="1709" width="53" height="80"/>
 	<SubTexture name="turn_reimu_green_3" x="1762" y="1709" width="53" height="80"/>
-	<SubTexture name="turn_reimu_kourindou_0" x="167" y="1873" width="53" height="80"/>
-	<SubTexture name="turn_reimu_kourindou_1" x="222" y="1873" width="53" height="80"/>
-	<SubTexture name="turn_reimu_kourindou_2" x="277" y="1873" width="53" height="80"/>
-	<SubTexture name="turn_reimu_kourindou_3" x="332" y="1873" width="53" height="80"/>
-	<SubTexture name="turn_reimu_pc98_0" x="1487" y="1873" width="53" height="80"/>
-	<SubTexture name="turn_reimu_pc98_1" x="1542" y="1873" width="53" height="80"/>
-	<SubTexture name="turn_reimu_pc98_2" x="1597" y="1873" width="53" height="80"/>
-	<SubTexture name="turn_reimu_pc98_3" x="1652" y="1873" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_blue_0" x="497" y="2037" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_blue_1" x="552" y="2037" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_blue_2" x="607" y="2037" width="53" height="80"/>
@@ -960,14 +880,6 @@
 	<SubTexture name="turnr_marisa_green_1" x="1157" y="2119" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_green_2" x="1212" y="2119" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_green_3" x="1267" y="2119" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_kourindou_0" x="387" y="2201" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_kourindou_1" x="442" y="2201" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_kourindou_2" x="497" y="2201" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_kourindou_3" x="552" y="2201" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_pc98_0" x="1707" y="2201" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_pc98_1" x="1762" y="2201" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_pc98_2" x="1817" y="2201" width="53" height="80"/>
-	<SubTexture name="turnr_marisa_pc98_3" x="1872" y="2201" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_purple_0" x="1817" y="2037" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_purple_1" x="1872" y="2037" width="53" height="80"/>
 	<SubTexture name="turnr_marisa_purple_2" x="1927" y="2037" width="53" height="80"/>
@@ -988,14 +900,6 @@
 	<SubTexture name="turnr_reimu_green_1" x="57" y="1791" width="53" height="80"/>
 	<SubTexture name="turnr_reimu_green_2" x="112" y="1791" width="53" height="80"/>
 	<SubTexture name="turnr_reimu_green_3" x="167" y="1791" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_kourindou_0" x="607" y="1873" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_kourindou_1" x="662" y="1873" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_kourindou_2" x="717" y="1873" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_kourindou_3" x="772" y="1873" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_pc98_0" x="1927" y="1873" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_pc98_1" x="1982" y="1873" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_pc98_2" x="2" y="1955" width="53" height="80"/>
-	<SubTexture name="turnr_reimu_pc98_3" x="57" y="1955" width="53" height="80"/>
 	<SubTexture name="utsuho_chispa_0" x="708" y="2532" width="40" height="40"/>
 	<SubTexture name="utsuho_chispa_1" x="1446" y="2479" width="44" height="44"/>
 	<SubTexture name="utsuho_sol_0" x="1746" y="968" width="107" height="107"/>

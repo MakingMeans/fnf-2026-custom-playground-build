@@ -53,8 +53,8 @@ abrir. Están en W3, W6, W7, W8, W11 y W1X, entre la entrada normal y el nivel r
 Son 42: las 14 tuberías grises de W0 y otras 28. De esas 28:
 
 - **3 se abren desde los dos lados**, porque tienen un nivel en cada orilla: W3 ↔ W6 (el río), W7 ↔ W8 (a nado) y W11 ↔ W1X (la
-  tubería helada). Desde el 27/12/2026, por el lado de W1X, la tubería helada pide todas las estrellas de The Uprising (`x1-4`). **El río pide todas las estrellas de una de sus dos orillas** (Cat Patella o Worship; él, 25/12/2026): basta con una, y queda abierto en los dos sentidos. Los otros dos
-  siguen abriéndose al ganar: la tubería helada ya da un objeto con sus estrellas, y el del mar está sin decidir.
+  tubería helada). Desde el 27/12/2026, por el lado de W1X, la tubería helada pide todas las estrellas de The Uprising (`x1-4`). **El río pide todas las estrellas de una de sus dos orillas** (Cat Patella o Worship; él, 25/12/2026): basta con una, y queda abierto en los dos sentidos. Desde el
+  29/12/2026, los nodos rojos de las otras dos también piden sus estrellas: Endless (`w7-4`) el mar, que desde W8 se sigue abriendo al ganar `w8-5`, y Kinemorto (`w11-3`) la tubería helada.
 - **25 se abren desde un solo lado.** Da igual que sean una tubería, una estrella o una salida a pie: la abre un nivel de su mundo, y
   la puerta del otro se abre sola a la vez. En 17 no se nota, porque al otro lado no se llega de otra forma. En estas **8 se puede
   estar al otro lado con la puerta aún cerrada**:
@@ -90,7 +90,7 @@ puente sin abrir: el mapa no enseña un camino que aún no se puede usar.
 - **El camino de cada estrella a su nodo está siempre abierto**, y ganar un nodo abre el camino a la estrella siguiente en el sentido del reloj (él, 27/12/2026; al principio el anillo estaba abierto entero). Se puede salir por cualquier punta a la que se llegue.
 - En el otro mundo se aparece en la estrella y **no se abre nada**: el camino a su nivel pide ganar ese nivel (`unlockedBy`, con `secret` si pide sus estrellas), así que solo se puede volver. Por eso el script
   dice que esas cinco puertas «llevan a un sitio cerrado»: es lo que pidió él, y se suman a las tres excepciones del punto 4.
-- La montaña es el secreto del nodo 5 (Fate - Gotta Go): se abre con todas sus estrellas (él, 27/12/2026; antes pedía los cinco nodos).
+- La montaña es el secreto del nodo 5 (Hellbent desde el 29/12/2026; antes, Fate - Gotta Go): se abre con todas sus estrellas (él, 27/12/2026; antes pedía los cinco nodos).
 - El primer final (Broken Reality) pide como poco **33 niveles** (27 hasta el 28/12/2026, que Su Vecindad también abría Overhead; ahora se llega saliendo de W10): el camino más corto entra por la estrella de Overhead, en W1X, y pasa por los nodos 3, 4 y 5, este con todas sus estrellas.
 - Se llega a los 257 nodos: la isla roja de W1X, por la tubería naranja de W4, y de ahí, a nado, a la orilla del oeste de W8.
 
@@ -128,3 +128,4 @@ la isla de W1X, a la que no se llega hasta que se abre su estrella.
 | 25/12/2026 | Nodo `tienda` de W0: no abre ni cierra ningún camino |
 | 25/12/2026 | El río de W3 a W6 pasa a ser secreto por las dos orillas: once salidas secretas. Comprobado con `world_graph.py`: se llega a todo y siempre hay vuelta. Probado también, en copias, con el mar y la tubería helada: tampoco encierran a nadie |
 | 27/12/2026 | La tubería gris de W2 la abre el castillo final; el hueco a W13 y la isla de W11 pasan a ser secretos de `x1-3` y `x1-4`: trece salidas secretas. Comprobado con `world_graph.py`: se llega a todo y las 300 partidas al azar acaban |
+| 29/12/2026 | **Todo nodo rojo tiene un camino normal y otro secreto** (regla suya): siete más con secreto (`w3-4`, `w5-7`, `w6-3`, `w7-4`, `w7-6`, `w8-3` y `w11-3`), veinticinco en total. `world_graph.py` lo comprueba, y con `--corto --partidas n` acaba en segundos. Se llega a todo y nadie se queda encerrado; sin el de Chaos no se llega a W10, y sin el de Prey, a `x2-5` ni a la tubería morada de W2X |

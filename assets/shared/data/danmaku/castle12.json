@@ -19,15 +19,12 @@
 		{"at": 9.5, "enemy": "spirit_purple", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["SH12_WISP"]},
 		{"at": 13, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 12, "gap": 0.18, "patterns": ["SH12_SPARK"]},
 		{"at": 17, "enemy": "moth", "path": "rise", "x": [64, 192], "y": 300, "count": 2, "gap": 0, "hp": 80, "patterns": ["SH12_WHEEL"]},
-		{"at": 23, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH12_COIL"]},
+		{"at": 23, "enemy": "spirit_red", "gift": "bomb", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH12_COIL"]},
 		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH12_RING"]},
 		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH12_RING"]},
 		{"at": 33, "enemy": "spirit_white", "path": "pass-left", "x": [280], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["SH12_WISP"]},
 		{"at": 35, "enemy": "spirit_white", "path": "pass-right", "x": [-24], "y": [35, 55], "count": 3, "gap": 0.6, "patterns": ["SH12_WISP"]}
 	],
-	"midboss": {"at": 22.3, "boss": "rumia", "name": "Rumia", "color": "#B080FF", "phases": [
-		{"bar": 0, "name": "Moon Sign \"Who Ate the Other Half\"", "hp": 400, "time": 30, "drift": 60, "every": 4.92, "moveAt": 1.8, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH12_ECLIPSE", "SH12_FANGS"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "neutral", "text": "Did you knock? I may have slept through a decade."},
@@ -54,9 +51,10 @@
 	},
 	"phases": [
 		{"bar": 0, "hp": 420, "time": 32, "drift": 50, "every": 3.8, "moveAt": 1.8, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH12_JEWELS", "SH12_SPLINTERS"]},
-		{"bar": 0, "name": "Impossible Request \"Bamboo, but Upside Down\"", "hp": 460, "time": 40, "drift": 30, "every": 4.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH12_GROVE_A", "SH12_GROVE_B", "SH12_MOON", "SH12_GOLD"]},
+		{"bar": 0, "name": "Impossible Request \"Bamboo, but Upside Down\"", "hp": 460, "time": 40, "drift": 30, "every": 4.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3}, "patterns": ["SH12_GROVE_A", "SH12_GROVE_B", "SH12_MOON", "SH12_GOLD"]},
 		{"bar": 1, "hp": 420, "time": 32, "drift": 44, "every": 2.6, "moveAt": 1.3, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH12_TRADE_A", "SH12_TRADE_B", "SH12_GOLD"]},
 		{"bar": 1, "name": "Impossible Request \"Five Gifts and One Refund\"", "hp": 500, "time": 45, "move": "stops", "stops": [[128, 56], [92, 56], [128, 56], [164, 56], [128, 56]], "every": 3.0, "moveTime": 0.6, "cycle": [["SH12_GIFT_FIRE"], ["SH12_GIFT_DRAGON"], ["SH12_GIFT_BOWL"], ["SH12_GIFT_SHELL"], ["SH12_GIFT_BRANCH"]], "cycleTime": 3.0, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["SH12_GIFT_FIRE", "SH12_GIFT_DRAGON", "SH12_GIFT_BOWL", "SH12_GIFT_SHELL", "SH12_GIFT_BRANCH"]},
-		{"bar": 2, "name": "Eternal Sign \"One More Minute of Moonlight\"", "hp": 580, "time": 55, "at": [128, 72], "last": true, "drops": {"point": 6}, "patterns": ["SH12_ETERNAL", "SH12_MINUTES", "SH12_SECOND_HAND"]}
+		{"bar": 2, "name": "Impossible Request \"One Moon, Slightly Used\"", "hp": 440, "time": 34, "drift": 40, "every": 3.6, "moveAt": 1.8, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH12_PHASES", "SH12_USED"]},
+		{"bar": 3, "name": "Eternal Sign \"One More Minute of Moonlight\"", "hp": 580, "time": 55, "at": [128, 72], "last": true, "drops": {"point": 6}, "patterns": ["SH12_ETERNAL", "SH12_MINUTES", "SH12_SECOND_HAND"]}
 	]
 }

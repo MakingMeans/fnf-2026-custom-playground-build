@@ -95,6 +95,15 @@ class DustinStage extends CodenameStage
 	/** finalNotesScale del mod (Psych dibuja las flechas a 0.7). */
 	static inline final NOTES_SCALE:Float = 0.65;
 	static inline final CODENAME_FOLLOW:Float = 0.04;
+	/**
+	 * Como se juega el mod (28/12/2026): el motor es Codename 1.0.1 y ui_ratings.hx deja su hitWindow de 250 en 175 ms. Una nota se puede tocar hasta la mitad
+	 * antes (87,5) y hasta 175 despues; sick, good y bad llegan a 35, 70 y 87,5 ms.
+	 */
+	static inline final HIT_WINDOW:Float = 250 * 0.7;
+	static final RATINGS:Map<String, Array<Float>> = ['sick' => [0.2, 1], 'good' => [0.4, 0.75], 'bad' => [0.5, 0.45], 'shit' => [0, 0.25]];
+	/** Vida de Codename por nota (de 0 a 2) y lo que ui_ratings.hx hace con ella: los aciertos curan menos y los fallos quitan el doble. */
+	static inline final HEAL:Float = 0.023 * 0.75;
+	static inline final HURT:Float = 0.0475 * 2;
 	static final DIRS:Array<String> = ['left', 'down', 'up', 'right'];
 
 	var config:Dynamic;
@@ -177,9 +186,17 @@ class DustinStage extends CodenameStage
 	#if VIDEOS_ALLOWED
 	var videos:Map<String, FlxVideoSprite>;
 	var curVideo:FlxVideoSprite;
+	/** Cuando empezo el que se ve, en el tiempo de la cancion, y lo que dura (0 hasta que se sabe). */
+	var videoFrom:Float;
+	var videoLength:Float;
 	#end
 	var videoPlaying:Bool;
 	var camWasVisible:Bool;
+
+	/** Esta cancion ha quitado el paso fijo de flixel: hay que volver a ponerlo al salir. */
+	var stepFreed:Bool;
+	/** Punto casi invisible que se dibuja el ultimo en camGame mientras hay un destello o un fundido (`watchFlash`). */
+	var flashBase:FlxSprite;
 
 	// --- giro de camara dentro del recorte (applyTilt) y medidas para el probador
 	var tiltMatrix:Matrix;
@@ -244,6 +261,8 @@ class DustinStage extends CodenameStage
 		fxValues = ['bloom' => 1.0, 'contrast' => 1.0, 'saturation' => 1.0, 'vigAmount' => 0.1, 'vigStrength' => 0.1];
 		fxTweens = new Map();
 		vals = new Map();
+		fadeEnds = new Map();
+		fadeTargets = new Map();
 		valTweens = new Map();
 		coverers = new Map();
 		covererTweens = new Map();
@@ -259,6 +278,14 @@ class DustinStage extends CodenameStage
 		tiltMatrix = new Matrix();
 		tiltOutside = new Map();
 		oldTilt = Sys.args().contains('-dustinold');
+		// Como en Codename: camara, fundidos y ataques van a la hora de la musica aunque bajen los FPS (el, 28/12/2026). El paso fijo de flixel los ponia a
+		// camara lenta. Solo en estas diez: en las demas se queda (el, 27/12/2026), asi que destroy() lo vuelve a poner.
+		stepFreed = modFeel() && FlxG.fixedTimestep;
+		if (stepFreed) FlxG.fixedTimestep = false;
+		#if debug
+		if (Sys.args().contains('-dustinreal')) FlxG.maxElapsed = 1; // pruebas: guardar una captura para el juego medio segundo; que lo recupere de golpe
+		watchSteps();
+		#end
 		perfLog = #if debug states.SongTester.running ? [] : #end null; // SongTester solo existe en debug
 		perfNext = 0;
 		zoomWatch = new Map();
@@ -352,6 +379,7 @@ class DustinStage extends CodenameStage
 		play.camZooming = false; // el zoom lo lleva esta clase
 		createCameras();
 		setupNotes();
+		if (modFeel()) setupFeel();
 		setupStrums();
 		buildHud();
 		lyrics = new DustinLyrics(overlayCam);
@@ -537,6 +565,43 @@ class DustinStage extends CodenameStage
 		try sys.io.File.saveContent('dustin_perf.txt', perfLog.join('\n')) catch (e:Dynamic) {}
 	}
 
+	#if debug
+	static var syncRows:Array<String>;
+	static var syncFrom:Float = 0;
+	static var syncTicks:Int = 0;
+	static var syncFrames:Int = 0;
+	static var syncSteps:Int = 0;
+	static var syncSum:Float = 0;
+	static var syncWorst:Float = 0;
+	static var syncGame:Float = 0;
+
+	/**
+	 * Pruebas: `-synclog <archivo>` apunta cada segundo de verdad el de la cancion, los fotogramas, los pasos de juego, cuantos segundos ha avanzado el
+	 * juego, cuantos ms van las notas por detras de la musica (de media y como mucho), la vida, los fallos y el zoom.
+	 */
+	function logSync()
+	{
+		var args:Array<String> = Sys.args();
+		var at:Int = args.indexOf('-synclog');
+		if (at < 0 || play.startingSong || play.endingSong || FlxG.sound.music == null) return;
+		if (syncRows == null) syncRows = ['cancion\tfotogramas\tpasos\tjuego\tretraso\tpeor\tvida\tfallos\tzoom'];
+		syncSteps++;
+		syncGame += FlxG.elapsed;
+		if (FlxG.game.ticks != syncTicks) syncFrames++;
+		syncTicks = FlxG.game.ticks;
+		var late:Float = FlxG.sound.music.time + Conductor.offset - Conductor.songPosition;
+		syncSum += late;
+		if (Math.abs(late) > Math.abs(syncWorst)) syncWorst = late;
+		var now:Float = haxe.Timer.stamp();
+		if (now - syncFrom < 1) return;
+		if (syncFrom > 0) syncRows.push('${Math.round(Conductor.songPosition / 100) / 10}\t$syncFrames\t$syncSteps\t${Math.round(syncGame * 100) / 100}\t${Math.round(syncSum / syncSteps)}\t${Math.round(syncWorst)}\t${Math.round(play.health * 1000) / 1000}\t${play.songMisses}\t${Math.round(camGame.zoom * 1000) / 1000}');
+		syncFrom = now;
+		syncFrames = syncSteps = 0;
+		syncSum = syncWorst = syncGame = 0;
+		sys.io.File.saveContent(args[at + 1], syncRows.join('\n'));
+	}
+	#end
+
 	// ------------------------------------------------------------------ camaras
 	/** Camaras propias de la cancion que van justo encima de camGame (Perseverance: personajes y primer plano). */
 	function extraGameCameras():Array<FlxCamera>
@@ -573,10 +638,139 @@ class DustinStage extends CodenameStage
 			if (note.rgbShader != null) note.rgbShader.enabled = false;
 			if (splashSkin == null) note.noteSplashData.disabled = true;
 			if (!note.mustPress) continue;
-			note.hitHealth *= 0.75; // ui_ratings.hx: los aciertos curan menos
-			note.missHealth *= 2; // y los fallos quitan el doble
+			// las que traen lo suyo (bloques, flechas negras) lo conservan, con lo que hace ui_ratings.hx
+			note.hitHealth = modFeel() && note.hitHealth == 0.02 ? HEAL : note.hitHealth * 0.75;
+			note.missHealth = modFeel() && note.missHealth == 0.1 && note.noteType != Note.BLACK_NOTE ? HURT : note.missHealth * 2;
 		}
 	}
+
+	#if debug
+	/**
+	 * Pruebas: `-dustinstep` apunta en dustin_paso.txt si el paso fijo esta puesto al entrar en cada pantalla. Con `-dustinchain` (sin -test),
+	 * ademas, muere, reintenta, reinicia desde la pausa, sale a Freeplay, va al menu y entra en una cancion de otro mod (`stepChain`).
+	 */
+	static var stepStates:Int = 0;
+	static var chainAt:Int = 0;
+	static var chainClock:Float = 0;
+
+	static function noteStep(what:String)
+	{
+		var file:sys.io.FileOutput = sys.io.File.append('dustin_paso.txt', false);
+		file.writeString('$what: paso fijo ${FlxG.fixedTimestep}, elapsed ${Math.round(FlxG.elapsed * 10000) / 10} ms\n');
+		file.close();
+	}
+
+	function watchSteps()
+	{
+		if (!Sys.args().contains('-dustinstep')) return;
+		if (stepStates++ > 0) return;
+		FlxG.signals.postStateSwitch.add(function()
+		{
+			chainClock = 0;
+			noteStep(Type.getClassName(Type.getClass(FlxG.state)));
+		});
+		if (Sys.args().contains('-dustinchain')) FlxG.signals.postUpdate.add(stepChain);
+	}
+
+	static function stepChain()
+	{
+		chainClock += FlxG.elapsed;
+		if (chainClock < (chainAt == 0 ? 8 : 5)) return;
+		var over:GameOverSubstate = GameOverSubstate.instance;
+		var next:Void->Void = switch (chainAt)
+		{
+			case 0 if (Std.isOfType(FlxG.state, PlayState)): function() PlayState.instance.health = 0;
+			case 1 if (over != null && (GameOverSubstate.custom == null || GameOverSubstate.custom.canConfirm())): function() @:privateAccess over.endBullshit();
+			case 2 if (stepStates == 2): function() substates.PauseSubState.restartSong();
+			case 3 if (stepStates == 3): function() MusicBeatState.switchState(new states.FreeplayState());
+			case 4 if (Std.isOfType(FlxG.state, states.FreeplayState)): function() MusicBeatState.switchState(new states.MainMenuState());
+			case 5 if (Std.isOfType(FlxG.state, states.MainMenuState)): function() MusicBeatState.switchState(new states.QuickSongState('bad-day'));
+			case 6 if (Std.isOfType(FlxG.state, PlayState)): function() {};
+			default: null;
+		}
+		if (next == null) return;
+		noteStep(['jugando', 'en el game over', 'jugando tras reintentar', 'jugando tras reiniciar', 'en Freeplay', 'en el menu', 'jugando Bad Day (otro mod)'][chainAt]);
+		chainAt++;
+		chainClock = 0;
+		next();
+	}
+	#end
+
+	/** Si se juega como en el mod. Tequilla es de otro; y `-dustinold`, como antes, para comparar. */
+	function modFeel():Bool
+		return !oldTilt;
+
+	/**
+	 * Flixel pinta los destellos y fundidos de una camara con la mezcla de lo ultimo que ha dibujado. En Avulsion lo ultimo va en
+	 * MULTIPLY (drakOVER): sus siete fogonazos (seis rojos) tenian la escena en vez de taparla (28/12/2026). Mientras hay uno, lo ultimo
+	 * es un punto con mezcla normal.
+	 */
+	function watchFlash()
+	{
+		if (!modFeel()) return;
+		var on:Bool = camGame._fxFlashAlpha > 0 || camGame._fxFadeAlpha > 0;
+		if (on && (flashBase == null || !flashBase.visible))
+		{
+			if (flashBase == null)
+			{
+				flashBase = solid();
+				flashBase.setPosition(FlxG.width / 2, FlxG.height / 2);
+				flashBase.alpha = 0.004;
+				flashBase.cameras = [camGame];
+			}
+			else play.remove(flashBase, true);
+			play.add(flashBase);
+		}
+		if (flashBase != null) flashBase.visible = on;
+	}
+
+	/** Ventanas, notas largas y reloj de la cancion como en el motor del mod. Solo en estas canciones. */
+	function setupFeel()
+	{
+		// FunkinGame.switchState de Codename: lo que ha tardado en cargar no cuenta como un salto en el primer fotograma
+		@:privateAccess FlxG.game._total = FlxG.game.getTicks();
+		play.guitarHeroSustains = false;
+		play.looseHolds = true;
+		play.musicClock = true;
+		var dial:Float = backend.Items.count(backend.Items.MOON_DIAL) > 0 ? backend.Items.DIAL_WINDOW : 1;
+		for (rating in play.ratingsData)
+		{
+			var mine:Array<Float> = RATINGS.get(rating.name);
+			if (mine == null) continue;
+			rating.hitWindow = HIT_WINDOW * mine[0] * dial;
+			rating.ratingMod = mine[1];
+		}
+		for (note in play.unspawnNotes)
+		{
+			if (!note.mustPress || note.isSustainNote) continue;
+			note.earlyHitMult *= 0.5; // earlyPressWindow
+			var share:Float = pieceShare(note);
+			for (part in note.tail)
+			{
+				if (part.hitHealth == HEAL) part.hitHealth *= share;
+				if (part.missHealth == HURT) part.missHealth *= share;
+			}
+		}
+		keepWindow();
+	}
+
+	/**
+	 * En cuantos trozos parte Codename una nota larga (StrumLine.generate): con el BPM del principio aunque luego cambie, y ninguno si dura menos de
+	 * tres cuartos de paso. En Broken Reality (de 120 a 180) son un tercio menos que aqui.
+	 */
+	static function modPieces(length:Float):Int
+	{
+		var step:Float = 15000 / PlayState.SONG.bpm;
+		return length > step * 0.75 ? Math.ceil((length - 10) / step) : 0;
+	}
+
+	/** Cuanto vale cada trozo nuestro de esa larga en trozos del mod: lo que da, quita o drena cada uno se multiplica por esto. */
+	static function pieceShare(head:Note):Float
+		return head.tail.length > 0 ? modPieces(head.sustainLength) / head.tail.length : 0;
+
+	/** PlayState los vuelve a calcular al cambiar la velocidad de la cancion o la de las notas. */
+	function keepWindow()
+		Conductor.safeZoneOffset = play.noteKillOffset = HIT_WINDOW * play.playbackRate;
 
 	/**
 	 * Flechas de cada strumline donde las pone el chart de Codename (strumLinePos, "strumRatios" de dustin.json) y a
@@ -818,16 +1012,46 @@ class DustinStage extends CodenameStage
 	 * Valor fijo o tween en N pasos desde el actual (Bloom/Contrast/Saturation Effect, Screen Vignette). Como en el mod,
 	 * fijar un valor NO para el tween que va (en el fotograma siguiente el tween vuelve a mandar): solo otro tween lo para.
 	 */
-	function fxEvent(key:String, tween:Bool, value:Float, steps:Dynamic, ease:Dynamic, type:Dynamic)
+	function fxEvent(key:String, tween:Bool, value:Float, steps:Dynamic, ease:Dynamic, type:Dynamic, strumTime:Float)
 	{
+		var at:Float = eventTime(strumTime);
 		if (!tween)
 		{
+			endLateFade(key, at, fxTweens.get(key));
 			setFx(key, value);
 			return;
 		}
+		if (endLateFade(key, at, fxTweens.get(key))) setFx(key, fadeTargets.get(key));
 		var running:FlxTween = fxTweens.get(key);
 		if (running != null) running.cancel();
+		startFade(key, at, steps, value);
 		fxTweens.set(key,FlxTween.num(fxValues.get(key), value, stepTime(steps), {ease: CodenameStage.easeOf(ease, type)}, function(v:Float) setFx(key, v)));
+	}
+
+	/** La hora de un suceso; los que lanza un escenario por su cuenta llegan con 0 y valen los de ahora. */
+	function eventTime(strumTime:Null<Float>):Float
+		return modFeel() && strumTime != null && strumTime > 0 ? strumTime : Conductor.songPosition;
+
+	/** Milisegundo de la cancion en el que tiene que acabar cada fundido de los sucesos, y en que valor. */
+	var fadeEnds:Map<String, Float>;
+	var fadeTargets:Map<String, Float>;
+
+	function startFade(key:String, at:Float, steps:Dynamic, target:Float)
+	{
+		fadeEnds.set(key, at + Conductor.stepCrochet * CodenameStage.num(steps, 4)); // en tiempo de la cancion, vaya a la velocidad que vaya
+		fadeTargets.set(key, target);
+	}
+
+	/**
+	 * Para el fundido que ya tenia que haber acabado a la hora de este suceso, y dice si iba con retraso. Con el paso fijo de flixel (o tras un
+	 * tiron) los fundidos van por detras de la cancion: si uno termina despues del valor que lo sigue, lo pisa, y la pantalla se quedaba asi hasta
+	 * el siguiente (Avulsion del 18,9 al 58 s con el contraste a 2, todo en siluetas, por debajo de 108 FPS). En el mod no pasa: usa el tiempo real.
+	 */
+	function endLateFade(key:String, at:Float, running:FlxTween):Bool
+	{
+		if (!modFeel() || running == null || !running.active || !fadeEnds.exists(key) || at < fadeEnds.get(key) - 1) return false;
+		running.cancel();
+		return true;
 	}
 
 	/**
@@ -873,8 +1097,10 @@ class DustinStage extends CodenameStage
 	 * puesto: Perseverance se quedaba sin fondo desde la fase pixel). Fijar no para el tween que va, y el tween toma el
 	 * valor de partida en su primer fotograma (FlxTween.tween).
 	 */
-	function screenCoverer(p:Array<Dynamic>)
+	function screenCoverer(p:Array<Dynamic>, ?strumTime:Float)
 	{
+		// la hora del suceso y no la del fotograma: con un tiron de 75 ms el fundido de antes parecia sin acabar
+		var at:Float = eventTime(strumTime);
 		var camName:String = p[6] == 'camGame' ? 'camGame' : 'camHUD';
 		var spr:FlxSprite = coverers.get('coverer');
 		if (spr == null)
@@ -898,12 +1124,12 @@ class DustinStage extends CodenameStage
 		{
 			// el tween que ya tenia que haber acabado se para: va unos milisegundos por detras de la cancion y, si termina
 			// despues de este valor, lo pisa (Perseverance se quedaba en negro 18 s, con el Blaster y su cartel de ESPACIO)
-			if (running != null && Conductor.songPosition >= covererEnd) running.cancel();
+			if (running != null && at >= covererEnd - 1) running.cancel();
 			spr.alpha = target;
 		}
 		else
 		{
-			covererEnd = Conductor.songPosition + Conductor.stepCrochet * CodenameStage.num(p[3], 4);
+			covererEnd = at + Conductor.stepCrochet * CodenameStage.num(p[3], 4);
 			if (running != null) running.cancel();
 			covererTweens.set('coverer', FlxTween.tween(spr, {alpha: target}, stepTime(p[3]), {ease: CodenameStage.easeOf(p[4], p[5])}));
 		}
@@ -1276,9 +1502,13 @@ class DustinStage extends CodenameStage
 		camHUD.zoom = FlxMath.lerp(camHUD.zoom, hudZoomMult, fpsRatio(0.05, elapsed));
 	}
 
-	/** Change Stage Zoom: [defecto?, bf?, dad?, gf?, tween?, zoom, pasos, ease, tipo]. */
-	function stageZoomEvent(p:Array<Dynamic>)
+	/**
+	 * Change Stage Zoom: [defecto?, bf?, dad?, gf?, tween?, zoom, pasos, ease, tipo]. Como en el mod, fijar un zoom no para el tween que va
+	 * (Kinemorto a los 107,1 s, Heatwave a los 139,4: el fundido sigue hasta su valor).
+	 */
+	function stageZoomEvent(p:Array<Dynamic>, strumTime:Float)
 	{
+		var at:Float = eventTime(strumTime);
 		var zoom:Float = CodenameStage.num(p[5], 1);
 		var keys:Array<String> = [];
 		if (p[0] == true) keys.push('default');
@@ -1288,7 +1518,9 @@ class DustinStage extends CodenameStage
 		for (key in keys)
 		{
 			var running:FlxTween = zoomTweens.get(key);
-			if (running != null) running.cancel();
+			var fade:String = 'zoom ' + key;
+			var late:Bool = endLateFade(fade, at, running);
+			if (running != null && !modFeel()) running.cancel();
 			var line:Null<Int> = key == 'default' ? null : Std.parseInt(key);
 			var setter:Float->Void = function(v:Float)
 			{
@@ -1298,6 +1530,9 @@ class DustinStage extends CodenameStage
 			if (p[4] != true) setter(zoom);
 			else
 			{
+				if (late) setter(fadeTargets.get(fade));
+				else if (running != null) running.cancel();
+				startFade(fade, at, p[6], zoom);
 				var from:Float = line == null ? play.defaultCamZoom : (lineZooms.exists(line) ? lineZooms.get(line) : -1);
 				if (from == -1) from = play.defaultCamZoom;
 				zoomTweens.set(key, FlxTween.num(from, zoom, stepTime(p[6]), {ease: CodenameStage.easeOf(p[7], p[8])}, setter));
@@ -1309,6 +1544,7 @@ class DustinStage extends CodenameStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if (modFeel()) keepWindow();
 		updateZoom(elapsed);
 		if (singers != null) singers.update();
 		skinPendingNotes();
@@ -1324,7 +1560,10 @@ class DustinStage extends CodenameStage
 		updateTypeConfirms();
 		applyActiveFilters();
 		watchZoom();
+		watchFlash();
+		#if VIDEOS_ALLOWED watchVideo(); #end
 		logPerf();
+		#if debug logSync(); #end
 		if (hud != null) hud.update(elapsed);
 		if (hud != null && hud.iconGroup != null)
 			hud.iconGroup.focus(cameraTarget, Conductor.stepCrochet * 0.25 / (Math.max(0.001, camGame.followLerp) * 1000) / 1000); // ms del mod
@@ -1348,7 +1587,9 @@ class DustinStage extends CodenameStage
 		if (singers != null) singers.beatHit(curBeat);
 		// beatHit de stage_camzooming.hx
 		var interval:Int = Std.int(bopInterval);
-		if (ClientPrefs.data.camZooms && lerpCamZoom && interval > 0 && camGame.zoom < maxBopZoom && curBeat % interval == 0)
+		// maxCamZoom de Codename 1.0.1: con la camara ya mas cerca que el zoom por defecto no hay golpe (casi todo Kinemorto)
+		var cap:Float = modFeel() ? play.defaultCamZoom + 0.015 : maxBopZoom;
+		if (ClientPrefs.data.camZooms && lerpCamZoom && interval > 0 && camGame.zoom < cap && curBeat % interval == 0)
 		{
 			camGame.zoom += 0.015 * bopStrength;
 			camHUD.zoom += 0.03 * bopStrength;
@@ -1379,7 +1620,12 @@ class DustinStage extends CodenameStage
 		}
 	}
 
-	override function opponentNoteHit(note:Note) {}
+	override function opponentNoteHit(note:Note)
+	{
+		// Strum.hx: la flecha del rival se queda encendida medio pulso (en Psych, un paso y cuarto)
+		var strum:StrumNote = play.opponentStrums.members[note.noteData];
+		if (modFeel() && strum != null) strum.resetAnim = Conductor.crochet * 0.5 / 1000 / play.playbackRate;
+	}
 
 	// ------------------------------------------------------------------ eventos
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
@@ -1406,34 +1652,43 @@ class DustinStage extends CodenameStage
 		{
 			case 'Change HUD Alpha': hudAlpha(p, false);
 			case 'New Change HUD Alpha': hudAlpha(p, true);
-			case 'Screen Coverer': screenCoverer(p);
+			case 'Screen Coverer': screenCoverer(p, strumTime);
 			case 'Cinematic Bars': cinematicBars(p);
 			case 'Bloom Effect':
 				var v:Float = CodenameStage.num(p[1], 1);
 				if (p[0] == false && !ClientPrefs.data.flashing) v *= 0.25;
-				fxEvent('bloom', p[0] != false, v, p[2], p[3], p[4]);
+				fxEvent('bloom', p[0] != false, v, p[2], p[3], p[4], strumTime);
 			case 'Contrast Effect':
 				var v:Float = CodenameStage.num(p[1], 1);
 				if (p[0] != false && !ClientPrefs.data.flashing && v != 0) v *= 0.5;
-				fxEvent('contrast', p[0] != false, v, p[2], p[3], p[4]);
+				fxEvent('contrast', p[0] != false, v, p[2], p[3], p[4], strumTime);
 			case 'Saturation Effect':
-				fxEvent('saturation', p[0] != false, CodenameStage.num(p[1], 1), p[2], p[3], p[4]);
+				fxEvent('saturation', p[0] != false, CodenameStage.num(p[1], 1), p[2], p[3], p[4], strumTime);
 			case 'Screen Vignette':
-				fxEvent('vigAmount', p[0] != false, CodenameStage.num(p[1], 1.2), p[3], p[4], p[5]);
-				fxEvent('vigStrength', p[0] != false, CodenameStage.num(p[2], 1.2), p[3], p[4], p[5]);
-			case 'Change Stage Zoom': stageZoomEvent(p);
+				fxEvent('vigAmount', p[0] != false, CodenameStage.num(p[1], 1.2), p[3], p[4], p[5], strumTime);
+				fxEvent('vigStrength', p[0] != false, CodenameStage.num(p[2], 1.2), p[3], p[4], p[5], strumTime);
+			case 'Change Stage Zoom': stageZoomEvent(p, strumTime);
 			case 'Change Scroll Speed':
 				if (play.songSpeedType == 'constant') return;
 				var speed:Float = CodenameStage.num(p[1], 1) * ClientPrefs.getGameplaySetting('scrollspeed');
 				// como el mod: fijar no para el tween que va, y el tween toma la velocidad de partida en su primer fotograma
-				if (p[0] == false) play.songSpeed = speed;
+				var at:Float = eventTime(strumTime);
+				if (p[0] == false)
+				{
+					endLateFade('speed', at, speedTween);
+					play.songSpeed = speed;
+				}
 				else
 				{
 					if (speedTween != null) speedTween.cancel();
+					startFade('speed', at, p[2], speed);
 					speedTween = FlxTween.tween(play, {songSpeed: speed}, stepTime(p[2]), {ease: CodenameStage.easeOf(p[3], p[4])});
 				}
 			case 'Camera Speed':
 				play.cameraSpeed = CodenameStage.num(p[0], CODENAME_FOLLOW) / CODENAME_FOLLOW;
+				// en el mod cambia al instante; PlayState lo pone al empezar el fotograma siguiente y, si en este tambien cambia el foco, la camara saltaba con
+				// la velocidad de antes (The Uprising a los 128 s: de 88 a 0,05, se perdia el paneo)
+				if (modFeel()) camGame.followLerp = CODENAME_FOLLOW * play.cameraSpeed * play.playbackRate;
 			case 'Camera Bump Modulo':
 				bopInterval = CodenameStage.num(p[0], 4);
 				bopStrength = CodenameStage.num(p[1], 1);
@@ -1474,11 +1729,15 @@ class DustinStage extends CodenameStage
 			case 'Lyrics': lyrics.event(p);
 			case 'Video Cutscene': playVideo(Std.string(p[0]), Conductor.songPosition - strumTime);
 			case 'HScript Call':
+				callTime = strumTime;
 				scriptCall(Std.string(p[0]), p[1] == null ? '' : Std.string(p[1]));
 			default:
 				dustinEvent(name, p, strumTime);
 		}
 	}
+
+	/** Cuando tocaba el "HScript Call" que se esta atendiendo (ms). */
+	var callTime:Float;
 
 	/** "HScript Call" del chart: funciones del script de la cancion (las implementa cada escenario). */
 	function scriptCall(func:String, args:String) {}
@@ -1679,6 +1938,13 @@ class DustinStage extends CodenameStage
 		videos = new Map();
 		var list:Dynamic = config.videos;
 		if (list == null) return;
+		#if debug
+		if (Sys.args().contains('-dustinstep'))
+		{
+			var from:Float = haxe.Timer.stamp();
+			FlxG.signals.postUpdate.addOnce(function() noteStep('de la precarga de los videos al primer fotograma, ${Math.round((haxe.Timer.stamp() - from) * 1000)} ms'));
+		}
+		#end
 		for (name in Reflect.fields(list))
 		{
 			var key:String = Std.string(Reflect.field(list, name));
@@ -1703,7 +1969,11 @@ class DustinStage extends CodenameStage
 					video.bitmap.time = 0;
 				});
 			});
-			video.bitmap.onEndReached.add(function() endVideo(video));
+			video.bitmap.onEndReached.add(function()
+			{
+				#if debug if (video != curVideo && Sys.args().contains('-dustinstep')) noteStep('video $name gastado en la precarga'); #end
+				endVideo(video);
+			});
 			if (video.load(Paths.video(key)))
 			{
 				video.volumeAdjust = 0; // precarga: arranca mudo y se para en cuanto tiene imagen
@@ -1713,6 +1983,7 @@ class DustinStage extends CodenameStage
 			add(video);
 			videos.set(name, video);
 		}
+		#if debug if (Sys.args().contains('-dustinslow')) Sys.sleep(4); #end // pruebas: una carga lenta, para que los videos cortos se gasten en la precarga
 		#end
 	}
 
@@ -1733,6 +2004,14 @@ class DustinStage extends CodenameStage
 		videoPlaying = true;
 		video.visible = true;
 		video.volumeAdjust = 1;
+		videoFrom = Conductor.songPosition - late;
+		videoLength = 0;
+		if (!oldTilt && !video.bitmap.willPlay)
+		{
+			// se acabo en la precarga (br-letsgo dura 1,83 s y cargar puede tardar mas): resume() no hace nada, hay que pararlo y empezar de nuevo
+			video.stop();
+			video.play();
+		}
 		video.bitmap.time = Std.int(late);
 		video.resume();
 		camWasVisible = camGame.visible;
@@ -1741,6 +2020,17 @@ class DustinStage extends CodenameStage
 	}
 
 	#if VIDEOS_ALLOWED
+	/**
+	 * Si el video no llega a salir o no avisa de que ha acabado, la escena vuelve igual a su hora (28/12/2026): Broken Reality se quedaba en negro desde
+	 * los 74 s, solo con el marcador, hasta el final de la cancion.
+	 */
+	function watchVideo()
+	{
+		if (oldTilt || !videoPlaying || curVideo == null || curVideo.bitmap == null) return;
+		videoLength = Math.max(videoLength, haxe.Int64.toInt(curVideo.bitmap.length));
+		if (Conductor.songPosition > videoFrom + Math.max(videoLength, 1000) + 700) endVideo(curVideo);
+	}
+
 	function endVideo(video:FlxVideoSprite)
 	{
 		if (video == null) return;
@@ -1771,6 +2061,8 @@ class DustinStage extends CodenameStage
 
 	override function destroy()
 	{
+		if (stepFreed) FlxG.fixedTimestep = true;
+		stepFreed = false;
 		FlxG.signals.preDraw.remove(applyTilt);
 		// camGame sigue viva tras la cancion: vuelve al giro de flixel
 		if (camGame != null && camGame.canvas != null)

@@ -1,6 +1,6 @@
 # Eventos del mapa
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 25/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 28/12/2026
 > Diseño: `docs/PLAN_MAPA_Y_EVENTOS.md` §1, con sus vídeos y láminas en `.claude/mapa-hollow/` (local)
 
 Nueve escenas cortas que saltan una sola vez al andar por un camino normal, como la caída del puente de W12 (`shops.md` y `raymond.md`).
@@ -8,11 +8,12 @@ Nueve escenas cortas que saltan una sola vez al andar por un camino normal, como
 ## Reglas (invariantes)
 
 - Una vez cada una. No abren, cierran ni cuestan nada; no enseñan lo que esconde un tendero ni dan pistas de Raymond (ella sí sale en dos, `w1` y `ray`).
+- **La excepción es `w14-show`** (él, 28/12/2026): corta el paso a Mesmerizer y salta cada vez que se pisa ese camino, hasta ganar el teatro (`drawing-show.md`). Tampoco da nada.
 - Las que no hablan duran 11 s como mucho; las que hablan, unos 22. Sus cuadros se pasan como cualquier diálogo.
 - Nunca dos en el mismo paseo. No saltan al explorar con C, al probar desde el editor ni en las pruebas automáticas.
 - Infemme sale solo con su mano y su cuadro de texto, sin sus dibujos (decisión del usuario: desentonan con el pixel art).
 
-## Los nueve
+## Los nueve, y el de W14
 
 | id | Mundo y camino | Clase | Qué pasa | Qué deja |
 |---|---|---|---|---|
@@ -24,11 +25,12 @@ Nueve escenas cortas que saltan una sola vez al andar por un camino normal, como
 | `w5` | `world5` `w5-7` → `tienda` | `CherryHand` | El mundo se emborracha y la mano de Infemme levanta a BF creyendo que es una cereza | Una moneda dando vueltas |
 | `w11` | `world11` `w11-4` → `w11-5` | `SnowSteps` | Unas huellas descalzas siguen a BF y lo adelantan | El rastro, hasta salir del mundo |
 | `w10` | `world10` `w10-3` → `w10-4` | `SwampTremor` | Un temblor pequeño y el agua burbujea un poco. Nada más | Nada |
-| `ray` | `world13` `w13-4` → `w13-5`, o el primer paseo por W13 (con ese camino ya hecho) o W14; también entre `estrella` y `castillo-isla` (Hellbent) | `WorldFire` | Raymond, sin dibujo ni nombre: el jugador va muy bien y ya se está hartando. Prende una hoguera y W13 arde como Angel Island en Sonic 3 | W13 ardiendo, para siempre |
+| `ray` | `world13` `w13-4` → `w13-5`, o el primer paseo por W13 (con ese camino ya hecho) o W14; también entre `estrella` y `castillo-isla` (Fate - Gotta Go; Hellbent hasta el 29/12/2026) | `WorldFire` | Raymond, sin dibujo ni nombre: el jugador va muy bien y ya se está hartando. Prende una hoguera y W13 arde como Angel Island en Sonic 3 | W13 ardiendo, para siempre |
+| `w14-show` | `world14` `w14-6` → `w14-7` | `MariSurprise` | MariSAD cae del cielo, le dice a BF dónde ponerse y le cae un rayo: despierta en su teatro (`DrawingShowState`) | Nada |
 
 Además, **la mudanza de Gaster** (`GasterArrives`, id `w0-gaster`), que no va por un camino: salta una vez al quedarse BF parado en W0 cuando Gaster ya se ha mudado (`task-killer.md`). No está en la lista de `MapEvents`.
 
-- `ray` solo salta después de la caída del puente (`raymondFall` hecha) y antes del final bueno, **salvo entre la estrella de W9 y Hellbent** (él, 25/12/2026): ese camino se puede pisar sin pasar por abajo, y si W13 sigue dormido salta a la mitad aunque no se haya
+- `ray` solo salta después de la caída del puente (`raymondFall` hecha) y antes del final bueno, **salvo entre la estrella y ese castillo** (él, 25/12/2026): ese camino se puede pisar sin pasar por abajo, y si W13 sigue dormido salta a la mitad aunque no se haya
   caído del puente. Salta el que llegue primero, una sola vez. El fuego sale de la hoguera más cercana a BF. Sustituye al evento en que ella agarraba la ventana (él, 25/12/2026) y guarda el mismo id: quien ya lo
   hubiera visto tiene W13 ardiendo.
 - **El incendio** (él, 26/12/2026: «como en Angel Island», y luego «quiero usar estos sprites», presentes mientras ella habla): prende la hoguera; la paleta cambia de golpe a naranja, el calor ondula línea a línea (`HeatShader`, se quita con «Shaders») y el **muro de fuego de Sonic 3** sube rugiendo y tapa la pantalla entera (marco incluido, `camHUD`). Ahí se queda, corriendo hacia arriba en bucle, mientras ella dice `world_fire_end`, con su cuadro por encima del fuego; al acabar su última frase se va por arriba, todavía ondulando, y W13 ya está ardiendo. **No quedan llamas sueltas**: arde lo de siempre (lava, hogueras y castillo). El muro son columnas de 16 px que se voltean y suben o bajan cada una por su lado, como dice la hoja, a píxeles enteros y a ×4 (`WorldFire.drawWall`).
@@ -63,7 +65,7 @@ Además, **la mudanza de Gaster** (`GasterArrives`, id `w0-gaster`), que no va p
 
 - `-overworld <mundo> -event <id> -mute`: BF echa a andar solo por ese camino y salta el evento, aunque ya se haya visto.
 - `-events-seen <id,id>`: como si ya se hubieran visto, para ver lo que dejan.
-- W13 ya ardiendo: `-events-seen ray`. El incendio por el lado de Hellbent: `-overworld world13 -event ray -event-isle -mute`.
+- W13 ya ardiendo: `-events-seen ray`. El incendio por el lado de la isla: `-overworld world13 -event ray -event-isle -mute`.
 
 ## Historial
 

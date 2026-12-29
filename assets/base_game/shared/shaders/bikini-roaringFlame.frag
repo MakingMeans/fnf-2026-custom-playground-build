@@ -56,10 +56,13 @@ const vec3 c6 = vec3(0.9);
 
 void main() {
     // Resolution-independent screen coordinates.
-    vec2 uv = gl_FragCoord.xy / openfl_TextureSize.xy;
+    // La caja del mod es una imagen de 5520x1700 y el shader mide con ella; la nuestra es de 1x1 estirada, y salia ruido (29/12/2026).
+    // Siempre como en una ventana de 1080p (la del video con el que se compara): zoom * 1.5 = 1920 / ancho de la ventana.
+    const vec2 BOX = vec2(5520.0, 1700.0);
+    vec2 uv = gl_FragCoord.xy * zoom * 1.5 / BOX;
 
     // Correct aspect ratio.
-    float aspect = openfl_TextureSize.x / openfl_TextureSize.y;
+    float aspect = BOX.x / BOX.y;
 
     vec2 speed = vec2(2.4, 0.3);
 
@@ -67,7 +70,7 @@ void main() {
     float dist = 8.5 - sin(time * 0.4) / 1.89;
 
     // Aspect-corrected procedural coordinates.
-    vec2 p = uv * vec2(aspect, 1.0) * zoom * dist;
+    vec2 p = uv * vec2(aspect, 1.0) / 1.5 * dist;
 
     p.x -= time / 1.1;
     p.y = 1.0 - p.y - 0.75;

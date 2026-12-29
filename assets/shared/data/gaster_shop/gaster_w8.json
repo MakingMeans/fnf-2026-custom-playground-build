@@ -513,6 +513,15 @@
 		},
 		"outfit_reimu_green": {
 			"text": "Wardrobe! Reimu in green,\nfor the castles. New\nlooks, same aim!"
+		},
+		"one_up": {
+			"text": "An encore! When you would\nlose, you come back with\nhalf your health. Once!"
+		},
+		"lucky_penny": {
+			"text": "Somebody threw it at me!\n10% more EXP from\nthe song!"
+		},
+		"pocket_watch": {
+			"text": "The finale is near! It\nticks when a song has\n20 seconds left!"
 		}
 	},
 	"words": {

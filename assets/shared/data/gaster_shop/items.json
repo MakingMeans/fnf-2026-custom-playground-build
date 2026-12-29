@@ -14,42 +14,44 @@
 			"shop": "gaster_w3"
 		},
 		{
+			"id": "super_mushroom",
+			"name": "SUPER MUSHROOM",
+			"price": 400,
+			"text": "TAKES YOUR FIRST 25% OF DAMAGE."
+		},
+		{
 			"id": "one_up",
 			"name": "1-UP",
 			"price": 450,
 			"text": "LOSE, AND COME BACK. ONCE.",
-			"shop": [
-				"gaster_w3",
-				"gaster_w5"
-			],
-			"stars": 30,
-			"help": [
-				"femme"
-			]
+			"stars": 30
+		},
+		{
+			"id": "p_balloon",
+			"name": "P-BALLOON",
+			"price": 300,
+			"text": "FLY TO ANY OPEN LEVEL."
+		},
+		{
+			"id": "starman",
+			"name": "STARMAN",
+			"price": 500,
+			"text": "8 SECONDS SAFE AT LOW HEALTH.",
+			"stars": 25
 		},
 		{
 			"id": "green_tea",
 			"name": "GREEN TEA",
 			"price": 300,
 			"text": "NOTES HEAL 10% MORE.",
-			"shop": [
-				"gaster_w3",
-				"gaster_w5"
-			]
+			"shop": "gaster_w3"
 		},
 		{
-			"id": "hot_tea",
-			"name": "HOT TEA",
-			"price": 600,
-			"text": "NOTES HEAL 25% MORE.",
-			"shop": [
-				"gaster_w5",
-				"gaster_w8"
-			],
-			"stars": 45,
-			"help": [
-				"femme"
-			]
+			"id": "red_berry",
+			"name": "RED BERRY",
+			"price": 120,
+			"text": "10 NOTES IN A ROW HEAL YOU.",
+			"shop": "gaster_w3"
 		},
 		{
 			"id": "plaster",
@@ -59,22 +61,167 @@
 			"shop": "gaster_w3"
 		},
 		{
+			"id": "eraser",
+			"name": "ERASER",
+			"price": 400,
+			"text": "ERASES YOUR FIRST 10 MISSES.",
+			"shop": "gaster_w3",
+			"stars": 55
+		},
+		{
+			"id": "skull",
+			"name": "SKULL",
+			"price": 300,
+			"text": "DOUBLE DAMAGE, DOUBLE EXP.",
+			"shop": "gaster_w3"
+		},
+		{
+			"id": "steam_sale",
+			"name": "STEAM SALE",
+			"price": 500,
+			"text": "YOUR NEXT PURCHASE COSTS HALF.",
+			"shop": "gaster_w3"
+		},
+		{
+			"id": "hot_tea",
+			"name": "HOT TEA",
+			"price": 600,
+			"text": "NOTES HEAL 25% MORE.",
+			"shop": "gaster_w5",
+			"stars": 45,
+			"help": [
+				"femme"
+			]
+		},
+		{
 			"id": "iron_plate",
 			"name": "IRON PLATE",
 			"price": 600,
 			"text": "MISSES HURT 25% LESS.",
-			"shop": [
-				"gaster_w3",
-				"gaster_w8"
-			],
+			"shop": "gaster_w5",
 			"stars": 20
+		},
+		{
+			"id": "p_switch",
+			"name": "P-SWITCH",
+			"price": 250,
+			"text": "EXP FOR NOTES AFTER A MISS.",
+			"shop": "gaster_w5"
+		},
+		{
+			"id": "gray_p_switch",
+			"name": "GRAY P-SWITCH",
+			"price": 500,
+			"text": "EXP FOR SICK! AT THE END.",
+			"shop": "gaster_w5",
+			"stars": 75,
+			"help": [
+				"femme"
+			]
+		},
+		{
+			"id": "twitter_old",
+			"name": "OLD TWITTER",
+			"price": 250,
+			"text": "20 EXP FOR EVERY 140 NOTES.",
+			"shop": "gaster_w5"
+		},
+		{
+			"id": "plan_c",
+			"name": "PLAN C",
+			"price": 400,
+			"text": "30 SAFE SECONDS. THEN, NO MISSES.",
+			"shop": "gaster_w5"
+		},
+		{
+			"id": "r_key",
+			"name": "R KEY",
+			"price": 600,
+			"text": "WIN, AND KEEP WHAT YOU USED.",
+			"shop": "gaster_w5"
+		},
+		{
+			"id": "green_berry",
+			"name": "GREEN BERRY",
+			"price": 150,
+			"text": "20 MORE EXP.",
+			"shop": "gaster_w6"
+		},
+		{
+			"id": "pink_berry",
+			"name": "PINK BERRY",
+			"price": 120,
+			"text": "EXP FOR YOUR BEST COMBO.",
+			"shop": "gaster_w6"
+		},
+		{
+			"id": "two_faced_coin",
+			"name": "TWO-FACED COIN",
+			"price": 300,
+			"text": "DOUBLE EXP, OR NOTHING.",
+			"shop": "gaster_w6"
+		},
+		{
+			"id": "yoshi_egg",
+			"name": "YOSHI EGG",
+			"price": 300,
+			"text": "A 1-UP HATCHES AFTER 3 WINS.",
+			"shop": "gaster_w6"
+		},
+		{
+			"id": "question_block",
+			"name": "? BLOCK",
+			"price": 200,
+			"text": "SOMETHING IS INSIDE.",
+			"shop": "gaster_w6",
+			"stars": 35
+		},
+		{
+			"id": "diplopia",
+			"name": "DIPLOPIA",
+			"price": 800,
+			"text": "COPIES AN ITEM YOU CARRY.",
+			"shop": "gaster_w6"
+		},
+		{
+			"id": "energy_drink",
+			"name": "ENERGY DRINK",
+			"price": 350,
+			"text": "START WITH FULL HEALTH.",
+			"shop": "gaster_w8"
+		},
+		{
+			"id": "fire_flower",
+			"name": "FIRE FLOWER",
+			"price": 350,
+			"text": "SICK! HEALS TWICE AS MUCH.",
+			"shop": "gaster_w8",
+			"stars": 60,
+			"help": [
+				"phanes"
+			]
+		},
+		{
+			"id": "cape_feather",
+			"name": "CAPE FEATHER",
+			"price": 300,
+			"text": "LET GO OF LONG NOTES EARLY.",
+			"shop": "gaster_w8"
+		},
+		{
+			"id": "note_block",
+			"name": "NOTE BLOCK",
+			"price": 250,
+			"text": "MISSES DON'T BREAK THE COMBO.",
+			"shop": "gaster_w8",
+			"stars": 50
 		},
 		{
 			"id": "lucky_penny",
 			"name": "LUCKY PENNY",
 			"price": 250,
 			"text": "10% MORE EXP.",
-			"shop": "gaster_w5"
+			"shop": "gaster_w8"
 		},
 		{
 			"id": "gold_coin",
@@ -88,149 +235,7 @@
 			"name": "POCKET WATCH",
 			"price": 100,
 			"text": "TICKS AT 20 SECONDS LEFT.",
-			"shop": "gaster_w3"
-		},
-		{
-			"id": "eraser",
-			"name": "ERASER",
-			"price": 400,
-			"text": "ERASES YOUR FIRST 10 MISSES.",
-			"shop": [
-				"gaster_w3",
-				"gaster_w6"
-			],
-			"stars": 55,
-			"help": [
-				"tetoling"
-			]
-		},
-		{
-			"id": "energy_drink",
-			"name": "ENERGY DRINK",
-			"price": 350,
-			"text": "START WITH FULL HEALTH."
-		},
-		{
-			"id": "two_faced_coin",
-			"name": "TWO-FACED COIN",
-			"price": 300,
-			"text": "DOUBLE EXP, OR NOTHING.",
-			"shop": "gaster_w5"
-		},
-		{
-			"id": "super_mushroom",
-			"name": "SUPER MUSHROOM",
-			"price": 400,
-			"text": "TAKES YOUR FIRST 25% OF DAMAGE."
-		},
-		{
-			"id": "fire_flower",
-			"name": "FIRE FLOWER",
-			"price": 350,
-			"text": "SICK! HEALS TWICE AS MUCH.",
-			"shop": [
-				"gaster_w5",
-				"gaster_w8"
-			],
-			"stars": 60,
-			"help": [
-				"phanes"
-			]
-		},
-		{
-			"id": "cape_feather",
-			"name": "CAPE FEATHER",
-			"price": 300,
-			"text": "LET GO OF LONG NOTES EARLY.",
-			"shop": [
-				"gaster_w6",
-				"gaster_w8"
-			]
-		},
-		{
-			"id": "starman",
-			"name": "STARMAN",
-			"price": 500,
-			"text": "8 SECONDS SAFE AT LOW HEALTH.",
-			"stars": 25
-		},
-		{
-			"id": "p_switch",
-			"name": "P-SWITCH",
-			"price": 250,
-			"text": "EXP FOR NOTES AFTER A MISS.",
-			"shop": "gaster_w3"
-		},
-		{
-			"id": "note_block",
-			"name": "NOTE BLOCK",
-			"price": 250,
-			"text": "MISSES DON'T BREAK THE COMBO.",
-			"shop": [
-				"gaster_w6",
-				"gaster_w8"
-			],
-			"stars": 50
-		},
-		{
-			"id": "yoshi_egg",
-			"name": "YOSHI EGG",
-			"price": 300,
-			"text": "A 1-UP HATCHES AFTER 3 WINS."
-		},
-		{
-			"id": "question_block",
-			"name": "? BLOCK",
-			"price": 200,
-			"text": "SOMETHING IS INSIDE.",
-			"stars": 35
-		},
-		{
-			"id": "red_berry",
-			"name": "RED BERRY",
-			"price": 120,
-			"text": "10 NOTES IN A ROW HEAL YOU.",
-			"shop": [
-				"gaster_w3",
-				"gaster_w6"
-			]
-		},
-		{
-			"id": "pink_berry",
-			"name": "PINK BERRY",
-			"price": 120,
-			"text": "EXP FOR YOUR BEST COMBO.",
-			"shop": "gaster_w6"
-		},
-		{
-			"id": "green_berry",
-			"name": "GREEN BERRY",
-			"price": 150,
-			"text": "20 MORE EXP.",
-			"shop": "gaster_w6"
-		},
-		{
-			"id": "skull",
-			"name": "SKULL",
-			"price": 300,
-			"text": "DOUBLE DAMAGE, DOUBLE EXP."
-		},
-		{
-			"id": "gray_p_switch",
-			"name": "GRAY P-SWITCH",
-			"price": 500,
-			"text": "EXP FOR SICK! AT THE END.",
-			"shop": "gaster_w8",
-			"stars": 75,
-			"help": [
-				"phanes"
-			]
-		},
-		{
-			"id": "p_balloon",
-			"name": "P-BALLOON",
-			"price": 300,
-			"text": "FLY TO ANY OPEN LEVEL."
+			"shop": "gaster_w8"
 		},
 		{
 			"id": "skip_ticket",

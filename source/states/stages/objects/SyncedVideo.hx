@@ -42,6 +42,8 @@ class SyncedVideo
 	var syncTimer:Float = 0;
 	var lastVideoTime:Float = -1;
 	var lastDrift:Float = 0;
+	/** Lo que dura (ms): se guarda porque VLC puede dejar de decirlo al acabarse. */
+	var fullLength:Float = 0;
 	#if debug
 	var maxDrift:Float = 0;
 	var driftSum:Float = 0;
@@ -70,6 +72,7 @@ class SyncedVideo
 			{
 				if (sprite != v || stopped) return;
 				ready = true;
+				measure();
 				#if debug trace('video $key: pistas de audio ${v.bitmap.trackCount}, la que suena ${v.bitmap.track}'); #end // con no-audio: 0 pistas y -1 (visto en Miku, 21/12/2026)
 				if (!started)
 				{
@@ -92,6 +95,7 @@ class SyncedVideo
 		sprite = v;
 		v.volumeAdjust = 0; // sin audio: la musica es la del Inst
 		v.play();
+		#if debug if (Sys.args().contains('-slowvideo')) Sys.sleep(4); #end // pruebas: una carga lenta, para que los cortos se gasten en la precarga
 		// hxvlc reanuda el video al volver el foco de la ventana aunque el juego este en pausa
 		FlxG.signals.focusGained.add(onFocusGained);
 		#end
@@ -121,12 +125,15 @@ class SyncedVideo
 		if (music == null || !music.playing || game == null || game.paused || game.endingSong) return;
 		var rate:Float = game.playbackRate;
 		var target:Float = music.time - songOffset;
+		measure();
 		if (needSync)
 		{
 			// al arrancar y al volver de la pausa: si van juntos (lo normal), basta con reanudarlo
 			needSync = false;
 			syncTimer = 0;
-			if (Math.abs(videoTime() - target) > START_DRIFT * rate) syncTo(target);
+			// uno corto puede gastarse entero durante la carga: acabado, pero con su parte por delante, se vuelve a abrir
+			var spent:Bool = ended && target < fullLength - START_DRIFT;
+			if (spent || Math.abs(videoTime() - target) > START_DRIFT * rate) syncTo(target);
 			else if (!ended) sprite.resume();
 			return;
 		}
@@ -134,7 +141,7 @@ class SyncedVideo
 		// VLC no da el tiempo del video en cada fotograma sino a saltos: el desfase se mide cuando cambia
 		var time:Float = videoTime();
 		// cerca del final del video no se toca (recolocarlo ahi lo reabriria)
-		var length:Float = haxe.Int64.toInt(sprite.bitmap.length);
+		var length:Float = fullLength;
 		if (target < 0 || (length > 0 && (target > length - 1000 || time > length - 1000))) return;
 		if (time != lastVideoTime)
 		{
@@ -211,11 +218,14 @@ class SyncedVideo
 	inline function videoTime():Float
 		return haxe.Int64.toInt(sprite.bitmap.time);
 
+	inline function measure()
+		fullLength = Math.max(fullLength, haxe.Int64.toInt(sprite.bitmap.length));
+
 	function syncTo(time:Float)
 	{
 		syncTimer = 0;
 		lastDrift = 0;
-		var length:Float = haxe.Int64.toInt(sprite.bitmap.length);
+		var length:Float = fullLength;
 		if (length > 0 && time >= length)
 		{
 			// la musica ya paso el final del video (empezando a mitad de cancion): su ultimo fotograma
@@ -226,8 +236,10 @@ class SyncedVideo
 		}
 		if (ended)
 		{
+			// acabado, VLC ya no busca ni hace caso de play(): hay que pararlo y abrirlo de nuevo (como en BikiniStage)
 			ended = false;
-			sprite.play(); // acabado, VLC ya no busca: se vuelve a abrir
+			sprite.stop();
+			sprite.play();
 		}
 		sprite.bitmap.time = haxe.Int64.ofInt(Std.int(Math.max(0, time)));
 		sprite.resume();

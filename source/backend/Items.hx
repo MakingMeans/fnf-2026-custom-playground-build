@@ -8,7 +8,7 @@ typedef ItemInfo =
 	var text:String;     // lo que hace, en ingles (lo lee el jugador)
 	var sell:Int;        // lo que paga Gaster (lo que cuestan los que vende, en data/gaster_shop/items.json)
 	@:optional var unique:Bool; // sale de las estrellas de un nodo y no vuelve a salir
-	@:optional var onMap:Bool;  // se usa en el mapa en el momento (Skip Ticket, P-Balloon, ? Block), no en la siguiente cancion
+	@:optional var onMap:Bool;  // se usa en el mapa en el momento (Skip Ticket, P-Balloon, ? Block, Diplopia, Steam Sale), no en la siguiente cancion
 }
 
 /** Un hueco ocupado del inventario: el objeto y si esta en uso (hace su efecto desde la siguiente cancion). */
@@ -91,6 +91,12 @@ class Items
 	public static inline final SKULL:String = 'skull';
 	public static inline final GRAY_P_SWITCH:String = 'gray_p_switch';
 	public static inline final P_BALLOON:String = 'p_balloon';
+	// los cinco del 29/12/2026 (dibujos de GPT y efectos aprobados por el): corrientes, los venden las tiendas
+	public static inline final R_KEY:String = 'r_key';
+	public static inline final DIPLOPIA:String = 'diplopia';
+	public static inline final PLAN_C:String = 'plan_c';
+	public static inline final STEAM_SALE:String = 'steam_sale';
+	public static inline final OLD_TWITTER:String = 'twitter_old';
 
 	/** `sell`, lo que paga Gaster por uno: la sexta parte de lo que cuesta en su tienda (data/gaster_shop/items.json). */
 	static final TABLE:Array<{id:String, sell:Int, ?unique:Bool, ?onMap:Bool}> = [
@@ -146,7 +152,12 @@ class Items
 		{id: GREEN_BERRY, sell: 25},
 		{id: SKULL, sell: 50},
 		{id: GRAY_P_SWITCH, sell: 83},
-		{id: P_BALLOON, sell: 50, onMap: true}
+		{id: P_BALLOON, sell: 50, onMap: true},
+		{id: R_KEY, sell: 100},
+		{id: DIPLOPIA, sell: 133, onMap: true},
+		{id: PLAN_C, sell: 66},
+		{id: STEAM_SALE, sell: 83, onMap: true},
+		{id: OLD_TWITTER, sell: 41}
 	];
 
 	/** Todos, en su orden. El nombre y lo que hacen, en data/descriptions.json (Descriptions). */
@@ -220,6 +231,12 @@ class Items
 	public static inline final SKULL_DAMAGE:Float = 2;
 	public static inline final SKULL_EXP:Float = 2;
 
+	/** Plan C: los segundos sin poder perder. Old Twitter: cada cuantas notas (los 140 caracteres de un tuit) y la EXP que da. Steam Sale: lo que se paga. */
+	public static inline final PLAN_SECONDS:Float = 30;
+	public static inline final TWEET_NOTES:Int = 140;
+	public static inline final TWEET_EXP:Int = 20;
+	public static inline final SALE_PRICE:Float = 0.5;
+
 	/** Butcher's Knife: cada cuantos fallos actua y hasta donde sube la vida (la mitad de la barra, que va de 0 a 2). */
 	public static inline final KNIFE_MISSES:Int = 10;
 	public static inline final KNIFE_HEALTH:Float = 1.0;
@@ -259,12 +276,20 @@ class Items
 	static final WIND_SONGS:Array<String> = ['hito-mania', 'thermal-shock', 'shotgun-shell', 'toxic-gossip-train', 'ballistic', 'overhead', 'overhead-erect', 'ego-renegade-boy', 'so-sorry',
 		'future-sound', 'fight-or-flight', 'launch-sequence', 'power-hour'];
 
+	/** Uno en uso que en esa cancion no hace nada: la llave donde no hay contador y la R Key sin nada que recuperar. */
 	public static function idle(id:String, song:String):Bool
-		return id == WIND_KEY && !WIND_SONGS.contains(Paths.formatToSongPath(song));
+	{
+		return switch (id)
+		{
+			case WIND_KEY: !WIND_SONGS.contains(Paths.formatToSongPath(song));
+			case R_KEY: !Lambda.exists(inUse(), other -> other != R_KEY && other != YOSHI_EGG); // el huevo no se gasta: cuenta la victoria
+			default: false;
+		}
+	}
 
-	/** Bible: las cartas puestas no cobran nada, solo hacen su parte buena. */
+	/** Las cartas puestas no cobran nada, solo hacen su parte buena: con la Bible, o en Freeplay si se ha elegido sin pegas (Cards.free). */
 	public static inline function freeCards():Bool
-		return count(BIBLE) > 0;
+		return count(BIBLE) > 0 || Cards.free;
 
 	/** Cuantos caben y cuantos pueden estar en uso a la vez. */
 	public static inline final SIZE:Int = 8;
@@ -373,6 +398,47 @@ class Items
 			save(list);
 			return;
 		}
+	}
+
+	// ------------------------------------------------------------------ Diplopia y Steam Sale (29/12/2026): se usan en el mapa
+	/** Diplopia: los huecos de la bolsa que puede copiar. Lo unico no, ni otra Diplopia (se quedaria igual). */
+	public static function copyable():Array<Int>
+	{
+		var list:Array<BagItem> = bag();
+		return [for (i in 0...list.length) if (info(list[i].id).unique != true && list[i].id != DIPLOPIA) i];
+	}
+
+	/** La Diplopia del hueco `from` pasa a ser otro objeto como el del hueco `slot`, sin poner en uso: siempre cabe. Devuelve cual, o null si no se puede. */
+	public static function duplicate(from:Int, slot:Int):String
+	{
+		var list:Array<BagItem> = bag();
+		if (from < 0 || from >= list.length || list[from].id != DIPLOPIA || !copyable().contains(slot)) return null;
+		var id:String = list[slot].id;
+		list[from] = {id: id, on: false};
+		save(list);
+		return id;
+	}
+
+	/** Steam Sale: hay una rebaja esperando a la proxima compra (`steamSale` de la partida). */
+	public static inline function saleOn():Bool
+		return FlxG.save.data.steamSale == true;
+
+	/** Usa la Steam Sale de ese hueco. false si ya hay una rebaja en marcha: no se suman. */
+	public static function startSale(index:Int):Bool
+	{
+		var list:Array<BagItem> = bag();
+		if (saleOn() || index < 0 || index >= list.length || list[index].id != STEAM_SALE) return false;
+		FlxG.save.data.steamSale = true;
+		remove(index);
+		return true;
+	}
+
+	/** Se ha comprado algo a mitad de precio: se acabo la rebaja. */
+	public static function endSale()
+	{
+		if (!saleOn()) return;
+		FlxG.save.data.steamSale = null;
+		FlxG.save.flush();
 	}
 
 	/** Yoshi Egg: las canciones ganadas con el en uso (0 a EGG_WINS - 1). */
@@ -488,6 +554,8 @@ class Items
 	public static var switchXP:Int = 0;
 	public static var lateSicks:Int = 0;
 	public static var bestCombo:Int = 0;
+	/** Old Twitter: las notas acertadas de esta cancion. */
+	public static var tweetNotes:Int = 0;
 	/** La vida al acabar la cancion (la apunta PlayState al ganar): las palomitas dan mas EXP con el 90 % o mas. */
 	public static var endHealth:Float = 0;
 	/** Los Yoshi Egg que se acaban de abrir al ganar: el mapa lo dice al volver. */
@@ -498,7 +566,7 @@ class Items
 	{
 		active = fromMap && !Curses.on('beggar') ? inUse() : []; // maldicion del mendigo: ni se usan ni se gastan
 		livesUsed = 0;
-		switchXP = lateSicks = bestCombo = 0;
+		switchXP = lateSicks = bestCombo = tweetNotes = 0;
 		endHealth = 0;
 		#if debug
 		// -item <objeto,objeto>: como si estuvieran en uso en esta cancion (para probarlos con -song; no toca la partida)
@@ -547,10 +615,10 @@ class Items
 		return mult;
 	}
 
-	/** La EXP fija que dan los objetos en la cancion ganada: P-Switch, Gray P-Switch y las bayas rosa y verde. */
+	/** La EXP fija que dan los objetos en la cancion ganada: P-Switch, Gray P-Switch, las bayas rosa y verde y Old Twitter. */
 	public static function bonusXP():Int
 		return switchXP + GRAY_EXP * count(GRAY_P_SWITCH) * lateSicks + count(PINK_BERRY) * Std.int(bestCombo / PINK_BERRY_COMBO)
-			+ GREEN_BERRY_EXP * count(GREEN_BERRY);
+			+ GREEN_BERRY_EXP * count(GREEN_BERRY) + TWEET_EXP * count(OLD_TWITTER) * Std.int(tweetNotes / TWEET_NOTES);
 
 	/** Se gasta un 1-Up de los que quedan (solo en esta cancion: de la partida sale al ganar). false si no queda ninguno. */
 	public static function spendLife():Bool
@@ -563,11 +631,14 @@ class Items
 	/**
 	 * Se ha ganado una cancion del mapa: se gastan los que estaban en uso, menos los 1-Up que no han hecho falta, que siguen
 	 * en uso para la siguiente, y los Yoshi Egg, que cuentan la victoria y a la tercera se abren: en su hueco queda un 1-Up.
+	 * Con la R Key en uso (29/12/2026) los gastados se quedan en la bolsa, sin poner en uso; ella (o ellas) se gasta siempre. Lo que da el nodo va aparte
+	 * (`giveFromNode`): no se vuelve a dar.
 	 */
 	public static function songWon()
 	{
 		if (Curses.on('beggar')) return;
 		var lives:Int = livesUsed;
+		var back:Bool = count(R_KEY) > 0;
 		var out:Array<BagItem> = [];
 		for (item in bag())
 		{
@@ -575,6 +646,7 @@ class Items
 			else if (item.id == ONE_UP)
 			{
 				if (lives-- <= 0) out.push(item);
+				else if (back) out.push({id: ONE_UP, on: false});
 			}
 			else if (item.id == YOSHI_EGG)
 			{
@@ -586,6 +658,7 @@ class Items
 					hatched++;
 				}
 			}
+			else if (back && item.id != R_KEY) out.push({id: item.id, on: false});
 		}
 		save(out);
 		active = [];

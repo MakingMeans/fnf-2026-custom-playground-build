@@ -593,6 +593,12 @@ class GottaGoGameOver extends GameOverCustom
 	var blocks:ErrorHandledRuntimeShader;
 	var glitchTimer:Float;
 
+	public function new()
+	{
+		super();
+		wholeLastFrame = true;
+	}
+
 	override function create()
 	{
 		var play:PlayState = PlayState.instance;

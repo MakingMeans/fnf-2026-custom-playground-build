@@ -105,6 +105,28 @@ th{background:#000080;color:#fff}
 .phase-shutdown.killing .alert{display:none}
 .alert small{display:block;font-size:13px}
 .alert button{margin-left:auto;min-height:44px;padding:0 20px;background:#d00000;color:#fff;white-space:nowrap}
+/* la guia de objetos (29/12/2026): los datos los mete el juego (backend/ItemGuide) */
+.guide{grid-template-columns:392px 1fr}
+.pick{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 8px}
+.pick button{padding:5px 9px;font-size:12px;border-width:2px}
+.pick button[aria-pressed=true],.shelf button[aria-pressed=true]{background:#ffffcc;border-style:inset}
+.shelf{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px;background:#fff;border:3px inset #fff}
+.shelf button{display:flex;align-items:center;justify-content:center;height:46px;border-width:2px;background:#e6e3dc}
+.shelf button:hover{background:#ffffcc}
+.shelf img,.icon img{image-rendering:pixelated;width:32px;height:32px}
+.dark img{filter:brightness(0);opacity:.4}
+.top{display:flex;gap:16px;align-items:center}
+.icon{flex:none;width:112px;height:112px;display:flex;align-items:center;justify-content:center;background:#fff;border:3px inset #fff}
+.icon img{width:80px;height:80px}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:1px 8px;border:2px outset #fff;background:#c0c0c0;font-size:11px;font-weight:bold}
+.tag.unique{background:#ffd23c}
+.tag.key{background:#cdb4ff}
+.quote{font-style:italic;color:#404040}
+.closed{color:#707070}
+.guide table+p{margin-top:8px}
+#sheet ul{list-style:square}
+#sheet li+li{margin-top:6px}
+#sheet table{margin-top:6px}
 footer{margin-top:12px;font-size:12px;text-align:center}
 
 /* avisos encima de todo */
@@ -114,7 +136,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
 .dialog .in{padding:16px}
 .dialog.pic{width:560px}
 .dialog.pic img{max-height:62vh;object-fit:contain}
-@media (max-width:820px){.cols,.half{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.badge{display:none}h1{font-size:26px}.keycode{font-size:20px}nav .danger{margin-left:0}}
+@media (max-width:820px){.cols,.half,.guide{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.badge{display:none}h1{font-size:26px}.keycode{font-size:20px}nav .danger{margin-left:0}}
 /* en su programa (OfferingBox.exe): lo que va diciendo, y la lista de tareas */
 #her{display:none;position:fixed;right:14px;bottom:14px;z-index:40;width:330px;background:#ffffe1;border:2px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.35);padding:9px 12px;font-size:14px}
 #her.on{display:block}
@@ -137,7 +159,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     <button type="button" id="max" aria-label="Maximize">&#9633;</button>
     <button type="button" id="close" aria-label="Close">&#10005;</button>
   </div>
-  <div class="rest"><p>The shop is minimized. The shopkeeper is not.</p><div class="buttons" style="justify-content:center"><button type="button" id="restore">Restore</button></div></div>
+  <div class="rest"><p>The shop is minimized, but the shopkeeper is not.</p><div class="buttons" style="justify-content:center"><button type="button" id="restore">Restore</button></div></div>
   <div class="tools">
     <button type="button" id="back" disabled>&#9668; Back</button>
     <button type="button" id="forward" disabled aria-label="Forward">&#9658;</button>
@@ -167,6 +189,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     <nav id="nav" aria-label="Shop">
       <a href="#home">Home</a>
       <a href="#shop">Key Cards</a>
+      <a href="#items" id="toItems"></a>
       <a href="#help">Help</a>
       <a href="#gallery">Fumo gallery</a>
       <a href="#guestbook">Guestbook</a>
@@ -251,11 +274,28 @@ footer{margin-top:12px;font-size:12px;text-align:center}
         </div>
       </section>
 
+      <section class="sheet" id="p-items">
+        <div class="cols guide">
+          <div class="card">
+            <h2 id="guideT"></h2>
+            <p><span id="guideP"></span> <b id="known"></b></p>
+            <div class="pick" id="pick">
+              <button type="button" data-kind="all"></button>
+              <button type="button" data-kind="common"></button>
+              <button type="button" data-kind="unique"></button>
+              <button type="button" data-kind="key"></button>
+            </div>
+            <div class="shelf" id="shelf"></div>
+          </div>
+          <div class="card stack" id="sheet" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section class="sheet" id="p-help">
         <div class="cols">
           <div class="card">
             <img class="fumo" alt="A Reimu fumo with glasses and a suit, in an office" data-fumo="office">
-            <div class="bubble">Customer support. She has read your ticket. She is choosing to say nothing.</div>
+            <div class="bubble">Customer support. She has read your ticket and she is choosing to say nothing.</div>
           </div>
           <div class="card stack">
             <h2>Help</h2>
@@ -281,7 +321,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
         <div class="cols">
           <div class="card">
             <img class="fumo" alt="A handmade Reimu fumo holding a stick" data-fumo="gohei">
-            <div class="bubble">Be nice in here. She reads every message. She also has a stick.</div>
+            <div class="bubble">Be nice in here and she reads every message. She also has a stick!</div>
           </div>
           <div class="card stack" id="notes">
             <h2>Guestbook</h2>
@@ -316,7 +356,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
         <div class="cols">
           <div class="card">
             <img class="fumo" alt="A very angry Reimu fumo" data-fumo="angry">
-            <div class="bubble" id="bubble2">Oh, you found the button. Go on. Guess.</div>
+            <div class="bubble" id="bubble2">Oh, you found the button. Go on, try to guess.</div>
           </div>
           <div class="card">
             <div class="part on" id="ask">
@@ -376,6 +416,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
   'use strict';
   // Lo rellena la build. No lleva los datos de la tarjeta ni la key card en claro.
   var CFG = {salt: '{{SALT}}', check: '{{CHECK}}', shutdown: '{{SHUTDOWN}}'};
+  var ITEMS = {{ITEMS}}; // la guia de objetos: solo lo que el jugador ha visto, y sus rotulos (backend/ItemGuide)
   var LOCKS = '{{LOCKS}}' === 'yes'; // ya hay candados del TASK KILLER: asoma algo raro abajo del todo
   var LATER = document.body.className.indexOf('phase-shutdown') > -1;
   var ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -390,6 +431,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
 
   // ------------------------------------------------------------- paginas: cada una es un #, asi que el boton de atras del navegador tambien va
   var PAGES = {home: 'Home', shop: 'Key Cards', help: 'Help', gallery: 'Fumo gallery', guestbook: 'Guestbook', about: 'About us', shutdown: 'Shut down RAYMOND'};
+  if (ITEMS.on) PAGES.items = ITEMS.words.title;
   var trail = [], at = -1;
   function here(){
     var p = location.hash.slice(1);
@@ -408,6 +450,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     document.title = $('caption').textContent = 'The Offering Box - ' + PAGES[p];
     document.body.classList.toggle('killing', p === 'shutdown');
     window.scrollTo(0, 0);
+    if (p === 'items' && stale) tell('page shop#items');
     opened(p);
   }
   function go(p){ location.hash = p; }
@@ -453,6 +496,83 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     if ($('photo').classList.contains('on') && ev.key === 'ArrowLeft') photo(shown - 1);
     if ($('photo').classList.contains('on') && ev.key === 'ArrowRight') photo(shown + 1);
   });
+
+  // ------------------------------------------------------------- la guia de objetos
+  var W = ITEMS.words, stale = false, shownItem = -1;
+  function word(text, holes){ return text.replace(/\{(\w+)\}/g, function(all, name){ return name in holes ? holes[name] : all; }); }
+  function put(tag, text, parent, type){
+    var e = document.createElement(tag);
+    if (text) e.textContent = text;
+    if (type) e.className = type;
+    parent.appendChild(e);
+    return e;
+  }
+  function picture(item, parent){ var im = put('img', '', parent); im.src = item.i; im.alt = ''; }
+  function bullets(list, parent){ var u = put('ul', '', parent); list.forEach(function(t){ put('li', t, u); }); return u; }
+  function rules(){
+    var s = $('sheet'), b;
+    s.textContent = '';
+    put('h2', W.first, s);
+    bullets(ITEMS.rules, s);
+    put('p', W.click, s);
+  }
+  function table(head, rows, parent){
+    var t = put('table', '', parent), r = put('tr', '', t);
+    head.forEach(function(h){ put('th', h, r); });
+    rows.forEach(function(row){ var r = put('tr', '', t); row.forEach(function(c){ put('td', c, r); }); });
+  }
+  function item(n){
+    var x = ITEMS.items[n], s = $('sheet'), top, side, box;
+    shownItem = n;
+    sessionStorage.setItem('item', n);
+    all('#shelf button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-n') === String(n)); });
+    s.textContent = '';
+    top = put('div', '', s, 'top');
+    box = put('div', '', top, x.n ? 'icon' : 'icon dark');
+    picture(x, box);
+    side = put('div', '', top);
+    put('h2', x.n || '???', side);
+    if (!x.n){ put('p', ITEMS.unknown, side); return; }
+    put('span', W['tag_' + x.k], side, 'tag ' + x.k);
+    if (x.m) put('span', W.tag_map, side, 'tag');
+    put('p', x.q, side, 'quote');
+    if (x.d){ box = put('div', '', s); put('h3', W.does, box); put('p', x.d, box); }
+    if (x.t && x.t.length || x.x){
+      box = put('div', '', s);
+      put('h3', W.tips, box);
+      box = bullets(x.t || [], box);
+      if (x.x) put('li', ITEMS.locked, box, 'closed');
+    }
+    box = put('div', '', s);
+    put('h3', W.from, box);
+    x.f.forEach(function(f){ put('p', word(W.stars, {SONG: f[0], WORLD: f[1]}), box); });
+    if (x.s && x.s.length) table([W.sold_by, W.where, W.price, W.asks], x.s.map(function(r){ return [r[0], r[1], word(W.cost, {EXP: r[2]}), r[3] ? word(W.power, {POWER: r[3]}) : '-']; }), box);
+    if (x.o) put('p', W.elsewhere, box, 'closed');
+    if (!x.f.length && !(x.s && x.s.length) && !x.o) put('p', W.nowhere, box);
+    if (x.v) put('p', word(W.sells, {EXP: x.v}) + (x.b || []).map(function(r){ return ' ' + word(W.pays, {WHO: r[0], EXP: r[1]}); }).join(''), box);
+  }
+  function shelf(kind){
+    all('#pick button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-kind') === kind); });
+    $('shelf').textContent = '';
+    ITEMS.items.forEach(function(x, n){
+      if (kind !== 'all' && x.k !== kind && !(kind === 'common' && x.k === 'extra')) return;
+      var b = put('button', '', $('shelf'), x.n ? '' : 'dark');
+      b.type = 'button'; b.title = x.n || '???';
+      b.setAttribute('aria-label', x.n || '???'); b.setAttribute('data-n', n); b.setAttribute('aria-pressed', n === shownItem);
+      picture(x, b);
+      b.addEventListener('click', function(){ item(n); });
+    });
+  }
+  if (ITEMS.on){
+    $('toItems').textContent = $('guideT').textContent = W.title;
+    $('guideP').textContent = W.intro;
+    all('#pick button').forEach(function(b){ b.textContent = W[b.getAttribute('data-kind')]; b.addEventListener('click', function(){ shelf(b.getAttribute('data-kind')); }); });
+    $('known').textContent = word(W.seen, {SEEN: ITEMS.items.filter(function(x){ return x.n; }).length, ALL: ITEMS.items.length});
+    shelf('all');
+    rules();
+    if (ITEMS.items[+(sessionStorage.getItem('item') || -1)]) item(+sessionStorage.getItem('item')); // la que se leia, si la pagina se ha vuelto a cargar
+  }
+  else $('toItems').style.display = 'none';
 
   // ------------------------------------------------------------- la key card
   function part(on, group){ group.forEach(function(id){ $(id).classList.toggle('on', id === on); }); }
@@ -552,6 +672,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     home: 'Welcome back. I moved the button. It\'s bigger now.', shop: 'You already have one. Do you want a matching set?', gallery: 'You like them. Everybody slows down on this page.',
     guestbook: 'Don\'t scroll so fast. I\'m still writing.', about: 'All of that is true. I checked. I wrote it.', help: 'Nobody has ever read the help.', shutdown: 'Oh, this one. Go on. I\'ll wait here.'
   } : {gallery: 'You like them. Everybody slows down on this page.', guestbook: 'Don\'t scroll so fast. I\'m still writing.', about: 'All of that is true. I checked. I wrote it.', help: 'Nobody has ever read the help.', home: 'The cards are the other link. I can wait.'};
+  if (ITEMS.on) OPENED.items = ITEMS.words.hello;
   var ALONE = LATER ? ['are you still there? the page says you are', 'i can hear your fan from in here', 'i put a chair next to yours. figuratively', 'i am going to keep writing until you say something', '...', 'you never say anything']
     : ['first customer in a while!! act natural', 'they are reading. they read slowly', 'type the card. type the card. type the card', '...'];
   function say(text){ if (!BOX) return; queue.push(text); type(); }
@@ -604,6 +725,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     else if (m === 'code_off') live = false;
     else if (m === 'tasks'){ go('shutdown'); taskList(); }
     else if (m === 'locks') $('odd').classList.add('on');
+    else if (m === 'items'){ stale = true; if (here() === 'items') tell('page shop#items'); } // ha conocido algo nuevo: la pagina ya esta escrita otra vez
   }
   if (BOX){
     document.body.classList.add('boxed');

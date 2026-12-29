@@ -77,7 +77,7 @@ class InventorySubState extends MusicBeatSubstate
 	var souls:Array<backend.Souls.SoulNote> = [];
 
 	function keyInfo(id:String)
-		return id != SOULS ? Items.keyInfo(id) : {id: SOULS, name: 'Soul Notes (${souls.length}/${backend.Souls.ALL.length})', text: 'Someone was here before you. This\nis where each of them stopped.'};
+		return id != SOULS ? Items.keyInfo(id) : {id: SOULS, name: backend.GameLines.at('soul_notes', 0, ['N' => '${souls.length}', 'ALL' => '${backend.Souls.ALL.length}']), text: backend.GameLines.at('soul_notes', 1)};
 
 	var helpPage:FlxTypedGroup<FlxSprite>;
 	var helpNames:Array<FlxText> = [];
@@ -105,6 +105,7 @@ class InventorySubState extends MusicBeatSubstate
 
 	/**
 	 * Donde esta el corazon: 'tabs', 'list' (objetos o cartas), 'action' (USE o DROP), 'ask' (YES o NO) o 'notice' (un aviso). La ofrenda: 'offer' (que objeto),
+	 * 'copy' es elegir que copia la Diplopia; 'copied' y 'sale', como han quedado ella y la Steam Sale (29/12/2026).
 	 * 'offer_ask' (YES o NO), 'offer_wait' (el momento de espera, sin teclas), 'offer_done' (como ha salido) y 'none' (no hay nada que ofrecer).
 	 */
 	var focus:String = 'tabs';
@@ -219,7 +220,7 @@ class InventorySubState extends MusicBeatSubstate
 	}
 
 	#if debug
-	/** -inventory <n>: la carta n elegida; -inventory item:<n>[:use|drop[:ask]]: el objeto n, para las capturas. */
+	/** -inventory <n>: la carta n elegida; -inventory item:<n>[:use|drop[:ask]]: el objeto n, para las capturas. Con `:use:do[:<fila>]`, lo usa de verdad (la Diplopia, copiando el objeto de esa fila). */
 	function testOpen()
 	{
 		var at:Int = Sys.args().indexOf('-inventory');
@@ -259,9 +260,20 @@ class InventorySubState extends MusicBeatSubstate
 			return;
 		}
 		curItem = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
-		focus = bits.length > 3 ? 'ask' : (bits.length > 2 ? 'action' : 'list');
+		focus = bits.length > 3 && bits[3] != 'do' ? 'ask' : (bits.length > 2 ? 'action' : 'list');
 		dropping = bits.length > 2 && bits[2] == 'drop';
 		saidNo = dropping;
+		if (bits[3] != 'do') return;
+		new FlxTimer().start(1, function(_) ask());
+		new FlxTimer().start(2.5, function(_)
+		{
+			if (focus == 'ask') confirm();
+			else if (focus == 'copy' && bits.length > 4)
+			{
+				curCopy = Std.parseInt(bits[4]);
+				copy();
+			}
+		});
 	}
 	#end
 
@@ -607,6 +619,14 @@ class InventorySubState extends MusicBeatSubstate
 					else confirm();
 				}
 
+			case 'copy':
+				if (back) show(() -> focus = 'action');
+				else if (accept) copy();
+				else if (vertical != 0) show(() -> curCopy = FlxMath.wrap(curCopy + vertical, 0, Items.copyable().length - 1));
+
+			case 'copied' | 'sale':
+				if (accept || back) show(() -> focus = Items.bag().length > 0 ? 'list' : 'tabs');
+
 			case 'offer':
 				if (back) show(() -> focus = 'list');
 				else if (accept) show(() -> { focus = 'offer_ask'; saidNo = true; });
@@ -660,7 +680,7 @@ class InventorySubState extends MusicBeatSubstate
 		notice = null;
 		var item:BagItem = Items.bag()[curItem];
 		var onMap:Bool = Items.info(item.id).onMap == true;
-		if (!dropping && Curses.has('beggar')) notice = 'Raymond sewed your pockets shut.\nMaybe someone can unpick them.';
+		if (!dropping && Curses.has('beggar')) notice = backend.GameLines.at('ask_beggar');
 		else if (!dropping && onMap) notice = mapProblem(item.id); // el Skip Ticket, solo en un nivel que valga
 		if (!dropping && (notice != null || (!onMap && (item.on || Items.inUse().length >= Items.MAX_ON))))
 		{
@@ -669,7 +689,28 @@ class InventorySubState extends MusicBeatSubstate
 			refresh();
 			return;
 		}
+		if (!dropping && item.id == Items.DIPLOPIA) // elegir cual ya es la pregunta
+		{
+			show(() -> { focus = 'copy'; curCopy = 0; });
+			return;
+		}
 		show(() -> { focus = 'ask'; saidNo = dropping; });
+	}
+
+	/** Diplopia: cual de los que puede copiar (Items.copyable) esta elegido. */
+	var curCopy:Int = 0;
+
+	/** La Diplopia se convierte en el elegido, en su mismo hueco. */
+	function copy()
+	{
+		if (Items.duplicate(curItem, Items.copyable()[curCopy]) == null)
+		{
+			wrong();
+			return;
+		}
+		FlxG.sound.play(Paths.sound('danmaku/item'));
+		focus = 'copied';
+		refresh();
 	}
 
 	/** Un aviso propio (por que no se puede usar aqui un objeto del mapa); null: los de siempre. */
@@ -681,6 +722,8 @@ class InventorySubState extends MusicBeatSubstate
 		return switch (id)
 		{
 			case Items.SKIP_TICKET: states.OverworldState.skipProblem();
+			case Items.DIPLOPIA if (Items.copyable().length < 1): backend.GameLines.at('ask_copy', 2);
+			case Items.STEAM_SALE if (Items.saleOn()): backend.GameLines.at('ask_sale', 2);
 			default: null; // el ? Block se abre donde sea
 		}
 	}
@@ -698,6 +741,14 @@ class InventorySubState extends MusicBeatSubstate
 			Items.openBlock(curItem); // y se dice que era (focus 'opened')
 			FlxG.sound.play(Paths.sound('danmaku/item'));
 			focus = 'opened';
+			refresh();
+			return;
+		}
+		else if (Items.bag()[curItem].id == Items.STEAM_SALE)
+		{
+			Items.startSale(curItem);
+			FlxG.sound.play(Paths.sound('danmaku/item'));
+			focus = 'sale';
 			refresh();
 			return;
 		}
@@ -731,7 +782,7 @@ class InventorySubState extends MusicBeatSubstate
 		var bag:Array<BagItem> = Items.bag();
 		curItem = Std.int(FlxMath.bound(curItem, 0, Math.max(0, bag.length - 1)));
 		curCard = Std.int(FlxMath.bound(curCard, 0, cards.length - 1));
-		if (page == 0 && bag.length < 1) focus = 'tabs';
+		if (page == 0 && bag.length < 1 && focus != 'sale') focus = 'tabs';
 		keyList = [for (info in Items.KEY_ITEMS) if (Items.hasKey(info.id)) info.id];
 		souls = backend.Souls.found();
 		if (souls.length > 0) keyList.push(SOULS);
@@ -792,8 +843,10 @@ class InventorySubState extends MusicBeatSubstate
 			names[i].text = item != null ? Items.info(item.id).name : '- - -';
 			names[i].color = item == null ? EMPTY : (item.on ? UndertaleUI.YELLOW : FlxColor.WHITE);
 			if (item != null) UndertaleUI.setFrame(icons[i], item.id);
+			// copiando: lo que no se puede copiar, apagado
+			if (item != null && focus == 'copy') names[i].color = !Items.copyable().contains(i) ? EMPTY : i == Items.copyable()[curCopy] ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		}
-		var acting:Bool = focus == 'action' || focus == 'ask' || focus == 'notice' || focus == 'opened';
+		var acting:Bool = focus == 'action' || focus == 'ask' || focus == 'notice' || focus == 'opened' || focus == 'copy';
 		for (i => action in actions)
 			action.color = !acting ? UndertaleUI.GRAY : ((i == 1) == dropping ? UndertaleUI.YELLOW : FlxColor.WHITE);
 
@@ -831,6 +884,7 @@ class InventorySubState extends MusicBeatSubstate
 				heart.setPosition(card.x - heart.width / 2, card.y + card.height - heart.height - 10);
 			case 'action': heart.setPosition(actions[dropping ? 1 : 0].x - 42, 409);
 			case 'offer': heart.setPosition(504, 74 + curOffer * 40);
+			case 'copy': heart.setPosition(504, 74 + Items.copyable()[curCopy] * 40);
 			case 'ask' | 'offer_ask': heart.setPosition(answers[saidNo ? 1 : 0].x - 42, TEXT_Y + 148);
 			default: heart.setPosition(504, 74 + curItem * 40);
 		}
@@ -911,6 +965,15 @@ class InventorySubState extends MusicBeatSubstate
 			return;
 		}
 
+		if (focus == 'sale') // ya no esta en la bolsa
+		{
+			UndertaleUI.setFrame(bigIcon, Items.STEAM_SALE);
+			bigIcon.visible = true;
+			title.text = '* ' + backend.GameLines.at('ask_sale', 3);
+			title.color = UndertaleUI.YELLOW;
+			body.text = backend.GameLines.boxed('ask_sale', 4);
+			return;
+		}
 		if (bag.length < 1)
 		{
 			title.text = '* ' + backend.GameLines.at('bag_empty', 0);
@@ -942,6 +1005,20 @@ class InventorySubState extends MusicBeatSubstate
 				body.color = UndertaleUI.GRAY;
 				body.text = backend.GameLines.boxed('ask_balloon', 1);
 				paintAnswers();
+			case 'ask' if (item.id == Items.STEAM_SALE):
+				title.text = '* ' + backend.GameLines.at('ask_sale', 0, ['LOUD' => loud]);
+				body.color = UndertaleUI.GRAY;
+				body.text = backend.GameLines.boxed('ask_sale', 1);
+				paintAnswers();
+			case 'copy':
+				var pick:ItemInfo = Items.info(bag[Items.copyable()[curCopy]].id);
+				title.text = '* ' + backend.GameLines.at('ask_copy', 0, ['LOUD' => pick.name.toUpperCase()]);
+				body.color = UndertaleUI.GRAY;
+				body.text = backend.GameLines.boxed('ask_copy', 1);
+			case 'copied':
+				title.text = '* ' + backend.GameLines.at('ask_copy', 3, ['LOUD' => loud]);
+				title.color = UndertaleUI.YELLOW;
+				body.text = indent(info.text);
 			case 'ask' if (info.onMap == true):
 				title.text = '* ' + backend.GameLines.at('ask_here', 0, ['LOUD' => loud]);
 				body.color = UndertaleUI.GRAY;

@@ -124,11 +124,12 @@
 			"unlocked": true,
 			"unlocks": [
 				"castillo",
-				"tuberia-helada",
 				"w11-2"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"tuberia-helada"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,

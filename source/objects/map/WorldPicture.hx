@@ -117,6 +117,22 @@ class WorldPicture
 		}
 	}
 
+	/** El rectangulo de su tierra, sin el mar de alrededor. */
+	public function shore():Rectangle
+	{
+		var left:Int = width, top:Int = height, right:Int = 0, bottom:Int = 0;
+		for (y in 0...height)
+			for (x in 0...width)
+			{
+				if (land.get(y * width + x) < 1) continue;
+				if (x < left) left = x;
+				if (x >= right) right = x + 1;
+				if (y < top) top = y;
+				if (y >= bottom) bottom = y + 1;
+			}
+		return right > left ? new Rectangle(left, top, right - left, bottom - top) : new Rectangle(0, 0, width, height);
+	}
+
 	/** Agranda una mascara `r` px por cada lado. */
 	static function grow(mask:Bytes, w:Int, h:Int, r:Int):Bytes
 	{

@@ -6,6 +6,7 @@ import objects.Note;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
 import states.stages.DustinStage.DustinZoomSprite;
 import states.stages.objects.BackgroundImageLoader;
+import states.stages.objects.CodenameFeel;
 import states.stages.objects.LazyCharacters;
 
 /** Una capa que se repite sin fin: sus dos copias, lo que mide y lo deprisa que va. */
@@ -326,6 +327,12 @@ class PoolPartiStage extends BikiniStage
 	}
 
 	// ------------------------------------------------------------------ bucle
+	override function updatePost(elapsed:Float)
+	{
+		super.updatePost(elapsed);
+		if (!CodenameFeel.old) hideRival(); // en el mod solo se ve la fila del jugador
+	}
+
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
@@ -335,6 +342,12 @@ class PoolPartiStage extends BikiniStage
 		{
 			waterTime += elapsed;
 			waterShader.setFloat('u_time', waterTime);
+		}
+		if (fishEye != null && lateGameShaders.contains(fishEye))
+		{
+			// la vista, dentro de la textura del filtro (con la camara inclinada, OpenFL la agranda un 25 % y la lente salia descentrada)
+			var ratio:Float = FlxG.stage.window != null ? FlxG.stage.window.scale : 1;
+			fishEye.setFloatArray('iView', [camGame.width * FlxG.scaleMode.scale.x * ratio, camGame.height * FlxG.scaleMode.scale.y * ratio]);
 		}
 		if (flying)
 		{

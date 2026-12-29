@@ -1136,7 +1136,7 @@ class RaymondState extends MusicBeatState
 
 	/**
 	 * El septimo encuentro (24/12/2026, pedido por el usuario): medio juego ganado y se le acaba la paciencia. Fuera la luz y la musica, se queda con la
-	 * carta que mas usa el jugador, un susto y, sobre negro, solo su voz.
+	 * carta que mas usa el jugador, un susto y, sobre negro, solo su voz. Siempre (el, 29/12/2026: antes, solo con la tienda de Infemme abierta).
 	 */
 	function seventh()
 	{
@@ -1151,7 +1151,7 @@ class RaymondState extends MusicBeatState
 		delay(1.4, () -> play(Raymond.lines('seventh'), function()
 		{
 			stopMusic(0.05);
-			if (!Curses.has('robbed') && Curses.canLift('robbed') && Curses.favorite() != null) RaymondCastles.giveCurse('robbed');
+			if (!Curses.has('robbed') && Curses.favorite() != null) RaymondCastles.giveCurse('robbed');
 			var card:Bool = Curses.has('robbed'); // tambien si ya la tenia: se cerro el juego en mitad de esta misma escena
 			dialogue.visible = her.visible = false;
 			dark.visible = true;
@@ -1170,13 +1170,21 @@ class RaymondState extends MusicBeatState
 				top.clear();
 				delay(1.8, function()
 				{
-					play(Raymond.lines(card ? 'seventh_card' : 'seventh_none'), function()
-					{
-						leaveCastle();
-					}, false, voice);
+					play(Raymond.lines(card ? 'seventh_card' : 'seventh_none'), RaymondCastles.cursedHere() ? leaveCastle : seventhGift, false, voice);
 				});
 			});
 		}));
+	}
+
+	/** Sin ninguna carta que llevarse, el septimo castillo tampoco se va sin maldicion: vuelve la luz y le cae otra. */
+	function seventhGift()
+	{
+		voice.empty();
+		sound('noise');
+		dark.visible = false;
+		light.visible = words.visible = her.visible = dialogue.visible = true;
+		bg.color = her.color = FlxColor.WHITE;
+		play(RaymondCastles.castLines(), leaveCastle);
 	}
 
 	// ------------------------------------------------------------------ elegir

@@ -118,6 +118,7 @@ class MondaylovaniaStage extends GorefieldStage
 		keepScreenSize(overlay);
 		add(overlay);
 		stageSprites = [frame, bones, white, overlay];
+		addRatings(-80, -25); // sans.hx
 
 		// postCreate de song_events.hx: todo oculto al principio
 		hud.setAlpha(0);

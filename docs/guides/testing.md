@@ -82,6 +82,7 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11` (o `U@3`, `I@3`),
 | `-die <s>` | Vida a 0 en ese segundo de canción (negativo = durante la cuenta atrás). | solo debug (`-test`) | — |
 | `-deathshots 0.5,3` | Capturas de ventana en esos segundos desde que abre el game over. | solo debug (`-test`) | — |
 | `-deathconfirm <s>` | Pulsa "reintentar" a los `<s>` s del game over (si el game over lo permite; se rinde a los +15 s). | solo debug (`-test`) | — |
+| `-song choma -mechanics` | Choma con lo que solo lleva en el mapa (notas de color, tinta, recortes y batallas de alma; en Freeplay va como en su mod). | solo pruebas | — |
 | `-hit "Bad Poison"` | El bot también pulsa esas notas (lista con comas). | solo debug (`-test`) | — |
 | `-skip "emerald"` | El bot deja pasar esas notas. | solo debug (`-test`) | — |
 | `-pause <s>` | Abre la pausa en ese segundo, pide captura a los 1,5 s y acaba. Con `-pauseconfirm`, la captura es la de «Really?» (Restart Song). | solo debug (`-test`) | — |
@@ -111,6 +112,7 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11` (o `U@3`, `I@3`),
 | `-reveal <nodo>` | Con `-overworld`: como si se acabara de superar ese nodo (solo en esa ejecución, `OverworldData.testCompleted`), para ver cómo se revelan sus caminos y se deshacen las rocas de W2 y W4 o los árboles de W7. Empieza a los 0,4 s y dura menos de 1 s: usar `-shotat 0.5`, `0.7`... | solo debug | No se guarda |
 | `-enter [n]` | Con `-overworld` y `-mute`: BF entra solo en su nodo cuando lleva 1,5 s parado, `n` veces (al volver de la canción, otra vez). Con `-snap`, para ver el recorrido completo con su EXP. | solo debug | No (con `-mute`) |
 | `-inventory [n]` | Con `-shot`: pulsa la acción del inventario a los 1,5 s, con el cursor en la casilla `n`. `help:<n>`: en la página HELP, fila `n`. | solo debug | — |
+| `-inventory item:<n>[:use\|drop[:ask]]`, `item:<n>:use:do[:<fila>]` | El objeto `n` de la bolsa (`-items`), en USE o DROP o ya en la pregunta; con `do`, lo usa de verdad al segundo y medio (la Diplopia copia la fila que se diga). | solo debug, con `-mute` | No |
 | `-storm <s>` | En W14, un rayo de la tormenta parado en ese segundo suyo (0,03 y 0,2 son los dos destellos). | solo debug, con `-mute` | No |
 | `-inventory curse:<n>:offer\|ask\|do\|after`, `-offer <yes\|no>` | La ofrenda contra esa maldición: la lista, la pregunta, cómo sale (lo decide `-offer`) y lo que queda después. Con `-cursed` y `-items`. | solo debug, con `-mute` | No |
 | `-miss-clocks` | En las cuatro canciones de Sakuya, con `-botplay`: el bot falla los relojes, y solo los relojes, para ver el tiempo parado. | solo debug | No |
@@ -138,15 +140,16 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11` (o `U@3`, `I@3`),
 | `-lifelog` | Con `-test`: apunta en `song_test.txt` la vida, los fallos, los objetos en uso y el combo de cada segundo, y la EXP fija de los objetos. | solo debug (`-test`) | — |
 | `-missevery <n>`, `-letgo` | Con `-test`: el bot deja pasar una de cada `n` notas (fallos de verdad) / suelta las notas largas a la mitad (Cape Feather). | solo debug (`-test`) | — |
 | `-tutorial [hoja]` | Con `-overworld`: enseña el tutorial de la primera vez, por esa hoja. `-tutorial-set <2-4>`: otro de los cuatro (Songs and Stars, Cards and Blocks, Items). | solo debug | — |
-| `-cards all\|a,b`, `-equip a,b`, `-slots 2`, `-xp <n>` | Preparan la partida en memoria de la prueba: cartas que se tienen, las puestas, dos ranuras y EXP. | solo debug, con `-mute` | No |
-| `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa (y salen los bloques «!»). | solo debug | No |
+| `-cards all\|a,b`, `-equip a,b`, `-slots 2`, `-xp <n>`, `-sale` | Preparan la partida en memoria de la prueba: cartas que se tienen, las puestas, dos ranuras y EXP. `-sale`: con una Steam Sale ya usada. | solo debug, con `-mute` | No |
+| `-card a,b` | Con `-song`: esas cartas valen en la canción, como si se abriera desde el mapa (y salen los bloques «!»). `-card-free`: sin sus pegas. | solo debug | No |
+| `-fp-cards`, `-fp-card <color>`, `-fp-card-free` | Con `-freeplay -fp-group <grupo>`: abre las cartas de Freeplay, con esa puesta y sin sus pegas. | solo debug, con `-mute` | No |
 | `-blocks` | Con `-song` o `-test`: salen los bloques «!», que fuera del mapa no salen. | solo debug | No |
 | `-blast <s>` | Un ataque mortal en ese segundo de canción (para la carta café). | solo debug (`-test`) | — |
 | `-nobot` | Sin botplay y sin nadie tocando: cuánto quita cada fallo. | solo debug (`-test`) | — |
 | `-fakeout` | Overhead Erect (Whitty): fuerza la muerte falsa del game over (en partida sale 1 de cada 4096 veces). | debug y release | — |
 | `-spacemiss` | Violent y Vivacious (VS VAMP), Execution Clap y Fantasy Girl 01 (`SpaceNotes`) y Power Hour (se queda dormido): el bot no toca las notas de espacio (se ven la sangre y la vida que baja) y lo pulsado con `-press "dodge@N"` cuenta. | debug y release |
 | `-nododge` | Let There Be Light: no se esquiva ningún rayo. Atrocity, Paranoia, Powerscaling y Rempalago (`SpaceAttacks`): tampoco los huesos, los caparazones ni los golpes. Prey, Broken Reality, Crossed Out y su Nightmare (23/12/2026): el bot no salta, no ataca ni esquiva (con `-card brown` se ve lo que hace la carta; en debug, cada golpe sale en el log). SteamUnlocked: con botplay, Isaac no se aparta en la batalla (para ver que los golpes quitan vida). Termination: el bot solo esquiva las sierras que matan (las demás le dan: barra más corta, aturdido). Last Course y Chaos (23/12/2026): ni la lengua ni el láser. | con `-song steamunlocked` o `-song termination` | — |
-| Almas, hojas de dibujo y 6 teclas (24/12/2026) | `-nododge`: el bot del alma se queda quieto y recibe los golpes. `-autodraw <0-100>`: hasta dónde calca las hojas; `-scribble`, con `-autodraw`, garabatea toda la hoja en vez de calcar (debe suspender); `-sketch <nombre>`, el dibujo que sale en las que lo tengan. Al cerrarse, el log dice los golpes del bot (`ALMA`) y la nota (`DIBUJO`). | solo debug | — |
+| Almas, hojas de dibujo y 6 teclas (24/12/2026) | `-nododge`: el bot del alma se queda quieto y recibe los golpes. `-autodraw <0-100>`: hasta dónde calca las hojas; `-scribble`, con `-autodraw`, garabatea toda la hoja en vez de calcar (debe suspender); `-sketch <nombre>`, el dibujo que sale (cualquiera, esté o no en esa canción). Al cerrarse, el log dice los golpes del bot (`ALMA`) y la nota (`DIBUJO`). | solo debug | — |
 | `-takekey` | Silly Billy y Sorry Missclick (23/12/2026): la llave escondida se coge sola cuando ya se ve (nada de ratón). | solo debug, con `-song` | — |
 | `-padclick` | Fatality, Silly Billy y Sorry Missclick (`PadCursor`, 23/12/2026): un stick inventado lleva el cursor del mando a lo que haya que coger o cerrar y hace clic encima (nada de mando ni ratón). | solo debug | — |
 | `-shop-need <n>` | Con `-gaster-shop`: lo de 1500 EXP o más pide ese star power (para ver lo cerrado; con `-fresh`, que no haya). | solo debug | — |
@@ -166,14 +169,17 @@ Para verlas sin teclado (solo debug): `-testkeys Y@3,T@5,R@11` (o `U@3`, `I@3`),
 | `-black-notes`, `-soul-lost`, `-souls-heard all` | Las flechas negras aunque no se venga del mapa; el alma, como si se hubieran fallado de más; las almas que ya han contestado (`docs/specs/souls.md`). | solo debug | No |
 | `-tk-step 0\|1\|2` | Por dónde va el octavo candado: sin Gaster, tras echarlo Raymond o ya con la otra mitad (`docs/specs/task-killer.md`). Con `-overworld world0`, su tienda. | con `-mute` o `-practice` | No |
 | `-box` | Las pruebas abren de verdad `OfferingBox.exe`, sobre `raymond_test/` (`docs/specs/offering-box.md`). | con `-mute` o `-raymond` | No |
-| `-pranks`, `-steam off\|on\|<juego>`, `-notice` | Las travesuras, escritas en `raymond_test/` y sin tocar el PC; cómo está Steam, de mentira; el aviso del principio (`docs/specs/mischief.md`). | con `-mute` o `-practice` | No |
+| `-pranks`, `-steam off\|on\|<juego>`, `-live-wallpaper <exe>`, `-notice` | Las travesuras, escritas en `raymond_test/` y sin tocar el PC; cómo está Steam, de mentira; un Wallpaper Engine **de mentira**, por su ruta entera; el aviso del principio (`docs/specs/mischief.md`). | con `-mute` o `-practice` | No |
 | `-files`, `-file-chat "<quién>><casa>"\|raymond_deleted` | Los personajes como archivos, en `raymond_test/`; una de sus charlas (`docs/specs/character-files.md`). | con `-title` | No |
 | `-acts`, `-acts-check`, `-act <escena>`, `-left "<qué>"` | Las reacciones a lo que hace el jugador: activarlas en una prueba, comprobarlas todas solas (`acts_check.txt`, con `-acts -files`), una en el mapa, y dónde se cerró el juego la última vez (`docs/specs/player-acts.md`). | con `-mute` o `-practice` | No |
 | `-grip`, `-raymond-phase <n>` | La pantalla completa a la fuerza también en las pruebas; por dónde va la historia de Raymond, en cualquier pantalla. | con `-mute` o `-practice` | No |
 | `-bridge-fall`, `-raymond fall` | La caída del puente de W12, desde el mapa, y lo que viene después, en negro. | solo debug | No |
+| `-raymond show` | El teatro de MariSAD de W14 (`states/DrawingShowState`), desde el principio. `-show-stars <n>`: con esas estrellas; `-show-tries <n>`: como si ya lo hubiera intentado n veces (también en el mapa, con `-event w14-show`); `-show-from <hoja>`: directo a ese dibujo, de 1 a 38; `-show-win`: como si acabara de terminar el último |
+| `-show-auto` | Con lo anterior: los diálogos pasan solos y el bot dibuja. `-show-fail <1,5,9\|all>`: esas hojas se las deja a medias (fallo); `-show-fast`: cada una en un segundo |
 | `-star-gamble <estrellas>` | Star Gamble como en la historia de W12 (`backend/StarGamble`), con esas estrellas. `-sg-bot`: la juega el bot; `-sg-ignore`: el bot no salta ni ataca; `-sg-stars <n>`: con `-song star-gamble`, con cuántas se empieza. Las estrellas salen por consola cada 100 pasos (`ESTRELLAS`), y también con cuántas empieza y si se rinde. Con `-press "ui_right@60,accept@61"` se contesta a «GIVE UP?». Con `-beta` la juega un jugador de prueba: dice que NO tres veces y a la cuarta se rinde. | solo con `-mute`; lo demás, solo debug | No |
 | `-checkpoints` | Con `-song pool-parti`: los puntos de control del duelo, sin pasar por la tienda. | solo debug | No |
 | `-soundlog` | Con `-test`: cada medio segundo apunta en `sound_log.txt` lo que está sonando (para buscar un sonido que se queda pegado). | solo debug | — |
+| `-deathfilm <carpeta> <antes> <después>` | Con `-die`: graba la muerte desde dentro, de `<antes>` segundos antes a `<después>` segundos después, para ponerla al lado de un vídeo del mod. Al acabar, cierra el juego. Lo pasa a láminas `.claude/lineas/muerte.py`; ver «Comparar con un vídeo del mod». | solo debug (`-test`) | — |
 | `-recsound <archivo>` | Apunta en cada fotograma lo que estaría sonando (archivo, por dónde va, volumen y velocidad), aunque vaya con `-mute`. Lo usa `tools/video/`. | solo debug | — |
 | `-check-worlds` | Escribe `check_worlds.txt` (la partida antes y después de pasarla a los números nuevos, sobre una copia; avisos de `checkWorld` y pendientes de todos los mundos) y se cierra. | solo debug | No (solo lee) |
 
@@ -401,6 +407,16 @@ También con las partidas de los eventos (`-evento <id> -callado`), de una en un
 salen como ruido azul; con `ocultas.sh` se ven como en el juego. `-acts-check` va solo con `-acts -files` (sin ellos avisa de que no puede borrar un archivo).
 
 **Al quitar un recurso que el exe viejo todavía pide**, esperar a compilar para borrarlo de `export/`: si él tiene el juego abierto, se queda sin ese sonido y con el aviso en pantalla.
+
+### Comparar con un vídeo del mod (28/12/2026)
+
+Los fallos de sitio, tamaño y tiempo no los ve el bot ni se deducen del código: hay que poner los dos dibujos del mismo segundo uno encima de otro. Todo en `.claude/lineas/` (local):
+
+- **Una muerte**: `bash .claude/lineas/muertes.sh "tag|cancion|segundo|confirmar a|más args" ...` mata a BF en ese segundo y la graba en `.claude/pruebas/<tag>/f/<ms>.jpg` (100000 = el momento en que se abre el game over), con los sonidos
+  en `sonidos_claro.txt`. «Se cerró solo» es normal: la grabación cierra el juego. Probar **varios momentos** de la canción: con la cámara lejos o en otro escenario es donde se descoloca. `python .claude/lineas/vistas.py salida.jpg 0,0.5,1,2 tag tag` las resume, una por fila.
+- **La canción entera**: `bash .claude/lineas/cancion.sh <tag> <cancion> <desde> <hasta> <cada> [args]`, una foto cada tantos segundos **de canción**.
+- **El vídeo del mod**: en el navegador, sin sonido, una rejilla con sus fotogramas. El desfase se mide con la primera flecha del jugador (`python .claude/lineas/notas.py <cancion> <desde> <hasta>`) y se comprueba al final de la canción.
+- **La pareja**: `pareja.py` (muertes) y `parejas_cancion.py` (canciones) las juntan: arriba el mod, abajo lo nuestro. Y se miran.
 
 ## Beta tester (`-beta`, solo debug, 25/12/2026)
 

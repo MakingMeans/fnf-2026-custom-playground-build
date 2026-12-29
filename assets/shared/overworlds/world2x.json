@@ -144,8 +144,8 @@
 			"anim": "yellow",
 			"animDone": "",
 			"fps": 6,
-			"name": "Crossed Out",
-			"song": "crossed-out",
+			"name": "Choma",
+			"song": "choma",
 			"week": "fp_crossed_out",
 			"difficulty": "",
 			"world": "",
@@ -160,15 +160,23 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "crossed-out-nightmare",
+			"mechanics": [
+				"Blue and orange bones",
+				"Ink notes",
+				"Jump scares",
+				"Soul battles"
+			],
+			"together": 7,
 			"missions": [
 				{
-					"type": "remix"
+					"type": "bad",
+					"value": 0,
+					"text": "Don't touch a single blue bone or ink note"
 				},
 				{
 					"type": "dodge",
-					"value": 5,
-					"text": "Take 5 boss hits or fewer"
+					"value": 3,
+					"text": "Take 3 soul hits or fewer"
 				}
 			],
 			"item": "pet_rock"

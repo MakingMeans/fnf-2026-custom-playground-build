@@ -17,7 +17,7 @@ typedef MapEventEntry =
 /**
  * Los eventos cortos del mapa (25/12/2026, docs/specs/map-events.md): una sola vez cada uno, al andar por un camino normal, como la caida
  * del puente de W12. No abren, cierran ni cuestan nada. Lo visto se guarda en `mapEvents`, y lo que deja cada uno se vuelve a poner al
- * entrar en su mundo.
+ * entrar en su mundo. El de W14 (`MariSurprise`) es el unico que corta el camino: salta cada vez, hasta ganarlo (backend/DrawingShow).
  */
 class MapEvents
 {
@@ -33,7 +33,8 @@ class MapEvents
 		{id: 'w5', world: 'world5', from: 'w5-7', to: 'tienda', make: () -> new CherryHand()},
 		{id: 'w11', world: 'world11', from: 'w11-4', to: 'w11-5', make: () -> new SnowSteps()},
 		{id: 'w10', world: 'world10', from: 'w10-3', to: 'w10-4', make: () -> new SwampTremor()},
-		{id: WorldFire.ID, world: 'world13', from: 'w13-4', to: 'w13-5', make: () -> new WorldFire()}
+		{id: WorldFire.ID, world: 'world13', from: 'w13-4', to: 'w13-5', make: () -> new WorldFire()},
+		{id: DrawingShow.EVENT, world: DrawingShow.WORLD, from: DrawingShow.FROM, to: DrawingShow.TO, make: () -> new MariSurprise()}
 	];
 
 	static function list():Array<String>
@@ -98,7 +99,7 @@ class MapEvents
 		for (entry in ALL)
 		{
 			if (entry.world != world || (Main.isTestRun() && !BetaTester.on ? testEntry() != entry : has(entry.id))) continue;
-			// el incendio de W13: en su camino (o en cualquiera si BF ya lo habia pasado) tras la caida del puente, y siempre entre la estrella de W9 y Hellbent
+			// el incendio de W13: en su camino (o en cualquiera si BF ya lo habia pasado) tras la caida del puente, y siempre entre la estrella y Fate - Gotta Go
 			var isle:Bool = entry.id == WorldFire.ID && WorldFire.onIsle(from, to.id);
 			if (entry.id == WorldFire.ID && !isle && (!Main.isTestRun() || BetaTester.on) && !raymondDue()) continue;
 			var here:Bool = isle || entry.from == null || (entry.from == from && entry.to == to.id)
@@ -139,7 +140,7 @@ class MapEvents
 		prepared = true;
 		OverworldState.curWorld = entry.world;
 		OverworldState.curNodeId = entry.from;
-		if (Sys.args().contains('-event-isle')) OverworldState.curNodeId = 'estrella'; // el incendio de W13, por el camino de Hellbent
+		if (Sys.args().contains('-event-isle')) OverworldState.curNodeId = 'estrella'; // el incendio de W13, por el camino de Fate - Gotta Go
 		// `-event-from <mundo>::<nodo>`: llegando de otro mundo por su salida (La luz de casa)
 		var at:Int = Sys.args().indexOf('-event-from');
 		if (at >= 0)

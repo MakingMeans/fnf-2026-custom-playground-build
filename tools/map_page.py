@@ -145,6 +145,9 @@ def build():
             secret = i.endswith(G.SECRET)
             who = (world, i.replace(G.SECRET, ''))
             ways.append(('con todas las estrellas de ' if secret else 'al ganar ') + label(who))
+        back = [p for p in game.file[key[0]]['paths'] if p.get('secretFrom') and key[1] in (p['a'], p['b']) and p['secretFrom'] != key[1]]
+        if back:  # se llega por los dos lados; desde un nodo rojo, con todas sus estrellas (29/12/2026)
+            return 'con todas las estrellas de %s, o llegando por el otro lado' % label((key[0], back[0]['secretFrom']))
         if node['unlocked'] and not game.doors.get(key):
             return 'desde que se llega al mundo'
         return ' o '.join(ways) if ways else None
@@ -166,7 +169,9 @@ def build():
                     info = free.get(node['song'], {})
                     row['c'] = title(node['song']) if row['n'].lower() != title(node['song']).lower() else ''
                     row['d'] = info.get('difficulty')
-                    if node.get('nextSong'):  # dos canciones seguidas: la mayor dificultad de las dos
+                    if node.get('together'):  # la del nodo, si no es la de su cancion
+                        row['d'], row['c'] = node['together'], ''
+                    elif node.get('nextSong'):  # dos canciones seguidas: la mayor dificultad de las dos
                         row['d'] = max(info.get('difficulty') or 0, free.get(node['nextSong'], {}).get('difficulty') or 0)
                         row['c'] = ''
                     if node.get('remix'):
@@ -182,7 +187,8 @@ def build():
                 if node.get('note'):
                     row['no'] = node['note']
                 row['go'] = [label((world, t)) for t in node.get('unlocks') or []]
-                row['sg'] = [label((world, t)) for t in node.get('secretUnlocks') or []]
+                row['sg'] = [label((world, t)) for t in node.get('secretUnlocks') or []] + [
+                    label((world, p['b'] if p['a'] == node['id'] else p['a'])) for p in file['paths'] if p.get('secretFrom') == node['id']]
             if node['type'] == 'shop':
                 row['ow'] = OWNERS.get(node.get('shop'), '')
             row['by'] = opened_by(key)

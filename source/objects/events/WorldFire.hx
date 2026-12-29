@@ -17,7 +17,7 @@ import states.OverworldState;
  * cambia de golpe, el calor ondula y el muro de fuego de Sonic 3 sube rugiendo y tapa la pantalla entera. Se queda ahi, corriendo en bucle, mientras ella dice lo
  * ultimo con su cuadro por encima (el, 26/12/2026); al acabar se va por arriba y W13 ya esta ardiendo. Es para siempre.
  *
- * Tambien salta entre la estrella de W9 y Hellbent (el, 25/12/2026), que se puede pisar sin pasar por abajo y antes de la caida del puente: el que llegue primero, y ya no
+ * Tambien salta entre la estrella y Fate - Gotta Go (el, 25/12/2026), que se puede pisar sin pasar por abajo y antes de la caida del puente: el que llegue primero, y ya no
  * se repite. El fuego sale de la hoguera mas cercana a BF.
  *
  * Antes, W13 es un volcan dormido: `dress` pone encima del suelo la lamina fria (overworld/world13_cold/ground, tools/build_world13_cold.py), apaga las hogueras y el
@@ -34,7 +34,7 @@ class WorldFire extends MapEvent
 	static inline final CASTLE:String = 'castillo-bowser';
 	static inline final TINT:FlxColor = 0xFFDCE6FF;
 
-	/** El otro camino en el que salta: de la estrella a Hellbent, en los dos sentidos. */
+	/** El otro camino en el que salta: de la estrella a Fate - Gotta Go, en los dos sentidos. */
 	static final ISLE:Array<String> = ['estrella', 'castillo-isla'];
 
 	/** La hoguera que prende primero: la mas cercana a donde se para BF (en el camino de abajo, la de al lado). */
@@ -144,7 +144,7 @@ class WorldFire extends MapEvent
 
 	override function stopAt():Float return length * 0.52;
 
-	/** Va de la estrella a Hellbent: BF ha entrado por el Star Road y ella cree que hace trampa (el usuario, 28/12/2026). */
+	/** Va de la estrella a Fate - Gotta Go: BF ha entrado por el Star Road y ella cree que hace trampa (el usuario, 28/12/2026). */
 	public var isle:Bool = false;
 
 	public static function onIsle(from:String, to:String):Bool

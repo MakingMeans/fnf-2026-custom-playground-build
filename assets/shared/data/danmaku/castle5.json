@@ -22,7 +22,7 @@
 		{"at": 20, "enemy": "nenuphar", "path": "nenuphar", "x": [80, 176], "y": -16, "count": 2, "gap": 0.5, "patterns": ["SH5_LOTUS"]},
 		{"at": 24, "enemy": "spirit_blue", "path": "pass-left", "x": [280], "y": [45], "patterns": ["SH5_WISP"]},
 		{"at": 25.5, "enemy": "spirit_blue", "path": "pass-right", "x": [-24], "y": [65], "patterns": ["SH5_WISP"]},
-		{"at": 29, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH5_CANNON"]},
+		{"at": 29, "enemy": "fairycannon", "gift": "bomb", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH5_CANNON"]},
 		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH5_RING"]},
 		{"at": 32, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH5_PAIR"]},
 		{"at": 35, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.5, "stop": [0, 75], "patterns": ["SH5_SPIN"]},
@@ -32,9 +32,6 @@
 		{"at": 49, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.4, "patterns": ["SH5_LOTUS"]},
 		{"at": 52, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["SH5_PAIR"]}
 	],
-	"midboss": {"at": 27, "boss": "meiling", "name": "Hong Meiling", "color": "#5CE070", "phases": [
-		{"bar": 0, "name": "Rainbow Sign \"Morning Stretch at the Gate\"", "hp": 340, "time": 30, "drift": 56, "every": 4.8, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH5_RAINBOW", "SH5_PETALKICK"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "neutral", "text": "Welcome. Coats on the left, weapons on the right."},
@@ -61,8 +58,9 @@
 	},
 	"phases": [
 		{"bar": 0, "hp": 340, "time": 30, "drift": 56, "every": 2.5, "moveAt": 1.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_KNIVES", "SH5_SECONDS"]},
-		{"bar": 0, "name": "Time Sign \"Tea Is Served at No O'Clock\"", "hp": 370, "time": 38, "drift": 48, "every": 4.4, "moveAt": 3.0, "stop": {"every": 4.4, "at": 1.6, "time": 1.25, "patterns": ["SH5_PLACED_0", "SH5_PLACED_1", "SH5_PLACED_2"]}, "keep": true, "drops": {"point": 4, "bomb": 1}, "patterns": ["SH5_STOPPED", "SH5_RESUMED", "SH5_STEAM"]},
+		{"bar": 0, "name": "Time Sign \"Tea Is Served at No O'Clock\"", "hp": 370, "time": 38, "drift": 48, "every": 4.4, "moveAt": 3.0, "stop": {"every": 4.4, "at": 1.6, "time": 1.25, "patterns": ["SH5_PLACED_0", "SH5_PLACED_1", "SH5_PLACED_2"]}, "keep": true, "drops": {"point": 4}, "patterns": ["SH5_STOPPED", "SH5_RESUMED", "SH5_STEAM"]},
 		{"bar": 1, "hp": 350, "time": 30, "drift": 50, "every": 3.08, "moveAt": 2.5, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_SIDES", "SH5_THROW"]},
-		{"bar": 1, "name": "Maid Sign \"Silver Service for Two Hundred\"", "hp": 430, "time": 42, "drift": 50, "every": 3.11, "moveAt": 2.2, "stop": {"every": 6.22, "at": 2.6, "time": 1.2, "hop": 62, "patterns": ["SH5_TABLE_0", "SH5_TABLE_1", "SH5_TABLE_2"]}, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH5_SILVER", "SH5_CLOCKS"]}
+		{"bar": 1, "name": "Time Sign \"Dusting the Same Shelf Twice\"", "hp": 370, "time": 34, "drift": 46, "every": 3.4, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH5_DUST", "SH5_POLISH"]},
+		{"bar": 2, "name": "Maid Sign \"Silver Service for Two Hundred\"", "hp": 430, "time": 42, "drift": 50, "every": 3.11, "moveAt": 2.2, "stop": {"every": 6.22, "at": 2.6, "time": 1.2, "hop": 62, "patterns": ["SH5_TABLE_0", "SH5_TABLE_1", "SH5_TABLE_2"]}, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH5_SILVER", "SH5_CLOCKS"]}
 	]
 }

@@ -318,8 +318,8 @@
 			"anim": "mid_red",
 			"animDone": "",
 			"fps": 6,
-			"name": "Fate - Gotta Go",
-			"song": "fate",
+			"name": "Hellbent",
+			"song": "hellbent",
 			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
@@ -336,22 +336,17 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"nextSong": "gotta-go",
-			"together": 8,
 			"missions": [
 				{
-					"type": "dodge",
-					"value": 0,
-					"text": "Dodge every slash in Fate",
-					"before": "Dodge every slash"
+					"type": "health",
+					"value": 50
 				},
 				{
 					"type": "misses",
-					"value": 11,
-					"text": "Finish both songs with 10 misses or fewer",
-					"before": "???"
+					"value": 17
 				}
-			]
+			],
+			"keyItem": "shutdown_note"
 		}
 	],
 	"sprites": [

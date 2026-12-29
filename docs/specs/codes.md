@@ -42,7 +42,7 @@ callada, ENTER/ESC lo cortan), `tv` (uno o varios archivos en la tele, con exten
 | ALREADY TAKEN | Kindness | Superar Your Reality (W2, `w2-2`) | Abre Spoken For en Freeplay y empieza a jugarla (se quedó sin nodo al rehacer W1) |
 | NOT A ROBOT | Integrity | Superar Machine Love (W3, `w3-5`) | Abre Human en Freeplay y empieza a jugarla (se quedó sin castillo en W2) |
 | BLUE SCREEN | Perseverance | Superar Fatality (W9, `castillo`) | Abre Glitcher (VS Hex) |
-| CHOMASTERED | Bravery | Superar Scarlet (W2X, `x2-4`) | Abre Choma (Indie Cross). Texto mío |
+| CHOMASTERED | Bravery | Superar Scarlet (W2X, `x2-4`) | Abre en Freeplay Choma (Indie Cross) **como en su mod, sin las mecánicas del mapa** (29/12/2026: desde entonces es también el nodo `x2-3`). Texto mío |
 | TEAL TWINTAILS | Patience | Superar Weathergirl (W1, `w1-4`) | Abre Miku, que estaba en ese nodo. Texto mío |
 
 ## Códigos de la tele (libres, 26/12/2026)

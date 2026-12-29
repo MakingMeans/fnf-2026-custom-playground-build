@@ -14,18 +14,21 @@ class DmEnemy extends DmTarget
 	static inline final MANDRAGORA_SPEED:Float = 25;
 	static inline final SCREAM_AT:Float = 3;
 
-	/** Lo que suelta cada uno al caer (los nombres de los objetos, en DanmakuState). */
+	/**
+	 * Lo que suelta cada uno al caer (los nombres de los objetos, en DanmakuState). Ninguno da bombas (29/12/2026; el usuario: «una cantidad decente, moderada,
+	 * tirando para poca»): en el camino hay una sola, la de la oleada con `gift`.
+	 */
 	public static final DROPS:Map<String, Array<String>> = [
 		'fairy_blue' => ['powermini', 'pointmini'],
 		'fairy_red' => ['powermini', 'pointmini'],
-		'fairy_green' => ['bomb', 'pointmini'],
+		'fairy_green' => ['power', 'point'],
 		'mandragora' => ['power', 'pointmini', 'pointmini'],
 		'moth' => ['power', 'power', 'point'],
 		'bubblefairy' => ['powermini', 'powermini', 'pointmini'],
 		'icebutterfly' => ['point', 'point', 'point', 'point', 'power', 'power', 'power', 'power', 'life'],
 		// 21/12/2026, castillos 4-14 (los de cada clase de ToD)
 		'spirit_white' => ['powermini', 'powermini', 'pointmini', 'pointmini', 'pointmini'],
-		'spirit_red' => ['powermini', 'powermini', 'pointmini', 'pointmini', 'pointmini', 'bomb'],
+		'spirit_red' => ['power', 'powermini', 'pointmini', 'pointmini', 'pointmini'],
 		'spirit_blue' => ['powermini', 'powermini', 'point', 'pointmini', 'pointmini', 'pointmini', 'pointmini'],
 		'spirit_purple' => ['powermini', 'powermini', 'powermini', 'pointmini', 'pointmini', 'pointmini', 'pointmini'],
 		'minispirit' => ['pointmini'],
@@ -60,6 +63,8 @@ class DmEnemy extends DmTarget
 
 	public var kind:String;
 	public var route:String;
+	/** Su oleada (data/danmaku/<nivel>.json). */
+	public var wave:Dynamic;
 	public var engines:Array<DmEngine> = [];
 	public var screamed:Bool = false;
 	/** > 0: cerca se va mas lento (radio de ToD). */
@@ -78,6 +83,7 @@ class DmEnemy extends DmTarget
 
 	public function start(wave:Dynamic, x:Float, y:Float)
 	{
+		this.wave = wave;
 		kind = DanmakuData.str(wave, 'enemy', 'fairy_blue');
 		route = DanmakuData.str(wave, 'path', 'straight');
 		hp = maxHp = DanmakuData.num(wave, 'hp', HP.exists(kind) ? HP.get(kind) : 9);

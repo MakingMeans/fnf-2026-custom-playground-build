@@ -169,15 +169,30 @@ class Cards
 		return true;
 	}
 
+	/** En Freeplay, si la carta va sin sus pegas (el usuario, 29/12/2026: «con los nerfeos o sin los nerfeos»). Se recuerda; de serie, con ellas. */
+	public static inline function freeplayFree():Bool
+		return FlxG.save.data.freeplayCardFree == true;
+
+	public static function toggleFreeplayFree()
+	{
+		FlxG.save.data.freeplayCardFree = !freeplayFree();
+		FlxG.save.flush();
+	}
+
+	/** La carta de esta cancion no cobra nada, como con la Bible (Items.freeCards, que es quien lo mira). Solo en Freeplay: en el mapa, siempre con sus pegas. */
+	public static var free:Bool = false;
+
 	/** PlayState, al empezar: las equipadas si la cancion se ha abierto desde el mapa, o la de Freeplay. */
 	public static function startSong(fromMap:Bool)
 	{
 		var loose:String = fromFreeplay && !fromMap ? freeplayCard() : null;
 		active = fromMap ? equipped() : loose != null ? [loose] : [];
+		free = loose != null && freeplayFree();
 		#if debug
 		// -card <carta,carta>: como si se llevaran en esta cancion (para probarlas con -song; no toca la partida)
 		var at:Int = Sys.args().indexOf('-card');
 		if (at > -1 && at + 1 < Sys.args().length) active = Sys.args()[at + 1].split(',');
+		if (at > -1 && Sys.args().contains('-card-free')) free = true; // como en Freeplay sin pegas
 		#end
 		// en Freeplay las flechas negras se pueden pulsar con solo tener la carta
 		blackNotes = on('black') || (!fromMap && has('black'));

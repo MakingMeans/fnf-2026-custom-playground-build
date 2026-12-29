@@ -258,6 +258,7 @@ class CataclysmStage extends GorefieldStage
 		add(vignette);
 		black = solid(-1600, -600, 7560, 7440, FlxColor.BLACK, 0);
 		add(black);
+		addRatings(300, 300); // god.hx
 		setupReadySprites();
 
 		// shaders de camGame (god.hx): bloom, drunk, aberracion y warp; las particulas sobre el cielo
@@ -278,12 +279,10 @@ class CataclysmStage extends GorefieldStage
 		}
 		else particles.visible = false; // sin shaders es un rectangulo transparente
 
-		var splashAlpha:Float = loadSplashAlpha();
 		for (note in play.unspawnNotes)
 		{
 			if (!note.mustPress) continue;
 			if (note.strumTime >= TRANS_START - 1 && note.strumTime < TRANS_END - 1) note.noAnimation = true;
-			note.noteSplashData.a = Math.min(note.noteSplashData.a, splashAlpha); // alpha="0.7" de gorefield_god.xml
 		}
 	}
 
@@ -497,16 +496,6 @@ class CataclysmStage extends GorefieldStage
 			var h:Float = size[1];
 			stageTextures.set(key, [w, h]);
 		}
-	}
-
-	/** alpha de los chispazos del mod (images/gorefield/splashes/god.json, "modAlpha"). */
-	function loadSplashAlpha():Float
-	{
-		var skin:String = PlayState.SONG.splashSkin;
-		if (skin == null || skin.length == 0) return 1;
-		var text:String = Paths.getTextFromFile('images/$skin.json');
-		var json:Dynamic = text != null ? (try haxe.Json.parse(text) catch (e:Dynamic) null) : null;
-		return json != null && json.modAlpha != null ? json.modAlpha : 1;
 	}
 
 	function skySprites():Array<FlxSprite>

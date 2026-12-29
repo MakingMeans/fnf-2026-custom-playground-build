@@ -125,6 +125,12 @@ def sacar(o, ruta):
     return o
 
 
+def vinetas(final):
+    """Los dibujos que puede llevar una frase de un final, los suyos primero (images/raymond/vignettes)."""
+    todos = sorted(f[:-4] for f in os.listdir(os.path.join(REPO, 'assets/shared/images/raymond/vignettes')) if f.endswith('.png'))
+    return [v for v in todos if v.startswith(final + '_')] + [v for v in todos if not v.startswith(final + '_')]
+
+
 def firma(valor):
     return hashlib.sha1(json.dumps(valor, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:12]
 
@@ -150,6 +156,7 @@ def a_frases(formato, valor):
             f['c'], f['t'] = x[0] or '', x[1]
         elif formato == 'charla':
             f['q'], f['c'], f['t'] = x[0], x[1] or '', x[2]
+            f['v'], f['a'] = (x[3] if len(x) > 3 else ''), (x[4] if len(x) > 4 else '')  # el tono y la postura: solo entre Raymond y MariSAD
         elif formato == 'danmaku':
             f['q'], f['c'], f['t'] = x['who'], x.get('face', ''), x['text']
         elif formato == 'creditos':
@@ -184,10 +191,14 @@ def a_item(formato, f, viejo):
     if formato in ('par', 'par1', 'charla'):
         cara = f['c']
         if not cara and viejo is not None:
-            cara = viejo[-2] if not viejo[-2] else ''
+            cara = viejo[len(viejo) - 2 if formato != 'charla' else 1]
+            cara = '' if cara else cara
         elif not cara and f.get('nula'):
             cara = None
-        return ([f['q']] if formato == 'charla' else []) + [cara, texto]
+        cola = [f['v'], f['a']] if formato == 'charla' else []
+        while cola and not cola[-1]:
+            cola.pop()
+        return ([f['q']] if formato == 'charla' else []) + [cara, texto] + cola
     if formato == 'danmaku':
         nuevo = dict(viejo) if isinstance(viejo, dict) else {}
         nuevo.update({'who': f['q'], 'face': f['c'], 'text': texto})
@@ -217,7 +228,7 @@ def a_valor(escena, frases, viejo):
 class Escenas:
     def __init__(self):
         self.lista, self.fallos, self.textos = [], [], {}
-        for hacer in (self.raymond, self.tiendas, self.archivos, self.danmaku, self.almas, self.mapa, self.resto, self.lineas, self.descripciones, self.codigo):
+        for hacer in (self.raymond, self.tiendas, self.archivos, self.danmaku, self.almas, self.mapa, self.resto, self.guia, self.lineas, self.descripciones, self.codigo):
             hacer()
         self.por_id = {e['id']: e for e in self.lista}
         if len(self.por_id) < len(self.lista):
@@ -277,12 +288,21 @@ class Escenas:
                 if c['clave'] not in guion:
                     continue
                 fija = c['clave'] in C.FIJAS
-                self.mete('raymond', momento, R + 'script.json', [c['clave']], 'raymond', c, quien='raymond', fija=fija,
+                final = re.match(r'ending\d', c['clave']) if not fija else None
+                self.mete('raymond', momento, R + 'script.json', [c['clave']], 'raymond', c, quien='raymond', fija=fija, **({'vinetas': vinetas(final[0])} if final else {}),
                           aviso='Las tres primeras líneas de este rótulo son las que elegiste para los finales.' if c['clave'] in ('ending1_card', 'ending2_card') else '')
             if momento.startswith('La entrada de Hakurei II'):
                 for c in C.MARISA:
                     self.mete('raymond', momento, R + 'marisa.json', [c['clave']], 'raymond', c, quien='marisad')
                 self.faltan('marisa.json', list(self.json(R + 'marisa.json')), [c['clave'] for c in C.MARISA])
+                duo = self.json(R + 'duet.json')
+                for c in C.DUETO:
+                    valor = duo.get(c['clave'], [])
+                    varias = valor and isinstance(valor[0][0], list)
+                    for i in range(len(valor)) if varias else [None]:
+                        self.mete('raymond', momento, R + 'duet.json', [c['clave']] + ([] if i is None else [i]), 'charla',
+                                  dict(c, titulo=c['titulo'] + (f' ({i + 1} de {len(valor)})' if varias and len(valor) > 1 else '')), quien='marisad', hablan=['marisad', 'raymond'])
+                self.faltan('duet.json', list(duo), [c['clave'] for c in C.DUETO])
                 for c in C.CASTILLOS:
                     self.mete('raymond', momento, R + 'castles.json', [c['clave']], 'raymond', c, quien='raymond')
             acto(momento)
@@ -296,6 +316,10 @@ class Escenas:
                               C.s('', f'Nota {i + 1} del escritorio: {nota[0]}', 'Una de las diez que deja en el escritorio tras la charla del castillo de W5. La primera línea es el nombre del archivo.', modo='seguidas', caja='archivo'), quien='raymond')
                 self.mete('raymond', 'Toca tu PC', R + 'mischief.json', ['mark'], 'texto', C.s('', 'La firma de las notas', 'Al final de cada nota del escritorio. UNDO_EVERYTHING.bat la busca para saber cuáles borrar.', caja='archivo'),
                           quien='raymond', campos=[(['mark'], 'Firma')], aviso='No cambies la parte que empieza por «-- R.» sin dejar una nota: el .bat reconoce las notas por ella.')
+        teatro = self.json(R + 'drawing.json')
+        for c in C.TEATRO:
+            self.mete('raymond', 'El teatro de MariSAD (W14)', R + 'drawing.json', [c['clave']], 'charla', c, quien='marisad', hablan=['marisad', 'raymond'])
+        self.faltan('drawing.json', list(teatro), [c['clave'] for c in C.TEATRO])
         self.faltan('script.json', list(guion), usadas)
         conocidas = [c['clave'] for _, l in C.ACTOS for c in l] + list(C.ACTOS_TIENDA)
         self.faltan('acts.json', [k for k in actos if k not in C.IGNORAR['acts.json']], conocidas)
@@ -509,6 +533,22 @@ class Escenas:
         objetos = self.json(T + 'items.json')['items']
         self.mete('resto', 'Objetos de las tiendas', T + 'items.json', ['items'], 'campos', C.s('', 'Lo que pone de cada objeto', 'En BUY, al pasar por cada cosa. En mayúsculas como habla Gaster; en las otras tiendas el juego lo escribe normal.', '', '-practice -raymond-phase 9 -gaster-shop gaster_w3 -shop-menu'), quien='nadie',
                   campos=[(['items', i, 'text'], o['name']) for i, o in enumerate(objetos)])
+
+    # -------------------------------------------------- la guia de objetos de la tienda de Raymond
+    def guia(self):
+        textos, clases = self.json(R + 'item_guide_text.json'), self.json(R + 'item_guide.json')['items']
+        nombres = {i: v[0] for g in ('items', 'keys') for i, v in self.json(DESC)[g].items()}
+        sin = [i for i in textos['items'] if i not in {c['id'] for c in clases}]
+        self.fallos += [f'item_guide_text.json: «{i}» no sale en la guía (python tools/offering_box/guia.py)' for i in sin]
+        for clase, (titulo, cuando) in C.GUIA.items():
+            ids = [c['id'] for c in clases if c['kind'] == clase and c['id'] in textos['items']]
+            self.mete('raymond', 'Guía de objetos', R + 'item_guide_text.json', ['items'], 'campos', C.s('', titulo, cuando, C.GUIA_SI, caja='archivo'), quien='raymond', id=f'item_guide_text/{clase}',
+                      campos=[c for i in ids for c in [(['items', i, 'does'], nombres.get(i, i) + ': qué hace')] + [(['items', i, 'tips', n], nombres.get(i, i) + f': consejo {n + 1}') for n in range(len(textos['items'][i]['tips']))]])
+        self.faltan('item_guide_text.json', list(textos['words']), list(C.GUIA_ROTULOS))
+        self.mete('raymond', 'Guía de objetos', R + 'item_guide_text.json', ['words'], 'campos', C.s('', 'Los rótulos de la guía', 'En Item guide. Lo que va entre llaves lo pone el juego.', '', caja='archivo'), quien='raymond', id='item_guide_text/words',
+                  campos=[(['words', k], C.GUIA_ROTULOS.get(k, k)) for k in textos['words']])
+        self.mete('raymond', 'Guía de objetos', R + 'item_guide_text.json', ['rules'], 'campos', C.s('', 'Lo que se lee antes de elegir uno', 'En Item guide, a la derecha, al abrirla.', '', caja='archivo'), quien='raymond', id='item_guide_text/rules',
+                  campos=[(['rules', n], f'Regla {n + 1}') for n in range(len(textos['rules']))] + [([k], r) for k, r in C.GUIA_SUELTOS])
 
     # -------------------------------------------------- descriptions.json: cartas, objetos, key items, maldiciones y logros
     def descripciones(self):
@@ -819,7 +859,10 @@ def revisar_frase(e, f, caras_):
         raise Error(f'«{e["titulo"]}»: hay una frase vacía. Escríbela o bórrala.')
     if limpia['v'] not in ('', 'laugh', 'creepy'):
         raise Error(f'Tono desconocido: {limpia["v"]}')
-    if limpia['a'] and limpia['a'] not in C.ACCIONES:
+    if 'vinetas' in e:  # en los finales, la accion es el dibujo: `art:nombre`, o `art:una,otra` si alguna pasa antes sin texto
+        if not limpia['a'].startswith('art:') or any(v not in e['vinetas'] for v in limpia['a'][4:].split(',')):
+            raise Error(f'«{e["titulo"]}»: cada frase tiene que llevar una de las imágenes de los finales.')
+    elif limpia['a'] and limpia['a'] not in C.ACCIONES:
         raise Error(f'Acción desconocida: {limpia["a"]}')
     if 'hablan' in e and limpia['q'] not in e['hablan']:
         raise Error(f'«{e["titulo"]}»: ahí no habla {limpia["q"]}.')
@@ -1093,12 +1136,13 @@ def comprobar():
                 fallos.append(e['id'] + ': al leerla y volver a escribirla sale otra cosa')
             if poner(t, e['ruta'], valor) != t:
                 fallos.append(e['id'] + ': su formato no es el del archivo')
-    fallos += ['acción sin explicar: ' + a for a in sorted(acciones - set(C.ACCIONES))]
+    fallos += ['acción sin explicar: ' + a for a in sorted(acciones - set(C.ACCIONES)) if not a.startswith('art:')]
     editables = [e for e in todas.lista if e['formato'] != 'codigo']
     print(f'{len(editables)} escenas y {sum(len(e["frases"]) for e in editables)} frases que se pueden cambiar; {len(todas.lista) - len(editables)} escenas y {sum(len(e["frases"]) for e in todas.lista if e["formato"] == "codigo")} frases, solo lectura.')
     # las que el autor dio por revisadas: ninguna puede cambiar por otro lado sin que se note
     fichas = revision()['escenas']
     for i, f in fichas.items():
+        if i not in todas.por_id and f.get('quitar'): continue # la quito el, y ya no esta (29/12/2026)
         if i not in todas.por_id:
             fallos.append(f'{i}: tiene notas o revisión suya y la escena ya no existe')
         elif f.get('revisada') and f.get('firma') != todas.por_id[i]['firma']:

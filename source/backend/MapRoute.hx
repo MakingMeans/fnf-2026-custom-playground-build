@@ -97,7 +97,7 @@ class MapRoute
 
 	/** Si ese camino lo abre la salida secreta de `from`. */
 	public static function secretRoad(world:String, file:OverworldFile, pth:OverworldPathFile, from:OverworldNodeFile, to:OverworldNodeFile):Bool
-		return pth.secret == true || (from.secretUnlocks != null && from.secretUnlocks.contains(to.id));
+		return pth.secret == true || pth.secretFrom == from.id || (from.secretUnlocks != null && from.secretUnlocks.contains(to.id));
 
 	/** Se pasa por el ahora mismo, desde un nodo abierto. */
 	static function open(world:String, file:OverworldFile, pth:OverworldPathFile, to:OverworldNodeFile):Bool
@@ -173,7 +173,7 @@ class MapRoute
 		if (!OverworldData.isPathUnlocked(world, file, pth))
 		{
 			by = pth.unlockedBy == OverworldData.EITHER_END ? (OverworldData.canBeCompleted(from) ? from : to) : OverworldData.findNode(file, pth.unlockedBy);
-			secret = pth.secret == true;
+			secret = pth.secret == true || pth.secretFrom == by.id;
 		}
 		else
 		{

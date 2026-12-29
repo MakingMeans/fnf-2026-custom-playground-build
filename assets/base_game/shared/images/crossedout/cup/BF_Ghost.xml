@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="BF_Ghost.png">
+	<SubTexture name="thrtr instance 10000" x="0" y="0" width="380" height="429" frameX="-8" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10001" x="0" y="0" width="380" height="429" frameX="-8" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10002" x="702" y="0" width="364" height="426" frameX="-2" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10003" x="702" y="0" width="364" height="426" frameX="-2" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10004" x="0" y="431" width="338" height="423" frameX="-18" frameY="0" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10005" x="0" y="431" width="338" height="423" frameX="-18" frameY="0" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10006" x="340" y="431" width="314" height="418" frameX="-35" frameY="0" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10007" x="340" y="431" width="314" height="418" frameX="-35" frameY="0" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10008" x="382" y="0" width="318" height="428" frameX="-37" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10009" x="382" y="0" width="318" height="428" frameX="-37" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10010" x="1420" y="0" width="347" height="425" frameX="-19" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10011" x="1420" y="0" width="347" height="425" frameX="-19" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10012" x="1068" y="0" width="350" height="425" frameX="-23" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10013" x="1068" y="0" width="350" height="425" frameX="-23" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10014" x="1769" y="0" width="328" height="425" frameX="-43" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10015" x="1769" y="0" width="328" height="425" frameX="-43" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10016" x="656" y="431" width="317" height="409" frameX="-44" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10017" x="656" y="431" width="317" height="409" frameX="-44" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10018" x="1386" y="431" width="332" height="391" frameX="-34" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10019" x="1386" y="431" width="332" height="391" frameX="-34" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10020" x="1720" y="431" width="407" height="384" frameX="-19" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10021" x="1720" y="431" width="407" height="384" frameX="-19" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10022" x="975" y="431" width="409" height="407" frameX="-16" frameY="-1" frameWidth="431" frameHeight="434"/>
+	<SubTexture name="thrtr instance 10023" x="975" y="431" width="409" height="407" frameX="-16" frameY="-1" frameWidth="431" frameHeight="434"/>
+</TextureAtlas>

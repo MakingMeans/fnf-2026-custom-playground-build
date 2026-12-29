@@ -1,0 +1,596 @@
+{
+ "height": 99,
+ "rooms": [
+  {
+   "name": "entrada",
+   "asks": "nube y casetes: el bote, y caer en el que este",
+   "box": [
+    0,
+    40,
+    61,
+    99
+   ],
+   "entry": [
+    3,
+    63
+   ],
+   "out": [
+    29,
+    75,
+    19
+   ],
+   "via": [
+    [
+     11,
+     66
+    ],
+    [
+     20,
+     72
+    ]
+   ],
+   "own": [
+    1,
+    31
+   ],
+   "dir": 1
+  },
+  {
+   "name": "tiron",
+   "asks": "tiron y cristal: uno lleva al otro",
+   "box": [
+    28,
+    90,
+    68,
+    99
+   ],
+   "entry": [
+    33,
+    75
+   ],
+   "out": [
+    83,
+    75,
+    14
+   ],
+   "via": [
+    [
+     45,
+     75
+    ],
+    [
+     61,
+     79
+    ]
+   ],
+   "own": [
+    35,
+    81
+   ],
+   "dir": 1,
+   "carries": false
+  },
+  {
+   "name": "corriente",
+   "asks": "burbuja y viento: una mete en el otro",
+   "box": [
+    76,
+    128,
+    68,
+    99
+   ],
+   "entry": [
+    82,
+    75
+   ],
+   "out": [
+    120,
+    81,
+    14
+   ],
+   "via": [
+    [
+     92,
+     79
+    ],
+    [
+     107,
+     81
+    ]
+   ],
+   "own": [
+    84,
+    116
+   ],
+   "dir": 1,
+   "carries": false
+  },
+  {
+   "name": "caida",
+   "asks": "dejarse caer",
+   "box": [
+    112,
+    138,
+    34,
+    99
+   ],
+   "entry": [
+    121,
+    81
+   ],
+   "out": [
+    130,
+    36,
+    8
+   ],
+   "via": [],
+   "dir": 1,
+   "own": [
+    120,
+    136
+   ],
+   "sky": true
+  },
+  {
+   "name": "pared",
+   "asks": "pared y pilar: patear entre golpe y golpe",
+   "box": [
+    92,
+    138,
+    34,
+    61
+   ],
+   "entry": [
+    130,
+    36
+   ],
+   "out": [
+    103,
+    50,
+    8
+   ],
+   "via": [],
+   "dir": -1,
+   "own": [
+    106,
+    126
+   ],
+   "kick": true,
+   "sky": true
+  },
+  {
+   "name": "campanas",
+   "asks": "plumas e interruptores: tocar los dos volando",
+   "box": [
+    42,
+    110,
+    34,
+    62
+   ],
+   "entry": [
+    103,
+    50
+   ],
+   "out": [
+    46,
+    50,
+    6
+   ],
+   "via": [
+    [
+     96,
+     54
+    ],
+    6,
+    7,
+    8
+   ],
+   "dir": -1,
+   "own": [
+    50,
+    100
+   ]
+  },
+  {
+   "name": "viaje",
+   "asks": "llave y bloque con flecha: llevarlo hasta ella",
+   "box": [
+    2,
+    52,
+    34,
+    62
+   ],
+   "entry": [
+    46,
+    50
+   ],
+   "out": [
+    6,
+    46,
+    4
+   ],
+   "via": [
+    [
+     33,
+     47
+    ],
+    [
+     24,
+     53
+    ]
+   ],
+   "dir": -1,
+   "own": [
+    6,
+    48
+   ],
+   "fall": true,
+   "sky": true
+  },
+  {
+   "name": "madera",
+   "asks": "el que cae y el que muerde, sin pararse",
+   "box": [
+    1,
+    64,
+    0,
+    52
+   ],
+   "entry": [
+    8,
+    6
+   ],
+   "out": [
+    58,
+    6,
+    13
+   ],
+   "via": [
+    [
+     26,
+     6
+    ],
+    [
+     36,
+     6
+    ],
+    [
+     46,
+     7
+    ]
+   ],
+   "dir": 1,
+   "own": [
+    16,
+    55
+   ],
+   "sky": true
+  },
+  {
+   "name": "prensa",
+   "asks": "prensa y suelo que cede: pisarla cuando baja",
+   "box": [
+    54,
+    111,
+    0,
+    26
+   ],
+   "entry": [
+    59,
+    6
+   ],
+   "out": [
+    105,
+    6,
+    14
+   ],
+   "via": [
+    [
+     74,
+     6
+    ],
+    [
+     84,
+     6
+    ],
+    [
+     94,
+     6
+    ]
+   ],
+   "dir": 1,
+   "own": [
+    64,
+    103
+   ],
+   "monta": true
+  },
+  {
+   "name": "santuario",
+   "asks": "casetes, burbuja y llave: todo lo del santuario",
+   "box": [
+    101,
+    163,
+    3,
+    33
+   ],
+   "entry": [
+    111,
+    6
+   ],
+   "out": [
+    157,
+    6,
+    2
+   ],
+   "via": [
+    [
+     118,
+     10
+    ],
+    [
+     112,
+     14
+    ],
+    [
+     122,
+     18
+    ],
+    [
+     130,
+     22
+    ]
+   ],
+   "dir": 1,
+   "own": [
+    108,
+    157
+   ],
+   "beam": 1500
+  }
+ ],
+ "why": [
+  {
+   "thing": 0,
+   "why": "la nube: el bote llega a los colores, y saltando no"
+  },
+  {
+   "cell": [
+    17,
+    27
+   ],
+   "why": "un color"
+  },
+  {
+   "cell": [
+    20,
+    27
+   ],
+   "why": "y el otro, al lado: se cae en el que este, sin esperar"
+  },
+  {
+   "cell": [
+    25,
+    24
+   ],
+   "why": "el muro pincha: de la nube no se sube pateando"
+  },
+  {
+   "cell": [
+    36,
+    29
+   ],
+   "why": "el foso"
+  },
+  {
+   "thing": 1,
+   "why": "el tiron: lanza hasta el cristal"
+  },
+  {
+   "thing": 2,
+   "why": "el cristal: el salto que le falta al tiron"
+  },
+  {
+   "cell": [
+    80,
+    24
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    86,
+    29
+   ],
+   "why": "el foso"
+  },
+  {
+   "thing": 3,
+   "why": "la burbuja: hay que sacarla de lado para caer en la corriente"
+  },
+  {
+   "cell": [
+    114,
+    18
+   ],
+   "why": "seis por encima: solo se llega desde la corriente"
+  },
+  {
+   "thing": 4,
+   "why": "el pilar cae por el pozo: se patea entre golpe y golpe"
+  },
+  {
+   "cell": [
+    52,
+    62
+   ],
+   "why": "el suelo de la gran sala: aqui se vuela"
+  },
+  {
+   "thing": 5,
+   "why": "la pluma, en el borde: la sala mide cuarenta y cuatro casillas"
+  },
+  {
+   "cell": [
+    76,
+    51
+   ],
+   "why": "obliga a volar por abajo"
+  },
+  {
+   "cell": [
+    64,
+    50
+   ],
+   "why": "y ahora por arriba, sin posarse"
+  },
+  {
+   "thing": 6,
+   "why": "una campana, abajo"
+  },
+  {
+   "thing": 7,
+   "why": "la segunda pluma: con una sola no se llega a la otra orilla"
+  },
+  {
+   "thing": 8,
+   "why": "la otra, arriba"
+  },
+  {
+   "thing": 9,
+   "why": "la compuerta: se ve al echar a volar"
+  },
+  {
+   "cell": [
+    15,
+    62
+   ],
+   "why": "el fondo"
+  },
+  {
+   "thing": 10,
+   "why": "el bloque con flecha: el foso mide veintinueve casillas"
+  },
+  {
+   "cell": [
+    32,
+    48
+   ],
+   "why": "obliga a bajar"
+  },
+  {
+   "cell": [
+    23,
+    51
+   ],
+   "why": "obliga a subir, y no se pisa: de el a la puerta se llegaba de un salto, sin el bloque"
+  },
+  {
+   "thing": 11,
+   "why": "la llave: hay que ir por arriba y saltar a cogerla sin perder el bloque"
+  },
+  {
+   "thing": 12,
+   "why": "la puerta: se ve desde el otro lado"
+  },
+  {
+   "thing": 13,
+   "why": "se cae: no espera"
+  },
+  {
+   "cell": [
+    35,
+    93
+   ],
+   "why": "la tabla del que muerde: sin costados, que por ellos se pateaba sin pisarlo"
+  },
+  {
+   "thing": 14,
+   "why": "muerde: se pisa una vez, y se sigue"
+  },
+  {
+   "thing": 15,
+   "why": "se cae, y a la orilla hay siete"
+  },
+  {
+   "cell": [
+    54,
+    93
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "thing": 16,
+   "why": "cede: se espera aqui un momento, y solo uno"
+  },
+  {
+   "thing": 17,
+   "why": "la prensa: abajo, es el suelo que falta"
+  },
+  {
+   "cell": [
+    83,
+    86
+   ],
+   "why": "libre: la guia de la prensa: sube hasta el techo, y encima no se puede quedar nadie"
+  },
+  {
+   "cell": [
+    86,
+    84
+   ],
+   "why": "libre: techo bajo tras la prensa: subida, lanza; sin el, desde su costado se volaba hasta la orilla"
+  },
+  {
+   "thing": 18,
+   "why": "cede: el salto a la orilla"
+  },
+  {
+   "cell": [
+    102,
+    93
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "thing": 19,
+   "why": "la puerta del santuario: se ve al entrar"
+  },
+  {
+   "cell": [
+    121,
+    92
+   ],
+   "why": "el patio del santuario"
+  },
+  {
+   "cell": [
+    117,
+    89
+   ],
+   "why": "el primer escalon"
+  },
+  {
+   "cell": [
+    111,
+    85
+   ],
+   "why": "el segundo, al otro lado"
+  },
+  {
+   "cell": [
+    119,
+    81
+   ],
+   "why": "la repisa de la burbuja"
+  },
+  {
+   "thing": 20,
+   "why": "la burbuja: de lado, hasta la llave"
+  },
+  {
+   "thing": 21,
+   "why": "la llave: al cogerla se cae al lado de la puerta"
+  }
+ ]
+}

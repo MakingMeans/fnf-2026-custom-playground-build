@@ -77,6 +77,7 @@ class TooSlowStage extends SonicStage
 		firstPlay = !PlayState.seenCutscene;
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		hudFrame = 'too-slow/hud';
+		hudFrameOffset.set(-190, -65); // es la misma hoja que hud_general: a -75, el marco tapaba el relleno
 		play.songCard = false;
 		hudShown = false;
 		reveal = [];
@@ -97,8 +98,9 @@ class TooSlowStage extends SonicStage
 			noise.scale.set(3, 1.5);
 			noise.updateHitbox();
 			flashbackBack.push(noise);
-			flashbackBack.push(still('flashback/idk', -651, 338, 0.3602));
-			flashbackBack.push(still('flashback/plants', -400, 730, 0.5257));
+			// el mod guarda estos dos encogidos (el septimo dato de image_trims.json): la escala de su script, por lo que encogieron
+			flashbackBack.push(still('flashback/idk', -651, 338, 0.3602 * 2.7762));
+			flashbackBack.push(still('flashback/plants', -400, 730, 0.5257 * 1.7119));
 			flashbackBack.push(still('flashback/ground', -1000, 974, 1.4));
 			for (spr in flashbackBack)
 			{
@@ -298,7 +300,7 @@ class TooSlowStage extends SonicStage
 		else if (camLeft.visible && camLeft.x <= -camLeft.width && camRight.x >= FlxG.width) showSplit(false);
 		if (camLeft.visible && play.camZooming)
 		{
-			var lerp:Float = Math.exp(-elapsed * 3.125 * play.camZoomingDecay * play.playbackRate);
+			var lerp:Float = zoomDecay(elapsed * 2);
 			camLeft.zoom = FlxMath.lerp(splitZoomLeft, camLeft.zoom, lerp);
 			camRight.zoom = FlxMath.lerp(splitZoomRight, camRight.zoom, lerp);
 		}
@@ -670,6 +672,12 @@ class TooSlowGameOver extends GameOverCustom
 	var confirmed:Bool;
 	var flashed:Bool;
 
+	public function new()
+	{
+		super();
+		lateEnd = wholeLastFrame = true;
+	}
+
 	override function create()
 	{
 		confirmed = flashed = false;
@@ -683,10 +691,11 @@ class TooSlowGameOver extends GameOverCustom
 
 	override function update(elapsed:Float)
 	{
-		if (!confirmed || flashed || sub.boyfriend.getAnimationName() != 'deathConfirm' || !sub.boyfriend.isAnimationFinished()) return;
+		if (!confirmed || flashed || sub.boyfriend.getAnimationName() != 'deathConfirm' || !sub.animationOver()) return;
 		flashed = true;
 		if (ClientPrefs.data.flashing) FlxG.camera.flash(0xFFFF0000, 1, null, true);
 		sub.boyfriend.visible = false;
+		sub.playEnd();
 	}
 
 	override function confirm() confirmed = true;

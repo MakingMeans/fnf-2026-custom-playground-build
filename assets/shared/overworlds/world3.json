@@ -207,11 +207,12 @@
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"tienda",
 				"w3-5"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"tienda"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,

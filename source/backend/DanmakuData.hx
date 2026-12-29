@@ -32,17 +32,16 @@ class DanmakuData
 
 	public static final CHARACTERS:Array<String> = ['reimu', 'marisa'];
 	public static final OUTFITS:Map<String, Array<String>> = [
-		'reimu' => ['default', 'kourindou', 'pc98', 'blue', 'green', 'black'], 'marisa' => ['default', 'kourindou', 'pc98', 'blue', 'purple', 'green']
+		'reimu' => ['default', 'blue', 'green', 'black'], 'marisa' => ['default', 'blue', 'purple', 'green']
 	];
-	/** Se tienen desde el principio; los de color los vende Gaster (data/gaster_shop/items.json, `outfit_<jugable>_<traje>`). */
-	static final FREE_OUTFITS:Array<String> = ['default', 'kourindou', 'pc98'];
 
 	// ------------------------------------------------------------------ jugables
 	public static function fullName(who:String):String
 		return who == 'marisa' ? 'Marisa Kirisame' : 'Reimu Hakurei';
 
+	/** El de siempre se tiene desde el principio; los de color los vende Gaster (data/gaster_shop/items.json, `outfit_<jugable>_<traje>`). */
 	public static function ownsOutfit(who:String, outfit:String):Bool
-		return FREE_OUTFITS.contains(outfit) || Cards.hasItem('outfit_${who}_$outfit');
+		return outfit == 'default' || Cards.hasItem('outfit_${who}_$outfit');
 
 	/** El mundo donde vende Gaster ese traje (`shop` de data/gaster_shop/items.json: `gaster_w3`), o 0 si no lo vende. */
 	public static function outfitWorld(who:String, outfit:String):Int
@@ -66,7 +65,7 @@ class DanmakuData
 	/**
 	 * La imagen de `who` con esa cara, o null si no tiene ninguna: de pie (`portraits/<id>/<cara>.png`, con su `_r` si va a la derecha; una cara que no exista usa
 	 * `neutral`) o, quien no los tiene (Rumia, Mystia y Daiyousei), la de Tales of Danmaku (`portraits/<id>_<cara>.png`). Los trajes de color de las jugables
-	 * tienen los suyos (`portraits/<id>_<traje>/`); los que no, como Kourindou y PC-98, usan los de siempre.
+	 * tienen los suyos (`portraits/<id>_<traje>/`).
 	 */
 	public static function portrait(who:String, face:String, right:Bool = false, ?outfit:String):String
 	{
@@ -221,6 +220,10 @@ class DanmakuData
 		try
 		{
 			var raw:String = Paths.getTextFromFile('data/danmaku/$id.json');
+			#if debug
+			var other:String = objects.danmaku.DmTour.folder == null ? null : '${objects.danmaku.DmTour.folder}/$id.json';
+			if (other != null && sys.FileSystem.exists(other)) raw = sys.io.File.getContent(other);
+			#end
 			if (raw != null && raw.trim().length > 0) data = Json.parse(raw);
 		}
 		catch (e:Dynamic)
@@ -394,19 +397,17 @@ class DanmakuData
 		return n;
 	}
 
-	/** Los nombres de las cartas del nivel (jefa e intermedia). */
+	/** Los nombres de las cartas del nivel. */
 	public static function cardNames(level:String):Array<String>
 	{
 		var out:Array<String> = [];
 		var data:Dynamic = load(level);
 		if (data == null) return out;
-		var groups:Array<Array<Dynamic>> = [list(data, 'phases'), list(Reflect.field(data, 'midboss'), 'phases')];
-		for (phases in groups)
-			for (p in phases)
-			{
-				var name:String = str(p, 'name', '');
-				if (name != '' && !out.contains(name)) out.push(name);
-			}
+		for (p in list(data, 'phases'))
+		{
+			var name:String = str(p, 'name', '');
+			if (name != '' && !out.contains(name)) out.push(name);
+		}
 		return out;
 	}
 

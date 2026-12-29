@@ -34,6 +34,7 @@ echo    8  Lost World  negro               15  Directo a la carrera
 echo.
 echo   MARISAD
 echo   20  Se presenta (The Uprising)     21  La pelea del interruptor negro
+echo   24  Directo a la carrera de The Uprising (la 15 es la de Hakurei II)
 echo.
 echo   16  Editar los niveles o hacer uno nuevo
 echo.
@@ -70,7 +71,7 @@ for %%c in (w1 w2 w4 w5 w8 w9 w10 wl uprising cataclysm chaos hakurei) do (
 )
 if "%PICK%"=="13" (
   set "LEVEL=hakurei"
-  set "MORE=-platform-at 216"
+  set "MORE=-platform-at 160"
 )
 if "%PICK%"=="14" (
   set "LEVEL=hakurei"
@@ -90,19 +91,23 @@ if "%PICK%"=="18" set "LEVEL=test_fire"
 if "%PICK%"=="19" set "LEVEL=test_bridge"
 if "%PICK%"=="20" (
   set "LEVEL=uprising"
-  set "MORE=-platform-at 350"
+  set "MORE=-platform-at 194"
 )
 if "%PICK%"=="21" (
   set "LEVEL=wl"
-  set "MORE=-platform-at 194"
+  set "MORE=-platform-at 136"
 )
 if "%PICK%"=="22" (
   set "LEVEL=cataclysm"
-  set "MORE=-platform-at 360 -platform-solid black"
+  set "MORE=-platform-at 248 -platform-solid black"
+)
+if "%PICK%"=="24" (
+  set "LEVEL=uprising"
+  set "MORE=-platform-race"
 )
 if "%PICK%"=="23" (
   set "LEVEL=chaos"
-  set "MORE=-platform-at 38"
+  set "MORE=-platform-at 58"
 )
 if not defined LEVEL (
   echo No hay ningun nivel que se llame "%PICK%".

@@ -602,6 +602,8 @@ class PlatformRace
 			}
 
 	// ------------------------------------------------------------------ ha llegado ella antes
+	var gloated:Bool = false;
+
 	function lose()
 	{
 		on = carried.visible = false;
@@ -713,7 +715,7 @@ class PlatformRace
 			}
 			state.pose = null;
 			state.speakAlone = 1.5; // esta pasa sola: se vuelve a la salida sin tocar nada
-			say('race_lost', taunts.pop(), function()
+			var over = function()
 			{
 				state.speakAlone = 0;
 				state.act(_ -> false, () -> {});
@@ -725,7 +727,10 @@ class PlatformRace
 					OverworldMusic.duck(1, 0.6);
 					state.comeBack();
 				}});
-			});
+			};
+			var first:Bool = !gloated; // la primera vez, Raymond le contesta (el, 28/12/2026)
+			gloated = true;
+			say('race_lost', taunts.pop(), first ? () -> PlatformDuet.play(state, 'race_gloat', null, her, over, 1.6) : over);
 		});
 	}
 }

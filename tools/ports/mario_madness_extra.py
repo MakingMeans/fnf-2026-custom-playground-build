@@ -203,8 +203,13 @@ SONG_DATA = {
             'shared/images/invisibleMario_NOTE_assets.png': 'images/unbeatable/invisibleMario_NOTE_assets.png',
             'shared/images/invisibleMario_NOTE_assets.xml': 'images/unbeatable/invisibleMario_NOTE_assets.xml',
             'shared/sounds/UBdeath.ogg': 'sounds/unbeatable/UBdeath.ogg',
-            'shared/music/gameOverUB.ogg': 'music/unbeatable/gameOverUB.ogg',
-            'shared/music/gameOverEndUB.ogg': 'music/unbeatable/gameOverEndUB.ogg',
+            'shared/music/UBgameover.ogg': 'music/unbeatable/UBgameover.ogg',
+            'shared/music/UBconfirm.ogg': 'music/unbeatable/UBconfirm.ogg',
+            # el game over (NesBeatGameOver): la carta de ajuste con su rotulo y la tele que se apaga
+            'images/modstuff/gameovers/YCBU_GameOver_Assets.png': 'images/unbeatable/YCBU_GameOver_Assets.png',
+            'images/modstuff/gameovers/YCBU_GameOver_Assets.xml': 'images/unbeatable/YCBU_GameOver_Assets.xml',
+            'shared/images/mario/promo/tv_trans.png': 'images/unbeatable/tv_trans.png',
+            'shared/images/mario/promo/tv_trans.xml': 'images/unbeatable/tv_trans.xml',
         }),
         'repack_atlases': ['images/characters/unbeatable/' + n for n in (
             'YouCannotBeatUS_BF_Assets', 'YouCannotBeatUS_SuitGuy_Assets', 'YouCannotBeatUS_SuitGuy_WB',

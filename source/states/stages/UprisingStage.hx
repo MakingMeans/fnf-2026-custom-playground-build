@@ -936,6 +936,7 @@ class UprisingShadow extends FlxBasic
 			setVert(2, right, bottom);
 			setVert(3, left, bottom);
 			var item = camera.startTrianglesBatch(spr.graphic, spr.antialiasing, false, BlendMode.MULTIPLY, true, shader); // sin colores por vertice: el color va en el ColorTransform
+			item.blend = BlendMode.MULTIPLY; // flixel 5.6.1 no lo guarda en los triangulos: sin esto la sombra se pintaba encima, morada
 			item.addTriangles(verts, indices, uvs, null, null, bounds.set(-camera.width * 2, -camera.height * 2, camera.width * 4, camera.height * 4),
 				transform);
 		}

@@ -111,7 +111,7 @@ GROUPS = [
     ('touhou_funkin', "Touhou Funkin'", [
         (s, "Touhou Funkin'") for s in ('lunadial', 'flowering-night', 'night-of-nights', 'scarlet')]),
     ('crossed_out', 'Indie Cross: Crossed Out', [
-        (s, 'Indie Cross: Crossed Out') for s in ('crossed-out', 'crossed-out-nightmare', 'choma')]),
+        (s, 'Indie Cross: Crossed Out') for s in ('choma',)]),
     ('vamp', 'VS VAMP', [(s, 'VS VAMP') for s in ('vamp', 'violent', 'vivacious')]),
     ('funky_murder_night', 'Funky Murder Night', [
         (s, 'Funky Murder Night') for s in ('space-girl', 'mortal-dash', 'red-terror')]),
@@ -192,8 +192,6 @@ MECANICAS = {
     'suffering-siblings-v3': [('Sword notes', 0.8), ('Health drain', 0.4), ('Dark sections', 0.4)],
     'paranoia': [('Mirrored screen', 0.5), ('Flashing lights', 0.0)],
     'triple-trouble': [('Phantom notes', 0.6), ('Ring notes: SPACE', 0.5), ('Health drain', 0.4)],
-    'crossed-out': [('Dodge with SPACE', 0.6), ('Notes to avoid', 0.5), ('Parry with SHIFT', 0.2)],
-    'crossed-out-nightmare': [('Dodge with SPACE', 0.7), ('Notes to avoid', 0.5), ('Soul battle', 1.2)],
     'violent': [('SPACE notes', 0.5)],
     'vivacious': [('SPACE notes', 0.5)],
     'gospel': [('Health drain', 0.3)],
@@ -266,7 +264,7 @@ DECIDIDAS.update({'avulsion': 4, 'cutie-mew-mew-magic': 5, 'found-you': 7, 'corn
 # Y de W6 a W10, el mismo dia
 DECIDIDAS.update({'mondaylovania': 6, 'chaos': 5, 'silly-billy': 6, 'terminated': 4, 'steamunlocked': 6})
 # Y de W11 a Lost World
-DECIDIDAS.update({'perfect-math': 5, "its-complicated-(sayori-mix)": 4, 'shotgun-shell': 4, 'broken-reality': 9, 'unbeatable': 10})
+DECIDIDAS.update({'perfect-math': 5, "its-complicated-(sayori-mix)": 4, 'shotgun-shell': 4, 'broken-reality': 10, 'unbeatable': 10})
 # Las dos Erect de Whitty, al pasar al chart nightmare (26/12/2026, por ahora)
 DECIDIDAS.update({'lo-fight-erect': 4, 'overhead-erect': 9})
 # De sus pruebas de la release (26/12/2026, REVISION RELEASE DEF)
@@ -299,8 +297,8 @@ for _s, _tags in {
     'bake-no-hana': ['Eyed petals'],
     'bake-no-hana-sekai': ['Eyed petals'],
     'beathoven-(natsuki-mix)': ['Burnt cupcakes'],
-    'bad-apple': ['Silhouette notes'],
-    'bad-apple-sekai': ['Silhouette notes'],
+    'bad-apple': ['Silhouette notes', 'Ghost notes'],
+    'bad-apple-sekai': ['Silhouette notes', 'Ghost notes'],
     'worship': ['Health drain'],
     'im-talking-to-you': ['Silence drains health'],
     'endless-us': ['Health drain'],

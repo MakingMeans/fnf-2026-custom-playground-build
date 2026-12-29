@@ -92,10 +92,8 @@ RED = lambda h, s, v: ((h < 22) | (h > 330)) & (s > .45)
 DRESS = lambda h, s, v: (s < .3) & (v < .55)  # el negro del vestido y el sombrero de Marisa; el blanco y la escoba no entran
 HAIR = lambda h, s, v: (s < .35) & (v < .5)
 ALL = lambda h, s, v: s >= 0
-REIMU = {'default': [], 'blue': [(RED, dict(hue=216))], 'green': [(RED, dict(hue=135, val=.82))], 'black': [(RED, dict(gray=True, val=.3))],
-         'kourindou': [(RED, dict(hue=354, val=.72))], 'pc98': [(HAIR, dict(hue=285, add=.6, val=1.7))]}
-MARISA = {'default': [], 'blue': [(DRESS, dict(hue=222, add=.62, val=1.25))], 'purple': [(DRESS, dict(hue=272, add=.55, val=1.3))], 'green': [(DRESS, dict(hue=140, add=.6, val=1.05))],
-          'kourindou': [(lambda h, s, v: DRESS(h, s, v) & (np.arange(v.shape[0])[:, None] > 17), dict(gray=True, val=2.9))], 'pc98': [(DRESS, dict(hue=300, add=.5, val=1.5))]}
+REIMU = {'default': [], 'blue': [(RED, dict(hue=216))], 'green': [(RED, dict(hue=135, val=.82))], 'black': [(RED, dict(gray=True, val=.3))]}
+MARISA = {'default': [], 'blue': [(DRESS, dict(hue=222, add=.62, val=1.25))], 'purple': [(DRESS, dict(hue=272, add=.55, val=1.3))], 'green': [(DRESS, dict(hue=140, add=.6, val=1.05))]}
 
 def hair(raw, im):
     """El pelo de Marisa, que asoma bajo el sombrero, rubio como en su retrato. Se busca en `raw`, el dibujo sin vestir, y se pinta al final sobre `im`: el
@@ -442,7 +440,7 @@ def original():
     to = os.path.join(ROOT, 'art', 'danmaku_original'); os.makedirs(os.path.join(to, 'effects'), exist_ok=True); cells = {}
     double = lambda im: im.resize((im.width * 2, im.height * 2), Image.NEAREST)
     for n, im in read_pixel().items():
-        if re.match(r'(lean_)?(reimu|marisa)_(default|kourindou|pc98|blue|green|black|purple)_\d', n):  # su punto de impacto es el (24, 26) de 48x48: con cuatro filas mas, el centro
+        if re.match(r'(lean_)?(reimu|marisa)_(default|blue|green|black|purple)_\d', n):  # su punto de impacto es el (24, 26) de 48x48: con cuatro filas mas, el centro
             pad = Image.new('RGBA', (im.width, im.height + 4)); pad.paste(im, (0, 0)); im = pad
         cells[n] = double(im)
     cells.update(danmaku_raymond.frames())  # Raymond sale igual en los dos juegos de dibujos

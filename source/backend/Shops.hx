@@ -185,8 +185,8 @@ class Shops
 	public static function liftHint(curse:String):String
 	{
 		var who:ShopOwner = healer(curse);
-		if (who == null || !knows(who)) return 'Someone out there can lift it.';
-		return won(who.id) ? '${who.name} can lift it for ${Curses.PRAYER} EXP.' : '${who.name} could lift it. Not for a stranger.';
+		if (who == null || !knows(who)) return GameLines.at('curse_lift');
+		return GameLines.at('curse_lift', won(who.id) ? 1 : 2, ['WHO' => who.name, 'EXP' => '${Curses.PRAYER}']);
 	}
 
 	public static function visit(shop:String)
@@ -319,7 +319,7 @@ class Shops
 		return out;
 	}
 
-	/** De quien ya puede quitar algo: con su tienda abierta y, Tetoling, con el quiz a mano. Raymond solo deja maldiciones de estos (Curses.next), para que nadie se quede atrapado. */
+	/** De quien ya puede quitar algo: con su tienda abierta y, Tetoling, con el quiz a mano. Raymond ya no lo mira: una ofrenda quita cualquiera (él, 29/12/2026). */
 	public static function healers():Array<String>
 		return open().filter(id -> id != 'tetoling' || won(id) || quizReady());
 }

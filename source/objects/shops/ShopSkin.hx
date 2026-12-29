@@ -237,7 +237,7 @@ class ShopSkin extends FlxGroup
 		if (Items.info(id) != null || Items.keyInfo(id) != null || id == Items.STAR_SHARD) return UndertaleUI.item(0, 0, id, pixel);
 		if (!id.startsWith('outfit_')) return UndertaleUI.card(0, 0, 'slot', Math.max(1, Math.floor(size / 48)));
 		var spr:FlxSprite = new FlxSprite();
-		spr.frames = Paths.getSparrowAtlas('danmaku/sprites'); // en las tiendas, siempre el pixel art propio, aunque en el combate sean los de Touhou (el, 25/12/2026)
+		spr.frames = Paths.getSparrowAtlas('shops/outfits'); // en las tiendas, los de GPT; en el danmaku y al elegir traje, los de Touhou (el, 25 y 29/12/2026; tools/build_shops.py trajes)
 		spr.animation.addByPrefix('idle', id.substr(7) + '_', 8, true);
 		spr.animation.play('idle');
 		spr.antialiasing = true;

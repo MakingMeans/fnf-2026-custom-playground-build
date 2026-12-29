@@ -136,14 +136,20 @@ class DmCutIn extends FlxSprite
 	static inline final BOMB_ALPHA:Float = 0.72;
 	static inline final BOMB_ALPHA_MARISA:Float = 0.85;
 
+	/** La esquina del sitio por el que cruza: en los niveles de plataformas, la de la vista. */
+	public var left:Float = 0;
+	public var top:Float = 0;
+
 	var isBoss:Bool;
 	var fieldW:Float;
 	var fieldH:Float;
+	var size:Float;
 	var time:Float = -1;
 
-	public function new(isBoss:Bool, fieldW:Float, fieldH:Float)
+	public function new(isBoss:Bool, fieldW:Float, fieldH:Float, size:Float = SIZE)
 	{
 		super();
+		this.size = size;
 		this.isBoss = isBoss;
 		this.fieldW = fieldW;
 		this.fieldH = fieldH;
@@ -176,7 +182,7 @@ class DmCutIn extends FlxSprite
 		stop();
 		if (name == null) return;
 		loadGraphic(Paths.image(name));
-		scale.set(SIZE, SIZE);
+		scale.set(size, size);
 		updateHitbox();
 		time = 0;
 		if (!isBoss) alpha = who == 'marisa' ? BOMB_ALPHA_MARISA : BOMB_ALPHA;
@@ -206,6 +212,6 @@ class DmCutIn extends FlxSprite
 		var k:Float = (time - path[i][0]) / (path[i + 1][0] - path[i][0]);
 		var lit:Float = FlxMath.bound(Math.min(time, TIME - time) / IN, 0, 1);
 		color = FlxColor.fromRGBFloat(lit, lit, lit);
-		setPosition(FlxMath.lerp(path[i][1], path[i + 1][1], k) * fieldW - width / 2, FlxMath.lerp(path[i][2], path[i + 1][2], k) * fieldH);
+		setPosition(left + FlxMath.lerp(path[i][1], path[i + 1][1], k) * fieldW - width / 2, top + FlxMath.lerp(path[i][2], path[i + 1][2], k) * fieldH);
 	}
 }

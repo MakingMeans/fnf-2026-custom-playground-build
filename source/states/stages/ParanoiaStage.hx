@@ -13,8 +13,9 @@ import substates.GameOverCustom;
 import substates.GameOverSubstate;
 
 /**
- * Paranoia (Mario's Madness V2), escenario "virtual". Port de su PlayState.hx (en el modo normal, sin los trucos de
- * ventana y fondo de escritorio de la opción noVirtual, que estaba apagada por defecto) y de su script.lua.
+ * Paranoia (Mario's Madness V2), escenario "virtual". Port de su PlayState.hx y de su script.lua. La opción noVirtual del mod
+ * viene puesta de fábrica: con ella mueve la ventana, la hace transparente y cambia el fondo de escritorio. Aquí no se toca ni una cosa ni otra, pero
+ * lo que se ve en la parte de la GF sí está, dibujado dentro del juego (showTooLate): el «TOO LATE» del escritorio y la plataforma flotando.
  *  - Escenario de Virtual Boy: fondos recortados (tools/ports/mario_madness.py, CROPS), koopas, la GF que se lleva
  *    Mr. Virtual y la cabeza de fondo (yourhead) que late en la parte final, a oscuras.
  *  - Escenario pixel: flechas de Virtual Boy a ×3.5 (PlayState.daPixelZoom, vuelve a 6 al salir), calificaciones
@@ -22,8 +23,8 @@ import substates.GameOverSubstate;
  *  - Sin cuenta atrás: 1 s en negro y entrada con mosaico (de 40 a 1 en 0,7 s) y zoom de 1 a 0,5.
  *  - Cámara del juego con mosaico, duplicado (CamDupeShader) y descomposición (AngelShader); la del HUD, con este
  *    último. Los filtros solo se ponen mientras hacen algo.
- *  - "Triggers Paranoia" (y "Triggers Universal"): 1 vuelve todo, 2 negro y cabeza de fondo, 3 entran los koopas,
- *    4 quita el negro, 6 se van los koopas y la pared y la cámara va hacia la GF, que cae; 7/8/9 el duplicado de
+ *  - "Triggers Paranoia" (y "Triggers Universal"): 1 vuelve todo, 2 negro, cabeza de fondo y «TOO LATE», 3 entran los koopas,
+ *    4 quita el negro y el «TOO LATE», 6 se van los koopas y la pared y la cámara va hacia la GF, que cae; 7/8/9 el duplicado de
  *    pantalla (solo con luces intermitentes).
  *  - Mr. Virtual cambia de personaje sin precargar (LazyCharacters): el diálogo es un atlas de 8000 px.
  *  - Botplay: el logo de Luigi de Virtual Boy parpadeando en vez del texto.
@@ -66,10 +67,14 @@ class ParanoiaStage extends MarioStage
 	var filterState:Int;
 
 	var yourhead:BGSprite;
-	var virtuabg:FlxSprite;
 	var blackBar:FlxSprite;
 	var vwall:BGSprite;
 	var clashmario:FlxTypedGroup<FlxSprite>;
+	/** La parte de la GF (de 105,9 a 134,1 s): el fondo de escritorio que pone el mod, quieto detras de la escena, y la plataforma suelta. */
+	var tooLate:FlxSprite;
+	var floating:BGSprite;
+	/** El tiempo y el marcador, que se esconden mientras dura (solo los que se veian). */
+	var hiddenHud:Array<FlxSprite>;
 	var turtle:FlxSprite;
 	var turtle2:FlxSprite;
 	var gfwasTaken:FlxSprite;
@@ -129,11 +134,12 @@ class ParanoiaStage extends MarioStage
 		yourhead.scrollFactor.set();
 		add(yourhead);
 
-		virtuabg = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF571900);
-		virtuabg.setGraphicSize(Std.int(virtuabg.width * 10));
-		virtuabg.scrollFactor.set();
-		virtuabg.alpha = 0;
-		add(virtuabg);
+		tooLate = new FlxSprite().loadGraphic(Paths.image('paranoia/too-late'));
+		tooLate.antialiasing = ClientPrefs.data.antialiasing;
+		tooLate.screenCenter();
+		tooLate.scrollFactor.set();
+		tooLate.visible = false;
+		add(tooLate);
 
 		// negro encima de todo (cámara camOther): tapa la entrada y la parte de la GF
 		blackBar = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
@@ -166,6 +172,11 @@ class ParanoiaStage extends MarioStage
 		add(gfwasTaken);
 		add(clashmario);
 
+		floating = layer('platform', -1200, -170, 1);
+		floating.visible = false;
+		add(floating);
+		hiddenHud = [];
+
 		// (en create: PlayState llama a startCallback antes que a createPost)
 		if (PlayState.startOnTime > 0) blackBar.alpha = 0;
 		else setStartCallback(startIntro);
@@ -187,7 +198,8 @@ class ParanoiaStage extends MarioStage
 		'back-platform' => [1076, 1206],
 		'front-pipes' => [0, 684],
 		'main-platform' => [310, 1431],
-		'corner-pipes' => [0, 0]
+		'corner-pipes' => [0, 0],
+		'platform' => [132, 845]
 	];
 
 	function makeTurtle(x:Float, flip:Bool):FlxSprite
@@ -292,6 +304,11 @@ class ParanoiaStage extends MarioStage
 	{
 		super.updatePost(elapsed);
 		if (shells != null) shells.updatePost(elapsed);
+		if (tooLate.visible) // quieto en la pantalla: la camara se acerca y se aleja, el escritorio no
+		{
+			var size:Float = FlxG.height / tooLate.frameHeight / camGame.zoom;
+			tooLate.scale.set(size, size);
+		}
 		play.botplayTxt.visible = false; // el mod no tenía el texto, solo el logo (PlayState lo vuelve a poner en su update)
 	}
 
@@ -346,7 +363,30 @@ class ParanoiaStage extends MarioStage
 			spr.antialiasing = ClientPrefs.data.antialiasing;
 			spr.color = RED;
 			if (isNumber) spr.x += 150;
+			else FlxTween.cancelTweensOf(spr); // aqui el letrero no se apaga: se va de golpe con lo demas (popUpScore del mod)
 		});
+	}
+
+	override function stepHit()
+	{
+		super.stepHit();
+		if (curStep != 1008) return;
+		for (item in ([play.timeBar, play.timeTxt, play.scoreTxt]:Array<FlxSprite>))
+			if (item.visible)
+			{
+				item.visible = false;
+				hiddenHud.push(item);
+			}
+	}
+
+	/** Lo que se ve en el mod con sus trucos de escritorio puestos, que lo estan de fabrica (`noVirtual`), sin tocar ni la ventana ni el escritorio. */
+	function showTooLate(on:Bool)
+	{
+		tooLate.visible = on;
+		floating.visible = on;
+		if (on) return;
+		for (item in hiddenHud) item.visible = true;
+		hiddenHud = [];
 	}
 
 	override function beatHit()
@@ -422,7 +462,7 @@ class ParanoiaStage extends MarioStage
 		}
 	}
 
-	/** "Triggers Paranoia" del mod (sin la opción noVirtual). */
+	/** "Triggers Paranoia" del mod. */
 	override function triggers(value:Int, value2:Int)
 	{
 		switch (value)
@@ -434,11 +474,18 @@ class ParanoiaStage extends MarioStage
 				gfwasTaken.visible = false;
 				followChars = true;
 				zoomChars = true;
+				// la camara cae desde arriba y se queda meciendose: la plataforma flota
+				camPos.set(520, -1000);
+				extraTween.push(FlxTween.tween(camPos, {x: 920}, 3, {ease: FlxEase.quadInOut, type: PINGPONG}));
+				extraTween.push(FlxTween.tween(camPos, {y: 720}, 3, {ease: FlxEase.expoOut, onComplete: function(_)
+					extraTween.push(FlxTween.tween(camPos, {y: 520}, 5, {ease: FlxEase.quadInOut, type: PINGPONG}))}));
 
 			case 2:
 				blackBar.alpha = 1;
 				clashmario.visible = false;
 				yourhead.visible = true;
+				showTooLate(true);
+				play.iconP1.changeIcon('paranoia-bf-sad');
 
 			case 3:
 				for (spr in [turtle, turtle2])
@@ -458,7 +505,9 @@ class ParanoiaStage extends MarioStage
 				}));
 
 			case 4:
-				virtuabg.alpha = 0;
+				for (tween in extraTween) tween.cancel();
+				extraTween = [];
+				showTooLate(false);
 				blackBar.alpha = 0;
 
 			case 6:

@@ -3,7 +3,12 @@
  "intro": [
   "=A game made by",
   "MakingMeans",
-  "*and a friend who has to play all of it",
+  "Stealing another FNF mods source code",
+  "",
+  "=The Victims",
+  "Depidesia",
+  "WRConnor",
+  "FeniGOD",
   "",
   "=Built on",
   "Psych Engine",
@@ -20,17 +25,17 @@
   "*by Nintendo",
   "*sprites ripped by Zanzio, Barack Obama and Sonikku",
   "*pixel Reimu by Hartflip0218",
+  "*Toads by GlacialSiren484",
   "UNDERTALE and DELTARUNE",
   "*by Toby Fox",
   "Touhou Project",
   "*by Team Shanghai Alice",
   "Touhou 12.3 and 13.5",
   "*by Twilight Frontier",
-  "touhou-tales",
-  "*by Nyux",
   "Drunken Goddess Reflux",
   "*by Enoki and friends",
-  "Hero of Ice Fairy",
+  "Touhou: Hero of Ice Fairy",
+  "*by GAMEPULSE",
   "!I liked the ones where you died.",
   ""
  ],
@@ -97,10 +102,22 @@
   ]
  },
  "tail": [
+  "Alabaster",
+  "*as Gaster, he hates his real name",
+  "Tetoling",
+  "*as \"WE'RE THE TETOLINGS\"",
+  "Spongephanes",
+  "*as the autistic one",
+  "Infemme",
+  "*as an infamous drunken copy",
+  "Buggy",
+  "*as your worst nightmare, and also my pet",
+  "MariSAD",
+  "*as the lame copycat of Marisa Kirisame",
   "=And",
   "Raymond",
   "*as herself",
-  "!Read that last one again."
+  "!The new owner of your PC."
  ],
  "greeting": "And thank you for playing, {PLAYER}!",
  "greetingNoName": "And thank you for playing!",
@@ -120,7 +137,7 @@
   "Buggy is asleep now. He's round, he's warm, and he glows a little. That's you, by the way. The glow.",
   "I never even stood up. You carried my little curse all the way to my door and then you knocked. Get rid of it before you visit next time. Or don't. I like easy days."
  ],
- "once": "You died once in my songs, by the way. I kept it. Somebody should.",
+ "once": "You died once in my songs, by the way. Skill Issued player!",
  "good": [
   "If you're reading this, it worked. I wrote it before you clicked. I always keep a backup.",
   "Most of what I said about your computer was to scare you. The folder was real, though. The dark was real. And being glad when you showed up, that was real too.",
@@ -133,5 +150,5 @@
  ],
  "end": "The End.",
  "thanks": "Thanks for playing!",
- "soon": "See you soon."
+ "soon": "See you soon :D"
 }

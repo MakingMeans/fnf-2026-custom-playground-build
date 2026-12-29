@@ -27,6 +27,7 @@ import hxvlc.flixel.FlxVideoSprite;
  *  - `beatsPerZoom` (la cámara bota cada tantos pulsos; el evento Set Property lo cambia): sustituye el bote por
  *    sección de Psych 1.0, como en Psych 0.6.
  *  - El mosaico de Dismantle: si el escenario tiene un sprite Lua `pixel`, su x es el tamaño del píxel.
+ *  - Las flechas de Dismantle se mueven un poco (`danceDismantle`; de la casa, 29/12/2026: el mod solo cambiaba de lado las filas).
  *  - Música de game over del mod (los Lua de cada escenario cambian personaje y sonidos).
  *  - Bite no es pixel en el mod (stageUI "ourple": flechas y calificaciones normales del mod) y Markiplier va en su
  *    propia cámara encima del HUD; en Terminated las flechas cambian de lado mientras canta GF (16/12/2026).
@@ -63,6 +64,8 @@ class OurpleStage extends BaseStage
 
 	var zoomTween:FlxTween;
 	var strumDefaults:Array<Float>;
+	/** Dismantle: el baile ligero de las flechas; null en las demás. */
+	var dance:backend.ArrowMods;
 	/** Midnight (W7, 23/12/2026): los apagones, en ms de su chart (compases de 2,18 s, solo los que llevan menos de 7 notas por segundo). */
 	static final BLACKOUTS:Array<Array<Float>> = [[26200, 30500], [39300, 43600], [61100, 63300], [78500, 82900], [100400, 102500],
 		[126500, 130900], [148400, 152700], [161500, 165800], [185500, 189800]];
@@ -359,6 +362,7 @@ class OurpleStage extends BaseStage
 	{
 		super.update(elapsed);
 		updateGfSwap();
+		if (dance != null) dance.update(elapsed);
 		if (blackouts != null) blackouts.update(elapsed);
 		if (zones != null) zones.update(elapsed);
 		// Bite (W4, 23/12/2026): la energia del puesto, que es la vida, se gasta sola. Ninguna carta lo quita
@@ -480,6 +484,58 @@ class OurpleStage extends BaseStage
 			default:
 				for (i in 0...strums.length) strums[i].x = strumDefaults[i];
 		}
+	}
+
+	/**
+	 * Dismantle (29/12/2026, pedido por él: su ficha dice «Moving arrows» y no se notaba). Ligero y siempre por filas enteras o con poco recorrido, para
+	 * que se lea: vaivén suave en las estrofas, la fila de lado a lado con los golpes de cámara de los estribillos (cada dos pulsos), un golpe por pulso
+	 * con cada animatrónico y un bote con Foxy. Se para en los cortes y al final. Los pasos son a 180 BPM contados desde el segundo 0 (la canción va a
+	 * 120 hasta el 40, que cae en el paso 480); el compás N de la segunda mitad empieza en `at(N)`. Con la carta morada, quietas (ArrowMods).
+	 */
+	function danceDismantle()
+	{
+		var m:backend.ArrowMods = dance = new backend.ArrowMods(play);
+		m.stepMs = 1000 / 12;
+		m.start(true);
+		inline function at(bar:Float):Float return 480 + (bar - 20) * 16;
+		// un vaivén de `drunk` y `tipsy` desde un compás; con 0, se paran
+		function wave(bar:Float, drunk:Float, tipsy:Float)
+		{
+			m.ease(at(bar), at(bar) + 8, 'drunk', drunk, 'sineInOut');
+			m.ease(at(bar), at(bar) + 8, 'tipsy', tipsy, 'sineInOut');
+		}
+		// la fila entera, de un lado a otro cada dos pulsos
+		function sway(from:Float, to:Float, size:Float)
+		{
+			var side:Int = 1;
+			var step:Float = at(from);
+			while (step < at(to))
+			{
+				m.ease(step, step + 6, 'x', size * side, 'cubeOut');
+				side = -side;
+				step += 8;
+			}
+			m.ease(at(to), at(to) + 8, 'x', 0, 'sineOut');
+		}
+		function hold(from:Float, to:Float, mod:String, value:Float)
+		{
+			m.set(at(from), mod, value);
+			m.set(at(to), mod, 0);
+		}
+
+		wave(30, 0.32, 0.3); // primera estrofa
+		wave(45.5, 0, 0); // corte (Cinema)
+		sway(48, 63, 26); // estribillo
+		hold(64, 68, 'beat', 0.45); // Freddy
+		wave(68, 0.32, 0.35);
+		wave(79.5, 0, 0);
+		hold(80, 88, 'beat', 0.45); // Bonnie
+		wave(88, 0.38, 0.35); // Chica
+		wave(95, 0, 0);
+		hold(95.5, 105.5, 'bounce', 0.35); // Foxy: la cámara bota en cada pulso
+		wave(108, 0.35, 0.35);
+		wave(115, 0, 0);
+		sway(116, 133, 32); // último estribillo
 	}
 
 	// ------------------------------------------------------------------ shaders
@@ -658,6 +714,7 @@ class OurpleStage extends BaseStage
 				}
 			case 'setNotePosition':
 				setNotePosition(value1);
+				if (songName == 'dismantle' && dance == null) danceDismantle(); // con las filas ya cambiadas de lado
 			case 'PlayVideoSprite':
 				playVideoSprite(value1.trim());
 				if (strumTime < 500) offerIntroSkip();
@@ -672,6 +729,7 @@ class OurpleStage extends BaseStage
 	override function destroy()
 	{
 		PlayState.daPixelZoom = DEFAULT_PIXEL_ZOOM;
+		if (dance != null) dance.stop();
 		if (zoomTween != null) zoomTween.cancel();
 		#if VIDEOS_ALLOWED
 		for (v in videos)

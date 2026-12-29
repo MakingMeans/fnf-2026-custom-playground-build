@@ -102,8 +102,8 @@ class MirrorExtra extends SongExtra
 	override function update(elapsed:Float)
 	{
 		if (stage == null) return;
-		// al romperse del todo, el dibujo del mod ya trae sus trozos
-		if (count > 0 && !facing()) for (crack in pieces) crack.visible = false;
+		// se quedan hasta que el espejo se rompe del todo (81,6 s): desde ahi, el dibujo del mod ya trae sus trozos
+		if (count > 0 && stage.pieces['broken2'].alpha > 0) for (crack in pieces) crack.visible = false;
 		heart.visible = unlucky && !Curses.hudHidden();
 		heart.alpha = 0.85 + 0.15 * Math.sin(Conductor.songPosition / 130);
 		if (time >= 0) time += elapsed;

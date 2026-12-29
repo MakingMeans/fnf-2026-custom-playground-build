@@ -68,7 +68,7 @@
 				},
 				{
 					"type": "misses",
-					"value": 30
+					"value": 10
 				}
 			]
 		},
@@ -134,10 +134,6 @@
 				{
 					"type": "steady",
 					"value": 30
-				},
-				{
-					"type": "with",
-					"key": "blue"
 				}
 			]
 		},
@@ -158,11 +154,12 @@
 			"unlocked": true,
 			"unlocks": [
 				"w7-5",
-				"salida-norte",
 				"w7-3"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"salida-norte"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,
@@ -279,11 +276,12 @@
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"w7-7",
-				"tuberia-oscura"
+				"w7-7"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"tuberia-oscura"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,

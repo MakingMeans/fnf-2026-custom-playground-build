@@ -38,16 +38,12 @@ PLAYERS = {
         'blue': ('reimu_normal', swap(REIMU_RED, ('#2a7bff', '#1746c8', '#0c2470', '#62b4ff'))),
         'green': ('reimu_normal', swap(REIMU_RED, ('#2cc44a', '#148a34', '#0a5228', '#72e878'))),
         'black': ('reimu_normal', swap(REIMU_RED, ('#4c4c56', '#2f2f38', '#1b1b22', '#77778a'))),
-        'kourindou': ('reimu_kourindou', {}),
-        'pc98': ('reimu_pc98', {}),
     },
     'marisa': {
         'default': ('marisa_normal', {}),
         'blue': ('marisa_normal', swap(MARISA_DRESS, ('#1f1d52', '#323176', '#5553a6'))),  # el azul de sus retratos de Touhou 13.5
         'green': ('marisa_normal', swap(MARISA_DRESS, ('#12391f', '#1f6b36', '#3c9c52'))),
         'purple': ('marisa_normal', swap(MARISA_DRESS, ('#3d1466', '#6b2aa0', '#9a55d0'))),
-        'kourindou': ('marisa_kourindou', {}),
-        'pc98': ('marisa_pc98', {}),
     },
 }
 

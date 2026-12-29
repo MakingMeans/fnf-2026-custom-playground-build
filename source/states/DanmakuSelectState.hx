@@ -23,8 +23,7 @@ class DanmakuSelectState extends MusicBeatState
 {
 	public static final OUTFIT_NAMES:Map<String, String> = [
 		'reimu_default' => 'RED DRESS', 'reimu_blue' => 'BLUE DRESS', 'reimu_green' => 'GREEN DRESS', 'reimu_black' => 'BLACK DRESS',
-		'marisa_default' => 'BLACK DRESS', 'marisa_blue' => 'BLUE DRESS', 'marisa_purple' => 'PURPLE DRESS', 'marisa_green' => 'GREEN DRESS',
-		'reimu_kourindou' => 'KOURINDOU OUTFIT', 'reimu_pc98' => 'PC-98 OUTFIT', 'marisa_kourindou' => 'KOURINDOU OUTFIT', 'marisa_pc98' => 'PC-98 OUTFIT'
+		'marisa_default' => 'BLACK DRESS', 'marisa_blue' => 'BLUE DRESS', 'marisa_purple' => 'PURPLE DRESS', 'marisa_green' => 'GREEN DRESS'
 	];
 	/** Los dos disparos de cada una (26/12/2026). El segundo se elige con izquierda y derecha en el paso del traje. */
 	static final SHOTS:Map<String, Array<String>> = ['reimu' => ['Homing Amulets', 'Persuasion Needles'], 'marisa' => ['Illusion Lasers', 'Magic Missiles']];
@@ -32,8 +31,8 @@ class DanmakuSelectState extends MusicBeatState
 	/** El retrato: su alto y donde empieza en cada paso. */
 	static inline final FIGURE_H:Float = 746;
 	static final FIGURE_X:Map<String, Array<Float>> = ['reimu' => [-10, -200], 'marisa' => [-20, -110]];
-	static inline final ROW_Y:Float = 172;
-	static inline final ROW_STEP:Float = 56;
+	static inline final ROW_Y:Float = 188; // cuatro trajes (29/12/2026)
+	static inline final ROW_STEP:Float = 82;
 	static inline final SLIDE:Float = 0.35;
 	static inline final TURN:Float = 0.16; // media vuelta: se va un paso y entra el otro
 

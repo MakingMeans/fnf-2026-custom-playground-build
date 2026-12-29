@@ -127,6 +127,14 @@ JAKES = {
 }
 
 
+def write_death_pibby():
+    """La Pibby que llora en el game over de Suffering Siblings (PibbyGameOver.hx): en la carpeta del mod viene suelta, sin usar."""
+    key = 'characters/pibby/pibby-death'
+    info = at.repack_sparrow(src('images', 'characters', 'Pibby_Death.png'), src('images', 'characters', 'Pibby_Death.xml'),
+                             dst('images', key + '.png'), dst('images', key + '.xml'))
+    report.append(at.describe('pibby-death', info))
+
+
 def write_jake():
     """Jake: en el mod es un sprite de Lua (data/<cancion>/Jake.lua) con sus desplazamientos a mano y escala 2."""
     key = 'characters/pibby/pibby-jake'
@@ -200,11 +208,19 @@ def write_ui():
         cn.copy_file(src('shaders', name + '.frag'), dst('shaders', 'pibby-%s.frag' % out))
 
 
+# Sitios de los personajes que no son los del port sino los medidos en videos del juego original (24 y 28/12/2026)
+STAGE_FIXES = {
+    'pibby-lab': {'boyfriend': [1870, 650], 'girlfriend': [1790, 595], 'opponent': [890, 755]},
+    'pibby-lab5': {'boyfriend': [2090, 650]},
+}
+
+
 def write_stages():
     for _, _, mod_stage, stage, _, _ in SONGS:
         for name in STAGE_IMAGES[mod_stage]:  # stages/<escenario>.lua
             cn.copy_file(src('images', 'stages', mod_stage, name + '.png'), dst('images', 'pibby', mod_stage, name + '.png'))
         data = cn.read_json(src('stages', mod_stage + '.json'))
+        data.update(STAGE_FIXES.get(stage, {}))
         cn.write_json(dst('stages', stage + '.json'), {
             'directory': '', 'defaultZoom': data['defaultZoom'], 'isPixelStage': False, 'stageUI': 'normal',
             'boyfriend': data['boyfriend'], 'girlfriend': data['girlfriend'], 'opponent': data['opponent'],
@@ -265,6 +281,7 @@ def main():
     done = set()
     for mod_name in CHARS:
         write_character(mod_name, groups, done)
+    write_death_pibby()
     write_jake()
     write_ui()
     write_stages()

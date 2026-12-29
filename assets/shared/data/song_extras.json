@@ -91,7 +91,7 @@
 	"ievan-polkka-bf-mix": {
 		"leeks": [21681, 28487, 32521, 36555, 41092, 44622, 48655, 82941, 86218, 92017, 97311, 100336, 105630, 108655, 112185, 115210, 118235, 121261, 124286],
 		"choruses": [[34300, 50000], [98800, 115000]],
-		"sketch": [[49400, 63600, ["fumo_interview", "code_best_movie", "icon_valorant", "meme_circus"]], [65200, 79400, ["fumo_id_card", "code_3_forms", "icon_reimu", "meme_cirno"]]]
+		"sketch": [[49400, 63600, ["fumo_interview", "code_best_movie", "icon_valorant", "meme_circus", "meme_tele_abrazo"]], [65200, 79400, ["fumo_id_card", "code_3_forms", "icon_reimu", "meme_cirno", "meme_sombrero_ojos"]]]
 	},
 	"cataclysm": {
 		"moves": [[14000, 90000], [108000, 157000], [381000, 399000], [434000, 447000]],
@@ -120,13 +120,13 @@
 		"sketch": [[137000, 159500, ["code_carried_away_1", "code_carried_away_2", "fumo_standing", "code_good_end", "meme_kitasan"]], [161500, 185000, ["fumo_classic", "code_fatherson", "code_fernfern", "code_happy_crima", "meme_fusion"]]]
 	},
 	"teto-the-31st": {
-		"sketch": [[59800, 81400, ["fumo_kart", "code_carried_away_3", "icon_troll", "meme_evolution"]]]
+		"sketch": [[59800, 81400, ["fumo_kart", "code_carried_away_3", "icon_troll", "meme_evolution", "meme_terraria", "meme_platino_undertale"]]]
 	},
 	"bake-no-hana": {
-		"sketch": [[53800, 64200, ["fumo_gohei", "code_carried_away_4", "icon_vbuck"]]]
+		"sketch": [[53800, 64200, ["fumo_gohei", "code_carried_away_4", "icon_vbuck", "meme_ciervo_chibi", "meme_ciervo_saludo"]]]
 	},
 	"terminated": {
-		"sketch": [[124600, 135800, ["fumo_office", "code_crima_again", "icon_lol", "code_carried_away_5", "meme_number"]]]
+		"sketch": [[124600, 135800, ["fumo_office", "code_crima_again", "icon_lol", "code_carried_away_5", "meme_number", "meme_wifi_sakuya"]]]
 	},
 	"cornered": {
 		"soul": [[163400, 176400], [190400, 198200]]

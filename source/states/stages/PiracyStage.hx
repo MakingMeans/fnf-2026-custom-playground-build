@@ -223,9 +223,6 @@ class PiracyStage extends MarioStage
 
 		for (note in unspawnNotes)
 		{
-			// el mod: 0.023 de vida por acierto y 0.0475 por fallo
-			note.hitHealth = 0.023;
-			note.missHealth = 0.0475;
 			if (!note.mustPress) note.visible = false; // las flechas del rival no se ven
 			if (note.isSustainNote) fixHoldNote(note);
 		}
@@ -331,8 +328,7 @@ class PiracyStage extends MarioStage
 
 	function updateScore()
 	{
-		var rating:String = play.ratingName == '?' ? '?' : play.ratingName + ' (' + Math.floor(play.ratingPercent * 100) + '%)';
-		play.scoreTxt.text = ('Score: ' + play.songScore + '  Misses: ' + play.songMisses + '  Rating: ' + rating).toUpperCase();
+		play.scoreTxt.text = 'Score: ${play.songScore}  Misses: ${play.songMisses}  Rating: ${modGrade()}'.toUpperCase();
 	}
 
 	override function startSong()
@@ -379,7 +375,7 @@ class PiracyStage extends MarioStage
 	{
 		play.comboGroup.forEachAlive(function(spr:FlxSprite)
 		{
-			if (spr.cameras.length > 0 && spr.cameras[0] == camGame) return; // ya corregida
+			if (spr.scale.x == RATING_SCALE) return; // ya corregida
 			var key:String = (spr.graphic != null && spr.graphic.key != null) ? spr.graphic.key : '';
 			if (key.indexOf('UI/num') >= 0 || key.indexOf('UI/combo') >= 0)
 			{
@@ -387,8 +383,6 @@ class PiracyStage extends MarioStage
 				return;
 			}
 			var frameH:Float = spr.frameHeight;
-			spr.cameras = [camGame];
-			spr.scrollFactor.set(1, 1);
 			spr.antialiasing = ClientPrefs.data.antialiasing;
 			spr.scale.set(RATING_SCALE, RATING_SCALE);
 			spr.updateHitbox();

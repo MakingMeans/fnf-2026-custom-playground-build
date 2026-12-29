@@ -357,13 +357,14 @@ class SecretGameOver extends MarioGameOver
 	{
 		super(1); // el mod ponía 50 BPM: deathLoop cada floor(1 + 50/60) = 1 s
 		autoLoop = false;
+		followLerp = 1 / 60; // en este escenario, más deprisa que en los demás
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 		// en este escenario el mod acercaba la cámara a 1.1
-		FlxG.camera.zoom = FlxMath.lerp(FlxG.camera.zoom, 1.1, FlxMath.bound(elapsed, 0, 1));
+		if (following) FlxG.camera.zoom = FlxMath.lerp(FlxG.camera.zoom, 1.1, FlxMath.bound(elapsed, 0, 1));
 
 		var bf = sub.boyfriend;
 		if (!started && bf.getAnimationName() == 'firstDeath' && bf.isAnimationFinished())

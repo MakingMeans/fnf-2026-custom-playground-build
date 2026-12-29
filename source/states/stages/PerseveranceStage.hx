@@ -17,8 +17,8 @@ import states.stages.DustinStage.DustinFollowCamera;
  * safetyCam (negro a media transparencia en los impactos), camHUD y camHUD2 (overlayCam).
  *
  * Shaders (el mod los pone y quita de cada camara por pasos; aqui `applyFilters()` arma las listas en cada fotograma y
- * deja fuera los que no hacen nada en ese momento): blanco y negro, ruido "static", pixelado, bloom_new, niebla y
- * degradado (siguen a la camara), nieve (dos capas), aberracion, agua, "impact frames", glitch, vineta, siluetas negras
+ * deja fuera los que no hacen nada en ese momento): blanco y negro, ruido "static", pixelado, bloom_new, niebla
+ * (sigue a la camara), nieve (dos capas), aberracion, agua, "impact frames", glitch, vineta, siluetas negras
  * de los personajes al principio (iconshader).
  *
  * Pasos (120 BPM; 200 desde 64 s, 172 a 73,6 s, 200 a 75 s, 120 a 185,4 s, 200 a 201,4 s):
@@ -72,7 +72,6 @@ class PerseveranceStage extends DustinStage
 	var glitching:ErrorHandledRuntimeShader;
 	var vignette2:ErrorHandledRuntimeShader;
 	var bloomNew:ErrorHandledRuntimeShader;
-	var gradient:ErrorHandledRuntimeShader;
 	var fog:ErrorHandledRuntimeShader;
 	var snow:ErrorHandledRuntimeShader;
 	var snow2:ErrorHandledRuntimeShader;
@@ -199,8 +198,6 @@ class PerseveranceStage extends DustinStage
 			fog.setInt('OCTAVES', 4);
 			fog.setInt('FEATHER', 100);
 		}
-		gradient = makeShader('dustin-gradient', ['applyY' => 1520.0, 'applyRange' => 1000.0]);
-		if (gradient != null) gradient.setFloatArray('res', [FlxG.width, FlxG.height]);
 		vignette2 = makeShader('dustin-coloredVignette', ['strength' => 1.0, 'amount' => 1.0]);
 		if (vignette2 != null)
 		{
@@ -343,12 +340,11 @@ class PerseveranceStage extends DustinStage
 			bloomNew.setFloat('brightness', val('bnBright'));
 			bloomNew.setFloat('size', val('bnSize'));
 		}
-		for (shader in [fog, gradient])
+		if (fog != null)
 		{
-			if (shader == null) continue;
-			shader.setFloat('cameraZoom', zoom);
-			shader.setFloatArray('cameraPosition', [sx, sy]);
-			shader.setFloat('applyY', fogY);
+			fog.setFloat('cameraZoom', zoom);
+			fog.setFloatArray('cameraPosition', [sx, sy]);
+			fog.setFloat('applyY', fogY);
 		}
 		if (fog != null)
 		{
@@ -409,8 +405,9 @@ class PerseveranceStage extends DustinStage
 		if (on('glitch', 0)) chars.push(glitching);
 		if (vignette2On) chars.push(vignette2);
 		if (bnOn) chars.push(bloomNew);
-		if (fogOn) chars.push(gradient);
-		if (satOn) chars.push(saturation);
+		// ni la saturacion ni el degradado: ruins_exit.hx las pone en create(), cuando el evento Saturation Effect aun no ha
+		// creado su shader. Ese filtro vacio no hace nada y encima anula el anterior (el degradado): en el mod, Sans y BF
+		// siguen en color sobre el fondo gris y con los negros limpios (visto en el video, 28/12)
 		if (fogOn) chars.push(fog);
 		if (snow2Cam == 'chars' && snow2On) chars.push(snow2);
 		if (grayOn) chars.push(blackwhite);
@@ -420,8 +417,7 @@ class PerseveranceStage extends DustinStage
 		setFiltersIfChanged(camCharacters, chars);
 
 		var fore:Array<ErrorHandledRuntimeShader> = [];
-		if (satOn) fore.push(saturation);
-		if (bloomOn) fore.push(bloom);
+		// (la saturacion y el bloom de BG4, igual: vacios en el mod)
 		if (grayOn) fore.push(blackwhite);
 		if (staticOn) fore.push(oldstatic);
 		if (vignetteCam == 'foreground') fore.push(vignette);
@@ -827,9 +823,9 @@ class PerseveranceStage extends DustinStage
 		});
 	}
 
+	/** Se suman: con un tiron caben dos impactos en un fotograma y el segundo perdia la lista (HUD y personajes ocultos). */
 	function hideAllCameras()
 	{
-		hiddenCams = [];
 		for (cam in FlxG.cameras.list)
 			if (cam.visible)
 			{

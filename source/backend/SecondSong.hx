@@ -3,7 +3,7 @@ package backend;
 import backend.OverworldData;
 
 /**
- * El secreto de los nodos con dos canciones seguidas (`nextSong`: Fate y Gotta Go, en el Star Road; el usuario, 28/12/2026): hasta llegar una vez a la segunda,
+ * El secreto de los nodos con dos canciones seguidas (`nextSong`: Fate y Gotta Go, en W13; el usuario, 28/12/2026): hasta llegar una vez a la segunda,
  * el juego entero ensena solo la primera (nombre, duracion, dificultad, EXP, mecanicas y misiones). Se descubre al salir el cuadro de Raymond, aunque despues se
  * cierre el juego, y ella se acuerda de como acabo la ultima vez. Ver docs/specs/pre-song-menu.md.
  */
@@ -58,10 +58,10 @@ class SecondSong
 	public static function missionText(node:OverworldNodeFile, star:OverworldMission):String
 		return star.before != null && !known(node) ? star.before : substates.PreSongSubState.describe(star);
 
-	/** La dificultad de un nodo, de 1 a 10 (-1, no la tiene): la de su cancion o, sabiendo ya que son dos, `together`. */
+	/** La dificultad de un nodo, de 1 a 10 (-1, no la tiene): la de su cancion o `together`, si lo lleva (con dos canciones, sabiendo ya que son dos). */
 	public static function difficulty(node:OverworldNodeFile):Int
 	{
-		if (known(node) && node.together != null) return node.together;
+		if (node.together != null && (!has(node) || known(node))) return node.together;
 		var level:Int = -1;
 		for (song in songs(node)) level = Std.int(Math.max(level, SongRewards.difficulty(song)));
 		return level;

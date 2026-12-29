@@ -69,9 +69,9 @@ class RaymondCastles
 	public static function number():Int
 		return talked().length + 1;
 
-	/** Desde este encuentro, cada charla deja una maldicion (backend/Curses), si hay una tienda abierta donde quitarsela. */
+	/** Desde este encuentro, cada charla deja una maldicion (backend/Curses), siempre (el usuario, 29/12/2026). */
 	static inline final FIRST_CURSE:Int = 4;
-	/** En este no hay regalito: se harta, da un susto y se queda con la carta mas usada (RaymondState.seventh). */
+	/** En este se harta, da un susto y se queda con la carta mas usada (RaymondState.seventh); si no hay ninguna, deja otra maldicion. */
 	public static inline final SEVENTH:Int = 7;
 
 	/** La maldicion que cae al acabar la charla que toca; null si ninguna. */
@@ -90,21 +90,35 @@ class RaymondCastles
 		// abierta suelta para verla (`-raymond castle`), como si viniera del mapa; la de haber cerrado a mitad, con `-left`
 		var loose:Bool = Main.isTestRun() && Sys.args().contains('-raymond-world') && !Sys.args().contains('-left');
 		var out:Array<RaymondLine> = fromMap || loose ? [] : PlayerActs.closedLines('castle_closed');
-		var given:Bool = FlxG.save.data.raymondCursedAt == pending;
 		var mine:Array<String> = Curses.mine();
-		if (mine.length > 0 && !given)
+		if (mine.length > 0 && !cursedHere())
 			out = out.concat(mine.length > 2 ? one('cursed_many') : one('cursed_' + FlxG.random.getObject(mine)));
 		out = out.concat(withPlace(Raymond.lines('castle_${number()}')));
 		curse = null;
-		if (given || number() < FIRST_CURSE || number() == SEVENTH || !Curses.canPray()) return out;
+		return cursedHere() || number() < FIRST_CURSE || number() == SEVENTH ? out : out.concat(castLines());
+	}
+
+	/** En esta charla ya ha caido la suya (se cerro el juego despues). */
+	public static function cursedHere():Bool
+		return FlxG.save.data.raymondCursedAt == pending;
+
+	/**
+	 * Elige la maldicion y devuelve lo que dice al echarla. Lo que pasa (que caiga, que se quite el cartel) no depende de la frase que toque: si lo llevaba
+	 * solo alguna, con las demas la anunciaba y no caia nada (lo vio el usuario, 29/12/2026: la primera de `curse_blind`, escrita despues, no lo tenia).
+	 */
+	public static function castLines():Array<RaymondLine>
+	{
 		curse = Curses.next(number() > SEVENTH);
-		if (curse == null) return mine.length < Curses.ALL.length - 1 ? out : out.concat(Raymond.lines('curse_full')); // le quedan, pero no hay quien las quite
+		if (curse == null) return Raymond.lines('curse_full');
 		var first:Bool = FlxG.save.data.raymondCursedAt == null;
 		var before:Array<RaymondLine> = first ? Raymond.lines('curse_first') : one('curse_again');
-		if (before.length > 0 && before[0].act == '') before[0].act = 'cast';
-		return out.concat(before).concat(one('curse_$curse'))
-			.concat(first ? Raymond.lines('curse_help') : one('curse_bye'));
+		if (before.length > 0) before = doing([before[0]], 'cast').concat(before.slice(1));
+		return before.concat(doing(one('curse_$curse'), 'curse')).concat(doing(one(first ? 'curse_help' : 'curse_bye'), 'curse_off'));
 	}
+
+	/** Esas frases, con esa accion al empezar cada una. */
+	static function doing(lines:Array<RaymondLine>, act:String):Array<RaymondLine>
+		return [for (line in lines) {face: line.face, text: line.text, tone: line.tone, act: act}];
 
 	/** En estas charlas, lo del castillo va tras la segunda frase, para no cortarle la idea. */
 	static final AFTER_TWO:Array<Int> = [2, 4, 6, 7, 8];

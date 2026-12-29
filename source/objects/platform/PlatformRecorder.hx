@@ -13,6 +13,8 @@ class PlatformRecorder
 	static var times:sys.io.FileOutput;
 	static var count:Int = 0;
 	static var last:Float = 0;
+	/** El paso del mundo del ultimo fotograma guardado. */
+	static var step:Int = -9;
 	static var end:Float = 0;
 	/** Hasta esa hora no guarda nada (`-film`). */
 	static var from:Float = 0;
@@ -77,6 +79,13 @@ class PlatformRecorder
 			Sys.exit(0);
 		}
 		if (now < from || now - last < 1 / 31) return;
+		if (raw == null)
+		{
+			// uno de cada dos pasos, que son los 30 por segundo del video: hacer el JPG es lo que frena el juego, y asi se graba en casi la mitad de tiempo (29/12/2026)
+			var here:Int = Std.parseInt(where()) ?? 0;
+			if (here == step + 1) return;
+			step = here;
+		}
 		last = now;
 		if (raw != null)
 		{

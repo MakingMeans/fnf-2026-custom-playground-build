@@ -154,10 +154,15 @@ class Curses
 	public static inline function everCursed():Bool
 		return FlxG.save.data.curses != null;
 
+	/** Raymond ya se quedo alguna vez con una carta: al quitarse la maldicion, `cursedCard` se queda en la partida, en null. */
+	public static inline function everRobbed():Bool
+		return Reflect.hasField(FlxG.save.data, 'cursedCard');
+
 	/**
-	 * La que toca. La primera es siempre la del ciego, que es la que quita Gaster. Despues, una al azar de las que no se llevan y ya se pueden quitar: solo las de
-	 * los duenos con la tienda abierta (Shops.healers), para que nadie se quede atrapado. null si no queda ninguna. La de la carta se guarda para el septimo
-	 * encuentro (RaymondCastles); despues, tambien puede caer. La ultima que cayo no repite si puede caer otra.
+	 * La que toca; null solo si ya se llevan todas. Siempre cae una, haya o no una tienda abierta que la quite: las ofrendas quitan cualquiera desde el
+	 * inventario (el usuario, 29/12/2026; antes, solo las de los duenos con la tienda abierta). La primera es la del ciego. Despues, una al azar de las que no
+	 * se llevan; la ultima que cayo no repite si puede caer otra. La de la carta se guarda para el septimo encuentro (RaymondState.seventh); despues
+	 * (`withCard`) tambien puede caer, y va la primera si en el septimo no se llevo ninguna.
 	 */
 	public static function next(withCard:Bool):String
 	{
@@ -166,27 +171,19 @@ class Curses
 		var at:Int = Sys.args().indexOf('-cast');
 		if (at > -1 && at + 1 < Sys.args().length) return Sys.args()[at + 1];
 		#end
+		var card:Bool = withCard && favorite() != null;
+		if (card && !everRobbed()) return 'robbed';
 		if (!everCursed()) return ALL[0].id;
-		var left:Array<String> = [for (curse in ALL) if (!has(curse.id) && canLift(curse.id) && (curse.id != 'robbed' || (withCard && favorite() != null))) curse.id];
+		var left:Array<String> = [for (curse in ALL) if (!has(curse.id) && (curse.id != 'robbed' || card)) curse.id];
 		// no la misma dos veces seguidas (el, 26/12/2026), si hay otra que pueda caer
 		var other:Array<String> = left.filter(id -> id != FlxG.save.data.curseLast);
 		if (other.length > 0) left = other;
 		return left.length < 1 ? null : FlxG.random.getObject(left);
 	}
 
-	/** Si el que quita esa maldicion ya tiene la tienda abierta. */
-	public static function canLift(id:String):Bool
-	{
-		#if debug if (Sys.args().contains('-raymond')) return true; #end // las escenas de prueba, con la partida que sea
-		return Shops.healers().contains(Shops.healer(id).id);
-	}
-
-	/** Si hay alguna tienda abierta donde rezar: sin ella, no cae ninguna. La primera la quita Gaster. */
-	public static function canPray():Bool
-	{
-		#if debug if (Sys.args().contains('-raymond')) return true; #end
-		return everCursed() ? Shops.healers().length > 0 : canLift(ALL[0].id);
-	}
+	/** Si hay alguna tienda abierta donde rezar (lo mira el jugador de prueba). */
+	public static inline function canPray():Bool
+		return Shops.healers().length > 0;
 
 	// ------------------------------------------------------------------ en la cancion
 	/** Las que valen en la cancion que se esta jugando. */

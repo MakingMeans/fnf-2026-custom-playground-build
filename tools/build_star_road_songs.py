@@ -1,14 +1,15 @@
 """Dibujos y sonidos de las mecanicas propias de Yourself y Happy Ending (Star Road, 28/12/2026).
 
-    python -I tools/build_star_road_songs.py
+    python -I tools/build_star_road_songs.py [cracks|sounds|half_heart]
 
 - yourself/stage/cracks.png + .xml: las siete grietas del espejo. Son los trozos de cristal del dibujo roto del propio mod (broken/2-sharpBroken.png),
-  del mas pequeno al mas grande; cada fotograma ocupa el dibujo entero, asi que van todos en el sitio de `broken2`.
+  del mas pequeno al mas grande y aclarados (lit); cada fotograma ocupa el dibujo entero, asi que van todos en el sitio de `broken2`.
 - sounds/yourself/crack.ogg y shatter.ogg: del espejo que se rompe en Silly Billy (hit-single/billy/mirror_break.ogg): el primer chasquido y el sonido entero.
 - w7/half-heal.png: el corazon de «ya se cura», con media parte apagada (curar la mitad).
 """
 import os
 import subprocess
+import sys
 from collections import deque
 
 import numpy as np
@@ -45,10 +46,20 @@ def grow(mask):
     return out
 
 
+def lit(im):
+    """Los mismos trazos, a la luz: el azul oscuro del mod no se veia sobre el cristal. El trazo negro pasa al palido de los brillos del espejo y lo de dentro, a un velo."""
+    a = np.array(im).astype(float)
+    line = np.clip(1 - a[..., 2] / 60, 0, 1)  # 1 en el trazo, 0 en el azul de dentro
+    a[..., :3] = np.array([206, 218, 246])
+    a[..., 3] *= 0.16 + 0.76 * line
+    return Image.fromarray(a.round().astype(np.uint8))
+
+
 def cracks():
     im = Image.open(os.path.join(STAGE, 'broken', '2-sharpBroken.png')).convert('RGBA')
     pieces = shards(im)
     assert len(pieces) == 8, len(pieces)
+    im = lit(im)
     groups = [[pieces[1]], [pieces[0], pieces[2]], [pieces[3]], [pieces[4]], [pieces[5]], [pieces[6]], [pieces[7]]]
     frames, x, h = [], 0, 0
     for group in groups:
@@ -86,6 +97,4 @@ def half_heart():
 
 
 if __name__ == '__main__':
-    cracks()
-    sounds()
-    half_heart()
+    for step in sys.argv[1:] or ['cracks', 'sounds', 'half_heart']: globals()[step]()

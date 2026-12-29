@@ -215,6 +215,8 @@ class Check
 			var low:Float = Math.max(thing.y, thing.y + (thing.dy ?? 0)) + (thing.kind == 'log' ? 3 : thing.kind == 'mover' ? 5 : 0);
 			firm(Math.min(thing.x, thing.x + (thing.dx ?? 0)), Math.max(thing.x, thing.x + (thing.dx ?? 0)) + wide, thing.kind == 'fall' ? world.lines : low);
 		}
+		// lo que pesa cada recado sin hacer: a por el menor tiempo, mas que todo lo que quede de nivel; si no, abrir una puerta con mucho por delante parecia ir hacia atras (29/12/2026)
+		var weight:Int = options.fast != null ? Std.int(Math.max(300, (world.columns + world.lines) * 2)) : 300;
 		function rate(s:PlatformState):Int
 		{
 			var cx:Int = Std.int(Math.max(0, Math.min(world.columns - 1, Math.floor((s.x / 256 + 5) / 16))));
@@ -228,7 +230,7 @@ class Check
 					if (next < 0) next = k;
 				}
 			var d:Int = next < 0 ? last[cell] : fields[next][cell];
-			return (d > 9999 ? 9999 : d) + left * 300;
+			return (d > 9999 ? 9999 : d) + left * weight;
 		}
 		// un sitio junto a un interruptor o una llave solo cuenta cuando ya lo tiene
 		var owed:Array<Array<Int>> = [for (spot in route) [for (i => thing in file.things) if ((thing.kind == 'touch' || thing.kind == 'key')
@@ -447,6 +449,7 @@ class Check
 			var s:PlatformState = opening;
 			for (act in path) s = play(s, act);
 			var fight:Array<Int> = Duel.solve(world, s, 160);
+			if (fight == null) fight = Duel.solve(world, s, 420); // con pocos a la vez, a veces no queda ninguno que se aparte
 			if (fight == null)
 			{
 				Sys_print(haxe.Json.stringify({ok: false, done: true, error: 'la pelea no se gana sin un golpe'}));
@@ -526,6 +529,31 @@ class Check
 		world.state.x = (world.file.boss.x + PlatformBoss.NEAR) * 4096;
 		world.state.y = (world.file.boss.y + 1) * 4096 - PlatformWorld.HEIGHT * 256;
 		var from:PlatformState = PlatformWorld.copy(world.state);
+		if (options.tape != null) // una partida entera, para verla en el juego con -platform-demo: hasta la sala con la solucion guardada, y la pelea de uno que gana a la primera
+		{
+			var fs:Dynamic = js.Lib.require('fs');
+			world.restart();
+			var saved:{acts:Array<Int>, hold:Int} = haxe.Json.parse((fs.readFileSync(options.route, 'utf8') : String)), first:Array<Int> = [];
+			for (act in saved.acts)
+				for (_ in 0...saved.hold)
+					if (world.state.fight.act == PlatformBoss.AWAY)
+					{
+						var keys:Array<Bool> = PlatformWorld.ACTS[act];
+						world.step(keys[0], keys[1], keys[2], keys[3], true, keys[4], keys[5]);
+						first.push(act);
+					}
+			from = PlatformWorld.copy(world.state);
+			for (seed in (options.seed : Int)...(options.seed : Int) + 60)
+			{
+				var tape:Array<Int> = [];
+				var one = Duel.player(world, from, options.slow, options.clumsy, seed, options.lose == null ? 1 : options.lose + 1, tape);
+				if (one.seconds < 0 || one.lost != (options.lose == null ? 0 : options.lose)) continue;
+				fs.writeFileSync(options.tape, haxe.Json.stringify({hold: 1, skill: world.skill, acts: first.concat(tape)}));
+				Sys_print(haxe.Json.stringify({seed: seed, seconds: one.seconds, hits: one.hits}));
+				return;
+			}
+			return;
+		}
 		for (_ in 0...options.boss)
 		{
 			world.state = PlatformWorld.copy(from);

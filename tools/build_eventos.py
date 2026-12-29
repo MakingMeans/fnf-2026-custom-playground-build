@@ -77,7 +77,8 @@ event('puente', 'La caida del puente (W12)', 'Ve a la derecha, por el puente. En
       set={'raymondFall': None, 'prankWallpaper': None})
 event('buggy', 'Buggy: Star Gamble', 'Nada: es la partida que se cerro a mitad de esa cancion.', boot='title', worlds=upto(12) + ['world1x', 'world2x'], at='world12::w12-5', set={'raymondFall': 3})
 event('incendio', 'El incendio (W13)', 'Ve a la izquierda, hacia Thermal Shock. Se queda ardiendo para siempre.', worlds=upto(13) + ['world1x', 'world2x'], at='world13::w13-4', event='ray')
-event('isla', 'El incendio, camino de Hellbent (W13)', 'Ve a la derecha, hacia Hellbent. Es el mismo: si ya ha saltado, no se repite.', worlds=upto(12) + ['world1x', 'world2x', 'worlds'], at='world13::estrella', event='ray')
+event('isla', 'El incendio, camino de Fate - Gotta Go (W13)', 'Ve a la derecha, hacia Fate - Gotta Go. Es el mismo: si ya ha saltado, no se repite.', worlds=upto(12) + ['world1x', 'world2x', 'worlds'], at='world13::estrella', event='ray')
+event('teatro', 'El teatro de MariSAD: los 38 dibujos (W14)', 'Ve a la derecha, hacia Mesmerizer.', worlds=ALL, at='world14::w14-6', event='w14-show')
 event('steam', 'Raymond cierra Steam (W14)', 'Nada: sale al llegar.', worlds=ALL, at='world14::w14-1', set={'prankSteam': None})
 event('suerte', 'Las estrellas de la suerte (Lost World)', 'Sube, hacia el castillo.', worlds=ALL, at='worldl::wl-4', event='lw')
 
@@ -103,7 +104,7 @@ event('k3', 'Raymond echa a Gaster', 'ENTER en la tienda: los siete primeros ya 
 event('k4', 'Gaster abre en W0', 'ENTER en su tienda nueva.', worlds=ALL, at='world0::tienda', lock='cut', noKeys=['task_killer'])
 event('k5', 'El segundo codigo', 'build_ritual.txt, en la carpeta (opcion C), explica el codigo. Se escribe en CODES, en el menu principal.', worlds=ALL, at='world0::tienda', lock='eight', noKeys=['task_killer'])
 
-event('fate', 'Fate y Gotta Go, con Raymond entre medias (Star Road)', 'ENTER en el nodo rojo. Al acabar Fate habla Raymond, y sigue Gotta Go.', worlds=ALL, but=['worlds::ws-5'], at='worlds::ws-5')
+event('fate', 'Fate y Gotta Go, con Raymond entre medias (W13)', 'ENTER en el castillo. Al acabar Fate habla Raymond, y sigue Gotta Go.', worlds=ALL, but=['world13::castillo-isla'], at='world13::castillo-isla')
 
 group('EL FINAL')
 LATE = [w for w in ALL if w != 'worldl']

@@ -190,7 +190,7 @@ class EventSave
 			}
 		}
 		data.overworldVisited = worlds.concat(['world0']);
-		data.overworldNumbering = 2;
+		data.overworldNumbering = 2; data.songsMoved = true;
 		for (key in spec.keys ?? []) Items.giveKey(key);
 		data.keyItems = Items.keys().filter(key -> !(spec.noKeys ?? []).contains(key));
 		data.cardsEquipped = spec.equip == null ? [] : [spec.equip];
@@ -202,6 +202,7 @@ class EventSave
 		data.raymondLastBoot = Date.now().getTime();
 		var talked:Array<String> = castles.filter(world -> world != spec.castle);
 		data.raymondChats = talked.slice(0, spec.chats ?? talked.length);
+		if (data.raymondChats.length >= RaymondCastles.SEVENTH) data.cursedCard = null; // la carta ya se la llevo, y ya se la quito al jugador de encima (Curses.everRobbed)
 		if (spec.castle != null) data.raymondCastle = spec.castle;
 		data.mapEvents = [for (entry in MapEvents.ALL) if (worlds.contains(entry.world) && entry.id != spec.event) entry.id];
 		if (worlds.contains('world12')) data.raymondFall = states.RaymondFallState.DONE;

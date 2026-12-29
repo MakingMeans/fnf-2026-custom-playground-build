@@ -92,7 +92,7 @@ clases Haxe de escenario y se compila todo. Cada una tiene su script de importac
 | Let There Be Light | `fp_hit_single` | `hit-single` (motor propio, `content/LTBL`) | `LetThereBeLightStage` (`hit-single-ltbl`) | `hit_single.py` (`write_ltbl`) |
 | Silly Billy | `fp_hit_single` | `hit-single` (motor propio, `content/YOURSELF`) | `SillyBillyStage` (`hit-single-billy`) | `hit_single.py` (`write_silly_billy`) |
 | Termination | `fp_qt` | `qt-psyched-up` (Psych 0.5, lógica en el exe; código público) | `TerminationStage` (`qt-street-termination`) | `qt.py` (con `atlas_tools.py` y `texture_fit.py`) |
-| Crossed Out, Crossed Out Nightmare, Choma | `fp_crossed_out` | `indie-cross-crossed-out` (fork del motor de Indie Cross, todo en el exe; sin código publicado) | `CrossedOutStage` (`crossed-out`), `CrossedOutNightmareStage` (`crossed-out-nightmare`), `ChomaStage` (`choma`) | `crossed_out.py` |
+| Choma (y, hasta el 29/12/2026, Crossed Out y su Nightmare: fuera del juego por decisión de él; en `art/crossed_out/`) | `fp_crossed_out` | `indie-cross-crossed-out` (fork del motor de Indie Cross, todo en el exe; sin código publicado) | `ChomaStage` (`choma`); en el mapa, `extras/ChomaMechanics` | `crossed_out.py` |
 | Laughing Fit, Ievan Polkka BF Mix | `fp_vocaloid` | `vocaloid-pack` (escenario y personajes, de `hatsune-miku-project-funkin`) | `VocaloidMikuStage` (`vocaloid-miku`, base `ConcertStage`) | `vocaloid.py` (después de `project_funkin.py`) |
 | Future Sound, Fantasy Girl 01 | `fp_project_funkin` | `hatsune-miku-project-funkin` (Psych 0.7.2) | `FutureSoundStage` (`pf-concert2`), `FantasyGirlStage` (`pf-concert`, base `ConcertStage`); las dos sobre `ProjectFunkinStage` | `project_funkin.py` |
 | Launch Sequence | `fp_evil_bk` | `evil-b01-k1ll3r` (FPS Plus 1.9) | `LaunchSequenceStage` (`bk-garage`; paredes con `objects/PerspectiveSkewSprite.hx`) | `evil_bk.py` (con `vslice.py`) |
@@ -122,6 +122,9 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
     Fallarla cuenta también como fallo y en `spaceMisses`; prueba, `-spacemiss <n>`.
   - `ArrowEraser`: **Your Demise**, Monika borra una flecha 8 s al empezar cada turno tuyo (`DDTOStage.ERASED`); las notas siguen llegando y se pueden tocar.
   - `GhostNotes`: **Crucify**, una de cada tres notas (nunca las largas) se hace transparente a mitad de camino. Además, pulsar sin nota quita un 2,5 % de la barra (`DDTOStage.ghostTap`). Cuatro tramos en penumbra (`objects/Gloom`, `DDTOStage.GLOOM`), sin tapar las flechas.
+    Desde el 29/12/2026 (él), las mismas notas fantasma, una de cada tres, en **Bad Apple** y su Sekai (`BadAppleStage`), además de las siluetas; nunca una nota mala ni la de un bloque.
+  - `CinemaBars` (29/12/2026, él): **Worship**, **Zavodila** y **Gospel**, dos barras negras arriba y abajo y el escenario casi en gris (queda el 30 % del color), como en la parte de Plankton de Trick or Trouble, en los momentos de
+    `MFMStage.CINEMA` (en pulsos). Entran en dos pulsos y salen en dos; van por detrás de las flechas y de la barra de vida, que conservan su color. Sin sombreadores, solo las barras.
   - `ClosingDark`: **Paranoia**, cada fallo cierra la oscuridad y el combo la abre. `PhoneNotices`: **Rot for Clout**, notificaciones que nunca tapan las flechas; sus mensajes los cambia él en `dialogos.bat` («Avisos del móvil»; están en `data/rot_notices.json`). `BorderFlames`:
     **Gospel**, llamas en los bordes, más altas con menos vida; por detrás de las notas y sin quitar nada.
   - **Teto the 31st** (`Teto31Stage`): solo curan las largas (la cabeza, un 1 %; cada trozo, un 0,55 %). Dejar pasar una larga entera **no es un fallo en ninguna canción**, como en el engine (decisión del usuario, 24/12/2026): `PlayState.ignoredLong(note)` lo dice a los escenarios que cobran algo propio.
@@ -140,7 +143,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
     1,15 s en los estribillos. Nunca tapan tus flechas ni la puntuación. La de Sekai se cuadra con su primera nota.
   - **Bad Apple** y su Sekai (`BadAppleStage`): en los estribillos y parte de los puentes las notas pasan a silueta (`w6/silhouette-white` y `-black`, de las flechas de siempre, con borde del color contrario; el bloque verde les devuelve el color de su carril).
   - **Beathoven** (`DDTOStage.CUPCAKES`): 24 cupcakes quemados (tipo `Cupcake`), notas malas en un carril libre a más de 230 ms de las tuyas y nunca en una ráfaga. Tocar uno es un fallo que
-    quita un 15 %. Prueba, `-hit Cupcake`.
+    quita un 30 % (él, 29/12/2026; antes, un 15 %). Prueba, `-hit Cupcake`.
   - **Worship** (`MFMStage`): cada nota de Sarvente quita un 0,45 % de la barra y, desde los 20,5 s, un 0,75 %, sin bajar del 10 %. **Endless US** (`MajinStage`): 0,35 % y, desde los 13,3 s,
     0,6 %, sin bajar del 25 % (él, 25/12/2026; antes, del 10 %); Endless JP sigue como en su mod.
   - **I'm Talking to You** (`TalkingStage`): a los 0,45 s sin acertar, la vida baja un 8 % por segundo hasta la siguiente. Se para en el 5 % y, en los dos descansos largos, en el 45 %.
@@ -292,7 +295,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
   cambian de lado y barra al revés con Knuckles y Eggman; fondos cargados por fase en otro hilo.
 - Fight or Flight: barra de miedo (sube con las notas del rival y los fallos, baja al acertar; mientras hay miedo se pierde vida).
 - Fatality: ventanas de error que se cierran con el ratón (15 abiertas 2 s = muerte) y la ventana del juego que se mueve.
-- Godspeed: la vida empieza llena y no se cura; baja con los fallos (x0,7) y un poco sola. En las frases en rojo juega el bot un momento.
+- Godspeed: la vida empieza llena y no se cura; baja con los fallos (x0,7) y un poco sola. En las frases en rojo juega el bot un momento, y también en el vídeo de en medio, que no se salta (29/12/2026).
 - Vanilla Milk y Chocolate Milk: sin mecánicas; se juegan en 4:3 (`SunkyStage`).
 - HUD del pack Vocaloid (las 43): midscroll siempre, flechas y chispazos de siempre (él, 25/12/2026; antes, los M1KU) y barra de vida sin iconos de Hatsune Miku:
   Project Funkin, con dos colores propios en cada canción (`data/<canción>/vocaloid.json`). **La puntuación, los fallos y la nota se ven en
@@ -357,9 +360,7 @@ están en `source/states/stages/` y se registran en el `switch (curStage)` de `P
 - Suffering Siblings V3 (`PibbyV3Stage`, subclase de `PibbyStage`): laboratorio `lab5` con la luz que parpadea y se
   balancea, encuadres fijos y cortes rápidos de cámara, 19 recuerdos, partes a oscuras con focos, la letra ("chat"),
   destellos de color y el correo del principio.
-- Crossed Out (`CrossedOutStage`): ocho actos por pasos; balas, hadoken y huesos que se esquivan con `dodge` (ESPACIO), la carta del parry dispara a Cuphead con `attack` (Mayús), notas azules y Sin (no tocarlas), naranjas, Ink (manchan: cinco seguidas matan) y recortes de Bendy; HUD del mod por acto (barra de Sans con KR). Café: esquiva sola; verde: sin manchas ni recortes en pantalla (las manchas cuentan igual).
-- Crossed Out Nightmare (`CrossedOutNightmareStage`, subclase de `CrossedOutStage`): láseres, Cuphead pesadilla con DeathBlast y bumerán, huesos azules y naranjas (`dodge`), el alma de Undertale (se mueve con las flechas; Gaster Blasters y huesos; en la guitarra las notas las toca el bot) y Bendy pesadilla, que salta (`dodge` para correr al otro lado mientras el icono RUN está encendido).
-- Choma (`ChomaStage`): las cuatro cajas en su propia cámara (`camChoma`), quién canta según el tipo de nota, BF con guitarra y los cambios a pesadilla; sin barra de vida, como el mod.
+- Choma (`ChomaStage`): las cuatro cajas en su propia cámara (`camChoma`), quién canta según el tipo de nota, BF con guitarra y los cambios a pesadilla; sin barra de vida, como el mod. En el mapa, además (`ChomaMechanics`): huesos azules y naranjas, tinta, recortes y ocho batallas de alma.
 - Mario Sing and Game Rythm 9 (`SomariStage`): la vida son los anillos (notas Ring Note); se empieza con uno (él, 25/12/2026); un fallo quita la mitad, o todos con 5
   o menos, y sin anillos mata. Pantalla 4:3 de NES, sin barra de vida.
 - Abandoned (`WetWorldStage`): el agua sube en cinco tramos y quita vida; cada Water Note la baja.

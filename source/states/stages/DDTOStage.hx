@@ -552,7 +552,7 @@ class DDTOStage extends BaseStage
 	/**
 	 * Beathoven (Natsuki Mix) (W6, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): los **cupcakes quemados** de Natsuki, notas malas que caen entre las tuyas
 	 * en un carril libre (a mas de 230 ms de cualquier nota suya) y nunca en una rafaga: sacados del chart, en el pulso o el contratiempo. [ms, carril].
-	 * Tocar uno es un fallo que quita un 15 % de la vida; dejarlos pasar no es nada. Con la carta o el bloque rojo no hacen nada.
+	 * Tocar uno es un fallo que quita un 30 % de la vida (el doble desde el 29/12/2026, pedido por el); dejarlos pasar no es nada. Con la carta o el bloque rojo no hacen nada.
 	 */
 	static final CUPCAKES:Array<Array<Int>> = [[28214, 3], [30000, 1], [31786, 3], [34107, 0], [35893, 3], [37679, 2], [45893, 0], [47679, 3], [49464, 2],
 		[54464, 0], [56964, 1], [60179, 2], [62679, 3], [70179, 0], [73571, 3], [86786, 3], [88571, 2], [90357, 1], [92679, 0], [95179, 3], [96964, 0],
@@ -575,7 +575,7 @@ class DDTOStage extends BaseStage
 			note.hitCausesMiss = true; // carta roja: no hace nada
 			note.ignoreNote = true; // el bot no los toca y dejarlos pasar no es fallo
 			note.hitHealth = 0;
-			note.missHealth = 0.3;
+			note.missHealth = 0.6;
 			note.lateHitMult = 0.5; // hay que darles bien para quemarse
 			note.earlyHitMult = 0.5;
 			note.copyAngle = false;

@@ -8,8 +8,8 @@ import objects.Note;
  *  - Los tres textos (precision, fallos, puntuacion) en KrabbyPatty a 75 escalados a 0.2, blancos con borde negro de 7,
  *    en fila desde x = 390 (cada uno 10 px despues del anterior) a la altura de la barra de vida + 30. Codename voltea
  *    camHUD en downscroll: aqui se coloca ya volteado.
- *  - Sin barra de tiempo. La barra de vida y los iconos son los de Psych (los de Codename son iguales).
- *  - Calificaciones y numeros del combo (images/bikini/score, a 0.5) en camHUD, en el sitio del comboGroup del mod
+ *  - Sin barra de tiempo. La barra de vida y los iconos son los de Psych (los de Codename son iguales, unos pixeles mas abajo).
+ *  - Calificaciones, sin numeros del combo (images/bikini/score, a 0.5) en camHUD, en el sitio del comboGroup del mod
  *    (FlxG.width / 2 - 57, 120): al salir se quedan quietos, encogen a un 70-90 % en 0.075-0.125 s y despues a un 40 %
  *    mientras se apagan en 0.355 s (circInOut los dos).
  * La precision va como en Codename: "Accuracy:93.12% - A", con la letra en su color.
@@ -20,6 +20,12 @@ class BikiniHUD
 	public static inline final FONT:String = 'bikini-krabbypatty.otf';
 	static inline final RATING_SCALE:Float = 0.5;
 	static inline final NUM_SCALE:Float = 0.5;
+	/** «SICK!!», el mas ancho, a RATING_SCALE: lo que ocupa lo dibujado, donde cae su centro en la imagen y el alto de esta. */
+	static inline final WORD_WIDTH:Float = 162;
+	static inline final WORD_CENTER:Float = 92;
+	static inline final RATING_HEIGHT:Float = 76;
+	/** Lo que el letrero puede entrar en las cajas de las flechas de los lados (8 por lado, que estan vacios). */
+	static inline final GAP_SLACK:Float = 16;
 	static inline final POOL:Int = 40;
 	/** Codename: [precision minima, letra, color]. */
 	static final LETTERS:Array<Array<Dynamic>> = [
@@ -39,6 +45,8 @@ class BikiniHUD
 	public var comboX:Float = FlxG.width / 2 - 57;
 	public var comboY:Float = 120;
 	public var ratingsEnabled:Bool = true;
+	/** Con 6 flechas nuestras, el letrero va al hueco que queda entre las filas (`sixGap`). Rempalago, que ya las tiene en su mod, lo apaga. */
+	public var fitGap:Bool = true;
 
 	public function new(play:PlayState)
 	{
@@ -75,8 +83,17 @@ class BikiniHUD
 			spr.scrollFactor.set();
 			spr.cameras = [play.camHUD];
 			spr.kill();
-			play.add(spr);
+			// en Codename, comboGroup va antes que strumLines: el letrero queda detras de las flechas
+			if (CodenameFeel.old) play.add(spr);
+			else play.insert(play.members.indexOf(play.noteGroup), spr);
 			pool.push(spr);
+		}
+		if (!CodenameFeel.old)
+		{
+			// en Codename la barra va a 0,9 de la pantalla (Psych, a 0,89) y los iconos, centrados en su relleno
+			var side:Int = downscroll ? -1 : 1;
+			play.healthBar.y = downscroll ? FlxG.height - barY - play.healthBar.bg.height : barY;
+			for (icon in [play.iconP1, play.iconP2]) icon.y += (barY + 4 - FlxG.height * 0.89) * side;
 		}
 		// lo de Psych que sustituye este HUD
 		play.scoreTxt.visible = false;
@@ -94,13 +111,33 @@ class BikiniHUD
 	public function update(elapsed:Float)
 	{
 		updateTexts();
+		updateFaces();
+	}
+
+	/**
+	 * La cara del icono, por la vida que hay en cada fotograma, como HealthIcon.update de Codename. Psych solo la mira cuando la vida cambia, y un
+	 * cambio de personaje pone la normal: quien iba perdiendo sonreia hasta la siguiente nota.
+	 */
+	function updateFaces()
+	{
+		if (CodenameFeel.old || !play.iconsAnimations) return;
+		var percent:Float = play.healthBar.percent;
+		face(play.iconP1, percent < 20);
+		face(play.iconP2, percent > 80);
+	}
+
+	static function face(icon:objects.HealthIcon, losing:Bool)
+	{
+		var frame:Int = losing ? 1 : 0;
+		if (icon.animation.curAnim != null && icon.animation.curAnim.curFrame != frame) icon.animation.curAnim.curFrame = frame;
 	}
 
 	function updateTexts()
 	{
 		var score:String = 'Score:' + play.songScore;
 		if (scoreTxt.text != score) scoreTxt.text = score;
-		var misses:String = 'Misses:' + play.songMisses;
+		// con "shit" rompiendo el combo, Codename 1.1 no pone "Misses" sino esto (29/12/2026)
+		var misses:String = (CodenameFeel.old ? 'Misses:' : 'Combo Breaks:') + play.songMisses;
 		if (missesTxt.text != misses) missesTxt.text = misses;
 
 		var accuracy:String;
@@ -153,13 +190,43 @@ class BikiniHUD
 		return spr;
 	}
 
+	/**
+	 * Las 6 flechas (SixKeys) son cosa nuestra: la fila del jugador llega hasta donde el mod pone el letrero. Mientras estan, el hueco que queda entre las
+	 * dos filas: [izquierda, derecha]. null, como siempre: con 4 flechas, o si la fila del rival no se ve o no esta a la izquierda.
+	 */
+	function sixGap():Array<Float>
+	{
+		var mine:Array<objects.StrumNote> = play.playerStrums.members;
+		if (!fitGap || mine.length < 6 || mine[4].alpha <= 0) return null;
+		var left:Float = Math.NEGATIVE_INFINITY;
+		for (strum in play.opponentStrums.members) if (strum.visible && strum.alpha > 0) left = Math.max(left, strum.x + strum.width);
+		var right:Float = Math.POSITIVE_INFINITY;
+		for (strum in mine) right = Math.min(right, strum.x);
+		return Math.isFinite(left) && left < right ? [left, right] : null;
+	}
+
+	/** El letrero de ese acierto, en su sitio o, con 6 flechas, centrado en el hueco y encogido lo justo para que quepa. */
+	function spawnRating(rating:String)
+	{
+		var gap:Array<Float> = sixGap();
+		if (gap == null)
+		{
+			spawn(rating, comboX - 40, comboY - 60, RATING_SCALE);
+			return;
+		}
+		var fit:Float = Math.min(1, (gap[1] - gap[0] + GAP_SLACK) / WORD_WIDTH);
+		spawn(rating, (gap[0] + gap[1]) / 2 - WORD_CENTER * fit, comboY - 60 + RATING_HEIGHT * (1 - fit) / 2, RATING_SCALE * fit);
+	}
+
 	/** Al acertar una nota (no las largas): la calificacion y, desde 10 de combo, "combo" y sus cifras. */
 	public function popRating(note:Note)
 	{
 		if (!ratingsEnabled || note == null || note.isSustainNote || Curses.hudHidden()) return;
 		var rating:String = note.rating;
 		if (rating == null || !['sick', 'good', 'bad', 'shit'].contains(rating)) rating = 'sick';
-		spawn(rating, comboX - 40, comboY - 60, RATING_SCALE);
+		spawnRating(rating);
+		// minDigitDisplay = -1 (PlayScripts.hx): en Codename 1.1 ni cifras ni "combo", como en los videos del mod (29/12/2026)
+		if (!CodenameFeel.old) return;
 		var combo:Int = play.combo;
 		if (combo < 10) return;
 		spawn('combo', comboX, comboY, RATING_SCALE);

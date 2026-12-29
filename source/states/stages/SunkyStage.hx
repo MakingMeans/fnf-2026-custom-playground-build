@@ -164,9 +164,8 @@ class SunkyStage extends SonicStage
 	override function createPost()
 	{
 		super.createPost();
-		// cleanResolution.hx: el combo dentro de la ventana, y el resto del HUD centrado en ella
-		play.comboGroup.x -= SIDE;
-		if (!ClientPrefs.data.middleScroll) play.comboGroup.y += 100 * (ClientPrefs.data.downScroll ? -1 : 1);
+		// cleanResolution.hx: el HUD, centrado en la ventana
+		if (!ClientPrefs.data.middleScroll) ratings.shift.y = 90; // entre las dos filas no cabe: en el mod va debajo
 		play.uiGroup.x -= SIDE;
 		for (part in [hud.bg, hud.playerFill, hud.opponentFill, hud.separator, hud.scoreText]) part.x -= SIDE;
 		layoutStrums();

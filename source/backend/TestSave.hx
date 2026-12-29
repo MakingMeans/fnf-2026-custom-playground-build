@@ -23,6 +23,7 @@ class TestSave
 		if (Sys.args().contains('-fresh')) ProgressSetter.wipeStory(copy);
 		var items:String = arg('-items');
 		if (items != null) copy.items = [for (id in items.split(',')) {id: id.split('+')[0], on: id.indexOf('+') > -1}];
+		if (Sys.args().contains('-sale')) copy.steamSale = true; // con una Steam Sale ya usada
 		// -keys heart_locket,love_letter: esos key items (la pagina KEY ITEMS del inventario)
 		var keys:String = arg('-keys');
 		if (keys != null) copy.keyItems = keys.split(',');

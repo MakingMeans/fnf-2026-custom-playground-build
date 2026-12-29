@@ -6328,13 +6328,13 @@
 			0,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,1.5]",
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,1.5]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -6343,13 +6343,13 @@
 			1935.48387096774,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,1.3]",
+					"CNE Add Camera Zoom",
+					"[0.08,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Add Camera Zoom",
-					"[0.08,\"camGame\"]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,1.3]",
 					""
 				]
 			]
@@ -6358,13 +6358,13 @@
 			2419.35483870968,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,1.2]",
+					"CNE Add Camera Zoom",
+					"[0.08,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Add Camera Zoom",
-					"[0.08,\"camGame\"]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,1.2]",
 					""
 				]
 			]
@@ -6373,13 +6373,13 @@
 			2903.22580645161,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,1.1]",
+					"CNE Add Camera Zoom",
+					"[0.08,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Add Camera Zoom",
-					"[0.08,\"camGame\"]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,1.1]",
 					""
 				]
 			]
@@ -6388,8 +6388,8 @@
 			3387.09677419355,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.2,\"camGame\"]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.9]",
 					""
 				],
 				[
@@ -6398,8 +6398,8 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.9]",
+					"CNE Add Camera Zoom",
+					"[0.2,\"camGame\"]",
 					""
 				]
 			]
@@ -6408,13 +6408,13 @@
 			3870.96774193548,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Bop",
+					"[2,1.8]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[2,1.8]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -6473,8 +6473,8 @@
 			9677.41935483871,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"CNE Camera Bop",
+					"[4,0.1]",
 					""
 				],
 				[
@@ -6483,8 +6483,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Add Camera Zoom",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6494,12 +6494,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.04,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.04,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6509,12 +6509,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.04,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.04,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6524,12 +6524,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.04,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.04,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6538,13 +6538,13 @@
 			11612.9032258065,
 			[
 				[
-					"CNE Camera Bop",
-					"[1,2.3]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.6]",
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.6]",
+					"CNE Camera Bop",
+					"[1,2.3]",
 					""
 				]
 			]
@@ -6613,13 +6613,8 @@
 			18387.0967741935,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.6]",
 					""
 				],
 				[
@@ -6628,8 +6623,13 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.6]",
+					"CNE Add Camera Zoom",
+					"[0.05,\"camHUD\"]",
+					""
+				],
+				[
+					"CNE Add Camera Zoom",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6639,12 +6639,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.04,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.04,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6654,12 +6654,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.04,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.04,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6668,8 +6668,8 @@
 			19354.8387096774,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Bop",
+					"[1,1.7]",
 					""
 				],
 				[
@@ -6678,8 +6678,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[1,1.7]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -6688,13 +6688,13 @@
 			25161.2903225806,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"CNE Camera Bop",
+					"[2,0.1]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[2,0.1]",
+					"CNE Add Camera Zoom",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -6704,12 +6704,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"[0.06,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.06,\"camHUD\"]",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -6719,12 +6719,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"[0.06,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.06,\"camHUD\"]",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -6734,12 +6734,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"[0.06,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.06,\"camHUD\"]",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -6748,13 +6748,13 @@
 			27096.7741935484,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,1]",
+					"CNE Camera Bop",
+					"[1,2]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[1,2]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,1]",
 					""
 				]
 			]
@@ -6813,8 +6813,8 @@
 			32903.2258064516,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"CNE Camera Bop",
+					"[4,0.1]",
 					""
 				],
 				[
@@ -6823,8 +6823,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Add Camera Zoom",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -6834,12 +6834,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"[0.06,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.06,\"camHUD\"]",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -6849,12 +6849,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"[0.06,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.06,\"camHUD\"]",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -6863,8 +6863,8 @@
 			33870.9677419355,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,1.15]",
+					"CNE Add Camera Zoom",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
@@ -6873,8 +6873,8 @@
 					""
 				],
 				[
-					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,1.15]",
 					""
 				]
 			]
@@ -6883,13 +6883,13 @@
 			34354.8387096774,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,0.8]",
+					"CNE Add Camera Zoom",
+					"[0.13,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,0.8]",
 					""
 				]
 			]
@@ -6898,8 +6898,8 @@
 			34838.7096774194,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,0.7]",
 					""
 				],
 				[
@@ -6908,8 +6908,8 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,0.7]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -6969,7 +6969,7 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
@@ -6979,7 +6979,7 @@
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -6989,12 +6989,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7004,12 +7004,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7019,12 +7019,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7033,8 +7033,8 @@
 			42580.6451612903,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Bop",
+					"[2,2]",
 					""
 				],
 				[
@@ -7043,8 +7043,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[2,2]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -7103,13 +7103,8 @@
 			50322.5806451613,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Camera Bop",
-					"[1,2.3]",
+					"CNE Camera Flash",
+					"[-1,1,\"camGame\"]",
 					""
 				],
 				[
@@ -7118,8 +7113,13 @@
 					""
 				],
 				[
-					"CNE Camera Flash",
-					"[-1,1,\"camGame\"]",
+					"CNE Camera Bop",
+					"[1,2.3]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -7198,13 +7198,8 @@
 			57096.7741935484,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,1]",
 					""
 				],
 				[
@@ -7213,8 +7208,13 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,1]",
+					"CNE Add Camera Zoom",
+					"[0.05,\"camHUD\"]",
+					""
+				],
+				[
+					"CNE Add Camera Zoom",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7224,12 +7224,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7239,12 +7239,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7253,13 +7253,13 @@
 			58064.5161290323,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.8]",
+					"CNE Camera Bop",
+					"[1,2.3]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[1,2.3]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.8]",
 					""
 				]
 			]
@@ -7338,8 +7338,8 @@
 			64838.7096774194,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"CNE Camera Bop",
+					"[4,0.1]",
 					""
 				],
 				[
@@ -7348,8 +7348,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Add Camera Zoom",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7359,12 +7359,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7374,12 +7374,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7388,13 +7388,8 @@
 			65806.4516129032,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
-					""
-				],
-				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.6]",
+					"CNE Camera Bop",
+					"[1,2.4]",
 					""
 				],
 				[
@@ -7403,8 +7398,13 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[1,2.4]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.6]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -7443,13 +7443,13 @@
 			69677.4193548387,
 			[
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.8]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				],
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.8]",
 					""
 				]
 			]
@@ -7458,8 +7458,8 @@
 			72580.6451612903,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"CNE Camera Bop",
+					"[4,0.1]",
 					""
 				],
 				[
@@ -7468,8 +7468,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Add Camera Zoom",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7479,12 +7479,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7494,12 +7494,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7538,8 +7538,8 @@
 			80322.5806451613,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"CNE Camera Bop",
+					"[4,0.1]",
 					""
 				],
 				[
@@ -7548,8 +7548,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Add Camera Zoom",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7559,12 +7559,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7574,12 +7574,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.13,\"camGame\"]",
+					"[0.05,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.05,\"camHUD\"]",
+					"[0.13,\"camGame\"]",
 					""
 				]
 			]
@@ -7588,8 +7588,13 @@
 			81290.3225806452,
 			[
 				[
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.45]",
+					""
+				],
+				[
 					"CNE Camera Bop",
-					"[2,1.4]",
+					"[2,2.6]",
 					""
 				],
 				[
@@ -7599,12 +7604,7 @@
 				],
 				[
 					"CNE Camera Bop",
-					"[2,2.6]",
-					""
-				],
-				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.45]",
+					"[2,1.4]",
 					""
 				]
 			]
@@ -7623,13 +7623,13 @@
 			104516.129032258,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Bop",
+					"[2,1.4]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[2,1.4]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -7638,13 +7638,13 @@
 			108387.096774194,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Bop",
+					"[4,1]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,1]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -7683,13 +7683,8 @@
 			112258.064516129,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,0.7]",
 					""
 				],
 				[
@@ -7698,8 +7693,13 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,0.7]",
+					"CNE Camera Bop",
+					"[4,0.1]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -7718,13 +7718,8 @@
 			120000,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"CNE Camera Bop",
+					"[2,1]",
 					""
 				],
 				[
@@ -7733,8 +7728,13 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[2,1]",
+					"CNE Add Camera Zoom",
+					"[0.03,\"camHUD\"]",
+					""
+				],
+				[
+					"CNE Add Camera Zoom",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -7753,18 +7753,8 @@
 			127741.935483871,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
-					""
-				],
-				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.6]",
 					""
 				],
 				[
@@ -7773,8 +7763,18 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.6]",
+					"CNE Camera Movement",
+					"[0]",
+					""
+				],
+				[
+					"CNE Add Camera Zoom",
+					"[0.03,\"camHUD\"]",
+					""
+				],
+				[
+					"CNE Add Camera Zoom",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -7803,13 +7803,13 @@
 			131612.903225806,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,0.7]",
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,0.7]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -7838,8 +7838,8 @@
 			134516.129032258,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"CNE Camera Bop",
+					"[4,0.1]",
 					""
 				],
 				[
@@ -7848,8 +7848,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Add Camera Zoom",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -7859,12 +7859,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -7874,12 +7874,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -7888,13 +7888,13 @@
 			135483.870967742,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.8]",
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.8]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -7923,13 +7923,13 @@
 			139354.838709677,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,0.9]",
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,0.9]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -7958,13 +7958,13 @@
 			141532.258064516,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.8]",
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.8]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -7973,13 +7973,13 @@
 			141774.193548387,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"guitar\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				],
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Play Animation",
+					"[0,\"guitar\"]",
 					""
 				]
 			]
@@ -7988,8 +7988,8 @@
 			142258.064516129,
 			[
 				[
-					"CNE Add Camera Zoom",
-					"[0.12,\"camGame\"]",
+					"CNE Change Stage Zoom",
+					"[false,false,true,false,0.9]",
 					""
 				],
 				[
@@ -7998,8 +7998,8 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,false,true,false,0.9]",
+					"CNE Add Camera Zoom",
+					"[0.12,\"camGame\"]",
 					""
 				]
 			]
@@ -8009,12 +8009,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8023,18 +8023,8 @@
 			143225.806451613,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Camera Bop",
-					"[2,2.8]",
-					""
-				],
-				[
-					"CNE Alt Animation Toggle",
-					"[true,true,0]",
+					"CNE Change Strum Skin",
+					"[\"Guitar Note\",false]",
 					""
 				],
 				[
@@ -8043,8 +8033,18 @@
 					""
 				],
 				[
-					"CNE Change Strum Skin",
-					"[\"Guitar Note\",false]",
+					"CNE Alt Animation Toggle",
+					"[true,true,0]",
+					""
+				],
+				[
+					"CNE Camera Bop",
+					"[2,2.8]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -8054,12 +8054,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8069,12 +8069,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8084,12 +8084,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8098,8 +8098,8 @@
 			146129.032258064,
 			[
 				[
-					"CNE Alt Animation Toggle",
-					"[true,true,1]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,1.2]",
 					""
 				],
 				[
@@ -8108,8 +8108,8 @@
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,1.2]",
+					"CNE Alt Animation Toggle",
+					"[true,true,1]",
 					""
 				]
 			]
@@ -8119,12 +8119,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8134,12 +8134,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8149,12 +8149,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8164,12 +8164,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8189,12 +8189,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8204,12 +8204,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.1,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.1,\"camGame\"]",
 					""
 				]
 			]
@@ -8218,13 +8218,13 @@
 			150967.741935484,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Bop",
+					"[1,2.6]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[1,2.6]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -8244,12 +8244,12 @@
 			[
 				[
 					"CNE Add Camera Zoom",
-					"[0.2,\"camGame\"]",
+					"[0.03,\"camHUD\"]",
 					""
 				],
 				[
 					"CNE Add Camera Zoom",
-					"[0.03,\"camHUD\"]",
+					"[0.2,\"camGame\"]",
 					""
 				]
 			]
@@ -8258,8 +8258,8 @@
 			158225.806451613,
 			[
 				[
-					"CNE Camera Movement",
-					"[2]",
+					"CNE Alt Animation Toggle",
+					"[false,false,1]",
 					""
 				],
 				[
@@ -8268,8 +8268,8 @@
 					""
 				],
 				[
-					"CNE Alt Animation Toggle",
-					"[false,false,1]",
+					"CNE Camera Movement",
+					"[2]",
 					""
 				]
 			]
@@ -8278,13 +8278,13 @@
 			158709.677419355,
 			[
 				[
-					"CNE Play Animation",
-					"[2,\"appear\"]",
+					"CNE Camera Bop",
+					"[4,1]",
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,1]",
+					"CNE Play Animation",
+					"[2,\"appear\"]",
 					""
 				]
 			]
@@ -8293,8 +8293,8 @@
 			166451.612903226,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"zzz\"]",
+					"CNE Camera Bop",
+					"[4,0.1]",
 					""
 				],
 				[
@@ -8303,8 +8303,8 @@
 					""
 				],
 				[
-					"CNE Camera Bop",
-					"[4,0.1]",
+					"CNE Play Animation",
+					"[0,\"zzz\"]",
 					""
 				]
 			]
@@ -8313,13 +8313,13 @@
 			168387.096774194,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Change Stage Zoom",
+					"[false,true,false,false,0.8]",
 					""
 				],
 				[
-					"CNE Change Stage Zoom",
-					"[false,true,false,false,0.8]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -8338,8 +8338,8 @@
 			174193.548387096,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Flash",
+					"[-1,1,\"camGame\"]",
 					""
 				],
 				[
@@ -8348,8 +8348,8 @@
 					""
 				],
 				[
-					"CNE Camera Flash",
-					"[-1,1,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]

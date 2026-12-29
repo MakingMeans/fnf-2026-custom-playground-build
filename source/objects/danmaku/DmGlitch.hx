@@ -11,7 +11,7 @@ import openfl.geom.Rectangle;
 class DmGlitch extends FlxTypedGroup<FlxSprite>
 {
 	static final COLORS:Array<FlxColor> = [0xFF5A0A30, 0xFF3A0A6A, 0xFF101018, 0xFF7A1A8A];
-	static final ERRORS:Array<String> = ['is not responding', 'CANNOT DELETE', 'Access denied', 'RAM: 99%', 'All or nothing?', 'mine mine mine', 'Out of memory', 'Do you even win?'];
+	final errors:Array<String> = backend.GameLines.list('glitch_windows');
 	static inline final WIN_W:Int = 88;
 	static inline final WIN_H:Int = 38;
 
@@ -51,7 +51,7 @@ class DmGlitch extends FlxTypedGroup<FlxSprite>
 		}
 		for (i in 0...3)
 		{
-			var w:FlxSprite = window(ERRORS[i]);
+			var w:FlxSprite = window(errors[i]);
 			w.visible = false;
 			windows.push(w);
 			add(w);
@@ -111,7 +111,7 @@ class DmGlitch extends FlxTypedGroup<FlxSprite>
 			windowClock = 4.5 - 3 * level;
 			var i:Int = nextWindow++ % windows.length;
 			var old:FlxSprite = windows[i];
-			var w:FlxSprite = window(FlxG.random.getObject(ERRORS));
+			var w:FlxSprite = window(FlxG.random.getObject(errors));
 			// a los lados, por turnos y a alturas distintas: en medio tapaban a la jefa y se amontonaban
 			var x:Float = i % 2 == 0 ? FlxG.random.float(4, 30) : fieldW - WIN_W - FlxG.random.float(4, 30);
 			w.setPosition(x, 40 + i * 80 + FlxG.random.float(0, 40));

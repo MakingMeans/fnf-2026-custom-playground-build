@@ -78,12 +78,15 @@ class ProgressSetter
 		'overworldProgress', 'overworldVisited', 'overworldPosition', 'overworldXP', 'overworldXPGiven', 'overworldKeys', 'overworldTutorial',
 		'cards', 'cardsEquipped', 'items', 'itemsGiven', 'keyItems', 'codeNotes', 'soulsHeard', 'gasterItems', 'gasterShops', 'danmakuDone', 'danmakuCleared', 'danmakuSeen',
 		'danmakuHiScore', 'danmakuPlayer', 'danmakuUses', 'overworldTutorials', 'starShards', 'scenesSeen', // estos dos, desde el 20/12/2026
+		'itemsSeen', 'guideTold', // la guia de objetos de la tienda de Raymond (backend/ItemGuide, 29/12/2026)
+		'steamSale', // la rebaja que espera a la proxima compra (backend/Items, 29/12/2026)
 		// la historia de Raymond (24/12/2026, backend/Raymond): una partida nueva empieza por ella
 		'raymondPhase', 'raymondName', 'raymondCard', 'raymondCode', 'raymondWrong', 'raymondTries', 'raymondBanned', 'raymondVisit', 'raymondLastBoot',
 		'raymondPerfect', 'raymondCastle', 'raymondChats', 'raymondSaid', 'raymondFall', 'raymondCursedAt', 'starGambleSeen', 'raymondExits', // las charlas de los castillos (backend/RaymondCastles)
 		'raymondFinale', 'raymondParked', 'raymondBad1', 'raymondBad2', 'raymondBad3', 'raymondBad4', 'raymondBad5', 'raymondGood', 'raymondCheated', 'raymondYouAre', 'raymondTriesYouAre', 'creditsSeen', // su final (backend/RaymondFinale)
 		'platformsDone', 'platformEvents', 'platformKeys', // los niveles de plataformas de los castillos, lo que hace Raymond en ellos y las teclas ya explicadas
 		'secondSongs', // Gotta Go, detras de Fate (backend/SecondSong)
+		'showTries', // las veces que ha empezado el encuentro de W14 (backend/DrawingShow)
 		'mapEvents', 'mapHints', 'mapFlag', // los eventos vistos, las pistas dadas y la banderita del mapa (25/12/2026)
 		'curses', 'curseWins', 'curseLast', 'offeringTold', 'cursedCard', 'cardUses', 'shopWon', 'shopVisits', 'shopAsked', 'shopKeepsake', 'shopChapters', // las maldiciones y las cuatro tiendas (24/12/2026)
 		'characterFiles', 'fileHurt', 'fileGrudge', // los archivos de personaje (25/12/2026, backend/CharacterFiles)
@@ -100,7 +103,7 @@ class ProgressSetter
 		var gone:Array<String> = [for (field in STORY_FIELDS) if (Reflect.field(data, field) != null) field];
 		for (field in Reflect.fields(data)) if (~/^(deleted|shop_left|shop_ran)_/.match(field)) gone.push(field); // uno por dueno
 		for (field in gone) Reflect.deleteField(data, field);
-		data.overworldNumbering = 2;
+		data.overworldNumbering = 2; data.songsMoved = true;
 		return gone;
 	}
 
@@ -312,7 +315,7 @@ class ProgressSetter
 		var visited:Array<String> = listed.copy();
 		if (Lambda.exists(spec.worlds, n -> n <= HUB_WORLDS)) visited.push('world0');
 		data.overworldVisited = visited;
-		data.overworldNumbering = 2; // los nombres que escribe son los numeros de ahora (OverworldData.updateNumbering)
+		data.overworldNumbering = 2; data.songsMoved = true; // los nombres que escribe son los numeros de ahora (OverworldData.updateNumbering)
 
 		// 4) donde esta BF: o empieza el juego, o en el nodo inicial del mundo pedido
 		Reflect.deleteField(data, 'overworldPosition');

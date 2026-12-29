@@ -1,0 +1,739 @@
+{
+ "height": 164,
+ "rooms": [
+  {
+   "name": "llegada",
+   "asks": "el bote de la nube",
+   "box": [
+    0,
+    28,
+    92,
+    164
+   ],
+   "entry": [
+    3,
+    96
+   ],
+   "out": [
+    18,
+    106,
+    5
+   ],
+   "via": [
+    [
+     9,
+     99
+    ]
+   ],
+   "sky": true
+  },
+  {
+   "name": "foso",
+   "asks": "correr por lo que cede, con suelo debajo",
+   "box": [
+    16,
+    68,
+    88,
+    164
+   ],
+   "entry": [
+    20,
+    106
+   ],
+   "out": [
+    62,
+    104,
+    5
+   ],
+   "via": [],
+   "sky": true
+  },
+  {
+   "name": "puente",
+   "asks": "andar",
+   "box": [
+    62,
+    86,
+    0,
+    164
+   ],
+   "entry": [
+    66,
+    104
+   ],
+   "out": [
+    82,
+    4,
+    4
+   ],
+   "via": [],
+   "entero": true
+  },
+  {
+   "name": "pie",
+   "asks": "correr por lo que cede, sin pararse",
+   "box": [
+    80,
+    142,
+    0,
+    19
+   ],
+   "entry": [
+    84,
+    4
+   ],
+   "out": [
+    133,
+    4,
+    4
+   ],
+   "via": [
+    [
+     106,
+     5
+    ],
+    [
+     116,
+     5
+    ]
+   ],
+   "own": [
+    94,
+    126
+   ],
+   "dir": 1
+  },
+  {
+   "name": "chimenea",
+   "asks": "patear de una pared a la otra",
+   "box": [
+    126,
+    146,
+    1,
+    30
+   ],
+   "entry": [
+    133,
+    4
+   ],
+   "out": [
+    131,
+    22,
+    5
+   ],
+   "via": [
+    [
+     139,
+     14
+    ]
+   ],
+   "wide": 5,
+   "own": [
+    134,
+    144
+   ],
+   "kick": true,
+   "dir": 1
+  },
+  {
+   "name": "nubes",
+   "asks": "saltar cuando la nube sube",
+   "box": [
+    88,
+    144,
+    16,
+    44
+   ],
+   "entry": [
+    131,
+    22
+   ],
+   "out": [
+    96,
+    33,
+    5
+   ],
+   "via": [
+    [
+     125,
+     25
+    ],
+    [
+     105,
+     26
+    ]
+   ],
+   "own": [
+    95,
+    128,
+    16,
+    34
+   ],
+   "dir": -1,
+   "sky": true
+  },
+  {
+   "name": "rosas",
+   "asks": "de nube en nube, una vez cada una",
+   "box": [
+    86,
+    110,
+    31,
+    62
+   ],
+   "entry": [
+    96,
+    33
+   ],
+   "out": [
+    103,
+    55,
+    5
+   ],
+   "via": [
+    [
+     101,
+     36
+    ],
+    [
+     95,
+     40
+    ],
+    [
+     101,
+     45
+    ],
+    [
+     94,
+     50
+    ]
+   ],
+   "own": [
+    90,
+    106,
+    33,
+    56
+   ],
+   "sky": true
+  },
+  {
+   "name": "corriente",
+   "asks": "dejarse subir y salir a tiempo",
+   "box": [
+    100,
+    150,
+    49,
+    74
+   ],
+   "entry": [
+    103,
+    55
+   ],
+   "out": [
+    142,
+    57,
+    13
+   ],
+   "via": [
+    [
+     110,
+     63
+    ],
+    [
+     120,
+     64
+    ],
+    [
+     130,
+     62
+    ]
+   ],
+   "own": [
+    105,
+    141,
+    49,
+    74
+   ],
+   "dir": 1,
+   "sky": true
+  },
+  {
+   "name": "rachas",
+   "asks": "saltar con la racha a favor",
+   "box": [
+    92,
+    150,
+    56,
+    90
+   ],
+   "entry": [
+    142,
+    57
+   ],
+   "out": [
+    99,
+    76,
+    9
+   ],
+   "via": [
+    [
+     138,
+     76
+    ],
+    [
+     117,
+     76
+    ]
+   ],
+   "own": [
+    103,
+    146,
+    70,
+    88
+   ],
+   "dir": -1,
+   "sky": true
+  },
+  {
+   "name": "burbujas",
+   "asks": "apuntar cada burbuja",
+   "box": [
+    90,
+    150,
+    74,
+    106
+   ],
+   "entry": [
+    99,
+    76
+   ],
+   "out": [
+    141,
+    95,
+    8
+   ],
+   "via": [
+    [
+     95,
+     83
+    ],
+    [
+     95,
+     92
+    ],
+    [
+     104,
+     97
+    ],
+    [
+     112,
+     96
+    ],
+    [
+     120,
+     98
+    ]
+   ],
+   "own": [
+    91,
+    129,
+    77,
+    103
+   ],
+   "ajeno": [
+    "aire"
+   ],
+   "dir": 1,
+   "sky": true
+  },
+  {
+   "name": "pluma",
+   "asks": "volar entre las puas",
+   "box": [
+    104,
+    150,
+    93,
+    164
+   ],
+   "entry": [
+    142,
+    95
+   ],
+   "out": [
+    120,
+    122,
+    6
+   ],
+   "via": [
+    [
+     145,
+     99
+    ],
+    [
+     132,
+     109
+    ],
+    [
+     129,
+     107
+    ]
+   ],
+   "own": [
+    110,
+    148,
+    98,
+    122
+   ],
+   "sky": true,
+   "dir": -1
+  },
+  {
+   "name": "cima",
+   "asks": "nube, burbuja y pluma, seguidas",
+   "box": [
+    68,
+    130,
+    102,
+    164
+   ],
+   "entry": [
+    121,
+    122
+   ],
+   "out": [
+    84,
+    104,
+    5
+   ],
+   "via": [
+    [
+     107,
+     125
+    ],
+    [
+     107,
+     135
+    ],
+    [
+     98,
+     138
+    ],
+    [
+     92,
+     153
+    ]
+   ],
+   "own": [
+    82,
+    121,
+    122,
+    164
+   ],
+   "sky": true,
+   "dir": -1
+  }
+ ],
+ "why": [
+  {
+   "thing": 0,
+   "why": "la primera nube: se ve subir y bajar antes de necesitarla"
+  },
+  {
+   "cell": [
+    14,
+    58
+   ],
+   "why": "diez casillas: saltando no se llega, desde la nube que sube si"
+  },
+  {
+   "thing": 1,
+   "why": "cede, con suelo debajo: caerse cuesta volver a empezar el salto"
+  },
+  {
+   "cell": [
+    28,
+    73
+   ],
+   "why": "libre: por aqui se sale del foso si se cae"
+  },
+  {
+   "cell": [
+    25,
+    65
+   ],
+   "why": "libre: el segundo muelle, de vuelta al borde"
+  },
+  {
+   "cell": [
+    39,
+    58
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    50,
+    61
+   ],
+   "why": "libre: el escalon para bajar y volver a subir sin perder la carrera"
+  },
+  {
+   "thing": 2,
+   "why": "el puente: Raymond lo tira"
+  },
+  {
+   "cell": [
+    98,
+    162
+   ],
+   "why": "el foso del pie de la torre"
+  },
+  {
+   "thing": 3,
+   "why": "cede: a siete casillas"
+  },
+  {
+   "thing": 4,
+   "why": "cede: a otras siete, y ocho hasta la orilla"
+  },
+  {
+   "cell": [
+    125,
+    160
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    134,
+    155
+   ],
+   "why": "la pared de la izquierda: se pasa por debajo"
+  },
+  {
+   "cell": [
+    141,
+    152
+   ],
+   "why": "libre: a media subida, un hueco donde coger aire: con puas en los dos lados, el jugador simulado mas torpe no la acababa"
+  },
+  {
+   "cell": [
+    136,
+    146
+   ],
+   "why": "a la pared de la izquierda le falta un trozo: hay que cambiar el ritmo"
+  },
+  {
+   "thing": 5,
+   "why": "la primera, sobre el suelo: diez casillas arriba no se llega sin ella"
+  },
+  {
+   "cell": [
+    122,
+    133
+   ],
+   "why": "el muro pincha: entre el y el de enfrente no se sube pateando"
+  },
+  {
+   "cell": [
+    100,
+    145
+   ],
+   "why": "el foso de la segunda nube"
+  },
+  {
+   "thing": 6,
+   "why": "la segunda, sobre las puas: se cae en ella de lejos y se sale cuando sube"
+  },
+  {
+   "cell": [
+    100,
+    132
+   ],
+   "why": "y este otro, igual: el bote o nada"
+  },
+  {
+   "cell": [
+    99,
+    131
+   ],
+   "why": "siete por encima de la segunda"
+  },
+  {
+   "thing": 7,
+   "why": "la primera rosa: aguanta una vez"
+  },
+  {
+   "thing": 8,
+   "why": "la segunda, al otro lado"
+  },
+  {
+   "thing": 9,
+   "why": "la tercera, debajo del techo: hacia arriba no hay salida"
+  },
+  {
+   "thing": 10,
+   "why": "la cuarta: de lado, por debajo del techo, y de ella arriba"
+  },
+  {
+   "cell": [
+    90,
+    107
+   ],
+   "why": "aqui no se sube pateando: de nube en nube"
+  },
+  {
+   "cell": [
+    105,
+    112
+   ],
+   "why": "ni por este lado"
+  },
+  {
+   "cell": [
+    100,
+    109
+   ],
+   "why": "libre: el techo de la tercera y el suelo del piso siguiente: se rodea por la izquierda"
+  },
+  {
+   "cell": [
+    106,
+    113
+   ],
+   "why": "el foso de las corrientes"
+  },
+  {
+   "cell": [
+    118,
+    100
+   ],
+   "why": "la repisa entre las dos"
+  },
+  {
+   "cell": [
+    125,
+    96
+   ],
+   "why": "arriba, puas: hay que salir de la corriente a tiempo, o bajar"
+  },
+  {
+   "cell": [
+    104,
+    90
+   ],
+   "why": "el foso de las rachas: veintiseis casillas, y un salto da doce"
+  },
+  {
+   "cell": [
+    116,
+    88
+   ],
+   "why": "la tabla de en medio: se cae en ella con la racha y se sale con la misma, si no se para"
+  },
+  {
+   "cell": [
+    98,
+    72
+   ],
+   "why": "el suelo de la galeria de las burbujas"
+  },
+  {
+   "thing": 11,
+   "why": "la primera, hacia arriba: dieciseis casillas no se saltan"
+  },
+  {
+   "thing": 12,
+   "why": "la segunda: hay que sacarla en diagonal, hacia la galeria"
+  },
+  {
+   "thing": 13,
+   "why": "la tercera, de lado: abajo hay puas"
+  },
+  {
+   "thing": 14,
+   "why": "la cuarta, en diagonal"
+  },
+  {
+   "thing": 15,
+   "why": "la quinta, de lado, hasta la repisa"
+  },
+  {
+   "thing": 16,
+   "why": "la pluma: es lo unico que sube por aqui"
+  },
+  {
+   "cell": [
+    128,
+    53
+   ],
+   "why": "por abajo; el hueco, de tres casillas: con dos, el jugador simulado mas torpe se mataba casi siempre ahi"
+  },
+  {
+   "cell": [
+    112,
+    57
+   ],
+   "why": "el suelo, puas: aqui no se anda"
+  },
+  {
+   "cell": [
+    121,
+    56
+   ],
+   "why": "y por arriba"
+  },
+  {
+   "thing": 17,
+   "why": "la segunda: sin ella se acaba el vuelo antes del tejado; desde arriba no se vuelve a por ella"
+  },
+  {
+   "cell": [
+    112,
+    43
+   ],
+   "why": "el hueco del tejado, forrado: pateando no se sube"
+  },
+  {
+   "cell": [
+    117,
+    43
+   ],
+   "why": "ni por este lado"
+  },
+  {
+   "cell": [
+    104,
+    36
+   ],
+   "why": "la primera torre: aqui no se patea, se va por el aire"
+  },
+  {
+   "thing": 18,
+   "why": "la nube: el bote llega a la burbuja, y saltando no"
+  },
+  {
+   "thing": 19,
+   "why": "la burbuja: hacia arriba y a la izquierda, por encima de la torre"
+  },
+  {
+   "cell": [
+    94,
+    41
+   ],
+   "why": "entre las dos torres no hay donde pararse"
+  },
+  {
+   "cell": [
+    92,
+    12
+   ],
+   "why": "la segunda torre: dieciseis casillas mas, y es la unica que tapa la puerta"
+  },
+  {
+   "thing": 20,
+   "why": "la pluma: lo unico que pasa por encima de la segunda torre"
+  }
+ ]
+}

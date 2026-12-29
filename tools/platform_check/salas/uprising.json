@@ -1,0 +1,697 @@
+{
+ "height": 86,
+ "rooms": [
+  {
+   "name": "patio",
+   "asks": "llevar la llave a su puerta",
+   "box": [
+    0,
+    34,
+    1,
+    86
+   ],
+   "entry": [
+    3,
+    6
+   ],
+   "out": [
+    28,
+    6,
+    2
+   ],
+   "via": [],
+   "sky": true
+  },
+  {
+   "name": "pilares",
+   "asks": "correr con la ola: el pilar avisa y el siguiente cae cuando ya has pasado",
+   "box": [
+    22,
+    76,
+    1,
+    24
+   ],
+   "entry": [
+    29,
+    6
+   ],
+   "out": [
+    69,
+    6,
+    4
+   ],
+   "via": []
+  },
+  {
+   "name": "vuelta",
+   "asks": "ir por arriba y volver por en medio con la llave",
+   "box": [
+    64,
+    112,
+    1,
+    27
+   ],
+   "entry": [
+    71,
+    6
+   ],
+   "out": [
+    105,
+    6,
+    2
+   ],
+   "via": [
+    [
+     77,
+     21
+    ],
+    [
+     86,
+     21
+    ]
+   ]
+  },
+  {
+   "name": "foso",
+   "asks": "carrerilla y salto a tope, dos seguidos",
+   "box": [
+    100,
+    156,
+    1,
+    19
+   ],
+   "entry": [
+    108,
+    6
+   ],
+   "out": [
+    150,
+    6,
+    4
+   ],
+   "via": []
+  },
+  {
+   "name": "torre",
+   "asks": "subir pateando de pared en pared, y descansar en medio",
+   "box": [
+    146,
+    180,
+    1,
+    52
+   ],
+   "entry": [
+    152,
+    6
+   ],
+   "out": [
+    152,
+    40,
+    6
+   ],
+   "via": [
+    [
+     158,
+     17
+    ],
+    [
+     165,
+     23
+    ],
+    [
+     171,
+     34
+    ]
+   ],
+   "own": [
+    154,
+    176
+   ],
+   "kick": true,
+   "dir": 1
+  },
+  {
+   "name": "interruptores",
+   "asks": "bajar a por uno y salir disparado a por el otro",
+   "box": [
+    100,
+    158,
+    27,
+    58
+   ],
+   "entry": [
+    153,
+    40
+   ],
+   "out": [
+    106,
+    40,
+    3
+   ],
+   "via": [
+    [
+     139,
+     31
+    ]
+   ]
+  },
+  {
+   "name": "muerde",
+   "asks": "ir y volver pisando cada bloque una sola vez",
+   "box": [
+    48,
+    112,
+    31,
+    54
+   ],
+   "entry": [
+    106,
+    40
+   ],
+   "out": [
+    52,
+    33,
+    3
+   ],
+   "via": [
+    [
+     94,
+     40
+    ]
+   ],
+   "dir": -1,
+   "own": [
+    54,
+    106
+   ]
+  },
+  {
+   "name": "montacargas",
+   "asks": "cambiar de montacargas cuando se cruzan, y saltar del que arranca",
+   "box": [
+    24,
+    68,
+    27,
+    86
+   ],
+   "entry": [
+    49,
+    33
+   ],
+   "out": [
+    54,
+    66,
+    4
+   ],
+   "via": [
+    [
+     40,
+     42
+    ],
+    [
+     33,
+     50
+    ],
+    [
+     43,
+     54
+    ]
+   ],
+   "dir": -1,
+   "own": [
+    26,
+    54
+   ],
+   "sky": true
+  },
+  {
+   "name": "almenas",
+   "asks": "correr por lo que cede sin pararse",
+   "box": [
+    48,
+    124,
+    59,
+    86
+   ],
+   "entry": [
+    56,
+    66
+   ],
+   "out": [
+    117,
+    68,
+    4
+   ],
+   "via": [],
+   "sky": true,
+   "dir": 1
+  },
+  {
+   "name": "salto",
+   "asks": "saltar con el tiron del bloque y patear la pared",
+   "box": [
+    108,
+    160,
+    59,
+    86
+   ],
+   "entry": [
+    117,
+    68
+   ],
+   "out": [
+    154,
+    75,
+    4
+   ],
+   "via": [],
+   "sky": true,
+   "dir": 1,
+   "own": [
+    114,
+    150
+   ]
+  },
+  {
+   "name": "ultima",
+   "asks": "dos interruptores, la llave y la puerta: correr, patear y volver",
+   "box": [
+    150,
+    192,
+    59,
+    86
+   ],
+   "entry": [
+    155,
+    75
+   ],
+   "out": [
+    179,
+    62,
+    2
+   ],
+   "via": [],
+   "sky": true,
+   "dir": 1,
+   "own": [
+    155,
+    188
+   ],
+   "fall": true
+  },
+  {
+   "name": "caida",
+   "asks": "bajar por las tablas eligiendo el lado",
+   "box": [
+    174,
+    198,
+    1,
+    68
+   ],
+   "entry": [
+    179,
+    63
+   ],
+   "out": [
+    190,
+    6,
+    3
+   ],
+   "via": [],
+   "dir": 1,
+   "sky": true
+  }
+ ],
+ "why": [
+  {
+   "thing": 0,
+   "why": "la llave, a la vista desde la salida: se coge corriendo por arriba, sin volver atras"
+  },
+  {
+   "cell": [
+    7,
+    75
+   ],
+   "why": "el escalon a la llave: desde el suelo no se llega"
+  },
+  {
+   "thing": 1,
+   "why": "la primera puerta: ensena que llave y puerta van juntas"
+  },
+  {
+   "thing": 2,
+   "why": "el primero: se le ve caer desde la puerta"
+  },
+  {
+   "thing": 3,
+   "why": "sobre un escalon: hay que saltar entre dos golpes"
+  },
+  {
+   "thing": 4,
+   "why": "el tercero, con el foso detras: pasar y saltar es lo mismo"
+  },
+  {
+   "cell": [
+    58,
+    81
+   ],
+   "why": "el foso del tercer pilar: no vale pasar mirando solo hacia arriba"
+  },
+  {
+   "thing": 5,
+   "why": "la puerta, delante nada mas entrar"
+  },
+  {
+   "thing": 6,
+   "why": "el montacargas: lo unico que llega al piso de arriba"
+  },
+  {
+   "thing": 7,
+   "why": "cede: por aqui no se vuelve"
+  },
+  {
+   "thing": 8,
+   "why": "cede: por aqui no se vuelve"
+  },
+  {
+   "cell": [
+    98,
+    65
+   ],
+   "why": "donde se coge la llave"
+  },
+  {
+   "thing": 9,
+   "why": "la llave, al fondo: al cogerla se cae al piso de en medio"
+  },
+  {
+   "cell": [
+    93,
+    76
+   ],
+   "why": "la vuelta es corriendo y con salto: se ven desde arriba, al ir"
+  },
+  {
+   "cell": [
+    86,
+    76
+   ],
+   "why": "el segundo salto de la vuelta, ya encima de la puerta"
+  },
+  {
+   "cell": [
+    136,
+    80
+   ],
+   "why": "donde se cae el primer salto, que no da para volver a coger carrerilla"
+  },
+  {
+   "cell": [
+    125,
+    83
+   ],
+   "why": "el foso: sin fondo que pisar"
+  },
+  {
+   "cell": [
+    148,
+    81
+   ],
+   "why": "el borde: quien se queda corto no sube pateando"
+  },
+  {
+   "cell": [
+    173,
+    53
+   ],
+   "why": "quitan un trozo de pared: en el segundo pozo ya no vale patear de cualquier manera"
+  },
+  {
+   "cell": [
+    138,
+    46
+   ],
+   "why": "la trampilla: se baja agachado y saltando"
+  },
+  {
+   "cell": [
+    125,
+    46
+   ],
+   "why": "por donde sale disparado el montacargas, y donde se vuelve a caer"
+  },
+  {
+   "thing": 10,
+   "why": "el de abajo, al fondo: se ve al bajar"
+  },
+  {
+   "cell": [
+    132,
+    56
+   ],
+   "why": "para que por abajo tambien se corra"
+  },
+  {
+   "thing": 11,
+   "why": "el montacargas que devuelve arriba y dispara hasta el segundo"
+  },
+  {
+   "thing": 12,
+   "why": "el de arriba: solo se llega saltando del montacargas en marcha"
+  },
+  {
+   "thing": 13,
+   "why": "la compuerta, al otro lado: se ve al salir de la trampilla"
+  },
+  {
+   "thing": 14,
+   "why": "la puerta, en el pozo de la entrada: se ve al llegar, y lleva por debajo de todo"
+  },
+  {
+   "cell": [
+    73,
+    47
+   ],
+   "why": "el foso: lo unico que se pisa son los tres"
+  },
+  {
+   "thing": 15,
+   "why": "el primero de los cortos: si se pisa al ir, no se vuelve por el"
+  },
+  {
+   "thing": 16,
+   "why": "el de en medio: a carrera se llega desde los dos lados"
+  },
+  {
+   "thing": 17,
+   "why": "el segundo de los cortos: si se pisa al ir, no se vuelve por el"
+  },
+  {
+   "thing": 18,
+   "why": "la llave, al fondo y con sitio para la carrerilla de vuelta"
+  },
+  {
+   "cell": [
+    84,
+    52
+   ],
+   "why": "el paso de abajo, a la carrera"
+  },
+  {
+   "cell": [
+    68,
+    52
+   ],
+   "why": "el paso de abajo, a la carrera"
+  },
+  {
+   "cell": [
+    28,
+    56
+   ],
+   "why": "el fondo: de un montacargas a otro no hay donde esperar"
+  },
+  {
+   "thing": 19,
+   "why": "sube hasta cruzarse con el otro"
+  },
+  {
+   "thing": 20,
+   "why": "baja mientras el primero sube: se cambia cuando se cruzan"
+  },
+  {
+   "thing": 21,
+   "why": "dispara hasta el tejado: ni saltando ni pateando se llega"
+  },
+  {
+   "cell": [
+    60,
+    25
+   ],
+   "why": "el foso de las almenas: lo que cede no espera"
+  },
+  {
+   "thing": 22,
+   "why": "cede: a seis casillas"
+  },
+  {
+   "thing": 23,
+   "why": "cede: a siete, y ocho hasta la almena"
+  },
+  {
+   "cell": [
+    91,
+    25
+   ],
+   "why": "el foso de las almenas que suben"
+  },
+  {
+   "thing": 24,
+   "why": "cede: ahora, ademas, hacia arriba"
+  },
+  {
+   "thing": 25,
+   "why": "cede: el mas alto, desde el se ve el bloque que arranca"
+  },
+  {
+   "cell": [
+    122,
+    25
+   ],
+   "why": "el foso del gran salto"
+  },
+  {
+   "thing": 26,
+   "why": "el bloque que arranca: saltando de el en marcha se llega al torreon; sin el, no"
+  },
+  {
+   "cell": [
+    161,
+    24
+   ],
+   "why": "el foso: se cruza tres veces, y siempre a la carrera"
+  },
+  {
+   "thing": 27,
+   "why": "cede y vuelve: hay que cruzarlo tres veces"
+  },
+  {
+   "thing": 28,
+   "why": "el primero, de paso: saltando desde lo que cede"
+  },
+  {
+   "thing": 29,
+   "why": "el segundo, sobre la puerta: hay que patear la pared del fondo"
+  },
+  {
+   "thing": 30,
+   "why": "la reja de la llave: se ve nada mas bajar"
+  },
+  {
+   "thing": 31,
+   "why": "la llave, detras de la reja"
+  },
+  {
+   "thing": 32,
+   "why": "la ultima puerta es el suelo: al abrirse, se cae"
+  },
+  {
+   "cell": [
+    178,
+    29
+   ],
+   "why": "libre: va de pared a pared, no se rodea; frena la caida para ver la siguiente"
+  },
+  {
+   "cell": [
+    183,
+    28
+   ],
+   "why": "cambian de lado: se baja por donde no estan"
+  },
+  {
+   "cell": [
+    178,
+    36
+   ],
+   "why": "libre: va de pared a pared, no se rodea; frena la caida para ver la siguiente"
+  },
+  {
+   "cell": [
+    178,
+    35
+   ],
+   "why": "cambian de lado: se baja por donde no estan"
+  },
+  {
+   "cell": [
+    178,
+    43
+   ],
+   "why": "libre: va de pared a pared, no se rodea; frena la caida para ver la siguiente"
+  },
+  {
+   "cell": [
+    183,
+    42
+   ],
+   "why": "cambian de lado: se baja por donde no estan"
+  },
+  {
+   "cell": [
+    178,
+    50
+   ],
+   "why": "libre: va de pared a pared, no se rodea; frena la caida para ver la siguiente"
+  },
+  {
+   "cell": [
+    178,
+    49
+   ],
+   "why": "cambian de lado: se baja por donde no estan"
+  },
+  {
+   "cell": [
+    178,
+    57
+   ],
+   "why": "libre: va de pared a pared, no se rodea; frena la caida para ver la siguiente"
+  },
+  {
+   "cell": [
+    183,
+    56
+   ],
+   "why": "cambian de lado: se baja por donde no estan"
+  },
+  {
+   "cell": [
+    178,
+    64
+   ],
+   "why": "libre: va de pared a pared, no se rodea; frena la caida para ver la siguiente"
+  },
+  {
+   "cell": [
+    178,
+    63
+   ],
+   "why": "cambian de lado: se baja por donde no estan"
+  },
+  {
+   "cell": [
+    178,
+    71
+   ],
+   "why": "libre: va de pared a pared, no se rodea; frena la caida para ver la siguiente"
+  },
+  {
+   "cell": [
+    183,
+    70
+   ],
+   "why": "cambian de lado: se baja por donde no estan"
+  }
+ ]
+}

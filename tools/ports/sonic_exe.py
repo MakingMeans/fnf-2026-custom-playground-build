@@ -177,7 +177,10 @@ class Mod:
         trim = self.trims.get(key)
         # si la imagen ya no mide lo que dice su recorte (los dos anillos de Gotta Go), el mod la dibuja tal cual: medido contra un video
         if trim and abs(img.width - trim[4]) < 2 and abs(img.height - trim[5]) < 2:
-            x, y, width, height = (int(v) for v in trim[:4])  # algunos recortes vienen con decimales (3.0)
+            # algunos recortes vienen con decimales (3.0), y nueve llevan un septimo dato: el dibujo esta guardado esas veces mas pequeno. Aqui
+            # se deja pequeno, con su margen encogido igual, y el escenario multiplica su escala por ese numero (SHRUNK de cada uno)
+            shrunk = trim[6] if len(trim) > 6 else 1
+            x, y, width, height = (int(v) if shrunk == 1 else round(v / shrunk) for v in trim[:4])
             full = Image.new('RGBA', (width, height), (0, 0, 0, 0))
             full.paste(img, (x, y))
             img = full
@@ -355,8 +358,10 @@ class AnimateBounds:
         return self.cache[name]
 
 
-def convert_atlas_offsets(data, atlas_rel):
-    """Pasa los offsets de un personaje de atlas del mod (flixel-animate) a los de nuestro flxanimate."""
+def convert_atlas_offsets(data, atlas_rel, mirrored=False):
+    """Pasa los offsets de un personaje de atlas del mod (flixel-animate) a los de nuestro flxanimate.
+    `mirrored`: el que en el mod sale reflejado (flipX). El suyo se refleja dentro del recuadro de cada animacion; el nuestro, dentro del ancho del
+    fotograma anterior, y salta de sitio. Aqui se dibuja con la escala X en negativo (y sin flipX), y estos offsets son los de esa escala."""
     bounds = AnimateBounds(os.path.join(SHARED, 'images', *atlas_rel.split('/')))
     scale = data.get('scale', 1)
     main = bounds.whole(bounds.main)
@@ -369,7 +374,8 @@ def convert_atlas_offsets(data, atlas_rel):
             continue
         box = bounds.whole(name)
         offsets = anim.get('offsets') or [0, 0]
-        anim['offsets'] = [round(offsets[0] + box[0] * scale - origin_x * (1 - scale), 1),
+        side = -(box[0] + box[2]) if mirrored else box[0]
+        anim['offsets'] = [round(offsets[0] + side * scale - origin_x * (1 - scale), 1),
                            round(offsets[1] + box[1] * scale - origin_y * (1 - scale), 1)]
     return main
 
@@ -440,6 +446,44 @@ def port_atlas(mod, src_folder, dst_folder):
     write('images/%s/Animation.json' % dst_folder, mod.read(src_folder + '/Animation.json'))
     write('images/%s/spritemap1.json' % dst_folder, mod.read(src_folder + '/spritemap1.json'))
     write('images/%s/spritemap1.png' % dst_folder, mod.image(src_folder + '/spritemap1'))
+    if dst_folder in FILTERED_ATLASES:
+        mod_blur(dst_folder)
+
+
+# atlas de dentro de las canciones con desenfoques, sombras o resplandores (los de los game over, en soften_glow)
+FILTERED_ATLASES = ['characters/fate/lordx4', 'characters/you-cant-run/xeno', 'characters/triple-trouble/tails',
+                    'characters/chaos/bf', 'characters/chaos/fleetway', 'chaos/bg/sonic']
+
+
+def mod_blur(atlas_rel):
+    """Los desenfoques de un atlas, del tamano que tienen en el mod: por 0,22, la medida de soften_glow (su flixel-animate los hace mucho mas
+    pequenos que nuestro flxanimate). Sin esto, la cara y el fuego del X gigante de Fate salian borrosos al gritar. La marca "BLUR" del
+    archivo hace que repetirlo no lo encoja otra vez."""
+    path = os.path.join(SHARED, 'images', *atlas_rel.split('/'), 'Animation.json')
+    with open(path, encoding='utf-8-sig') as f:
+        text = f.read()
+    if text.startswith('{"BLUR":'):
+        return
+    text, count = re.subn(r'("(?:BL|blur)[XY]"\s*:\s*)([-0-9.eE]+)', lambda m: m.group(1) + repr(round(float(m.group(2)) * 0.22, 3)), text)
+    write('images/%s/Animation.json' % atlas_rel, '{"BLUR":0.22,' + text.lstrip()[1:])
+    print('  %s: %d desenfoques a la medida del mod' % (atlas_rel, count // 2))
+
+
+def soften_glow(atlas_rel):
+    """Los resplandores de los game over, como se ven en el mod. Su motor pinta los atlas con flixel-animate y el nuestro con flxanimate, que
+    hace los filtros mucho mas grandes: los ojos de Xeno eran dos bolas rojas y la luz del craneo al reintentar se salia de la cabeza. Medido
+    contra video del mod (28/12/2026): desenfoques por 0,22, el rosa menos saturado y los ojos sin resplandor propio (queda su punto rojo).
+    Se puede repetir: sobre un atlas ya ajustado no hace nada."""
+    path = os.path.join(SHARED, 'images', *atlas_rel.split('/'), 'Animation.json')
+    with open(path, encoding='utf-8-sig') as f:
+        text = f.read()
+    glows = [m for m in re.findall(r'"STR"\s*:\s*([-0-9.eE]+)', text) if float(m) != 0]
+    if not glows and not re.search(r'"SAT"\s*:\s*73(?:\.0)?\s*[,}]', text):
+        return
+    text = re.sub(r'("BL[XY]"\s*:\s*)([-0-9.eE]+)', lambda m: m.group(1) + repr(round(float(m.group(2)) * 0.22, 3)), text)
+    text = re.sub(r'("SAT"\s*:\s*)73(?:\.0)?(?=\s*[,}])', r'\g<1>45.0', text)
+    text = re.sub(r'("STR"\s*:\s*)([-0-9.eE]+)', r'\g<1>0.0', text)
+    write('images/%s/Animation.json' % atlas_rel, text)
 
 
 def fix_indices_symbol_clash(data, atlas_rel):
@@ -627,6 +671,7 @@ def port_endless_scripts(mod):
 def port_endless_game_over(mod):
     """Game over de endless-us: el BF muerto general del mod (atlas "game over"), los majins y sus sonidos."""
     port_atlas(mod, 'assets/shared/images/characters/game over', 'characters/endless-us/bf-dead')
+    soften_glow('characters/endless-us/bf-dead')
     data = mod.json('assets/shared/characters/bf-dead.json')
     data['image'] = 'characters/endless-us/bf-dead'
     data['healthicon'] = 'endless-us-bf'
@@ -634,6 +679,7 @@ def port_endless_game_over(mod):
     convert_atlas_offsets(data, data['image'])
     write_json('characters/endless-us-bf-dead.json', data)
     port_atlas(mod, 'contents/MAJIN/images/gameovers/us/us', 'endless-us/gameover/us')
+    soften_glow('endless-us/gameover/us')
     port_image(mod, 'contents/MAJIN/images/gameovers/us/evil majin', 'endless-us/gameover/evil majin')
     port_image(mod, 'contents/MAJIN/images/hud/blueVg', 'endless-us/hud/blueVg')
     write('sounds/endless-us/death.ogg', mod.read('contents/MAJIN/sounds/deathSounds/endless-us-sfx.ogg'))

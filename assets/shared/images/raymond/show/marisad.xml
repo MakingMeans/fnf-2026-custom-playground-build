@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="marisad.png">
+	<SubTexture name="front0000" x="0" y="0" width="16" height="30"/>
+	<SubTexture name="point0000" x="18" y="0" width="16" height="30"/>
+	<SubTexture name="fall0000" x="36" y="0" width="16" height="32"/>
+	<SubTexture name="gasp0000" x="54" y="0" width="16" height="30"/>
+	<SubTexture name="wave0000" x="72" y="0" width="16" height="30"/>
+	<SubTexture name="lift0000" x="90" y="0" width="16" height="30"/>
+	<SubTexture name="burnt0000" x="108" y="0" width="16" height="31"/>
+	<SubTexture name="run00000" x="126" y="0" width="21" height="30"/>
+	<SubTexture name="run10000" x="149" y="0" width="21" height="30"/>
+	<SubTexture name="run20000" x="172" y="0" width="21" height="30"/>
+	<SubTexture name="idle0000" x="195" y="0" width="16" height="30"/>
+</TextureAtlas>

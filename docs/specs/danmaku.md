@@ -1,6 +1,6 @@
 # Danmaku de los castillos
 
-> Estado: hechos los catorce, cada uno con su jefa dibujada por GPT, en EXTRAS y en la torre de su mundo · Última revisión: 23/12/2026 (**jefas de los castillos 6 a 14**; antes, **HUD, letra y cartas como en Touhou 11**: ver «Aspecto de Touhou 11»; antes, retratos de pie y arte de carta, fondos de Touhou y cuatro colores por jugable; antes, dibujos de GPT: jugadoras de 48 con trajes nuevos, jefas Suwako, Satori, Rin y Sakuya en los castillos 1, 2, 4 y 5, y 76 balas animadas; antes, UX bloque 3: STAGE CLEAR que se va solo a los 13 s con barra y «ENTER Continue» parpadeando, EXTRAS con la lista desplazable, la paleta de la guía de estilo en todo el danmaku, «Hold SPACE to skip» dentro del campo y el ajuste «Danmaku Background Dim»; antes, UX bloque 2: placa de la carta, muescas y «SPELL CARD», LAST LIFE, parpadeo y aro de la invulnerabilidad, ayudas de la primera vez y saltar el diálogo manteniendo ESPACIO; antes, UX bloque 1: bloqueo de 0,5 s, cuenta atrás, START en el diálogo, leyendas de teclado y mando, «Change Character» en la pausa y tabla del game over; antes, bloque 6: música en dos pistas, barra de jefa y reloj a la TH11, última fase siempre carta, bonos; y ese mismo día, a petición del usuario: orbes de Reimu que giran, hitbox exacta de ToD y pausa y game over como la maqueta 12)
+> Estado: hechos los catorce, cada uno con su jefa dibujada por GPT, en EXTRAS y en la torre de su mundo · Última revisión: 29/12/2026 (**escenarios en 3D de la fase de cada jefa, sin jefas intermedias, una carta más en diez castillos, tres bombas y una dificultad más baja**; antes, **jefas de los castillos 6 a 14**; antes, **HUD, letra y cartas como en Touhou 11**: ver «Aspecto de Touhou 11»; antes, retratos de pie y arte de carta, fondos de Touhou y cuatro colores por jugable; antes, dibujos de GPT: jugadoras de 48 con trajes nuevos, jefas Suwako, Satori, Rin y Sakuya en los castillos 1, 2, 4 y 5, y 76 balas animadas; antes, UX bloque 3: STAGE CLEAR que se va solo a los 13 s con barra y «ENTER Continue» parpadeando, EXTRAS con la lista desplazable, la paleta de la guía de estilo en todo el danmaku, «Hold SPACE to skip» dentro del campo y el ajuste «Danmaku Background Dim»; antes, UX bloque 2: placa de la carta, muescas y «SPELL CARD», LAST LIFE, parpadeo y aro de la invulnerabilidad, ayudas de la primera vez y saltar el diálogo manteniendo ESPACIO; antes, UX bloque 1: bloqueo de 0,5 s, cuenta atrás, START en el diálogo, leyendas de teclado y mando, «Change Character» en la pausa y tabla del game over; antes, bloque 6: música en dos pistas, barra de jefa y reloj a la TH11, última fase siempre carta, bonos; y ese mismo día, a petición del usuario: orbes de Reimu que giran, hitbox exacta de ToD y pausa y game over como la maqueta 12)
 > Los once últimos los hice yo («que los hagas tú y yo luego corrijo», 21/12/2026), siguiendo `docs/PLAN_DANMAKUS.md`: se juegan con `-danmaku castleN`
 > y se enganchan a su castillo cuando se diseñe su mundo
 > Diseño aprobado: `docs/PLAN_W1.md` y `.claude/maquetas-w1/` (local, 20 a 35)
@@ -25,31 +25,32 @@ Desde el 23/12/2026, las jugadoras, las jefas de los catorce castillos, Meiling 
 | Nivel | Lugar | Jefa | Castillo |
 |---|---|---|---|
 | `castle1` | *Meadow of Harmony* | **Suwako** (antes, Daiyousei) | Let There Be Light, W1 |
-| `castle2` | *Smoldering Falls* | **Satori**, con Rumia de jefa intermedia | Cliff Castle (Flintstone), W2 |
+| `castle2` | *Smoldering Falls* | **Satori** | Cliff Castle (Flintstone), W2 |
 | `castle3` | *Crystal Hollow* | **Cirno** | Crystal Castle (Avulsion), W3 |
 | `castle4` | *Lantern Inferno* | **Rin**, a oscuras en su última carta | Inferno Castle (Paranoia), W4 |
-| `castle5` | *Iron Gate* | **Sakuya**, con Meiling de jefa intermedia | Iron Fortress (Found You), W5 |
+| `castle5` | *Iron Gate* | **Sakuya** | Iron Fortress (Found You), W5 |
 
 **Desde el 27/12/2026 los catorce tienen ataques, oleadas, diálogos y nombres de carta nuevos**, todos al estilo Touhou en su dificultad Normal: abajo, en «Los disparos al estilo Touhou». Lo de antes (los patrones de
 ToD y los `DM_<JEFA>_...`) sigue en `patterns.json`, pero los castillos ya no lo piden: solo las dos batallas de Raymond usan 41 de ellos.
 
-- En casi todos, la jefa que había antes (23/12/2026) es la **intermedia**, con una fase. «Poder» es con el que se empieza.
+- **Sin jefas intermedias** desde el 29/12/2026 (él: «no me sirven y más bien ese tiempo utilizarlo para una fase más, una spell card más, en lo que son los bosses como tal»). Los diez castillos que la tenían (el 2 y del 5 al 13) tienen en su lugar
+  **una carta más de la jefa**, justo antes de la última, que ahora va sola en su barra; el camino sigue de un tirón. En la tabla, la nueva va en negrita. «Poder» es con el que se empieza.
 
-| Nivel | Lugar | Jefa e intermedia | Ataques de la jefa (en cursiva, las cartas) | Castillo | Poder |
+| Nivel | Lugar | Jefa | Ataques de la jefa (en cursiva, las cartas) | Castillo | Poder |
 |---|---|---|---|---|---|
 | `castle1` | *Meadow of Harmony* | **Suwako** | Tejido de dos manos · *Puddle Jumping Season* · ondas de dos charcos · *Choir Under the Lily Pads* | W1 | 1 |
-| `castle2` | *Smoldering Falls* | **Satori** · Rumia | Dos ojos que barren al revés y un latido de corazones · *Draft Folder of the Heart* (se paran: unas van a donde estás y otras a donde ibas) · corazones enteros y remolinos · *You Were About to Go Left* (ojos que flotan, pestañean anillos y miran con un láser) | W2 | 1 |
+| `castle2` | *Smoldering Falls* | **Satori** | Dos ojos que barren al revés y un latido de corazones · *Draft Folder of the Heart* (se paran: unas van a donde estás y otras a donde ibas) · corazones enteros y remolinos · ***The Thing You Said Years Ago*** (un corro que sale de donde estás y se va de lado: quien se queda quieta no lo toca) · *You Were About to Go Left* (ojos que flotan, pestañean anillos y miran con un láser) | W2 | 1 |
 | `castle3` | *Crystal Hollow* | **Cirno** | Dos manos de carámbanos y granizo · *Nobody Leaves Without an Icicle* (sus alas se quedan en el aire y salen de una en una) · cubos que rebotan · *Window With a Terrible View* (la celosía) | W3 | 1 |
 | `castle4` | *Lantern Inferno* | **Rin** | Lenguas de fuego y el carro · *The Long Way Round the Bowl* (espíritus en zigzag) · ruedas que caen y ruedan · *Last Run of the Night Shift* (a oscuras) | W4 | 1 |
-| `castle5` | *Iron Gate* | **Sakuya** · Meiling | Abanicos de cuchillos y un corro que marca los segundos · *Tea Is Served at No O'Clock* (tiempo parado) · cuchillos por los lados · *Silver Service for Two Hundred* | W5 | 2 |
-| `castle6` | *Night Sparrow's Woods* | **Youmu** · Mystia | Pétalos y el tajo que llega detrás · *The Cut Arrives Before the Sword* · pétalos que doblan · *One Gardener, Two Shifts* (su mitad fantasma, en espejo) | W6 | 2 |
-| `castle7` | *Forest of No Light* | **Alice** · la sombra de Rumia | Muñecas con lanzas · *Small Lights on Long Strings* (a oscuras) · muñecas con láser · *Two Giants, One Pair of Hands* | W7 | 2 |
-| `castle8` | *Fairy Lagoon* | **Nitori** · Daiyousei | Dos mangueras y pompas · *Do Not Turn This Valve* · surtidores que se cruzan · *Warranty Void If Submerged* (cortinas de agua con sus carriles) | W8 | 2 |
-| `castle9` | *Frozen Cascade* | **Aya** · Cirno | Plumas y hojas entre carreras · *Extra Edition From the Eye of the Storm* · viento que cambia de lado · *Nobody Blinks on the Front Page* (la foto lo para todo) · *Tomorrow's News, Delivered Yesterday* (cruza la pantalla) | W9 | 3 |
-| `castle10` | *Sunken Chorus* | **Sanae** · Mystia | Estrellas en dos manos · *Rated Five Stars by the Local Frogs* · serpientes y ranas · *Forecast: Frogs, Then Faith* (pilares) | W10 | 3 |
-| `castle11` | *White Tower* | **Yuyuko** · Cirno | Alas de mariposas · *An Evening Walk, One Way* · el vals · *The Tree That Blooms for Nobody*, con ventisca · *Stay Until the Last Petal* (aguantar) | W11 | 3 |
-| `castle12` | *Starless Sky* | **Kaguya** · Rumia | Joyas de cinco colores y bambú · *Bamboo, but Upside Down* · joyas que cambian de color · *Five Gifts and One Refund* · *One More Minute of Moonlight* (corros que vuelven por donde vinieron) | W12 | 4 |
-| `castle13` | *Dragon's Furnace* | **Utsuho** · Meiling | Chispas y un sol · *Somebody Fed the Sun* · brasas · *Please Do Not Lean on the Rods* (láseres) · *Every Road Ends at the Chimney* (todo cae hacia dentro) · *The Day Nobody Turned Off* (soles que rebotan) | W13 | 4 |
+| `castle5` | *Iron Gate* | **Sakuya** | Abanicos de cuchillos y un corro que marca los segundos · *Tea Is Served at No O'Clock* (tiempo parado) · cuchillos por los lados · ***Dusting the Same Shelf Twice*** (los cuchillos se paran y vuelven a pasar por donde pasaron) · *Silver Service for Two Hundred* | W5 | 2 |
+| `castle6` | *Night Sparrow's Woods* | **Youmu** | Pétalos y el tajo que llega detrás · *The Cut Arrives Before the Sword* · pétalos que doblan · ***Practice Swings Before Breakfast*** (medias lunas de pétalos, una de cada mano, y fantasmas despacio) · *One Gardener, Two Shifts* (su mitad fantasma, en espejo) | W6 | 2 |
+| `castle7` | *Forest of No Light* | **Alice** | Muñecas con lanzas · *Small Lights on Long Strings* (a oscuras) · muñecas con láser · ***Tea for Five Porcelain Guests*** (cinco muñecas van a su sitio y sirven tres veces) · *Two Giants, One Pair of Hands* | W7 | 2 |
+| `castle8` | *Fairy Lagoon* | **Nitori** | Dos mangueras y pompas · *Do Not Turn This Valve* · surtidores que se cruzan · ***Garden Sprinkler, Military Grade*** (dos aspersores que barren el campo y charcos que estallan) · *Warranty Void If Submerged* (cortinas de agua con sus carriles) | W8 | 2 |
+| `castle9` | *Frozen Cascade* | **Aya** | Plumas y hojas entre carreras · *Extra Edition From the Eye of the Storm* · viento que cambia de lado · *Nobody Blinks on the Front Page* (la foto lo para todo) · ***Every Leaf Is a Witness*** (hojas que giran desde los dos lados y plumas) · *Tomorrow's News, Delivered Yesterday* (cruza la pantalla) | W9 | 3 |
+| `castle10` | *Sunken Chorus* | **Sanae** | Estrellas en dos manos · *Rated Five Stars by the Local Frogs* · serpientes y ranas · ***Wish Upon Something Closer*** (estrellas de cinco puntas que crecen) · *Forecast: Frogs, Then Faith* (pilares) | W10 | 3 |
+| `castle11` | *White Tower* | **Yuyuko** | Alas de mariposas · *An Evening Walk, One Way* · el vals · *The Tree That Blooms for Nobody*, con ventisca · ***Paper Lanterns Downstream*** (faroles en filas y dos remolinos de mariposas) · *Stay Until the Last Petal* (aguantar) | W11 | 3 |
+| `castle12` | *Starless Sky* | **Kaguya** | Joyas de cinco colores y bambú · *Bamboo, but Upside Down* · joyas que cambian de color · *Five Gifts and One Refund* · ***One Moon, Slightly Used*** (corros de joyas que se paran a medio camino y se abren otra vez) · *One More Minute of Moonlight* (corros que vuelven por donde vinieron) | W12 | 4 |
+| `castle13` | *Dragon's Furnace* | **Utsuho** | Chispas y un sol · *Somebody Fed the Sun* · brasas · *Please Do Not Lean on the Rods* (láseres) · *Every Road Ends at the Chimney* (todo cae hacia dentro) · ***Warm-Up Laps for a Small Star*** (soles pequeños que dan vueltas) · *The Day Nobody Turned Off* (soles que rebotan) | W13 | 4 |
 | `castle14` | *Dread Gate* | **Remilia**, detrás de sus invitadas | *First on the Guest List* (Daiyousei) · *Arriving With the Lights Off* (Rumia) · *Fashionably Cold* (Cirno) · *House Band at Midnight* (Mystia) · *The Gatekeeper's Night Off* (Meiling) · murciélagos y gotas · *A Toast to Whoever Is Left* · *The Hostess Bows Last* | W14 | 4 |
 
 ## Música (22/12/2026, punto 28 y P11)
@@ -86,6 +87,9 @@ de Touhou donde sale esa jefa**, la del nivel y la suya, según los comentarios 
 | `source/objects/danmaku/DmPlayer.hx` | Reimu y Marisa: velocidad, orbes (los de Reimu giran), hitbox, disparos (`STYLES`) |
 | `source/objects/danmaku/DmPattern.hx` | Los patrones de ToD (`DmPattern`) y quién los dispara paso a paso (`DmEngine`) |
 | `source/objects/danmaku/DmBullet.hx`, `DmEnemy.hx`, `DmSprite.hx` | Balas, enemigos con sus rutas y lo que se puede disparar (`DmTarget`) |
+| `source/objects/danmaku/DmStage.hx` | El escenario en 3D de la fase de cada jefa y el fondo de sus cartas (ver «Fondos», en «Invariantes») |
+| `source/objects/danmaku/DmTricks.hx` | Lo que cada jefa le hace al juego y no solo a sus balas |
+| `source/objects/danmaku/DmTour.hx` | Solo debug: mide la dificultad de los castillos (ver «Dificultad») |
 | `source/objects/danmaku/DmSound.hx` | Los efectos del combate al estilo de ZUN: un canal por sonido, una vez por fotograma, volumen propio y lado |
 | `source/objects/danmaku/DmPortrait.hx` | `DmTalker`, el personaje de pie del diálogo, y `DmCutIn`, el arte que cruza el campo con una carta o una bomba |
 | `source/backend/DanmakuData.hx` | Carga de los JSON, jugables, trajes y lo que se guarda en la partida |
@@ -95,7 +99,8 @@ de Touhou donde sale esa jefa**, la del nivel y la suya, según los comentarios 
 | `source/objects/danmaku/DmMenu.hx` | Piezas de esas dos pantallas y del rótulo de fase: tela (`DmCloth`), retrato con sombra (`DmFigure`), leyenda (`DmLegend`), textos y estrellas |
 | `source/states/OverworldState.hx` | `startDanmaku`, `prepareSong`, `goToSong`, `reopenMenu` (volver sin jugar reabre el menú previo) |
 | `assets/shared/data/danmaku/<nivel>.json` | Un nivel por archivo; se edita a mano |
-| `assets/shared/data/danmaku/patterns.json` | Los patrones de ToD que se usan, por su nombre. Lo genera `tools/build_danmaku.py` |
+| `assets/shared/data/danmaku/patterns.json` | Los patrones, por su nombre. Los de los castillos (`SH_`, `SH2_` a `SH14_`) se cambian **a mano aquí** desde el 29/12/2026 |
+| `assets/shared/data/danmaku/stages/`, `images/danmaku/stages/` | El escenario de cada fase. Los genera `tools/danmaku_stages.py` |
 | `assets/shared/data/danmaku/bullets.json` | Cómo se pasa cada bala de GPT (fotogramas, ritmo, hacia dónde apunta). Lo genera `tools/danmaku_gpt.py` |
 | `art/gpt_personajes/`, `tools/danmaku_gpt.py` | Las hojas limpias de GPT que usa el juego y cómo entran en el atlas |
 | `assets/shared/images/danmaku/` | `sprites` (atlas), `masterspark`, `wave`, `portraits/`, `fields/`, `spells/`, `frames/`, `menu/`, `effects/`, `gems/` |
@@ -141,19 +146,17 @@ de Touhou donde sale esa jefa**, la del nivel y la suya, según los comentarios 
   - Fase: `veil`: **a oscuras**. Un velo crece desde la jefa (`grow` px/s) y solo se ve cerca de los faroles (`lanterns`, 0 = ninguno), de la jugable y,
     si hay `bossLight`, de la jefa. Los faroles caen y sueltan un anillo de `ring` balas a `ringSpeed`; `balls` y `rise`, bolas moradas que suben.
   - Oleada: `stop [x, y]`, dónde se para en las rutas nuevas.
-- `midboss` (opcional): `at` (segundo de las oleadas), `boss` (su carpeta de sprites), `name`, `color` y sus `phases`, como las del jefe. Entra sin
-  diálogo, y al vencer o acabarse su tiempo **se va volando por arriba** (fase `leave`) y siguen las oleadas desde donde iban: mientras está, el
-  reloj de las oleadas se para, como en ToD. «Playing Time», la pausa y el mejor tiempo van con otro (`playTime`), que sí cuenta esa pelea (23/12/2026).
+  - Oleada: `gift`: lo que suelta **además** el primero de ella que cae (`bomb`: la única bomba del camino).
+- El reloj de las oleadas (`stageTime`) y «Playing Time», la pausa y el mejor tiempo (`playTime`) son dos distintos (23/12/2026). `midboss` ya no existe (29/12/2026).
 
-**Un nivel nuevo**: su JSON, su id en `DanmakuData.LIST` (la lista de EXTRAS ya se desplaza: 8 filas visibles), sus sprites y su marco en `tools/build_danmaku.py`, `fields/castleN.png` y `spells/castleN.png` a mano y sus retratos con `tools/danmaku_portraits.py` (el fondo de ToD, teñido
-con el color del mundo y oscuro, como pidió el usuario), su música en `tools/ports/touhou_music.py` y el campo `danmaku` del nodo.
+**Un nivel nuevo**: su JSON, su id en `DanmakuData.LIST` (la lista de EXTRAS ya se desplaza: 8 filas visibles), sus sprites y su marco en `tools/build_danmaku.py`, su escenario en `STAGES` de `tools/danmaku_stages.py` (y `fields/castleN.png`, para la ventana
+de «Outfit Select»), sus retratos con `tools/danmaku_portraits.py`, su música en `tools/ports/touhou_music.py` y el campo `danmaku` del nodo.
 
 ## Los disparos al estilo Touhou: `shot` y `moves` (27/12/2026)
 
 Él, el 27/12: «no me gusta el diseño de patrones […] cómo son los de los Touhou originales, ya que se sienten muy flojos los que tenemos ahora», para todos los danmakus.
-**Los catorce están hechos** (él vio la muestra de `castle1` y pidió los demás, todos en la dificultad **Normal** de Touhou). Los diseños, en `tools/danmaku_shots.py` (motor, hadas de cualquier castillo y `castle1`) y
-`tools/danmaku_shots_castles.py` (del 2 al 14), con nombres `SH_`: `--poner` los escribe en `patterns.json` y en las oleadas, la jefa intermedia y las fases de su castillo, con el nombre de sus cartas, sin tocar los diálogos (que ya se cambian en
-los JSON). Dos patrones no pueden llamarse igual: lo comprueba al montar.
+**Los catorce están hechos** (él vio la muestra de `castle1` y pidió los demás). Los diseños de partida, en `tools/danmaku_shots.py` (motor, hadas de cualquier castillo y `castle1`) y `tools/danmaku_shots_castles.py` (del 2 al 14), con nombres `SH_`.
+**Desde el 29/12/2026 ya no se escriben desde ahí** (`--poner` se niega): las cartas nuevas y la dificultad de hoy están solo en `patterns.json` y en el JSON de cada castillo, y es ahí donde se cambian.
 
 Lo que se aprendió leyendo los ataques de sus Touhou 10 y 11 en Normal (solo para aprender: **ninguno se calca**), comparados con los nuestros:
 
@@ -177,6 +180,18 @@ Lo que se aprendió leyendo los ataques de sus Touhou 10 y 11 en Normal (solo pa
   otro `shot`), `sync` (espera a ese segundo de la ráfaga: todas a la vez, hayan salido cuando hayan salido), `color` y `skin` (cambia de aspecto) y `end` (desaparece). En la mano del espejo, curvas y giros van al revés.
 - **Fase:** `keep: true` hace que la jefa se mueva cada `every` s **sin empezar otra vez los patrones**, y `moveAt`, cuándo es la primera: así se mueve en el descanso y el dibujo no se rompe.
 
+## Dificultad (29/12/2026)
+
+Él: «están muy difíciles. La idea es que […] sea para personas que jueguen normalmente Touhou entre dificultad fácil y normal, tirando para normal y un poco difícil, pero poquísimo».
+
+- **La medida**: golpes por minuto de un jugador simulado que ve las balas con 0,2 s de retraso. Meta: de 1 a 2,4 según el castillo (el 1, el más fácil; el 14, el que más), un tercio más en la última carta, y de media no más de 130 a 210 balas en el campo.
+- **Cómo se ha bajado**: cada nivel de suavizado son un 9 % menos de balas y un 3,5 % más lentas; de 1 a 5 niveles según la fase, los justos para llegar a la meta. No cambian ni la figura ni **la duración de cada vuelta de disparos**, que es con la que cuadra
+  lo que hace la jefa (`every`, `moveAt`, `DmTricks`): en los chorros se sueltan menos disparos sobre la misma curva. En el camino, dos niveles (tres en los castillos 1 a 3), y además un solo anillo por disparo en las hadas que cruzan en fila (`*_RING`) y en los espíritus (`*_WISP`): dos filas seguidas llegaban a más de 400 balas a la vez. El bambú y los cinco regalos de Kaguya, el río de Nitori y los pétalos de Youmu, además, a mano.
+- `python -B tools/danmaku_sim.py assets/shared/data/danmaku 12:1 5` mide una carta o un castillo **sin abrir el juego**, en segundos (`--foto <carpeta>` la dibuja). No sabe de `DmTricks` ni de las oleadas del camino: donde haya un truco que retiene las balas (las que congela Cirno en el castillo 14 pasaban de 400), medir en el juego.
+- En el juego, `-danmaku castle1 -dm-bot -mute -dm-tour castle1,castle2 -dm-seeds 2 -dm-fast 20 -dm-out <archivo>` juega los castillos seguidos y apunta golpes, muertes, bombas y balas de cada trozo (`DmTour`); con `-dm-data <carpeta>`, los datos de otra carpeta (para comparar dos versiones), y con `-dm-photos <carpeta>`, fotos. **El castillo de `-danmaku` tiene que ser el primero de `-dm-tour`**: si no, la primera partida juega uno y se apunta con el nombre del otro.
+- **Medido en el juego, de antes a ahora** (castillo entero, una partida con cada jugable): de 191 golpes a 128 en los catorce, de 2,2 a 1,4 por minuto; lo más cargado, de 527 balas a la vez a 342. Con dos partidas hay mucho azar: para decidir sobre un castillo, al menos seis (`-dm-seeds 6`).
+- El suavizado se aplicó una vez, sobre los datos: **no volver a pasarlo**. Para tocar una carta, su patrón en `patterns.json`, y medirla.
+
 ## Lo que cada jefa le hace al juego: `DmTricks` (27/12/2026)
 
 Él, el 27/12: «sobre las mecánicas de ciertos jefes, tipos Youmu o Sakuya, ¿ya están? La idea es hacer los danmakus muy fieles». Hasta entonces solo lo imitaban sus balas. `source/objects/danmaku/DmTricks.hx` lo hace de verdad, según lo que diga la fase
@@ -195,9 +210,9 @@ Lo que se aprendió leyendo los ataques de sus Touhou 10 y 11 en Normal (solo pa
 | **Sanae** | castillo 10, su primera carta | `stars` {`at`, `every`, `time`, `size`, `steps`, `spots`, `pattern`} | Dibuja dos estrellas de cinco puntas línea a línea; acabadas, crecen sin perder la forma |
 | **Kaguya** | castillo 12, última carta | `last` | **Last Spell**: no se pueden usar bombas y un golpe no quita vida, pero acaba la carta (y el castillo se da por ganado, como allí). Al empezar lo dice un aviso |
 | **Remilia** | castillo 14, última carta | patrón `SH14_ENCORE` | Balas grandes que dejan una estela de gotas quietas que, al rato, echan a andar de lado |
-| **Mystia** | mitad del 6 y del 10; castillo 14 | `veil` con `light` | Ceguera nocturna: solo se ve alrededor de quien juega |
+| **Mystia** | castillo 14 | `veil` con `light` | Ceguera nocturna: solo se ve alrededor de quien juega |
 | **Nitori** | castillo 8, tercer ataque | `cloak` {`every`, `at`, `time`} | Camuflaje: ella y su círculo casi no se ven |
-| **Daiyousei** | mitad del 8; castillo 14 | `move: "warp"` | Desaparece y sale en otro sitio |
+| **Daiyousei** | castillo 14 | `move: "warp"` | Desaparece y sale en otro sitio |
 
 Meiling, Rumia y Suwako no tienen mecánica propia: en los juegos lo suyo son los patrones. Alice lleva sus muñecas en los patrones y como acompañantes (`partners`).
 
@@ -270,8 +285,7 @@ Los dibujos son de Touhou 12.3, 13.5 y Soku2 (decisión del usuario; `docs/PLAN_
 - **La bomba de la jugable**, lo mismo en espejo y algo transparente, con su nombre abajo a la izquierda (`Spirit Sign "Fantasy Seal"`, `Love Sign "Master Spark"`). Allí no lo lleva: es como en Touhou 7 y 8 (él aprobó la maqueta 02).
 - **Bordes y tamaño** (`melt` y `fit` en `tools/danmaku_portraits.py`): el arte de carta ya no va pegado a una esquina, así que cada lado cortado en seco se funde (16 % de su tamaño; abajo, 32 %) y todos
   se escalan para cubrir el **20 % del campo** (`SPELL_COVER`), sin pasar del 72 % de ancho. Los PNG salen a su tamaño de pantalla: en el campo van a 0,5.
-- **Con cada traje**: los de color tienen sus retratos, su ilustración y su arte (`portraits/<quien>_<traje>/`, `cutins/<quien>_<traje>.png`); Kourindou y PC-98 usan los de siempre
-  (decisión del usuario). Lo resuelve `DanmakuData.portrait`.
+- **Con cada traje**: los de color tienen sus retratos, su ilustración y su arte (`portraits/<quien>_<traje>/`, `cutins/<quien>_<traje>.png`). Lo resuelve `DanmakuData.portrait`.
 
 ## Aspecto de Touhou 11 (23/12/2026)
 
@@ -311,7 +325,7 @@ Elegidas por el usuario en las maquetas (01A tarjetas, 02A dos pasos, 03A alas, 
 - **El disparo se elige en Outfit Select**, con izquierda y derecha (`< Persuasion Needles >`), y la ventana de prueba lo enseña. Se guarda por jugable (`danmakuPlayer.<quien>Shot`, `DanmakuData.shotOf`/`pickShot`).
 - **Player Select y Outfit Select** (`DanmakuSelectState`): primero la jugable (izquierda y derecha), con su ficha, velocidad, disparo y bomba; luego su traje (arriba y abajo), con el retrato en ese color y una ventana donde dispara
   de verdad. Un traje sin comprar sale gris, con candado y «Sold by <dueño> in World N» (sale de `shop` en `gaster_shop/items.json`). BACK vuelve un paso; desde el primero, a EXTRAS o al menú previo del mapa.
-  Orden de los trajes: el de siempre, Kourindou, PC-98 y los de color.
+  Orden de los trajes: el de siempre y los tres de color. **Kourindou y PC-98, fuera desde el 29/12/2026** (él: «eliminarlos por completo»); sus dibujos, en `art/danmaku_trajes_fuera/`. Quien llevara uno pasa al de siempre (`DanmakuData.lastOutfit`).
 - **Panel**: `frames/castleN.png` mide ahora 1280×720 (se dibuja a la mitad en una cámara a ×2): las alas del marco de TH11 del color del castillo, su nombre en kanji y su nombre en las franjas del pie. Los textos no se han movido.
 - **Rótulo de fase** (`buildTitle`, `showTitle`): el lema en grande, una raya, «Castle N» y su sitio, y al pie del campo «BGM.» con la música y su juego. Entra desde la derecha y se va a los 3,2 s. Sustituye al rótulo del centro
   (la frase `intro` del JSON ya no sale).
@@ -330,7 +344,7 @@ Elegidas por el usuario en las maquetas (01A tarjetas, 02A dos pasos, 03A alas, 
 | **Disparo 2** (él, 26/12/2026) | **Persuasion Needles**. Los yin-yang, a los lados y delante; dos agujas cada uno cada 0,05 s, a 1400 px/s. Más daño que los amuletos, pero hay que ponerse debajo | **Magic Missiles**. Un misil por hakkero cada 8 fotogramas, la segunda pareja 4 después y 4 grados abiertos (rectos con FOCUS): salen despacio, aceleran, y al estallar dan 0,35 a lo que haya a 34 px |
 | Bomba del disparo 2 | **Evil-Sealing Circle** (la de Touhou 6): de donde se usa salen **cuatro muros de luz** hacia los bordes, tres veces en 3,4 s; por donde han pasado no queda una bala, 55 de daño por segundo. En medio, su sello girando | **Stardust Reverie** (la de Touhou 6): tres rondas de **ocho estrellas enormes** que se abren girando, cada ronda al revés; 80 por segundo la que toca. No la frena y sigue disparando |
 | Bomba del disparo 1 | **Fantasy Seal**: **ocho orbes de colores** (el dibujo, de Touhou 8) que salen de ella en espiral y se lanzan de uno en uno, acelerando, a por lo más cercano; 30 de daño, y al estallar se llevan las balas a 75 px | **Master Spark**: 4 s de rayo, 50 de daño por segundo a todo lo que tenga delante; la frena al 30 %. El rayo arcoíris de Touhou 6 con la textura del de Touhou 8, tres en abanico, con ondas y la pantalla temblando |
-| Trajes | Rojo, **Kourindou** y **PC-98** (gratis); azul (tienda de W3), verde (W8) y negro (W5) | Negro, **Kourindou** y **PC-98** (gratis); azul oscuro (W3), morado (W5) y verde (W6) |
+| Trajes | Rojo (gratis); azul (tienda de W3), verde (W8) y negro (W5) | Negro (gratis); azul oscuro (W3), morado (W5) y verde (W6) |
 
 **Como en Touhou (27/12/2026, pedido suyo: «ajustar los tipos de disparos y spell cards de ellas de forma fiel»)**. Qué se tomó de sus juegos (sus copias, solo lectura): cada cuánto y a qué velocidad dispara cada tipo, y dónde van los orbes
 con y sin FOCUS (Touhou 10 y 11; el abanico de los amuletos y los misiles, de Touhou 7). `STYLES` lleva esos huecos en píxeles de Touhou (`DmPlayer.TH` = 320/384). El total de cada bomba no ha cambiado. Al acertar, el disparo se deshace en tres fotogramas (`broken`), y los rectos cuentan todo lo que recorren en un fotograma: van tan rápido que se podían saltar un hada. Los dibujos nuevos salen de sus hojas con
@@ -361,7 +375,7 @@ sobre el dibujo nuevo (`PLAYERS` en `tools/danmaku_gpt.py`; lo ya comprado sigue
 - **Los patrones van a pasos fijos de 1/60 s** (`DmEngine.STEP`), como en ToD, y las balas de un paso salen ya adelantadas lo que tocaba: el
   dibujo es igual a 30, 60 o 144 fps. Los enemigos solo disparan dentro del campo y por encima de su 80 %.
 - 3 vidas y 3 bombas (máximo 5), que en el panel son **estrellas** blancas y verdes, como en los Touhou. Con 0 vidas se sigue jugando: el siguiente golpe es el game over. Perder **repite el nivel entero**, salvo con el Spell Bookmark («Pantallas de Touhou 11»).
-- **Objetos**: poder y puntos (pequeños y grandes), bomba (la sueltan las hadas verdes) y vida (al derribar la primera fase del jefe). Poder
+- **Objetos**: poder y puntos (pequeños y grandes), bomba (**una en el camino y una con la jefa**, 29/12/2026: ver «Bombas») y vida (al derribar la primera fase del jefe). Poder
   pequeño +0,05 y grande +0,25. Por encima de `COLLECT_LINE` van solos hacia ella. Morir cuesta 0,5 de poder, que se puede recuperar.
 - **Choque**: círculo de radio 1 (`HITBOX_RADIUS`) contra el de la bala, desde una esquina de píxel en su centro; con FOCUS se ven el punto y las
   aspas. Con los dibujos de Touhou son su engranaje y su punto rojo; con los de antes, **la hitbox de ToD tal cual la dibuja su canvas** (22/12/2026; `Player.ts`, `render` y `renderHitbox`: cuatro púas cian de 12 por 1,2 con `shadowBlur` 4 y un
@@ -369,6 +383,8 @@ sobre el dibujo nuevo (`PLAYERS` en `tools/danmaku_gpt.py`; lo ya comprado sigue
   (`tools/danmaku_hitbox_canvas.html`, que guarda `art/tales_of_danmaku/hitbox_canvas/*.png`) con `ctx.scale(1,25)` y `shadowBlur` ×1,25, así sale ya a
   nuestro tamaño (campo 320×352 frente a 256×280) y entra en el atlas **sin escalar**: `focus_ring` 48×48 y `hitbox` 32×32, centro en una esquina de píxel
   (`DmPlayer.place` los pone por la mitad de su tamaño). Ya no hay imitación en PIL. La zona de choque (`HITBOX_RADIUS`) no cambia. Tocar a un enemigo también es un golpe.
+- **Bombas** (29/12/2026; él: «una cantidad decente, moderada, tirando para poca»): 3 al empezar, **una en el camino** (la oleada con `gift`, a mitad) y **una con la jefa** (la fase de antes de su última carta; Kaguya, una
+  antes, porque en su Last Spell no se pueden usar). Las hadas verdes y los espíritus rojos daban una cada uno (hasta 14 en el castillo 6) y ahora dan poder o puntos. Al perder una vida vuelven a 3, como en Touhou 6 a 8.
 - **Deathbomb**: 0,15 s tras el golpe para salvarse con una bomba.
 - **Mariposas de hielo** (`icebutterfly`): suben, se paran arriba 3,5 s disparando y se van acelerando. Llevan un **aura fría** de radio 64 que
   frena a la jugable al 32 % mientras está dentro (y 0,12 s después); los **copos gigantes** (`giantsnowflake`), igual con radio 48. El aura se
@@ -508,8 +524,14 @@ Lo que el usuario eligió en la auditoría y vio en las maquetas `decidido/d05`,
 
 - De ToD se usa lo que hay en `art/tales_of_danmaku/` con su LICENSE y siempre citando a **Nyux** (`docs/CREDITS.md`). De los juegos de Touhou, solo música y
   sonidos de las copias del usuario y, desde el 23/12/2026 y por decisión suya, los retratos, el arte de carta, las texturas de los fondos, las letras y piezas del HUD y **los sprites de combate y las balas** (los patrones siguen siendo propios). De ningún otro juego se recrean niveles, personajes ni patrones.
-- Los fondos (`fields/castleN.png`, 320 px de ancho y sin costura hacia abajo, y `spells/castleN.png`, cuadrado) salen de texturas de Touhou 6 a 16 y van **oscuros** (luminancia media de 25 a 38). Ya no los hace `build_danmaku.py`.
-  Desde el 28/12/2026 **cada campo es la fase de su personaje** (él): el templo Moriya (Suwako), el damero y las vidrieras del Palacio de la Tierra (Satori), el lago de la niebla (Cirno), el pasillo de la mansión (Sakuya), la escalera de Hakugyokurou (Youmu), el cielo de noche (Alice), el barranco de Genbu (Nitori), el camino de piedra del templo (Sanae), los cerezos (Yuyuko), el pasillo de Eientei (Kaguya) y el damasco azul con el resplandor de la luna roja (Remilia); Rin, Aya y Utsuho ya lo eran. Los compone `python -I tools/danmaku_fields.py` con las texturas de `Downloads/fondos-touhou-danmaku`: luminancia media de 25 a 35 como mucho y ningún canal por encima de 118.
+- **Fondos: la fase de verdad de cada jefa, en 3D** (29/12/2026; él: «utilizar esos mismos fondos»). Ya no es un dibujo que baja: es el escenario de su juego, con sus piezas, su cámara, su niebla y su ritmo, y cambia con la jefa como allí
+  (Kaguya: el pasillo de Eientei, la luna al entrar ella y el cielo que se pone rojo en las últimas barras). Las cartas llevan también el fondo de las suyas.
+  - Los saca `python -B tools/danmaku_stages.py [castle12 ...]` de sus copias de Touhou 6, 7, 8, 10 y 11 (solo lectura): el `.std` (piezas, cámara y niebla) y el `.anm` (texturas y cómo se mueven) de cada fase → `data/danmaku/stages/castleN.json` y
+    `images/danmaku/stages/castleN_<n>.png`. `STAGES` dice de qué segundo sale el camino, dónde entra la jefa (`boss`) y a dónde salta con cada barra (`acts`). Con `--ver castle12 <carpeta> 1,20,b2,a1.10,s6` lo pinta sin abrir el juego.
+  - Los dibuja `objects/danmaku/DmStage` (perspectiva de verdad, niebla por píxel y las luces bajadas para que se lean las balas: `gain`, `top`).
+    Las capas que **suman luz** las hace el sombreado (salen con el alfa a cero): los triángulos de Flixel 5.6 no guardan el modo de mezcla y saldrían opacas, tapando lo de detrás (pasó en el cielo de Aya).
+  - La luz la calcula la herramienta capa a capa, como el juego, así que su `--ver` y el juego tienen que verse iguales: si no, el fallo está en `DmStage`. `lift` da más luz a una sola capa (el atardecer de Aya, que con la luz de su camino se quedaba casi negro), `gone` quita las piezas que sobran desde un momento (la mansión de Kaguya al salir el cielo) y `seam` deshace los cortes rectos de los cerezos de Yuyuko (entre trozos y en los dos finales del bosque).
+  - Las dos de Raymond, sin fase propia, siguen con el dibujo que baja (`fields/` y `spells/`). `fields/castleN.png` solo sale ya en la ventana de «Outfit Select»; los de las cartas de los castillos están en `art/danmaku_cartas_fuera/`.
 - Las pruebas directas (`-danmaku`) no escriben en la partida (`DanmakuState.noSave`). **No usar `-dm-forget`**.
 - **Ningún sonido de menos de 0,15 s**: uno de 20 ms se queda en cero muestras al comprimirlo, no acaba nunca y gasta uno de los 32 canales. Con el de las letras del
   diálogo, al empezar la pelea ya no sonaba nada más (`build_sounds` los alarga con silencio).
@@ -616,3 +638,4 @@ Metronome), quitados del juego por decisión del usuario junto con su música, s
 | 27/12/2026 | El tema de la jefa entra a mitad de su charla (él, 27/12/2026), con su segunda frase, como en las fases 4 y 5 de Touhou 11; saltando la charla, al empezar el combate |
 | 27/12/2026 | Los otros trece castillos, rehechos igual, en Normal: oleadas, jefas intermedias, 59 ataques de jefa, 34 nombres de carta y los diálogos con Reimu y con Marisa |
 | 27/12/2026 | Disparos al estilo Touhou (`shot` y `moves`): capas torcidas, espejo, ráfagas con descanso y balas que curvan, frenan, caen o vuelven a apuntar. Muestra en `castle1`: Suwako, de 2 a 4 ataques, y las hadas de su camino |
+| 29/12/2026 | Escenarios en 3D sacados de la fase de cada jefa (`DmStage`), con el fondo de sus cartas; fuera las jefas intermedias y una carta nueva en los castillos 2 y 5 a 13; 3 bombas, una en el camino y otra con la jefa, y ninguna en las hadas verdes; menos balas y más lentas; fuera los trajes Kourindou y PC-98 |

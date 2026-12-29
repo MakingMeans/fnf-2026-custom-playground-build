@@ -18,7 +18,7 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-126,
+				-132,
 				-233
 			]
 		},
@@ -40,8 +40,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-44,
-				-280
+				-42,
+				-284
 			]
 		},
 		{
@@ -62,7 +62,7 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-126,
+				-132,
 				-234
 			]
 		},
@@ -73,8 +73,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-10,
-				-272
+				-3,
+				-271
 			]
 		},
 		{
@@ -84,8 +84,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-44,
-				-280
+				-42,
+				-284
 			]
 		},
 		{
@@ -95,8 +95,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-10,
-				-272
+				-3,
+				-271
 			]
 		}
 	],
@@ -105,8 +105,8 @@
 	"sing_duration": 4,
 	"healthicon": "bf",
 	"position": [
-		113,
-		-468
+		285,
+		-280
 	],
 	"camera_position": [
 		0,

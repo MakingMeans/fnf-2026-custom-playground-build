@@ -32,8 +32,8 @@ import substates.GameOverSubstate;
  *    mod iban en su camVideo).
  *  - Notas "BF Sing" (en una seccion de GF canta Metal) y "BF and GF Sing" (cantan los dos), que el mod tenia
  *    compiladas.
- *  - customHealthBar.lua: la barra sin marco (found-you no estaba en su lista) y escondida hasta "fadeHealth";
- *    noteSplashGlobal.lua: los splashes de sangre (los de por defecto del mod).
+ *  - customHealthBar.lua: la barra con el marco de las canciones que no estan en su lista (hud_general), escondida hasta
+ *    "fadeHealth"; noteSplashGlobal.lua: los splashes de sangre (los de por defecto del mod).
  *  - data/found-you/gameOver.hx: NCDGameOver.
  * De la casa (W5, 23/12/2026): aqui no se cura. Se empieza con la vida llena, cada fallo quita un 5 % (tambien el de una larga entera) y
  * solo dos veces, en 3:36 y 4:40, vuelve un 25 %. `noHealing`: la carta naranja deja los fallos en la mitad.
@@ -50,12 +50,12 @@ class NCDStage extends SonicStage
 	static inline final AMY_ICON_BEAT:Int = 648;
 	/**
 	 * El evento "cameracenter true" del mod no lleva la camara al punto medio de cameraSettings.json (900, 760 a 1,2): abre
-	 * mucho el plano. La regla esta compilada en el exe (el chart no pone ahi ningun zoom), asi que el punto y el zoom
-	 * estan medidos en un video del mod (28/12/2026), iguales en 1:53, 4:24 y 5:50. Los "Tweening Camera" de 1:57 parten
+	 * mucho el plano. La regla esta compilada en el exe (NCDStage.onBeatHit, desde el pulso 40: el chart no pone ahi ningun
+	 * zoom) y se comprobo en un video del mod (28/12/2026), igual en 1:53, 4:24 y 5:50. Los "Tweening Camera" de 1:57 parten
 	 * de aqui: con el punto de cameraSettings la camara acababa mirando al suelo (lo vio el usuario). El arranque
 	 * ("MiddleCamera") si usa el de cameraSettings.
 	 */
-	static inline final WIDE_X:Float = 954;
+	static inline final WIDE_X:Float = 950;
 	static inline final WIDE_Y:Float = 570;
 	static inline final WIDE_ZOOM:Float = 0.75;
 	/** StartScreen.lua (NORMALCD): el rotulo entra en el pulso 40 y se va 8 pulsos despues; pixel art a x3. */
@@ -130,7 +130,8 @@ class NCDStage extends SonicStage
 	override function create()
 	{
 		super.create();
-		hudFrame = ''; // barra sin marco
+		hudFrame = 'sonic_exe/hud/hud_general'; // customHealthBar.lua: el de las canciones que no estan en su lista
+		hudFrameOffset.set(-190, -65);
 		splashStyle = SonicSplashes.blood();
 		GameOverSubstate.custom = new NCDGameOver();
 		// cameraSettings.json trae "MiddleCamera": la camara empieza en el punto medio (el chart la suelta en el

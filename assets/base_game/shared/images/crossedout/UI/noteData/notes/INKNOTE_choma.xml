@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="INKNOTE_choma.png">
+	<SubTexture name="blue0000" x="0" y="0" width="184" height="183" frameX="14" frameY="13" frameWidth="156" frameHeight="156"/>
+	<SubTexture name="green0000" x="0" y="185" width="184" height="180" frameX="14" frameY="14" frameWidth="156" frameHeight="152"/>
+	<SubTexture name="purple0000" x="0" y="367" width="184" height="185" frameX="13" frameY="14" frameWidth="157" frameHeight="157"/>
+	<SubTexture name="red0000" x="0" y="554" width="183" height="185" frameX="13" frameY="14" frameWidth="156" frameHeight="157"/>
+</TextureAtlas>

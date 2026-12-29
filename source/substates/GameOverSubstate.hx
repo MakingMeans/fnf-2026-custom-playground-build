@@ -89,6 +89,10 @@ class GameOverSubstate extends MusicBeatSubstate
 		marioLoop = 0;
 	}
 
+	/** Donde estaban la camara y la cancion al morir, para los game over que dejan el escenario a la vista (Crossed Out). */
+	public var songScroll(default, null):FlxPoint = new FlxPoint();
+	public var songTime(default, null):Float = 0;
+
 	var charX:Float = 0;
 	var charY:Float = 0;
 
@@ -98,6 +102,8 @@ class GameOverSubstate extends MusicBeatSubstate
 	{
 		instance = this;
 
+		songScroll.copyFrom(FlxG.camera.scroll);
+		songTime = Conductor.songPosition;
 		Conductor.songPosition = 0;
 
 		if(boyfriend == null)
@@ -118,6 +124,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		if(deathSoundName.length > 0) FlxG.sound.play(Paths.sound(deathSoundName), knife ? 0.45 : 1); // '' = sin sonido (game over propio)
 		FlxG.camera.scroll.set();
 		FlxG.camera.target = null;
+		FlxG.camera.targetOffset.set(); // si la cancion tenia la camara desplazada, BF acababa a un lado (Yourself, su segunda mitad)
 
 		if(boyfriend.hasAnimation('firstDeath')) boyfriend.playAnim('firstDeath');
 
@@ -201,15 +208,27 @@ class GameOverSubstate extends MusicBeatSubstate
 		FlxG.camera.zoom = centeredZoom;
 	}
 
+	/** Lo que lleva parada en su ultimo fotograma la animacion de BF; -1 = aun no ha llegado. */
+	var lastFrameTime:Float = -1;
+
+	/** Si ha acabado la animacion de BF (ver `GameOverCustom.wholeLastFrame`). */
+	public function animationOver():Bool
+	{
+		if (boyfriend.isAnimationNull() || !boyfriend.isAnimationFinished()) return false;
+		return custom == null || !custom.wholeLastFrame || !boyfriend.isAnimateAtlas || lastFrameTime >= 1 / 24;
+	}
+
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if (boyfriend.isAnimationNull() || !boyfriend.isAnimationFinished()) lastFrameTime = -1;
+		else lastFrameTime = lastFrameTime < 0 ? 0 : lastFrameTime + elapsed;
 
 		PlayState.instance.callOnScripts('onUpdate', [elapsed]);
 		if(custom != null) custom.update(elapsed);
 
 		var justPlayedLoop:Bool = false;
-		if ((custom == null || custom.autoLoop) && !boyfriend.isAnimationNull() && boyfriend.getAnimationName() == 'firstDeath' && boyfriend.isAnimationFinished())
+		if ((custom == null || custom.autoLoop) && boyfriend.getAnimationName() == 'firstDeath' && animationOver())
 		{
 			boyfriend.playAnim('deathLoop');
 			if(overlay != null && overlay.animation.exists('deathLoop'))
@@ -332,6 +351,13 @@ class GameOverSubstate extends MusicBeatSubstate
 		coolStartDeath(volume);
 	}
 
+	/** Corta la musica del game over y pone la final. Al confirmar, o cuando lo pide el game over propio (`GameOverCustom.lateEnd`). */
+	public function playEnd():Void
+	{
+		FlxG.sound.music.stop();
+		if(endSoundName.length > 0) FlxG.sound.play(Paths.music(endSoundName));
+	}
+
 	function endBullshit():Void
 	{
 		if (!isEnding)
@@ -362,8 +388,7 @@ class GameOverSubstate extends MusicBeatSubstate
 				overlay.animation.play('deathConfirm');
 				overlay.offset.set(overlayConfirmOffsets.x, overlayConfirmOffsets.y);
 			}
-			FlxG.sound.music.stop();
-			if(endSoundName.length > 0) FlxG.sound.play(Paths.music(endSoundName));
+			if(custom == null || !custom.lateEnd) playEnd();
 			new FlxTimer().start(custom != null ? custom.endFadeDelay : 0.7, function(tmr:FlxTimer)
 			{
 				FlxG.camera.fade(FlxColor.BLACK, custom != null ? custom.endFadeTime : marioLoop >= 0 ? 1.3 : 2, false, function()

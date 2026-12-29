@@ -33,7 +33,7 @@
 		"While you play, and without asking again, it will:",
 		"   *  go fullscreen and open a small program of its own",
 		"   *  leave files on your desktop and in your Documents",
-		"   *  change your wallpaper",
+		"   *  change your wallpaper (it pauses Wallpaper Engine)",
 		"   *  close Steam (never while a Steam game is open)",
 		"",
 		"It never changes, moves or deletes a file of yours.",
@@ -342,6 +342,30 @@
 		"Use the {LOUD}?",
 		"Pick a level in the list\nand you fly there."
 	],
+	"ask_copy": [
+		"Copy the {LOUD}?",
+		"The Diplopia turns into another one.\nPick any item that isn't one of a kind.",
+		"There is nothing in your bag\nthat it can copy.",
+		"It turned into a {LOUD}!"
+	],
+	"ask_sale": [
+		"Use the {LOUD}?",
+		"The next thing you buy costs half,\nin any shop. Only one thing.",
+		"There is a sale on already.\nBuy something first.",
+		"The sale is on!",
+		"The next thing you buy costs half,\nin any shop."
+	],
+	"freeplay_cards": [
+		"drawbacks",
+		"on",
+		"off",
+		"The card costs you what it costs on the map.",
+		"The card only does its good part.",
+		"no drawbacks"
+	],
+	"steam_sale": [
+		"Half price! Only for one thing."
+	],
 	"ask_here": [
 		"Use {LOUD} here?",
 		"The road ahead of this level opens.\nIt stays unbeaten."
@@ -618,6 +642,15 @@
 	"platform_black": [
 		"Hollow black blocks. Somewhere there is a switch for them."
 	],
+	"choma_notes": [
+		"BLUE BONES: DON'T TOUCH THEM",
+		"ORANGE BONES: DON'T MISS THEM",
+		"INK NOTES: LET THEM PASS"
+	],
+	"choma_souls": [
+		"PATIENCE: HOLD STILL WHILE THE BLUE PASSES,\nTHEN TAKE THE GAP!",
+		"BRAVERY: YOU CAN'T STOP!\nSTEER WITH {MOVE}!"
+	],
 	"bad_luck": [
 		"SEVEN YEARS OF BAD LUCK",
 		"Notes heal half as much"
@@ -631,5 +664,74 @@
 	"platform_labels": [
 		"HOW THINGS WORK",
 		"PICK HER OUTFIT"
+	],
+	"suit_names": [
+		"Black",
+		"White",
+		"Green",
+		"Purple",
+		"Dark blue"
+	],
+	"marisad_cards": [
+		"Sad Sign \"Master Spark\"",
+		"Sad Sign \"Spark From Above\"",
+		"Last Word \"Definitely Finished Spark\"",
+		"Broom Sign \"Blazing Shortcut\"",
+		"Dust Sign \"Unswept Stardust\"",
+		"Light Sign \"Borrowed Sunbeam\"",
+		"Star Sign \"Lost Asteroid Belt\"",
+		"Planet Sign \"Four Marbles\""
+	],
+	"indie_cuphead": [
+		"I've fought monsters 10 times your size!",
+		"I'm surprised that you had the balls to fight me!",
+		"It was too easy to defeat you!",
+		"Time your attacks better, geese"
+	],
+	"drawing_grade": [
+		"NOT A SINGLE LINE...",
+		"NOT ENOUGH!",
+		"LOVELY!",
+		"STRAIGHT TO THE FRIDGE!"
+	],
+	"drawing_pause": [
+		"Keep drawing",
+		"Leave the show",
+		"You'll have to come back anyways"
+	],
+	"soul_notes": [
+		"Soul Notes ({N}/{ALL})",
+		"Someone was here before you. This\nis where each of them stopped."
+	],
+	"ask_beggar": [
+		"Raymond sewed your pockets shut.\nMaybe someone can unpick them."
+	],
+	"curse_lift": [
+		"Someone out there can lift it.",
+		"{WHO} can lift it for {EXP} EXP.",
+		"{WHO} could lift it. Not for a stranger."
+	],
+	"buggy_error": [
+		"buggy.exe has stopped working.\nToo much star power for something that small.",
+		"The game will reload what it was holding.",
+		"Reloading star power...  {N} / {ALL}",
+		"Star power restored: {N}.",
+		"Error: {N} star shard could not be recovered.",
+		"Error: {N} star shards could not be recovered.",
+		"Star power restored: {N}. Star shards: 0.",
+		"OK"
+	],
+	"code_unknown": [
+		"You, as a player, shouldn't\nknow about that..."
+	],
+	"glitch_windows": [
+		"is not responding",
+		"CANNOT DELETE",
+		"Access denied",
+		"RAM: 99%",
+		"All or nothing?",
+		"mine mine mine",
+		"Out of memory",
+		"Do you even win?"
 	]
 }

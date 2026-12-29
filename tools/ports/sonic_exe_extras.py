@@ -55,7 +55,7 @@ def fill_empty_frames(rel):
             f.write(fixed)
 
 
-def character(mod, json_id, name, image_src, image_dst, icon, icon_src=None, edit=None):
+def character(mod, json_id, name, image_src, image_dst, icon, icon_src=None, edit=None, mirrored=False):
     """Un personaje del mod con otro nombre: su imagen (Sparrow o atlas de Animate) y su icono."""
     data = mod.json(json_id)
     atlas = image_src + '/Animation.json' in mod.assets
@@ -73,7 +73,7 @@ def character(mod, json_id, name, image_src, image_dst, icon, icon_src=None, edi
     if atlas:
         S.fix_indices_symbol_clash(data, data['image'])
         S.fix_indices_out_of_range(data, data['image'])
-        S.convert_atlas_offsets(data, data['image'])
+        S.convert_atlas_offsets(data, data['image'], mirrored)
     S.write_json('characters/%s.json' % name, data)
     if icon_src:
         image(mod, icon_src, 'icons/icon-' + icon)
@@ -222,6 +222,7 @@ def port_you_cant_run(mod):
               'you-cant-run/xeno-scream', names['sonic.exe 2'])
     character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
               'you-cant-run/bf-dead', names['bf'])
+    S.soften_glow('characters/you-cant-run/bf-dead')
     character(mod, STORY + 'characters/bf-dead-ycr.json', names['bf-dead-ycr'], STORY + 'images/gameovers/youcantrun/Bf-Pixel-Death',
               'you-cant-run/bf-dead-pixel', names['bfpixel'])
     # el icono que pone el escenario desde el paso 800 (XENO-P22)
@@ -442,7 +443,7 @@ def port_triple_trouble(mod):
     character(mod, STORY + 'characters/BEAST.json', names['BEAST'], STORY + 'images/characters/xenott',
               'triple-trouble/xeno', names['BEAST'], STORY + 'images/icons/XENO-P3')
     character(mod, STORY + 'characters/BEAST-RIGHT.json', names['BEAST-RIGHT'], STORY + 'images/characters/xenott',
-              'triple-trouble/xeno', names['BEAST'])
+              'triple-trouble/xeno', names['BEAST'], mirrored=True)
     character(mod, STORY + 'characters/knux.json', names['knux'], STORY + 'images/characters/knux',
               'triple-trouble/knux', names['knux'], STORY + 'images/icons/knux')
     character(mod, STORY + 'characters/eggman.json', names['eggman'], STORY + 'images/characters/eggman',
@@ -451,9 +452,11 @@ def port_triple_trouble(mod):
               'triple-trouble/bf-perspective', names['bf-perspective'], STORY + 'images/icons/icon-bfperpective')
     character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
               'you-cant-run/bf-dead', names['bf'])
+    S.soften_glow('characters/you-cant-run/bf-dead')
     for old, folder in (('bftails-dead', 'overTails'), ('bfknux-dead', 'overKnux'), ('bfegg-dead', 'overEgg')):
         character(mod, STORY + 'characters/%s.json' % old, names[old], STORY + 'images/gameovers/tripletrouble/' + folder,
                   'triple-trouble/' + old, names['bf'])
+        S.soften_glow('characters/triple-trouble/' + old)
 
     for folder, files in TT_STAGE.items():
         for name in files:
@@ -541,6 +544,7 @@ def port_godspeed(mod):
               'you-cant-run/xeno-scream', names['sonic.exe 2'])
     character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
               'you-cant-run/bf-dead', names['bf'])
+    S.soften_glow('characters/you-cant-run/bf-dead')
     character(mod, STORY + 'characters/bf-dead-ycr.json', names['bf-dead-ycr'], STORY + 'images/gameovers/youcantrun/Bf-Pixel-Death',
               'you-cant-run/bf-dead-pixel', names['bfpixel'])
     # el icono que pone el escenario desde el paso 800 (XENO-P22)
@@ -761,7 +765,7 @@ def port_triple_trouble(mod):
     character(mod, STORY + 'characters/BEAST.json', names['BEAST'], STORY + 'images/characters/xenott',
               'triple-trouble/xeno', names['BEAST'], STORY + 'images/icons/XENO-P3')
     character(mod, STORY + 'characters/BEAST-RIGHT.json', names['BEAST-RIGHT'], STORY + 'images/characters/xenott',
-              'triple-trouble/xeno', names['BEAST'])
+              'triple-trouble/xeno', names['BEAST'], mirrored=True)
     character(mod, STORY + 'characters/knux.json', names['knux'], STORY + 'images/characters/knux',
               'triple-trouble/knux', names['knux'], STORY + 'images/icons/knux')
     character(mod, STORY + 'characters/eggman.json', names['eggman'], STORY + 'images/characters/eggman',
@@ -770,9 +774,11 @@ def port_triple_trouble(mod):
               'triple-trouble/bf-perspective', names['bf-perspective'], STORY + 'images/icons/icon-bfperpective')
     character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
               'you-cant-run/bf-dead', names['bf'])
+    S.soften_glow('characters/you-cant-run/bf-dead')
     for old, folder in (('bftails-dead', 'overTails'), ('bfknux-dead', 'overKnux'), ('bfegg-dead', 'overEgg')):
         character(mod, STORY + 'characters/%s.json' % old, names[old], STORY + 'images/gameovers/tripletrouble/' + folder,
                   'triple-trouble/' + old, names['bf'])
+        S.soften_glow('characters/triple-trouble/' + old)
 
     for folder, files in TT_STAGE.items():
         for name in files:
@@ -1000,6 +1006,7 @@ def port_too_slow(mod):
               'too-slow/god', names['sonic.exe'])
     character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
               'you-cant-run/bf-dead', names['bf'])
+    S.soften_glow('characters/you-cant-run/bf-dead')
 
     for name in ('fondo', 'bg3', 'montains', 'bg2', 'bg1', 'b1 front', 'ojos_tails', 'eggman', 'dialogue', 'lyricgod',
                  'screenstatic', 'simplejump', 'hitStatic', 'flashback/static-flashback', 'flashback/idk',
@@ -1146,7 +1153,7 @@ def port_fate(mod):
     character(mod, chars + 'bfo.json', names['bfo'], images + 'BFO', 'fate/bfo', names['bf'])
     character(mod, chars + 'bf-perspective-right.json', names['bf-perspective-right'], images + 'pbfright', 'fate/bf-right',
               'fate-bf-right', icons + 'icon-bfperpective')
-    character(mod, chars + 'lordx-death.json', names['lordx-death'], LORDX + 'images/gameovers/LORD-X-DEATH', 'fate/dead', names['bf'])
+    character(mod, chars + 'lordx-death.json', names['lordx-death'], LORDX + 'images/gameovers/LORD-X-DEATH', 'fate/dead', names['bf'], mirrored=True)
     S.port_atlas(mod, LORDX + 'images/gameovers/LORD-X-DEATH-HEAD', 'fate/gameover/head')
 
     fate = LORDX + 'images/fate/'
@@ -1211,6 +1218,7 @@ def port_yourself(mod):
     fill_empty_frames('characters/yourself/mirror')
     character(mod, chars + 'bfyourself-dead.json', names['bfyourself-dead'], STORY + 'images/gameovers/yourself/lookalike gameover',
               'yourself/dead', names['bf'])
+    S.soften_glow('characters/yourself/dead')
 
     eye = STORY + 'images/eye/'
     for name in ('back/0-bg', 'back/1-azul', 'normal/1-black', 'normal/2-azul', 'normal/3-reflection', 'normal/4-glass',

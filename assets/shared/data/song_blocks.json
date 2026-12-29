@@ -1159,21 +1159,21 @@
 			"color": "red"
 		}
 	],
-	"crossed-out": [
+	"choma": [
 		{
-			"time": 78013.9,
-			"lane": 0,
-			"color": "brown"
+			"time": 117115.4,
+			"lane": 1,
+			"color": "red"
 		},
 		{
-			"time": 148425.9,
-			"lane": 0,
-			"color": "brown"
+			"time": 227692.3,
+			"lane": 3,
+			"color": "green"
 		},
 		{
-			"time": 248042.8,
-			"lane": 0,
-			"color": "brown"
+			"time": 301634.6,
+			"lane": 1,
+			"color": "red"
 		}
 	],
 	"scarlet": [

@@ -56,7 +56,7 @@ class LazyCharacters
 		return new LazyCharacters(play, list);
 	}
 
-	/** Con una lista hecha a mano (cambios que no vienen en el chart: CrossedOutStage los lanza en sus pasos). */
+	/** Con una lista hecha a mano (cambios que no vienen en el chart: el escenario los lanza en sus pasos). */
 	public static function fromList(play:PlayState, list:Array<LazyChange>):LazyCharacters
 	{
 		list.sort(function(a, b) return a.time < b.time ? -1 : (a.time > b.time ? 1 : 0));

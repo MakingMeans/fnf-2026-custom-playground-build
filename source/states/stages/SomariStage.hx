@@ -335,26 +335,38 @@ class SomariStage extends MarioStage
 				for (obj in [cast(platform, FlxObject), cast(play.boyfriend, FlxObject), cast(play.gf, FlxObject)])
 					eventTweens.push(FlxTween.tween(obj, {y: obj.y - 126}, 3, {type: PINGPONG, loopDelay: 1}));
 
-			case 1: // focos
-				if (value2 == 'none')
-				{
-					pixelLights.visible = false;
-					moveStars(members.indexOf(building) - 1);
-				}
-				else
-				{
-					pixelLights.visible = true;
-					pixelLights.animation.play(value2);
-					// con el foco entero las estrellas van por encima; con los otros, por debajo de los edificios
-					moveStars(value2 == 'full' ? members.indexOf(pixelLights) + 1 : members.indexOf(building) - 2);
-				}
+			case 1: // focos; mientras hablan mandan los de TALK_SPOTS
+				if (value2 == 'full' && talkSpot() != null) spotlight(talkSpot());
+				else spotlight(value2);
 		}
 	}
 
-	function moveStars(index:Int)
+	/** Los focos de cuando hablan: el chart solo apaga la luz ("full"); en el mod publicado va alternando quien habla. Pulsos, del video. */
+	static final TALK_SPOTS:Array<{beat:Int, spot:String}> = [
+		{beat: 224, spot: 'left'}, {beat: 228, spot: 'right'}, {beat: 232, spot: 'left'}, {beat: 236, spot: 'right'}, {beat: 240, spot: 'left'},
+		{beat: 244, spot: 'right'}, {beat: 248, spot: 'left'}, {beat: 252, spot: 'double'}, {beat: 255, spot: 'full'}, {beat: 256, spot: null},
+		{beat: 361, spot: 'right'}, {beat: 364, spot: 'double'}, {beat: 384, spot: null}
+	];
+
+	function talkSpot():String
 	{
-		remove(bgstars);
-		insert(Std.int(Math.max(0, index)), bgstars);
+		var now:String = null;
+		for (part in TALK_SPOTS) if (curBeat >= part.beat) now = part.spot;
+		return now;
+	}
+
+	override function beatHit()
+	{
+		super.beatHit();
+		var spot:String = talkSpot();
+		if (spot != null) spotlight(spot);
+	}
+
+	/** "full" es todo a oscuras; "none", sin foco. */
+	function spotlight(spot:String)
+	{
+		pixelLights.visible = spot != 'none';
+		if (pixelLights.visible) pixelLights.animation.play(spot);
 	}
 
 	override function goodNoteHit(note:Note)
@@ -440,8 +452,8 @@ class SomariStage extends MarioStage
 }
 
 /**
- * Game over de MARIO SING AND GAME RYTHM 9: no lo tiene propio. Suena "ringout", BF y la GF dan un salto y caen
- * fuera de la pantalla (el escenario sigue ahí, quieto) y a 1,5 s se reinicia sola, sin menú ni música.
+ * Game over de MARIO SING AND GAME RYTHM 9: no lo tiene propio. Suena "ringout", las notas desaparecen, BF y la GF dan un salto y
+ * caen fuera de la pantalla (el escenario sigue ahí, quieto, y la canción sigue sonando sin voces) y a 1,5 s se reinicia sola, sin menú.
  */
 @:access(substates.GameOverSubstate)
 class SomariGameOver extends GameOverCustom
@@ -455,6 +467,7 @@ class SomariGameOver extends GameOverCustom
 		super();
 		this.stage = stage;
 		autoLoop = false;
+		lateEnd = true;
 		endFadeDelay = 0;
 		endFadeTime = 0.25;
 	}
@@ -463,6 +476,9 @@ class SomariGameOver extends GameOverCustom
 	{
 		var play:PlayState = PlayState.instance;
 		play.persistentDraw = true; // el escenario sigue dibujándose debajo
+		play.KillNotes();
+		FlxG.sound.music.onComplete = null;
+		FlxG.sound.music.play(true, Math.max(sub.songTime, 0));
 		FlxG.camera.target = null;
 		FlxG.camera.scroll.set(SomariStage.CAM_X - FlxG.width / 2, SomariStage.CAM_Y - FlxG.height / 2);
 		FlxG.sound.play(Paths.sound('mario-sing/ringout'));

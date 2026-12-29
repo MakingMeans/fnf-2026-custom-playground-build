@@ -1,0 +1,624 @@
+{
+ "height": 88,
+ "rooms": [
+  {
+   "name": "compas",
+   "asks": "los dos colores se turnan",
+   "box": [
+    0,
+    38,
+    55,
+    88
+   ],
+   "entry": [
+    3,
+    57
+   ],
+   "out": [
+    30,
+    70,
+    14
+   ],
+   "via": [
+    [
+     14,
+     61
+    ],
+    [
+     21,
+     66
+    ]
+   ],
+   "own": [
+    1,
+    32
+   ],
+   "dir": 1
+  },
+  {
+   "name": "cuatro",
+   "asks": "dos saltos cortos en cada turno",
+   "box": [
+    28,
+    88,
+    59,
+    88
+   ],
+   "entry": [
+    37,
+    66
+   ],
+   "out": [
+    82,
+    66,
+    1
+   ],
+   "via": [
+    [
+     47,
+     66
+    ],
+    [
+     55,
+     66
+    ],
+    [
+     63,
+     66
+    ],
+    [
+     71,
+     66
+    ]
+   ],
+   "own": [
+    41,
+    79
+   ],
+   "dir": 1,
+   "beam": 2500
+  },
+  {
+   "name": "cristal",
+   "asks": "el cristal, a mitad del salto",
+   "box": [
+    64,
+    126,
+    59,
+    88
+   ],
+   "entry": [
+    81,
+    66
+   ],
+   "out": [
+    120,
+    66,
+    13
+   ],
+   "via": [
+    [
+     101,
+     66
+    ]
+   ],
+   "own": [
+    83,
+    119
+   ],
+   "dir": 1,
+   "beam": 2500,
+   "sky": true,
+   "carries": false
+  },
+  {
+   "name": "pozo",
+   "asks": "dejarse caer",
+   "box": [
+    114,
+    134,
+    32,
+    88
+   ],
+   "entry": [
+    120,
+    66
+   ],
+   "out": [
+    129,
+    34,
+    8
+   ],
+   "via": [],
+   "dir": 1,
+   "own": [
+    120,
+    134
+   ],
+   "sky": true
+  },
+  {
+   "name": "escalera",
+   "asks": "subir de color en color girando en el aire",
+   "box": [
+    86,
+    134,
+    32,
+    61
+   ],
+   "entry": [
+    129,
+    34
+   ],
+   "out": [
+    96,
+    52,
+    6
+   ],
+   "via": [
+    [
+     115,
+     38
+    ],
+    [
+     107,
+     42
+    ],
+    [
+     114,
+     46
+    ],
+    [
+     107,
+     50
+    ]
+   ],
+   "dir": -1,
+   "own": [
+    101,
+    130
+   ],
+   "sky": true,
+   "beam": 2000
+  },
+  {
+   "name": "pasillo",
+   "asks": "correr por donde estaban los bloques",
+   "box": [
+    44,
+    101,
+    46,
+    60
+   ],
+   "entry": [
+    95,
+    52
+   ],
+   "out": [
+    49,
+    48,
+    3
+   ],
+   "via": [],
+   "dir": -1,
+   "own": [
+    50,
+    92
+   ]
+  },
+  {
+   "name": "llave",
+   "asks": "patear entre los colores, y volver a la puerta",
+   "box": [
+    2,
+    56,
+    28,
+    57
+   ],
+   "entry": [
+    47,
+    34
+   ],
+   "out": [
+    7,
+    30,
+    4
+   ],
+   "via": [
+    [
+     30,
+     44
+    ],
+    [
+     30,
+     51
+    ]
+   ],
+   "dir": -1,
+   "own": [
+    8,
+    50
+   ],
+   "beam": 2000,
+   "fall": true,
+   "sky": true
+  },
+  {
+   "name": "contratiempo",
+   "asks": "un salto con cristal por turno",
+   "box": [
+    1,
+    78,
+    2,
+    35
+   ],
+   "entry": [
+    8,
+    9
+   ],
+   "out": [
+    72,
+    9,
+    13
+   ],
+   "via": [
+    [
+     33,
+     9
+    ],
+    [
+     52,
+     9
+    ]
+   ],
+   "dir": 1,
+   "own": [
+    14,
+    70
+   ],
+   "beam": 2500,
+   "sky": true,
+   "carries": false
+  },
+  {
+   "name": "cortinas",
+   "asks": "dos saltos por turno, y el segundo, al cambiar",
+   "box": [
+    68,
+    138,
+    2,
+    27
+   ],
+   "entry": [
+    74,
+    9
+   ],
+   "out": [
+    131,
+    9,
+    13
+   ],
+   "via": [
+    [
+     88,
+     9
+    ],
+    [
+     98,
+     9
+    ],
+    [
+     109,
+     9
+    ],
+    [
+     119,
+     9
+    ]
+   ],
+   "dir": 1,
+   "carries": false,
+   "own": [
+    78,
+    129
+   ],
+   "beam": 2500
+  }
+ ],
+ "why": [
+  {
+   "cell": [
+    13,
+    27
+   ],
+   "why": "el primer color, con suelo debajo: caerse no cuesta nada"
+  },
+  {
+   "cell": [
+    20,
+    22
+   ],
+   "why": "el segundo sale cuando el primero se va: se oye y se ve"
+  },
+  {
+   "cell": [
+    26,
+    18
+   ],
+   "why": "trece casillas por encima del suelo: sin los dos colores no se llega"
+  },
+  {
+   "cell": [
+    25,
+    19
+   ],
+   "why": "el muro pincha: entre el y el segundo color no se sube pateando"
+  },
+  {
+   "cell": [
+    43,
+    17
+   ],
+   "why": "estorbo: el techo bajo; con el, un salto no llega a pasar por encima de ninguno"
+  },
+  {
+   "cell": [
+    42,
+    27
+   ],
+   "why": "el foso"
+  },
+  {
+   "cell": [
+    44,
+    22
+   ],
+   "why": "el primero del turno, pegado al borde: se entra andando"
+  },
+  {
+   "cell": [
+    53,
+    22
+   ],
+   "why": "el segundo del mismo turno"
+  },
+  {
+   "cell": [
+    61,
+    22
+   ],
+   "why": "el primero del turno siguiente"
+  },
+  {
+   "cell": [
+    69,
+    22
+   ],
+   "why": "y su segundo"
+  },
+  {
+   "cell": [
+    77,
+    22
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    84,
+    27
+   ],
+   "why": "el foso"
+  },
+  {
+   "thing": 0,
+   "why": "el primer cristal: el salto de mas, a mitad del vuelo"
+  },
+  {
+   "cell": [
+    100,
+    22
+   ],
+   "why": "a dieciseis casillas: sin el cristal no se llega"
+  },
+  {
+   "thing": 1,
+   "why": "el segundo, al salir: a la orilla hay otras quince"
+  },
+  {
+   "cell": [
+    118,
+    22
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    101,
+    49
+   ],
+   "why": "la pared, de puas: subir es cosa de los colores"
+  },
+  {
+   "cell": [
+    120,
+    48
+   ],
+   "why": "y la de enfrente, igual: si no, de una patada se salta el segundo color"
+  },
+  {
+   "cell": [
+    114,
+    50
+   ],
+   "why": "el primero"
+  },
+  {
+   "cell": [
+    106,
+    46
+   ],
+   "why": "el segundo del mismo turno, hacia el otro lado"
+  },
+  {
+   "cell": [
+    113,
+    42
+   ],
+   "why": "el tercero: hay que girar en el aire y que ya haya cambiado"
+  },
+  {
+   "cell": [
+    106,
+    38
+   ],
+   "why": "el cuarto, y a la repisa"
+  },
+  {
+   "cell": [
+    71,
+    39
+   ],
+   "why": "cortina: el primer trozo: se entra cuando se va y se sale justo cuando vuelve"
+  },
+  {
+   "cell": [
+    51,
+    39
+   ],
+   "why": "cortina: el segundo: abre cuando se cierra el primero, si se ha corrido"
+  },
+  {
+   "cell": [
+    27,
+    44
+   ],
+   "why": "las paredes de abajo: se patea entre ellas mientras estan"
+  },
+  {
+   "cell": [
+    32,
+    44
+   ],
+   "why": "la de enfrente"
+  },
+  {
+   "cell": [
+    27,
+    36
+   ],
+   "why": "las de arriba salen cuando se van las de abajo: se cambia sin soltar el ritmo"
+  },
+  {
+   "cell": [
+    32,
+    36
+   ],
+   "why": "la de enfrente"
+  },
+  {
+   "thing": 2,
+   "why": "la llave, arriba del todo"
+  },
+  {
+   "thing": 3,
+   "why": "la puerta: se ve antes que la llave"
+  },
+  {
+   "cell": [
+    16,
+    84
+   ],
+   "why": "el foso"
+  },
+  {
+   "thing": 4,
+   "why": "el primer cristal"
+  },
+  {
+   "thing": 5,
+   "why": "el segundo: se coge con el siguiente color aun apagado"
+  },
+  {
+   "thing": 6,
+   "why": "el tercero, hacia la orilla"
+  },
+  {
+   "cell": [
+    30,
+    79
+   ],
+   "why": "un color: a catorce casillas, y sin el cristal no se llega"
+  },
+  {
+   "cell": [
+    51,
+    79
+   ],
+   "why": "el otro: sale mientras se vuela"
+  },
+  {
+   "cell": [
+    69,
+    79
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  },
+  {
+   "cell": [
+    80,
+    84
+   ],
+   "why": "el foso de las cortinas"
+  },
+  {
+   "cell": [
+    87,
+    79
+   ],
+   "why": "se pisa con su color"
+  },
+  {
+   "cell": [
+    97,
+    79
+   ],
+   "why": "el segundo del turno: de aqui se salta al cambiar"
+  },
+  {
+   "cell": [
+    108,
+    79
+   ],
+   "why": "se cae en el otro color, que acaba de salir"
+  },
+  {
+   "cell": [
+    118,
+    79
+   ],
+   "why": "y otra vez, al reves"
+  },
+  {
+   "cell": [
+    105,
+    78
+   ],
+   "why": "cortina: del color que se deja: hay que saltar justo antes de que cambie"
+  },
+  {
+   "cell": [
+    126,
+    78
+   ],
+   "why": "cortina: la segunda, al reves"
+  },
+  {
+   "cell": [
+    128,
+    79
+   ],
+   "why": "el borde: quedarse corto y patear no vale"
+  }
+ ]
+}

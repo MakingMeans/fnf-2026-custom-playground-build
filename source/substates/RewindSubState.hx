@@ -26,12 +26,13 @@ typedef RewindSnap =
 	var spaceMisses:Int;
 	var lowest:Float;
 	var gauge:Float;
-	/** Lo que han ido sumando los objetos: P-Switch, Gray P-Switch, Pink Berry, Butcher's Knife y Eraser. */
+	/** Lo que han ido sumando los objetos: P-Switch, Gray P-Switch, Pink Berry, Butcher's Knife, Eraser y Old Twitter. */
 	var switchXP:Int;
 	var lateSicks:Int;
 	var itemCombo:Int;
 	var knife:Int;
 	var erased:Int;
+	var tweet:Int;
 	/** Curse of the Indebted: la EXP que se debia. */
 	var debt:Int;
 	/** Lo que lleve el contador propio de la cancion (`PlayState.saveCounter`), o null. */
@@ -78,7 +79,8 @@ class RewindSubState extends MusicBeatSubstate
 	public static var curse:{slashAt:Float, turnAt:Float, debt:Int} = null;
 	/** Se acaba de volver: al sonar la cancion, los segundos de gracia (`land`). */
 	static var landing:Bool = false;
-	static final PLAY_FIELDS:Array<String> = ['livesSpent', 'mushroomLeft', 'parasUsed', 'starsUsed', 'switchStarted', 'switchTime', 'knifeSaves'];
+	static final PLAY_FIELDS:Array<String> = ['livesSpent', 'mushroomLeft', 'parasUsed', 'starsUsed', 'switchStarted', 'switchTime', 'knifeSaves',
+		'plansUsed', 'planTime', 'planDoom'];
 	static final SPECIAL_FIELDS:Array<String> = ['rings', 'ringNotes', 'emeralds', 'likes', 'badNotes', 'tasks'];
 
 	/** Al crear una partida (antes que los escenarios): una cancion nueva empieza sin cinta. Dice si hay que grabar. */
@@ -145,6 +147,7 @@ class RewindSubState extends MusicBeatSubstate
 		Items.bestCombo = snap.itemCombo;
 		play.knifeMisses = snap.knife;
 		play.erasedMisses = snap.erased;
+		Items.tweetNotes = snap.tweet;
 		play.RecalculateRating();
 	}
 
@@ -166,7 +169,7 @@ class RewindSubState extends MusicBeatSubstate
 			notesHit: play.totalNotesHit, ratings: [for (rating in play.ratingsData) rating.hits], bestCombo: play.bestCombo, badHits: play.badHits,
 			holdsLost: play.holdsLost, ghostTaps: play.ghostTaps, attackHits: play.attackHits, spaceMisses: play.spaceMisses, lowest: play.lowestHealth,
 			gauge: play.gaugePeak, switchXP: Items.switchXP, lateSicks: Items.lateSicks, itemCombo: Items.bestCombo, knife: play.knifeMisses,
-			erased: play.erasedMisses, debt: play.curses != null ? play.curses.debt : 0, counter: play.saveCounter != null ? play.saveCounter() : null
+			erased: play.erasedMisses, tweet: Items.tweetNotes, debt: play.curses != null ? play.curses.debt : 0, counter: play.saveCounter != null ? play.saveCounter() : null
 		};
 	}
 

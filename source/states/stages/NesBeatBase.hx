@@ -6,15 +6,16 @@ import openfl.filters.ShaderFilter;
 import shaders.AngelShader;
 import shaders.VCRBorderShader;
 import shaders.VCRMario85Shader;
+import states.stages.objects.NesBeatGameOver;
 import states.stages.objects.NesBeatParts;
 import states.stages.objects.UnbeatableMods;
-import flixel.tweens.FlxTween.TweenOptions;
 import substates.GameOverSubstate;
 
 /**
- * Unbeatable (Mario's Madness V2), escenario "nesbeat" (parte 1: capas, filtros, turnos y notas; los disparadores, en NesBeatStage) ("You Cannot Beat US"). Port de su PlayState.hx. Cuatro
+ * Unbeatable (Mario's Madness V2), escenario "nesbeat" (parte 1: capas, filtros, turnos y notas; los disparadores, en NesBeatStage)
+ * ("You Cannot Beat US"). Port de su PlayState.hx. Cuatro
  * niveles con rival distinto (Mr. SYS, el cazador de Duck Hunt, Bowser y otra vez Mr. SYS) y un fondo para cada uno:
- *  - Sin cuenta atrás; el HUD aparece a los 10,9 s (disparador 0). BF y su GF (un sprite suelto, starmanGF) solo se
+ *  - Sin cuenta atrás a la vista: 5 pulsos en negro. El HUD aparece a los 10,9 s (disparador 0). BF y su GF (un sprite suelto, starmanGF) solo se
  *    ven en los turnos de BF; el rival, en los suyos. Cada cambio de turno parpadea la estática (estatica).
  *  - "Triggers Unbeatable" (`unbeatable()`): los cambios de personaje (hunter, koopa, mrSYS, mrSYSwb), los fondos de
  *    cada nivel, patos, balas, podoboos, barra de fuego, coche de payaso, la cuenta de puntos y el "hardstyle" con las
@@ -23,6 +24,8 @@ import substates.GameOverSubstate;
  *    (la GF canta con quien toca), 'GF Sing' (nativa). Del 142,7 al 173,6 s (disparadores 9/10) fallar una nota mata.
  *  - Filtros del mod: VCRMario85 + borde VCR en las tres cámaras y la descomposición de AngelShader (cámara del juego
  *    y camEst) que se enciende con los golpes y se apaga sola.
+ *  - Las calificaciones y el combo van en el escenario, no en el HUD: se acercan y se mueven con la cámara. La
+ *    puntuación, con las notas del mod (F a SS+) y separada con espacios.
  * Diferencias a propósito: el mod cargaba a la vez a los siete personajes y a los de fondo (aquí también: no hay carga
  * durante la canción, así que no hay tirones); el evento 8 (el final falso con YCBUEndingShader) no está en el chart y
  * no se porta; la ventana del juego no cambia de título; los fogonazos blancos solo con "Flashing lights" activado.
@@ -36,6 +39,11 @@ class NesBeatBase extends MarioStage
 	static inline var SYS_WB:String = 'unbeatable-sys-wb';
 	static inline var HUNTER:String = 'unbeatable-hunter';
 	static inline var KOOPA:String = 'unbeatable-koopa';
+
+	/** El vaivén del fondo de barras (lofiTweensToBeCreepyTo del mod): [segundo, x, ángulo]; de uno a otro, en línea recta. */
+	static final BARS_PATH:Array<Array<Float>> = [
+		[0, 0, 0], [4, 420, -35], [6, 420, 20], [8, 400, 30], [10, 420, 0], [13, 520, -15], [14.5, 520, 10], [20, -50, -40], [21.5, 0, 0]
+	];
 
 	// Fondos de los niveles
 	var duckbg:FlxSprite;
@@ -53,6 +61,7 @@ class NesBeatBase extends MarioStage
 	var screencolor:FlxSprite;
 	var blackBarThingie:FlxSprite;
 	var bars:FlxSprite;
+	var barsX:Float;
 
 	// Texto grande, estática, personajes de fondo
 	var beatText:FlxText;
@@ -88,8 +97,6 @@ class NesBeatBase extends MarioStage
 	var alreadychange2:Bool;
 	var funnyTimer:FlxTimer;
 	var hadGPUCaching:Bool;
-	var lofiTimer:FlxTimer;
-	var lofiTweens:Array<FlxTween>;
 
 	override function create()
 	{
@@ -99,21 +106,18 @@ class NesBeatBase extends MarioStage
 		// stages/nesbeat.json del mod: los tres [x, y, 620, 450, 0.9, 30]
 		setCameraPoints([620, 450, 0.9, 30], [620, 450, 0.9, 30]);
 		songAuthor = 'RedTV53\n ft. theWAHbox and scrumbo_';
-		play.skipCountdown = true; // noCount del mod: sin sonidos ni dibujos de cuenta atrás
-		GameOverSubstate.deathSoundName = 'unbeatable/UBdeath'; // el del mod para este escenario (su GameOverSubstate), no el normal
-		GameOverSubstate.endSoundName = 'unbeatable/gameOverEndUB';
-		GameOverSubstate.loopSoundName = 'unbeatable/gameOverUB';
+		GameOverSubstate.custom = new NesBeatGameOver(function() return vcrFilter == null ? null : [vcrFilter, borderFilter]);
 		nomiss = false;
 		alreadychange = false;
 		alreadychange2 = true;
 		dupeTimer = 0;
 		shit = 0;
 		angelOn = false;
-		lofiTweens = [];
 
 		bars = new FlxSprite().loadGraphic(Paths.image('unbeatable/bars'));
 		bars.scale.set(3, 3);
 		bars.screenCenter();
+		barsX = bars.x;
 		bars.scrollFactor.set(0, 0);
 		add(bars);
 
@@ -233,9 +237,6 @@ class NesBeatBase extends MarioStage
 		starmanGF.animation.addByIndices('danceLeft', 'GF Dancing Beat', [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29], '', 24, false);
 		starmanGF.animation.addByPrefix('hey', 'GF Cheer', 24, false);
 		add(starmanGF);
-
-		lofiTweensToBeCreepyTo(bars);
-		lofiTimer = new FlxTimer().start(21.5, function(_) lofiTweensToBeCreepyTo(bars), 0);
 	}
 
 	/** Sprite de píxeles: escala entera, sin suavizado, a la medida (updateHitbox). */
@@ -292,23 +293,21 @@ class NesBeatBase extends MarioStage
 		return spr;
 	}
 
-	/** La cadena de tweens del fondo de barras (lofiTweensToBeCreepyTo del mod): 21,5 s y vuelta a empezar. */
-	function lofiTweensToBeCreepyTo(sprite:FlxSprite)
+	/**
+	 * El fondo de barras, según el segundo de la canción. En el mod es una cadena de tweens que empieza al crear el escenario, 5 pulsos
+	 * antes que la música: aquí se cuentan igual, y no se descoloca con un tirón ni empezando a mitad.
+	 */
+	function swayBars()
 	{
-		var x:Float = sprite.x;
-		var steps:Array<Array<Dynamic>> = [
-			[{x: x + 420, angle: -35}, 4.0], [{angle: 20}, 2.0], [{x: x + 400, angle: 30}, 2.0], [{x: x + 420, angle: 0}, 2.0],
-			[{x: x + 520, angle: -15}, 3.0], [{angle: 10}, 1.5], [{x: x - 50, angle: -40}, 5.5], [{x: x, angle: 0}, 1.5]
-		];
-		var next:Int = 0;
-		var run:Void->Void = null;
-		run = function()
-		{
-			if (next >= steps.length) return;
-			var step = steps[next++];
-			lofiTweens.push(FlxTween.tween(sprite, step[0], step[1], {onComplete: function(_) run()}));
-		};
-		run();
+		var time:Float = (Conductor.songPosition + 5 * 60000 / PlayState.SONG.bpm) / 1000;
+		time = Math.max(time, 0) % BARS_PATH[BARS_PATH.length - 1][0];
+		var i:Int = 1;
+		while (time > BARS_PATH[i][0]) i++;
+		var from:Array<Float> = BARS_PATH[i - 1];
+		var to:Array<Float> = BARS_PATH[i];
+		var part:Float = (time - from[0]) / (to[0] - from[0]);
+		bars.x = barsX + FlxMath.lerp(from[1], to[1], part);
+		bars.angle = FlxMath.lerp(from[2], to[2], part);
 	}
 
 	override function createPost()
@@ -322,6 +321,8 @@ class NesBeatBase extends MarioStage
 		// Capas de delante de los personajes
 		add(ycbuWhite);
 		add(otherBeatText);
+
+		ratingsToFront();
 
 		icons = new NesBeatIcons(camHUD);
 		fireBar = new NesBeatFireBar(camHUD);
@@ -339,7 +340,6 @@ class NesBeatBase extends MarioStage
 		gf.alpha = 0.000001;
 
 		arrows = UnbeatableMods.build(play);
-		play.useModHealth(); // el pato, los podoboos y la barra de fuego quitan vida contando con la cura del mod
 
 		// Las notas de los tipos del mod
 		for (note in play.unspawnNotes)
@@ -377,6 +377,7 @@ class NesBeatBase extends MarioStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		swayBars();
 		arrows.update(elapsed);
 		if (vcr != null) vcr.update(elapsed);
 		updateAngel(elapsed);
@@ -521,8 +522,6 @@ class NesBeatBase extends MarioStage
 
 	override function destroy()
 	{
-		if (lofiTimer != null) lofiTimer.cancel();
-		for (tween in lofiTweens) tween.cancel();
 		if (funnyTimer != null) funnyTimer.cancel();
 		if (icons != null) icons.destroy();
 		if (arrows != null) arrows.stop();

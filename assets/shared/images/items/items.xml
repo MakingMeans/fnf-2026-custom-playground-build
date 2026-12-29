@@ -64,4 +64,9 @@
 	<SubTexture name="tsundere_cupcake0000" x="1098" y="0" width="16" height="16"/>
 	<SubTexture name="wind_up_key0000" x="1116" y="0" width="16" height="16"/>
 	<SubTexture name="yin_yang_orb0000" x="1134" y="0" width="16" height="16"/>
+	<SubTexture name="r_key0000" x="1152" y="0" width="16" height="16"/>
+	<SubTexture name="diplopia0000" x="1170" y="0" width="16" height="16"/>
+	<SubTexture name="plan_c0000" x="1188" y="0" width="16" height="16"/>
+	<SubTexture name="steam_sale0000" x="1206" y="0" width="16" height="16"/>
+	<SubTexture name="twitter_old0000" x="1224" y="0" width="16" height="16"/>
 </TextureAtlas>

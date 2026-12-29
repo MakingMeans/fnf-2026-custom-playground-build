@@ -135,7 +135,7 @@ class Song:
     def __init__(self, folder, name, title, stage, stage_xml, characters, max_zoom, extra_rename=None,
                  player_line=1, opponent_line=0, gf=None, char_zoom=None, stage_zoom=None, note_skin='sans',
                  splash=None, hide_gf=None, preload=None, week_icon=None, all_char_events=False, drop_events=None,
-                 no_icon=None, game_over_char=None, extras=None, image_from=None):
+                 no_icon=None, game_over_char=None, extras=None, image_from=None, reverse_ties=False):
         self.folder = folder            # songs/<folder> del mod
         self.name = name                # nombre aqui (formatToSongPath del titulo)
         self.title = title
@@ -162,6 +162,9 @@ class Song:
         self.extras = extras                # funcion(song) con lo propio de la cancion (videos, sonidos...)
         # {personaje del mod: cancion aqui}: el JSON usa los atlas ya portados de images/characters/<cancion>/ (sin copiarlos)
         self.image_from = image_from or {}
+        # los eventos del mismo instante, del ultimo al primero, como los lanza Codename (Mondaylovania, 81,3 s: dos "Camera
+        # Bop" a la vez y se queda el que el chart trae primero). Las otras tres no tienen ninguno que choque
+        self.reverse_ties = reverse_ties
 
 
 SONG_LIST = [
@@ -175,7 +178,7 @@ SONG_LIST = [
     Song('mondaylovania', 'mondaylovania', 'Mondaylovania', 'gorefield-sans', 'sans',
          {'sansfield-black': ('mondaylovania-sansfield', 'dad', False), 'bf-black': ('mondaylovania-bf', 'boyfriend', True),
           'gf-black': ('mondaylovania-gf', 'girlfriend', False)},
-         1.6, extra_rename={2: 'gf'}, gf='mondaylovania-gf'),
+         1.6, extra_rename={2: 'gf'}, gf='mondaylovania-gf', reverse_ties=True),
     # Cataclysm: zoom del escenario 0.33 (BF 0.44), 0.7 en las fases 3 y 5, 0.9/1.2 en la 2, hasta 1.6 con los angeles,
     # y al entrar en cada fase la camara viene de 1.4-1.75 mientras se va el negro: todo lo que se ve a escala >= 1 se
     # queda como esta. Los dos primeros de cada hueco son los del principio (player1/player2 del chart).
@@ -362,6 +365,9 @@ def event_hook(names, player, opponent, all_lines=False, drop=None):
 def port_chart(song):
     song_dir = src('songs', song.folder)
     chart, events, meta = cn.load_chart(song_dir, 'hard')
+    if song.reverse_ties:
+        events.reverse()
+        events.sort(key=lambda e: e['time'])
     length = cn.probe(os.path.join(song_dir, 'song', 'Inst.ogg'))['duration'] * 1000
     names = {mod: new for mod, (new, _, _) in song.characters.items()}
     player1 = next(new for mod, (new, slot, pl) in song.characters.items() if pl)
@@ -456,6 +462,14 @@ def remap_type_atlas(src_png, src_xml, rel_png, rel_xml):
     copied.append(dst(rel_xml))
 
 
+def port_ratings():
+    """Los carteles de acierto del mod (Lasagna, Pooky, Nermal, Jon; las cifras y "combo" son las de siempre) y la chispa por defecto del motor
+    (splashSkin="default" de los escenarios de Sansfield), que esta en assets/ y no en el mod (29/12/2026)."""
+    for name in ('sick', 'good', 'bad', 'shit'):
+        copy(src('images', 'game', 'score', name + '.png'), 'images/gorefield/score/%s.png' % name)
+    port_splash('default', 'default', 'sans', os.path.join(os.path.dirname(os.path.dirname(SRC)), 'assets'))
+
+
 def port_common():
     img = lambda *p: src('images', *p)  # noqa: E731
     # barra de vida (ui_healthbar.hx): marco por color del escenario (healthBarColor) y los dos rellenos
@@ -465,6 +479,7 @@ def port_common():
     for name, out in (('RESUME', 'resume'), ('RESTART', 'restart'), ('controls', 'controls'), ('OPTIONS', 'options'),
                       ('EXIT', 'exit'), ('GOREFIELD_PAUSE', 'garfield')):
         copy(img('game', 'pause', name + '.png'), 'images/gorefield/pause/%s.png' % out)
+    port_ratings()
     cn.copy_file(src('fonts', 'Harbinger_Caps.otf'), os.path.join(FONTS, 'Harbinger_Caps.otf'))
     copied.append(os.path.join(FONTS, 'Harbinger_Caps.otf'))
     # pieles de flechas (stage_noteSkins.hx: noteSkin del escenario; Change Strum Skin) y tipos de nota
@@ -580,20 +595,22 @@ def fix_particles_shader(text):
     return text
 
 
-def port_splash(skin, out):
+def port_splash(skin, out, strum_skin=None, base_dir=None):
     """data/splashes/<skin>.xml del mod (sprite, alpha y un <anim> por flecha) -> images/gorefield/splashes/<out>.png/.xml
     y el .json de Psych 1.0 (objects/NoteSplash.hx). Offsets: Codename centra el chispazo en la flecha y le resta el x/y
     del <anim>; Psych lo pone en (flecha - 0.95 * 112, flecha - 112) y le resta (10, 10) + el offset del json. La flecha
-    mide su fotograma estatico (arrowLEFT...) x 0.7. El alpha del mod va en el json ("modAlpha", lo aplica el escenario)."""
-    root = ET.parse(src('data', 'splashes', skin + '.xml')).getroot()
+    mide su fotograma estatico (arrowLEFT...) x 0.7. El alpha del mod va en el json ("modAlpha", lo aplica el escenario).
+    `strum_skin`: la piel (nombre del mod) con que se miden las flechas; `base_dir`: assets/ del motor en vez del mod."""
+    where = src if base_dir is None else lambda *parts: os.path.join(base_dir, *parts)
+    root = ET.parse(where('data', 'splashes', skin + '.xml')).getroot()
     sprite = root.get('sprite')
-    base = src('images', *sprite.split('/'))
+    base = where('images', *sprite.split('/'))
     rel = 'images/gorefield/splashes/%s' % out
     copy(base + '.png', rel + '.png')
     cn.copy_xml(base + '.xml', dst(rel + '.xml'), out + '.png')
     copied.append(dst(rel + '.xml'))
     subs = tf.read_sparrow(base + '.xml')
-    strum_subs = tf.read_sparrow(src('images', 'game', 'notes', NOTE_SKINS_SRC[out] + '.xml'))
+    strum_subs = tf.read_sparrow(src('images', 'game', 'notes', (strum_skin or NOTE_SKINS_SRC[out]) + '.xml'))
     statics = ('arrowLEFT', 'arrowDOWN', 'arrowUP', 'arrowRIGHT')
     colors = ('purple', 'blue', 'green', 'red')
     animations = {}

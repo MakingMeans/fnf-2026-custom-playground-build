@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="marisa_shots.png">
+	<SubTexture name="star0_0000" x="0" y="0" width="20" height="20" frameX="0" frameY="0" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="star1_0000" x="21" y="0" width="20" height="20" frameX="0" frameY="0" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="star2_0000" x="42" y="0" width="20" height="20" frameX="0" frameY="0" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="star3_0000" x="63" y="0" width="20" height="20" frameX="0" frameY="0" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="star4_0000" x="84" y="0" width="20" height="20" frameX="0" frameY="0" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="star5_0000" x="105" y="0" width="20" height="20" frameX="0" frameY="0" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="orb0_0000" x="0" y="21" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16"/>
+	<SubTexture name="orb1_0000" x="17" y="21" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16"/>
+	<SubTexture name="orb2_0000" x="34" y="21" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16"/>
+	<SubTexture name="orb3_0000" x="51" y="21" width="16" height="16" frameX="0" frameY="0" frameWidth="16" frameHeight="16"/>
+</TextureAtlas>

@@ -603,7 +603,59 @@
 					"This old thing runs every trap in the castle. Let me wake it up for you."
 				]
 			],
-			"cambiada": "2026-12-28 11:49"
+			"cambiada": "2026-12-28 11:49",
+			"quitar": true
+		},
+		"castles/engine_order": {
+			"titulo": "Le manda encender las trampas",
+			"archivo": "assets/shared/data/raymond/castles.json",
+			"ruta": [
+				"engine_order"
+			],
+			"revisada": true,
+			"firma": "3ffdbd5b2b04",
+			"fecha": "2026-12-28 23:22"
+		},
+		"castles/engine_race": {
+			"titulo": "Presenta a MariSAD",
+			"archivo": "assets/shared/data/raymond/castles.json",
+			"ruta": [
+				"engine_race"
+			],
+			"revisada": true,
+			"firma": "727eccdcd96a",
+			"fecha": "2026-12-28 23:20"
+		},
+		"castles/engine_race_again": {
+			"titulo": "Trae otra vez a MariSAD",
+			"archivo": "assets/shared/data/raymond/castles.json",
+			"ruta": [
+				"engine_race_again"
+			],
+			"revisada": true,
+			"firma": "82063438b480",
+			"fecha": "2026-12-28 23:20",
+			"antes": [
+				[
+					"",
+					"This level seems kinda easy you know?"
+				],
+				[
+					"",
+					"You two have already met. She wouldn't stop asking."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"castles/engine_remote": {
+			"titulo": "Contesta a MariSAD",
+			"archivo": "assets/shared/data/raymond/castles.json",
+			"ruta": [
+				"engine_remote"
+			],
+			"revisada": true,
+			"firma": "4c87a500a746",
+			"fecha": "2026-12-28 23:22"
 		},
 		"castles/fire": {
 			"titulo": "El incendio",
@@ -621,6 +673,69 @@
 				]
 			],
 			"cambiada": "2026-12-28 11:49"
+		},
+		"castles/suit_hakurei": {
+			"titulo": "No os conocíais",
+			"archivo": "assets/shared/data/raymond/castles.json",
+			"ruta": [
+				"suit_hakurei"
+			],
+			"revisada": true,
+			"firma": "8344aa0aa50f",
+			"fecha": "2026-12-28 23:21",
+			"antes": [
+				[
+					"",
+					"Huh. You two haven't met yet?"
+				],
+				[
+					"",
+					"That's weird. I had it all planned. There was a castle. And an entrance!"
+				],
+				[
+					"",
+					"You weren't supposed to meet her HERE."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"castles/suit_offer": {
+			"titulo": "Te deja elegirle el traje",
+			"archivo": "assets/shared/data/raymond/castles.json",
+			"ruta": [
+				"suit_offer"
+			],
+			"revisada": true,
+			"firma": "e53c7bc3d399",
+			"fecha": "2026-12-28 23:22",
+			"antes": [
+				[
+					"",
+					"She's an AI. I'm still training her."
+				],
+				[
+					"",
+					"She doesn't have a dress yet. You can pick one. See? I can be nice."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"castles/suit_sure": {
+			"titulo": "Pregunta si estás seguro",
+			"archivo": "assets/shared/data/raymond/castles.json",
+			"ruta": [
+				"suit_sure"
+			],
+			"revisada": true,
+			"firma": "9ceaae908dba",
+			"fecha": "2026-12-28 23:22",
+			"antes": [
+				[
+					"",
+					"That one? You're stuck with it until the end. Sure?"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
 		},
 		"characters/raymond_deleted": {
 			"titulo": "Borras su archivo",
@@ -804,6 +919,926 @@
 			],
 			"nota": "neceisto que no suenen como poermas, que suenen m,as como perosnas reales, en el contesxtod e escape y urgencia, querer derrotar a raymond"
 		},
+		"drawing/act_2": {
+			"titulo": "Segundo acto",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"act_2"
+			],
+			"revisada": true,
+			"firma": "eca49c2f4cae",
+			"fecha": "2026-12-29 00:18"
+		},
+		"drawing/act_3": {
+			"titulo": "Tercer acto",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"act_3"
+			],
+			"revisada": true,
+			"firma": "2b8d4cb99242",
+			"fecha": "2026-12-29 00:19",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"Halfway! My hand hurts just from watchin'.",
+					"",
+					"fall"
+				],
+				[
+					"raymond",
+					"",
+					"You're sitting down.",
+					"",
+					"idle"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/act_4": {
+			"titulo": "Último acto",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"act_4"
+			],
+			"revisada": true,
+			"firma": "359cf42a254a",
+			"fecha": "2026-12-29 00:19",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"Final act! I saved my best one for the end.",
+					"",
+					"lift"
+				],
+				[
+					"raymond",
+					"",
+					"Please don't say the grandmother.",
+					"",
+					"back"
+				],
+				[
+					"marisad",
+					"",
+					"THE GRANDMOTHER, ze!",
+					"",
+					"lift"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/again": {
+			"titulo": "Tercera y siguientes, en el teatro",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"again"
+			],
+			"revisada": true,
+			"firma": "550796007633",
+			"fecha": "2026-12-29 00:18"
+		},
+		"drawing/buggy_known": {
+			"titulo": "Te recuerda a Buggy",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"buggy_known"
+			],
+			"revisada": true,
+			"firma": "228f0c89db64",
+			"fecha": "2026-12-29 00:12",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"You remember Buggy. He remembers you.",
+					"",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/buggy_new": {
+			"titulo": "Presenta a Buggy",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"buggy_new"
+			],
+			"revisada": true,
+			"firma": "163e6fec4f0d",
+			"fecha": "2026-12-29 00:11",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"That's Buggy. The only one of us who can drink Star Power.",
+					"",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/cup": {
+			"titulo": "Para qué es la cápsula",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"cup"
+			],
+			"revisada": true,
+			"firma": "4c7d004405bb",
+			"fecha": "2026-12-29 00:15"
+		},
+		"drawing/empty": {
+			"titulo": "Sin una estrella",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"empty"
+			],
+			"revisada": true,
+			"firma": "d3b0f5d8cf09",
+			"fecha": "2026-12-29 00:20",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"Empty. Not a drop.",
+					"",
+					"front"
+				],
+				[
+					"marisad",
+					"",
+					"We won?! WE WON!",
+					"",
+					"lift"
+				],
+				[
+					"raymond",
+					"",
+					"Empty stage. Buggy! Dessert!",
+					"",
+					"up"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/map_again": {
+			"titulo": "Tercera y siguientes",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"map_again"
+			],
+			"revisada": true,
+			"firma": "c06420953740",
+			"fecha": "2026-12-29 00:10"
+		},
+		"drawing/map_first": {
+			"titulo": "MariSAD cae del cielo",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"map_first"
+			],
+			"revisada": true,
+			"firma": "293ce0893db8",
+			"fecha": "2026-12-29 00:10"
+		},
+		"drawing/map_orders": {
+			"titulo": "Las cuatro órdenes",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"map_orders"
+			],
+			"revisada": true,
+			"firma": "1a00069ea6b4",
+			"fecha": "2026-12-29 00:10"
+		},
+		"drawing/map_second": {
+			"titulo": "Segunda vez",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"map_second"
+			],
+			"revisada": true,
+			"firma": "c71603c91708",
+			"fecha": "2026-12-29 00:10"
+		},
+		"drawing/map_still": {
+			"titulo": "Ya está en su sitio",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"map_still"
+			],
+			"revisada": true,
+			"firma": "9f6bfe142804",
+			"fecha": "2026-12-29 00:10"
+		},
+		"drawing/open": {
+			"titulo": "Se encienden los focos",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"open"
+			],
+			"revisada": true,
+			"firma": "62fc7437694a",
+			"fecha": "2026-12-29 00:10"
+		},
+		"drawing/quip_bad": {
+			"titulo": "Un dibujo por debajo del 90 %",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"quip_bad"
+			],
+			"revisada": true,
+			"firma": "77b9a2b6676a",
+			"fecha": "2026-12-29 00:19",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"Sloppy. He loves it."
+				],
+				[
+					"raymond",
+					"",
+					"That was an eye. I think."
+				],
+				[
+					"marisad",
+					"",
+					"Hey! I worked hard on half of that!"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/quip_good": {
+			"titulo": "Un dibujo bien",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"quip_good"
+			],
+			"revisada": true,
+			"firma": "ff21a891e99f",
+			"fecha": "2026-12-29 00:20"
+		},
+		"drawing/quip_last": {
+			"titulo": "Queda un solo fallo",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"quip_last"
+			],
+			"revisada": true,
+			"firma": "6ecbf5a70894",
+			"fecha": "2026-12-29 00:20",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"One more sip."
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/race_both": {
+			"titulo": "Perdió las dos",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"race_both"
+			],
+			"revisada": true,
+			"firma": "d1096bb64739",
+			"fecha": "2026-12-29 00:16",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"I let ya win! Twice!",
+					"",
+					"fall"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/race_one": {
+			"titulo": "Perdió una carrera",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"race_one"
+			],
+			"revisada": true,
+			"firma": "c73e1f2e131f",
+			"fecha": "2026-12-29 00:16",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"I let ya win!",
+					"",
+					"fall"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/raymond_in": {
+			"titulo": "Aparece Raymond",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"raymond_in"
+			],
+			"revisada": true,
+			"firma": "2cb08f2f28b6",
+			"fecha": "2026-12-29 00:10"
+		},
+		"drawing/rules": {
+			"titulo": "Las reglas",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"rules"
+			],
+			"revisada": true,
+			"firma": "e286a70568ab",
+			"fecha": "2026-12-29 00:18",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"Finish her drawings. All thirty-eight.",
+					"",
+					"front"
+				],
+				[
+					"raymond",
+					"",
+					"Anything under ninety percent, and Buggy takes a sip.",
+					"",
+					"idle"
+				],
+				[
+					"raymond",
+					"",
+					"Let's see what you are without your stars.",
+					"creepy",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/rules_again": {
+			"titulo": "Las reglas, en corto",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"rules_again"
+			],
+			"revisada": true,
+			"firma": "dd5b5504a209",
+			"fecha": "2026-12-29 00:18",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"Thirty-eight drawings. Ninety percent. You know the rest.",
+					"",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/second": {
+			"titulo": "Segunda vez, en el teatro",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"second"
+			],
+			"revisada": true,
+			"firma": "9916e9433de1",
+			"fecha": "2026-12-29 00:18"
+		},
+		"drawing/why": {
+			"titulo": "Por qué dibujar",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"why"
+			],
+			"revisada": true,
+			"firma": "ae56e559b506",
+			"fecha": "2026-12-29 00:16",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"We made a list. She can't outrun you.",
+					"",
+					"idle"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/why_after": {
+			"titulo": "Lo que se le da bien",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"why_after"
+			],
+			"revisada": true,
+			"firma": "afbc99ef2431",
+			"fecha": "2026-12-29 00:17",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"Her danmaku blew up in her face.",
+					"",
+					"front"
+				],
+				[
+					"marisad",
+					"",
+					"It worked the first two times!",
+					"",
+					"fall"
+				],
+				[
+					"raymond",
+					"",
+					"And in a fair fight, you jumped on her head. A lot.",
+					"",
+					"idle"
+				],
+				[
+					"marisad",
+					"",
+					"So she asked what I'm actually good at.",
+					"",
+					"front"
+				],
+				[
+					"marisad",
+					"",
+					"I can draw, ze!",
+					"",
+					"lift"
+				],
+				[
+					"raymond",
+					"",
+					"She can draw.",
+					"",
+					"front"
+				],
+				[
+					"marisad",
+					"",
+					"I just never finish 'em. I get bored at the red parts.",
+					"",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"drawing/win_bye": {
+			"titulo": "MariSAD se despide",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"win_bye"
+			],
+			"revisada": true,
+			"firma": "40e345e7a010",
+			"fecha": "2026-12-29 00:21"
+		},
+		"drawing/win_fridge": {
+			"titulo": "La nevera",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"win_fridge"
+			],
+			"revisada": true,
+			"firma": "cd8b3c6fc19f",
+			"fecha": "2026-12-29 00:21"
+		},
+		"drawing/win_full": {
+			"titulo": "Buggy no puede más",
+			"archivo": "assets/shared/data/raymond/drawing.json",
+			"ruta": [
+				"win_full"
+			],
+			"revisada": true,
+			"firma": "b443f13ac584",
+			"fecha": "2026-12-29 00:21",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"Buggy's FULL?! Buggy's never full, ze!",
+					"",
+					"burnt"
+				],
+				[
+					"raymond",
+					"",
+					"You had one good plan.",
+					"",
+					"burnt"
+				]
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
+		"duet/boss_after": {
+			"titulo": "Después de vencerla",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"boss_after"
+			],
+			"revisada": true,
+			"firma": "8d9a396f4a2b",
+			"fecha": "2026-12-28 23:16",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"So the new laser works.",
+					"",
+					"front"
+				],
+				[
+					"marisad",
+					"",
+					"Told ya, ze!",
+					"",
+					"idle"
+				],
+				[
+					"raymond",
+					"",
+					"Twice. Then it blew up in your face.",
+					"",
+					"idle"
+				],
+				[
+					"marisad",
+					"",
+					"...Do I still get dinner?",
+					"",
+					"front"
+				],
+				[
+					"raymond",
+					"",
+					"You're an AI."
+				],
+				[
+					"marisad",
+					"",
+					"...Is that a no?",
+					"",
+					"idle"
+				],
+				[
+					"raymond",
+					"",
+					"Go train.",
+					"",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"duet/boss_watch": {
+			"titulo": "Raymond viene a mirar",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"boss_watch"
+			],
+			"revisada": true,
+			"firma": "91941327683e",
+			"fecha": "2026-12-28 23:16"
+		},
+		"duet/fight_blaze/0": {
+			"titulo": "Embiste en la escoba",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_blaze",
+				0
+			],
+			"revisada": true,
+			"firma": "ae28f68d5e08",
+			"fecha": "2026-12-28 23:18"
+		},
+		"duet/fight_broken/0": {
+			"titulo": "Se le ha estropeado",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_broken",
+				0
+			],
+			"revisada": true,
+			"firma": "70fe10f24dd2",
+			"fecha": "2026-12-28 23:20"
+		},
+		"duet/fight_final/0": {
+			"titulo": "Va a usar el último",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_final",
+				0
+			],
+			"revisada": true,
+			"firma": "8993f4e80ffc",
+			"fecha": "2026-12-28 23:20"
+		},
+		"duet/fight_food/0": {
+			"titulo": "Le tira una seta (1 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_food",
+				0
+			],
+			"revisada": true,
+			"firma": "ab00d02d0ae3",
+			"fecha": "2026-12-28 23:17",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"Eat. You look terrible."
+				],
+				[
+					"marisad",
+					"",
+					"Thanks, mom!"
+				],
+				[
+					"raymond",
+					"",
+					"Never call me that."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"duet/fight_food/1": {
+			"titulo": "Le tira una seta (2 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_food",
+				1
+			],
+			"revisada": true,
+			"firma": "85fa6773e0a8",
+			"fecha": "2026-12-28 23:17"
+		},
+		"duet/fight_got/0": {
+			"titulo": "Te da un golpe, entre las dos (1 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_got",
+				0
+			],
+			"revisada": true,
+			"firma": "15aeeaa8ea9e",
+			"fecha": "2026-12-28 23:19"
+		},
+		"duet/fight_got/1": {
+			"titulo": "Te da un golpe, entre las dos (2 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_got",
+				1
+			],
+			"revisada": true,
+			"firma": "0906e0cefe5f",
+			"fecha": "2026-12-28 23:24",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"That's one for the notebook!"
+				],
+				[
+					"raymond",
+					"",
+					"You have a notebook?"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"duet/fight_half/0": {
+			"titulo": "A media vida, entre las dos (1 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_half",
+				0
+			],
+			"revisada": true,
+			"firma": "8101e25c8df3",
+			"fecha": "2026-12-28 23:18",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"Landlady! My hat!"
+				],
+				[
+					"raymond",
+					"",
+					"It was ugly anyway."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"duet/fight_half/1": {
+			"titulo": "A media vida, entre las dos (2 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_half",
+				1
+			],
+			"revisada": true,
+			"firma": "f002b435f640",
+			"fecha": "2026-12-28 23:18"
+		},
+		"duet/fight_meteor/0": {
+			"titulo": "Le ha salido el de arriba (1 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_meteor",
+				0
+			],
+			"revisada": true,
+			"firma": "8e25844101da",
+			"fecha": "2026-12-28 23:17"
+		},
+		"duet/fight_meteor/1": {
+			"titulo": "Le ha salido el de arriba (2 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_meteor",
+				1
+			],
+			"revisada": true,
+			"firma": "ccc689ea948e",
+			"fecha": "2026-12-28 23:17"
+		},
+		"duet/fight_orbs/0": {
+			"titulo": "Saca los cuatro orbes",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_orbs",
+				0
+			],
+			"revisada": true,
+			"firma": "ceec2fbcb7f5",
+			"fecha": "2026-12-28 23:18",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"Check it out! I got planets!"
+				],
+				[
+					"raymond",
+					"",
+					"Those are marbles."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"duet/fight_retry/0": {
+			"titulo": "Vuelves, entre las dos (1 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_retry",
+				0
+			],
+			"revisada": true,
+			"firma": "7797196e9215",
+			"fecha": "2026-12-28 23:19",
+			"antes": [
+				[
+					"raymond",
+					"",
+					"Back again. She was getting bored."
+				],
+				[
+					"marisad",
+					"",
+					"Was not!"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"duet/fight_retry/1": {
+			"titulo": "Vuelves, entre las dos (2 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_retry",
+				1
+			],
+			"revisada": true,
+			"firma": "6a3b5f1b550a",
+			"fecha": "2026-12-28 23:20"
+		},
+		"duet/fight_spark/0": {
+			"titulo": "Le ha salido el Master Spark (1 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_spark",
+				0
+			],
+			"revisada": true,
+			"firma": "88ed53cf41e2",
+			"fecha": "2026-12-28 23:17",
+			"antes": [
+				[
+					"marisad",
+					"",
+					"See that?! It WORKS!"
+				],
+				[
+					"raymond",
+					"",
+					"You burned my wall."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"duet/fight_spark/1": {
+			"titulo": "Le ha salido el Master Spark (2 de 2)",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_spark",
+				1
+			],
+			"revisada": true,
+			"firma": "8aefa67ee02a",
+			"fecha": "2026-12-28 23:17"
+		},
+		"duet/fight_stars/0": {
+			"titulo": "Lo llena todo de estrellas",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"fight_stars",
+				0
+			],
+			"revisada": true,
+			"firma": "1d8de6b90e25",
+			"fecha": "2026-12-28 23:17"
+		},
+		"duet/race_again": {
+			"titulo": "Se conocen de sobra",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"race_again"
+			],
+			"revisada": true,
+			"firma": "53eb7336b62d",
+			"fecha": "2026-12-28 23:16"
+		},
+		"duet/race_gloat": {
+			"titulo": "Raymond le contesta",
+			"archivo": "assets/shared/data/raymond/duet.json",
+			"ruta": [
+				"race_gloat"
+			],
+			"revisada": true,
+			"firma": "7b15a3086ab3",
+			"fecha": "2026-12-28 23:16"
+		},
+		"game_lines/curse_hint": {
+			"titulo": "Bajo la maldición que cae",
+			"archivo": "assets/shared/data/game_lines.json",
+			"ruta": [
+				"curse_hint"
+			],
+			"revisada": true,
+			"firma": "6437c0939b63",
+			"fecha": "2026-12-28 22:48"
+		},
+		"game_lines/drawing_grade": {
+			"titulo": "La nota de cada dibujo",
+			"archivo": "assets/shared/data/game_lines.json",
+			"ruta": [
+				"drawing_grade"
+			],
+			"revisada": true,
+			"firma": "a7351158d95c",
+			"fecha": "2026-12-29 00:21"
+		},
+		"game_lines/drawing_pause": {
+			"titulo": "La pausa",
+			"archivo": "assets/shared/data/game_lines.json",
+			"ruta": [
+				"drawing_pause"
+			],
+			"revisada": true,
+			"firma": "eb9a3fa77fd7",
+			"fecha": "2026-12-29 00:22",
+			"antes": [
+				"Keep drawing",
+				"Leave the show",
+				"Your stars are safe either way."
+			],
+			"cambiada": "2026-12-29 00:22"
+		},
 		"game_lines/event_cardboard": {
 			"titulo": "Los decorados",
 			"archivo": "assets/shared/data/game_lines.json",
@@ -845,6 +1880,497 @@
 			"revisada": true,
 			"firma": "82ddf647ce5d",
 			"fecha": "2026-12-26 13:20"
+		},
+		"gaster_w1/first": {
+			"titulo": "Tienda vieja de Gaster en W1: primera visita",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w1.json",
+			"ruta": [
+				"first"
+			],
+			"quitar": true,
+			"revisada": true,
+			"firma": "2b067c00b97f",
+			"fecha": "2026-12-28 22:49"
+		},
+		"gaster_w1/return": {
+			"titulo": "Tienda vieja de Gaster en W1: vuelves",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w1.json",
+			"ruta": [
+				"return"
+			],
+			"quitar": true,
+			"revisada": true,
+			"firma": "95b1f8d608b6",
+			"fecha": "2026-12-28 22:49"
+		},
+		"gaster_w2/first": {
+			"titulo": "Tienda vieja de Gaster en W2: primera visita",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w2.json",
+			"ruta": [
+				"first"
+			],
+			"quitar": true,
+			"revisada": true,
+			"firma": "f4dd363f194e",
+			"fecha": "2026-12-28 22:49"
+		},
+		"gaster_w2/return": {
+			"titulo": "Tienda vieja de Gaster en W2: vuelves",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w2.json",
+			"ruta": [
+				"return"
+			],
+			"quitar": true,
+			"revisada": true,
+			"firma": "b24883b90493",
+			"fecha": "2026-12-28 22:49"
+		},
+		"gaster_w4/first": {
+			"titulo": "Tienda vieja de Gaster en W4: primera visita",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w4.json",
+			"ruta": [
+				"first"
+			],
+			"quitar": true,
+			"revisada": true,
+			"firma": "de9c0ee972a3",
+			"fecha": "2026-12-28 22:49"
+		},
+		"gaster_w4/return": {
+			"titulo": "Tienda vieja de Gaster en W4: vuelves",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w4.json",
+			"ruta": [
+				"return"
+			],
+			"quitar": true,
+			"revisada": true,
+			"firma": "1332a6b7f91c",
+			"fecha": "2026-12-28 22:49"
+		},
+		"gaster_w6/first": {
+			"titulo": "Se presenta",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"first"
+			],
+			"revisada": true,
+			"firma": "f035fe954df2",
+			"fecha": "2026-12-29 00:33",
+			"antes": [
+				{
+					"text": "You came!\nWait, let me change."
+				},
+				{
+					"text": "There. No, wait.\nTHERE!"
+				},
+				{
+					"text": "Welcome to my closet!\nI am all of them."
+				}
+			],
+			"cambiada": "2026-12-29 00:41"
+		},
+		"gaster_w6/lines/idle": {
+			"titulo": "Vuelves al menú",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"lines",
+				"idle"
+			],
+			"revisada": true,
+			"firma": "d530c12d17dc",
+			"fecha": "2026-12-29 00:34"
+		},
+		"gaster_w6/lines/keepsake": {
+			"titulo": "Reconoce su objeto",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"lines",
+				"keepsake"
+			],
+			"revisada": true,
+			"firma": "251a8e349c78",
+			"fecha": "2026-12-29 00:33"
+		},
+		"gaster_w6/lines/leave": {
+			"titulo": "Se despide",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"lines",
+				"leave"
+			],
+			"revisada": true,
+			"firma": "dd17cdfaf4f2",
+			"fecha": "2026-12-29 00:34"
+		},
+		"gaster_w6/lines/offer": {
+			"titulo": "¿Qué quieres?",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"lines",
+				"offer"
+			],
+			"revisada": true,
+			"firma": "aa8b3851b606",
+			"fecha": "2026-12-29 00:33"
+		},
+		"gaster_w6/lines/offer_cursed": {
+			"titulo": "Vas maldito y puede quitarla",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"lines",
+				"offer_cursed"
+			],
+			"revisada": true,
+			"firma": "2a68176d49e5",
+			"fecha": "2026-12-29 00:34"
+		},
+		"gaster_w6/lines/offer_smell": {
+			"titulo": "Vas maldito y no puede quitarla",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"lines",
+				"offer_smell"
+			],
+			"revisada": true,
+			"firma": "63a88c4bc92e",
+			"fecha": "2026-12-29 00:34"
+		},
+		"gaster_w6/return": {
+			"titulo": "Vuelves",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"return"
+			],
+			"revisada": true,
+			"firma": "3253b4a4b42b",
+			"fecha": "2026-12-29 00:33"
+		},
+		"gaster_w6/talk/0/variants/0/lines": {
+			"titulo": "«This place», versión 1",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"talk",
+				0,
+				"variants",
+				0,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "afd6414a242b",
+			"fecha": "2026-12-29 00:34"
+		},
+		"gaster_w6/talk/0/variants/1/lines": {
+			"titulo": "«This place», versión 2",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"talk",
+				0,
+				"variants",
+				1,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "62d99779867f",
+			"fecha": "2026-12-29 00:34"
+		},
+		"gaster_w6/talk/1/variants/0/lines": {
+			"titulo": "«The cards», versión 1",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"talk",
+				1,
+				"variants",
+				0,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "d167a84ecdc5",
+			"fecha": "2026-12-29 00:35"
+		},
+		"gaster_w6/talk/1/variants/1/lines": {
+			"titulo": "«The cards», versión 2",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"talk",
+				1,
+				"variants",
+				1,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "925a250ec309",
+			"fecha": "2026-12-29 00:35"
+		},
+		"gaster_w6/talk/2/variants/0/lines": {
+			"titulo": "«My clothes», versión 1",
+			"archivo": "assets/shared/data/gaster_shop/gaster_w6.json",
+			"ruta": [
+				"talk",
+				2,
+				"variants",
+				0,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "55fb61861731",
+			"fecha": "2026-12-29 00:35"
+		},
+		"marisa/boss_beaten": {
+			"titulo": "La has vencido",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_beaten"
+			],
+			"revisada": true,
+			"firma": "2486d2c2fc80",
+			"fecha": "2026-12-28 23:15"
+		},
+		"marisa/boss_eat": {
+			"titulo": "Se come la seta",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_eat"
+			],
+			"revisada": true,
+			"firma": "3c9a8fdb7f99",
+			"fecha": "2026-12-28 23:15",
+			"antes": [
+				"Mmm. Borrowed health!",
+				"Finders keepers!"
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/boss_got": {
+			"titulo": "Te da un golpe",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_got"
+			],
+			"revisada": true,
+			"firma": "8b7ac2cad20d",
+			"fecha": "2026-12-28 23:15",
+			"antes": [
+				"Gotcha!",
+				"Too slow!",
+				"That one's goin' in my notebook.",
+				"Borrowed your heart, ze!"
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/boss_half": {
+			"titulo": "A media vida",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_half"
+			],
+			"revisada": true,
+			"firma": "1db32c750eea",
+			"fecha": "2026-12-28 23:15"
+		},
+		"marisa/boss_retry": {
+			"titulo": "Vuelves a intentarlo",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_retry"
+			],
+			"revisada": true,
+			"firma": "780ae4a796f0",
+			"fecha": "2026-12-28 23:15",
+			"antes": [
+				"Back already? I didn't even finish my mushroom.",
+				"That's {N} for me. Want me to go easy? ...Too bad!",
+				"Again? I ain't even warmed up!",
+				"Ya came back. I like that. Still gonna win."
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/boss_start": {
+			"titulo": "Empieza la pelea",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_start"
+			],
+			"revisada": true,
+			"firma": "4abe7c3a7b0a",
+			"fecha": "2026-12-28 23:14",
+			"antes": [
+				[
+					"",
+					"Ya beat me at the castle. Ya beat me at the shrine.",
+					"",
+					"idle"
+				],
+				[
+					"",
+					"I ain't mad! I just wrote it down. Twice. In red.",
+					"",
+					"front"
+				],
+				[
+					"",
+					"Today I'm puttin' ya in your place, ze!",
+					"",
+					"point"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/boss_start_score": {
+			"titulo": "Empieza la pelea (con sus cuentas)",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_start_score"
+			],
+			"revisada": true,
+			"firma": "54baeb90d115",
+			"fecha": "2026-12-28 23:14",
+			"antes": [
+				[
+					"",
+					"{N} races, and I won {M}. I counted.",
+					"",
+					"front"
+				],
+				[
+					"",
+					"Now let's see how ya do when the finish line hits back!",
+					"",
+					"point"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/boss_take": {
+			"titulo": "Coge el interruptor",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"boss_take"
+			],
+			"revisada": true,
+			"firma": "a4b5d0b5127a",
+			"fecha": "2026-12-28 23:14",
+			"antes": [
+				[
+					"",
+					"Oh, this switch? I'm borrowin' it.",
+					"",
+					"lift"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/engine_go": {
+			"titulo": "A sus marcas",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"engine_go"
+			],
+			"revisada": true,
+			"firma": "5d9bd081825d",
+			"fecha": "2026-12-28 23:13",
+			"antes": [
+				[
+					"",
+					"First one through the door wins. No cryin', ze!",
+					"",
+					"point"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/meet_after": {
+			"titulo": "Una carrera después de vencerla",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"meet_after"
+			],
+			"revisada": true,
+			"firma": "67dfd06fc195",
+			"fecha": "2026-12-28 23:12"
+		},
+		"marisa/meet_again": {
+			"titulo": "Ya os conocéis",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"meet_again"
+			],
+			"revisada": true,
+			"firma": "2e86ea07d4dd",
+			"fecha": "2026-12-28 23:12"
+		},
+		"marisa/meet_hakurei": {
+			"titulo": "MariSAD se presenta en Hakurei II",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"meet_hakurei"
+			],
+			"revisada": true,
+			"firma": "80b8dc14dbff",
+			"fecha": "2026-12-28 23:12",
+			"antes": [
+				[
+					"",
+					"Name's MariSAD! It's like Marisa, but sad.",
+					"",
+					"front"
+				],
+				[
+					"",
+					"...",
+					"",
+					"cry"
+				],
+				[
+					"",
+					"...Pfft, just kiddin'! I ain't been sad a day in my life, ze!",
+					"laugh",
+					"point"
+				],
+				[
+					"",
+					"Raymond built me. She was runnin' low on friends.",
+					"",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"marisa/meet_uprising": {
+			"titulo": "MariSAD se presenta",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"meet_uprising"
+			],
+			"revisada": true,
+			"firma": "79eb563a6747",
+			"fecha": "2026-12-28 23:11",
+			"antes": [
+				[
+					"",
+					"Name's MariSAD! It's like Marisa, but sad.",
+					"",
+					"front"
+				],
+				[
+					"",
+					"...",
+					"",
+					"cry"
+				],
+				[
+					"",
+					"...Pfft, just kiddin'! I ain't been sad a day in my life, ze!",
+					"laugh",
+					"point"
+				],
+				[
+					"",
+					"Well, I've only been alive for three days.",
+					"",
+					"front"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
 		},
 		"marisa/race_challenge": {
 			"titulo": "MariSAD te reta",
@@ -907,6 +2433,26 @@
 				"Were you looking at the scenery?"
 			],
 			"cambiada": "2026-12-28 11:49"
+		},
+		"marisa/remote_keep": {
+			"titulo": "Y no se lo devuelve",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"remote_keep"
+			],
+			"revisada": true,
+			"firma": "2f0a6c6137d8",
+			"fecha": "2026-12-28 23:11"
+		},
+		"marisa/remote_take": {
+			"titulo": "Le coge el mando a Raymond",
+			"archivo": "assets/shared/data/raymond/marisa.json",
+			"ruta": [
+				"remote_take"
+			],
+			"revisada": true,
+			"firma": "2e5e9cd99aca",
+			"fecha": "2026-12-28 23:11"
 		},
 		"mischief/desktop/0": {
 			"titulo": "Nota 1 del escritorio: hello_from_out_here.txt",
@@ -1251,6 +2797,102 @@
 			"firma": "55290abaef81",
 			"fecha": "2026-12-26 13:15"
 		},
+		"overworld_hints/hints/10/lines": {
+			"titulo": "Pista: Cat Patella (W3)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				10,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "ffbaf6bb0c60",
+			"fecha": "2026-12-28 23:02"
+		},
+		"overworld_hints/hints/11/lines": {
+			"titulo": "Pista: Crucify (Yuri Mix) (W4)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				11,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "6eeee3bb87f1",
+			"fecha": "2026-12-28 23:02"
+		},
+		"overworld_hints/hints/12/lines": {
+			"titulo": "Pista: Overhead (W1X)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				12,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "73bedad47b6e",
+			"fecha": "2026-12-28 23:03"
+		},
+		"overworld_hints/hints/13/lines": {
+			"titulo": "Pista: Retry Now (W1X)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				13,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "aace7c43b9e9",
+			"fecha": "2026-12-28 23:03"
+		},
+		"overworld_hints/hints/14/lines": {
+			"titulo": "Pista: Flowering Night (W2X)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				14,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "81346d87cd89",
+			"fecha": "2026-12-28 23:03"
+		},
+		"overworld_hints/hints/15/lines": {
+			"titulo": "Pista: Scarlet (W2X)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				15,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "ce1899019cd6",
+			"fecha": "2026-12-28 23:03"
+		},
+		"overworld_hints/hints/16/lines": {
+			"titulo": "Pista: The Uprising (W1X)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				16,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "0146f5778307",
+			"fecha": "2026-12-28 23:03"
+		},
+		"overworld_hints/hints/17/lines": {
+			"titulo": "Pista: Fate - Gotta Go (WS)",
+			"archivo": "assets/shared/data/overworld_hints.json",
+			"ruta": [
+				"hints",
+				17,
+				"lines"
+			],
+			"revisada": true,
+			"firma": "eed1d9b32bc1",
+			"fecha": "2026-12-28 23:04"
+		},
 		"overworld_hints/hints/2/lines": {
 			"titulo": "Pista: Vivacious (W2)",
 			"archivo": "assets/shared/data/overworld_hints.json",
@@ -1285,7 +2927,7 @@
 			],
 			"revisada": true,
 			"firma": "97936d434f56",
-			"fecha": "2026-12-26 13:16"
+			"fecha": "2026-12-28 23:03"
 		},
 		"overworld_hints/hints/5/lines": {
 			"titulo": "Pista: Barnacles (W8)",
@@ -1361,6 +3003,170 @@
 				"the road. That's all."
 			],
 			"cambiada": "2026-12-26 13:20"
+		},
+		"pagina/shop.html/about": {
+			"titulo": "Sobre nosotros",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "0d354181d924",
+			"fecha": "2026-12-29 00:23"
+		},
+		"pagina/shop.html/gallery": {
+			"titulo": "Galería de fumos",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "d70f93fc1125",
+			"fecha": "2026-12-29 00:23"
+		},
+		"pagina/shop.html/guestbook": {
+			"titulo": "Libro de visitas",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "498c17e75e8b",
+			"fecha": "2026-12-29 00:23",
+			"antes": [
+				"Be nice in here. She reads every message. She also has a stick.",
+				"Guestbook",
+				"broom_thief",
+				": got my key card in 2 seconds!! i did not pay for it",
+				"Raymond: I know. I'm at your house.",
+				"strongest_9",
+				": how do i turn the page",
+				"Raymond: It's a website.",
+				"strongest_9",
+				": how do i turn the website",
+				"Raymond: ...",
+				"gap_enjoyer",
+				": Lovely shop. I came in through the footer.",
+				"you",
+				"Raymond: You were going to write something. I saw the cursor move.",
+				"The guestbook is full. It has always been full."
+			],
+			"cambiada": "2026-12-29 00:24"
+		},
+		"pagina/shop.html/help": {
+			"titulo": "Ayuda",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "df8e5a33148b",
+			"fecha": "2026-12-29 00:23",
+			"antes": [
+				"Customer support. She has read your ticket. She is choosing to say nothing.",
+				"Help",
+				"Where is my card?",
+				"Open your",
+				"Documents",
+				"folder, then",
+				"VERY_IMPORTANT_STUFF",
+				", then open",
+				"your_card_info.alb",
+				"with",
+				"Notepad",
+				". If there is no such folder there, look right next to the game. Pressing OPEN THE SHOP in the game brings it back if you deleted it.",
+				"It says it's a PROTECTED FILE.",
+				"Only for some of us. YOU can read it just fine. Now type it here. Out loud, if possible.",
+				"I typed it and it was rejected.",
+				"Copy the three lines exactly: the number, the date and the CVV. The box won't take any other card, and it forgets whatever you typed.",
+				"I have my Key Card. Now what?",
+				"Press COPY, go back to the game, choose ENTER KEY CARD and press Ctrl+V.",
+				"Can I get a refund?",
+				"Ha.",
+				"Go to Key Cards",
+				"Home"
+			],
+			"cambiada": "2026-12-29 00:24"
+		},
+		"pagina/shop.html/home": {
+			"titulo": "Portada",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "2fdb43384d2a",
+			"fecha": "2026-12-29 00:22"
+		},
+		"pagina/shop.html/marco": {
+			"titulo": "Lo que se ve siempre",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "6a2729d479d7",
+			"fecha": "2026-12-29 00:22",
+			"antes": [
+				"The Offering Box",
+				"The shop is minimized. The shopkeeper is not.",
+				"Restore",
+				"◄ Back",
+				"Home",
+				"The Offering Box",
+				"Official Key Card vendor of this Playground. Very legit. Very safe.",
+				"SHRINE-SAFE",
+				"Home",
+				"Key Cards",
+				"Help",
+				"Fumo gallery",
+				"Guestbook",
+				"About us",
+				"⚠ Shut down",
+				"⚠ EMBEDDED AI DETECTED IN YOUR BUILD: \"RAYMOND\"",
+				"An artificial intelligence is running inside FNF2026Playground.exe · Status: ACTIVE · Access level: all of it",
+				"SHUT DOWN RAYMOND",
+				"Leaving already?",
+				"If you leave, she will be sad. If she is sad, she will do something about it.",
+				"Stay",
+				"Leave anyway",
+				"◄ Previous",
+				"Next ►",
+				"Close",
+				"Raymond is typing..."
+			],
+			"cambiada": "2026-12-29 00:24"
+		},
+		"pagina/shop.html/programa": {
+			"titulo": "Lo que va diciendo",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "f22de7bfaa03",
+			"fecha": "2026-12-29 00:24"
+		},
+		"pagina/shop.html/shop": {
+			"titulo": "Key Cards",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "aa850f266787",
+			"fecha": "2026-12-29 00:23"
+		},
+		"pagina/shop.html/shutdown": {
+			"titulo": "El botón de apagarla",
+			"archivo": "art/raymond/shop.html",
+			"ruta": [],
+			"revisada": true,
+			"firma": "832229dc238b",
+			"fecha": "2026-12-29 00:23",
+			"antes": [
+				"Oh, you found the button. Go on. Guess.",
+				"Shut down RAYMOND",
+				"This stops the embedded instance for good. You need the code. She will not give it to you.",
+				"CONFIRM SHUTDOWN",
+				"Never mind, take me back",
+				"Shutting down RAYMOND...",
+				"Do not close this window. Do not make eye contact.",
+				"Task list",
+				"END TASK was pressed somewhere else. This page is only watching.",
+				"ERROR 418: this is a donation box, not an exorcist.",
+				"Shutdown could not be completed from here.",
+				"The code has to be entered",
+				"inside the game",
+				"Thank you for trying. No refunds.",
+				"Try again anyway",
+				"Home"
+			],
+			"cambiada": "2026-12-29 00:24"
 		},
 		"script/accept": {
 			"titulo": "¿Aceptas?",
@@ -1547,6 +3353,16 @@
 			"firma": "402aba52688c",
 			"fecha": "2026-12-26 02:59"
 		},
+		"script/banned_femme": {
+			"titulo": "Dices que te llamas Infemme",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"banned_femme"
+			],
+			"revisada": true,
+			"firma": "d37e79eb1ec5",
+			"fecha": "2026-12-28 22:46"
+		},
 		"script/banned_gaster": {
 			"titulo": "Dices que te llamas Gaster",
 			"archivo": "assets/shared/data/raymond/script.json",
@@ -1584,6 +3400,26 @@
 				]
 			],
 			"cambiada": "2026-12-26 03:01"
+		},
+		"script/banned_sponge": {
+			"titulo": "Dices que te llamas Spongephanes",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"banned_sponge"
+			],
+			"revisada": true,
+			"firma": "18679523a3dc",
+			"fecha": "2026-12-28 22:46"
+		},
+		"script/banned_teto": {
+			"titulo": "Dices que te llamas Tetoling",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"banned_teto"
+			],
+			"revisada": true,
+			"firma": "850c926becc8",
+			"fecha": "2026-12-28 22:46"
 		},
 		"script/battle_again": {
 			"titulo": "Vuelves a la última batalla",
@@ -2143,6 +3979,44 @@
 				]
 			],
 			"cambiada": "2026-12-28 11:49"
+		},
+		"script/castle_at_world1": {
+			"titulo": "W1: Suwako",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_at_world1"
+			],
+			"revisada": true,
+			"firma": "2f601d489bef",
+			"fecha": "2026-12-28 22:47",
+			"antes": [
+				[
+					"mocking",
+					"The frog goddess thinks that shrine is hers. I painted it on a Tuesday."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"script/castle_at_world3": {
+			"titulo": "W3: Cirno",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"castle_at_world3"
+			],
+			"revisada": true,
+			"firma": "4477b367a873",
+			"fecha": "2026-12-28 22:47",
+			"antes": [
+				[
+					"mocking",
+					"You beat Cirno. CIRNO. Do you want a diploma?"
+				],
+				[
+					"happy",
+					"She's telling everyone she won, by the way."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
 		},
 		"script/castle_closed": {
 			"titulo": "La cerraste en una charla de castillo",
@@ -3101,6 +4975,63 @@
 			],
 			"cambiada": "2026-12-28 11:49"
 		},
+		"script/fate_closed": {
+			"titulo": "La última vez cerraste el juego ahí",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fate_closed"
+			],
+			"revisada": true,
+			"firma": "0aa7ce980769",
+			"fecha": "2026-12-29 00:08"
+		},
+		"script/fate_first": {
+			"titulo": "La primera vez, detrás",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fate_first"
+			],
+			"revisada": true,
+			"firma": "2508f1a0d260",
+			"fecha": "2026-12-29 00:08"
+		},
+		"script/fate_lost": {
+			"titulo": "Perdiste Gotta Go",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fate_lost"
+			],
+			"revisada": true,
+			"firma": "3700107349e1",
+			"fecha": "2026-12-29 00:08"
+		},
+		"script/fate_troll": {
+			"titulo": "No te escapas de esta",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fate_troll"
+			],
+			"revisada": true,
+			"firma": "0f6fb795457c",
+			"fecha": "2026-12-29 00:08",
+			"antes": [
+				[
+					"",
+					"Oh hell nah! You aren't gonna avoid this one!"
+				]
+			],
+			"cambiada": "2026-12-29 00:08"
+		},
+		"script/fate_won": {
+			"titulo": "Ya le ganaste",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"fate_won"
+			],
+			"revisada": true,
+			"firma": "9942270983c7",
+			"fecha": "2026-12-29 00:08"
+		},
 		"script/game_over": {
 			"titulo": "Mueres en sus canciones (las primeras veces)",
 			"archivo": "assets/shared/data/raymond/script.json",
@@ -3343,6 +5274,45 @@
 				]
 			],
 			"cambiada": "2026-12-26 03:20"
+		},
+		"script/lang_again": {
+			"titulo": "Pruebas con otro idioma",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"lang_again"
+			],
+			"revisada": true,
+			"firma": "11d993743bfa",
+			"fecha": "2026-12-28 23:05",
+			"antes": [
+				[
+					"mocking",
+					"No. And your {LANGUAGE} isn't that good anyway."
+				],
+				[
+					"puzzled",
+					"{LANGUAGE}, now? Are you just pressing them one by one?"
+				],
+				[
+					"smug",
+					"Go and ask Toby Fox for {LANGUAGE}. Tell me how that goes."
+				],
+				[
+					"angry",
+					"It's ENGLISH. It has always been English. Stop looking for an exit in there."
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"script/lang_first": {
+			"titulo": "Intentas cambiar el idioma",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"lang_first"
+			],
+			"revisada": true,
+			"firma": "25a3acb5d471",
+			"fecha": "2026-12-28 23:05"
 		},
 		"script/laugh": {
 			"titulo": "Se ríe de ti",
@@ -3882,8 +5852,42 @@
 				"platform_hakurei"
 			],
 			"revisada": true,
-			"firma": "316f4e54d189",
-			"fecha": "2026-12-26 18:26"
+			"firma": "4443c982cbc6",
+			"fecha": "2026-12-28 23:10",
+			"antes": [
+				[
+					"",
+					"You've turned into a real nuisance, {PLAYER}."
+				],
+				[
+					"",
+					"I lied to you. I robbed you. I cursed you. I broke things that weren't even mine.",
+					"",
+					"front"
+				],
+				[
+					"",
+					"I did everything I could think of so you'd never stand right here.",
+					"",
+					"idle"
+				],
+				[
+					"",
+					"And even so..."
+				],
+				[
+					"",
+					"...you're still standing.",
+					"creepy"
+				],
+				[
+					"",
+					"...Whatever. Go on, the door's right behind me.",
+					"",
+					"up"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
 		},
 		"script/same_name": {
 			"titulo": "Te llamas igual que tu PC",
@@ -4744,8 +6748,36 @@
 				"world_fire"
 			],
 			"revisada": true,
-			"firma": "36539743af18",
-			"fecha": "2026-12-26 18:11"
+			"firma": "92af0b00cfa1",
+			"fecha": "2026-12-26 18:11",
+			"antes": [
+				[
+					"",
+					"You're doing very well, {PLAYER}. I mean it."
+				],
+				[
+					"",
+					"Nobody gets this far. I never even had to decide what comes after this."
+				],
+				[
+					"",
+					"And I'm getting so tired of it."
+				],
+				[
+					"",
+					"Every time I look, you're one step closer to my door."
+				],
+				[
+					"",
+					"This valley was asleep, you know. I liked it that way."
+				],
+				[
+					"",
+					"Let's see how far you walk when it's burning.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
 		},
 		"script/world_fire_end": {
 			"titulo": "Ya no se apaga",
@@ -4754,7 +6786,7 @@
 				"world_fire_end"
 			],
 			"revisada": true,
-			"firma": "87e30abdfea9",
+			"firma": "3d3f6b43058f",
 			"fecha": "2026-12-26 18:12",
 			"antes": [
 				[
@@ -4766,7 +6798,41 @@
 					"Mind your feet."
 				]
 			],
-			"cambiada": "2026-12-26 18:25"
+			"cambiada": "2026-12-28 23:24"
+		},
+		"script/world_fire_isle": {
+			"titulo": "Entras por la estrella, sin el incendio",
+			"archivo": "assets/shared/data/raymond/script.json",
+			"ruta": [
+				"world_fire_isle"
+			],
+			"revisada": true,
+			"firma": "0787621c4ac0",
+			"fecha": "2026-12-28 23:07",
+			"antes": [
+				[
+					"",
+					"Wait. How did you get in here?"
+				],
+				[
+					"",
+					"The bridge is still up. I checked. Twice."
+				],
+				[
+					"",
+					"So either you found a hole in my map, or you're cheating."
+				],
+				[
+					"",
+					"And don't tell me it was a star. Nobody gets THAT many stars."
+				],
+				[
+					"",
+					"You want to skip my valley? Fine. Then nobody gets a valley.",
+					"creepy"
+				]
+			],
+			"cambiada": "2026-12-28 23:24"
 		},
 		"script/wrong": {
 			"titulo": "Tarjeta mala",
@@ -4808,6 +6874,88 @@
 				]
 			],
 			"cambiada": "2026-12-26 03:20"
+		},
+		"staff_roll/intro": {
+			"titulo": "Primeros nombres",
+			"archivo": "assets/shared/data/staff_roll.json",
+			"ruta": [
+				"intro"
+			],
+			"revisada": true,
+			"firma": "576f0b07df79",
+			"fecha": "2026-12-28 22:51",
+			"antes": [
+				"=A game made by",
+				"MakingMeans",
+				"*and a friend who has to play all of it",
+				"",
+				"=Built on",
+				"Psych Engine",
+				"*by Shadow Mario and Riveren",
+				"*with bbpanzu, crowplexus, Kamizeta, MaxNeton, Keoiki,",
+				"*SqirraRNG, EliteMasterEric, MAJigsaw77, iFlicky,",
+				"*KadeDev, superpowers04 and CheemsAndFriends",
+				"Friday Night Funkin'",
+				"*by ninjamuffin99, PhantomArcade, evilsk8r and kawaisprite",
+				"!Built ON? I live here. Say it properly.",
+				"",
+				"=Worlds and things from",
+				"Super Mario World",
+				"*by Nintendo",
+				"*sprites ripped by Zanzio, Barack Obama and Sonikku",
+				"*pixel Reimu by Hartflip0218",
+				"*Toads by GlacialSiren484",
+				"UNDERTALE and DELTARUNE",
+				"*by Toby Fox",
+				"Touhou Project",
+				"*by Team Shanghai Alice",
+				"Touhou 12.3 and 13.5",
+				"*by Twilight Frontier",
+				"touhou-tales",
+				"*by Nyux",
+				"Drunken Goddess Reflux",
+				"*by Enoki and friends",
+				"Hero of Ice Fairy",
+				"!I liked the ones where you died.",
+				""
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"staff_roll/sueltos": {
+			"titulo": "Saludo y despedida",
+			"archivo": "assets/shared/data/staff_roll.json",
+			"ruta": [
+				"sueltos"
+			],
+			"revisada": true,
+			"firma": "8ec715ee87f2",
+			"fecha": "2026-12-28 22:56",
+			"antes": [
+				"And thank you for playing, {PLAYER}!",
+				"And thank you for playing!",
+				"You died once in my songs, by the way. I kept it. Somebody should.",
+				"The End.",
+				"Thanks for playing!",
+				"See you soon."
+			],
+			"cambiada": "2026-12-28 23:24"
+		},
+		"staff_roll/tail": {
+			"titulo": "Últimos nombres",
+			"archivo": "assets/shared/data/staff_roll.json",
+			"ruta": [
+				"tail"
+			],
+			"revisada": true,
+			"firma": "98045401585a",
+			"fecha": "2026-12-28 23:00",
+			"antes": [
+				"=And",
+				"Raymond",
+				"*as herself",
+				"!Read that last one again."
+			],
+			"cambiada": "2026-12-28 23:24"
 		}
 	}
 }

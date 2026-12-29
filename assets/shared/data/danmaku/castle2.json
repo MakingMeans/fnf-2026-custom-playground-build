@@ -25,7 +25,7 @@
 		{"at": 23, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH2_ARCH"]},
 		{"at": 28, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH2_ARCH"]},
 		{"at": 30, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH2_FAN"]},
-		{"at": 32.5, "enemy": "moth", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["SH2_WHEEL"]},
+		{"at": 32.5, "enemy": "moth", "gift": "bomb", "path": "rise", "x": [128], "y": 300, "hp": 60, "patterns": ["SH2_WHEEL"]},
 		{"at": 34, "enemy": "fairy_green", "path": "turn-left", "x": [196], "y": -16, "hp": 9, "patterns": ["SH2_FAN"]},
 		{"at": 35, "enemy": "mandragora", "path": "mandragora", "x": [40, 216], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH2_BLOOM"]},
 		{"at": 37, "enemy": "fairy_blue", "path": "straight", "x": [64, 192], "y": -16, "count": 2, "gap": 0, "hp": 14, "patterns": ["SH2_RING"]},
@@ -35,9 +35,6 @@
 		{"at": 45.5, "enemy": "moth", "path": "rise", "x": [70, 186], "y": 300, "count": 2, "gap": 0, "hp": 60, "patterns": ["SH2_WHEEL"]},
 		{"at": 47, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["SH2_PAIR"]}
 	],
-	"midboss": {"at": 27, "boss": "rumia", "name": "Rumia", "color": "#E8C030", "phases": [
-		{"bar": 0, "name": "Dark Sign \"Dusk on Demand\"", "hp": 260, "time": 25, "drift": 60, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH2_RUMIA_DUSK", "SH2_RUMIA_MOONS"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "neutral", "text": "That is the ninth time you have thought \"too hot\" today."},
@@ -65,6 +62,7 @@
 		{"bar": 0, "hp": 320, "time": 30, "drift": 50, "every": 2.8, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_GAZE", "SH2_HEARTBEAT"]},
 		{"bar": 0, "name": "Mind Sign \"Draft Folder of the Heart\"", "hp": 330, "time": 34, "drift": 40, "every": 5.84, "moveAt": 2.9, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH2_THOUGHT_READ", "SH2_THOUGHT_GUESS", "SH2_MURMUR"]},
 		{"bar": 1, "hp": 330, "time": 30, "drift": 44, "every": 4.48, "moveAt": 1.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_BIG_HEARTS", "SH2_SWIRL", "SH2_PANG"]},
-		{"bar": 1, "name": "Third Eye \"You Were About to Go Left\"", "hp": 400, "time": 40, "drift": 36, "every": 6.8, "moveAt": 3.0, "recall": {"reimu0": {"who": "Aya Shameimaru", "patterns": ["SH2_MEMORY_WIND", "SH2_MEMORY_LEAVES"]}, "reimu1": {"who": "Sanae Kochiya", "patterns": ["SH2_MEMORY_STARS", "SH2_MEMORY_WISH"]}, "marisa0": {"who": "Alice Margatroid", "patterns": ["SH2_MEMORY_DOLLS", "SH2_MEMORY_THREADS"]}, "marisa1": {"who": "Nitori Kawashiro", "patterns": ["SH2_MEMORY_BUBBLES", "SH2_MEMORY_RAIN"]}}, "keep": true, "drops": {"point": 6, "bomb": 1}, "patterns": ["SH2_EYES", "SH2_STARE"]}
+		{"bar": 1, "name": "Memory Sign \"The Thing You Said Years Ago\"", "hp": 330, "time": 32, "drift": 40, "every": 3.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH2_ECHO", "SH2_REPEAT", "SH2_HUM"]},
+		{"bar": 2, "name": "Third Eye \"You Were About to Go Left\"", "hp": 400, "time": 40, "drift": 36, "every": 6.8, "moveAt": 3.0, "recall": {"reimu0": {"who": "Aya Shameimaru", "patterns": ["SH2_MEMORY_WIND", "SH2_MEMORY_LEAVES"]}, "reimu1": {"who": "Sanae Kochiya", "patterns": ["SH2_MEMORY_STARS", "SH2_MEMORY_WISH"]}, "marisa0": {"who": "Alice Margatroid", "patterns": ["SH2_MEMORY_DOLLS", "SH2_MEMORY_THREADS"]}, "marisa1": {"who": "Nitori Kawashiro", "patterns": ["SH2_MEMORY_BUBBLES", "SH2_MEMORY_RAIN"]}}, "keep": true, "drops": {"point": 6}, "patterns": ["SH2_EYES", "SH2_STARE"]}
 	]
 }

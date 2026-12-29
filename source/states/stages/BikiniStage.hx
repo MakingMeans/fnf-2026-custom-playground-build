@@ -6,6 +6,7 @@ import objects.StrumNote;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
 import states.stages.DustinStage.DustinZoomSprite;
 import states.stages.objects.BikiniHUD;
+import states.stages.objects.CodenameFeel;
 import states.stages.objects.DustinHUD.DustinLyrics;
 import states.stages.objects.ExtraSingers;
 import states.stages.objects.ExtraSingers.ExtraSinger;
@@ -55,14 +56,33 @@ import hxvlc.flixel.FlxVideoSprite;
 @:access(flixel.FlxCamera)
 class BikiniStage extends CodenameStage
 {
+	/**
+	 * Codename 1.1.0-rc1 con API_VERSION 3 (RatingManager, StrumLine, PlayState.noteMiss): ventanas de Etterna, un "shit" es un fallo y soltar una larga
+	 * la pierde entera con un solo fallo, tres veces mas caro (29/12/2026, objects/CodenameFeel).
+	 */
+	static final RULES:CodenameRules = {
+		window: 180,
+		ratings: ['sick' => [0.21, 1], 'good' => [0.42, 0.75], 'bad' => [0.63, 0.45], 'shit' => [0, 0.25]],
+		heal: 0.023,
+		hurt: 0.0475,
+		early: 1,
+		drop: 0.1425,
+		ratingHeal: ['good' => 0.015 / 0.023, 'bad' => 0, 'shit' => 0],
+		shit: 0.05,
+		beatRest: false
+	};
 	/** camGame.followLerp de Codename por defecto: "CameraSpeed" lo cambia (Psych: 0.04 * cameraSpeed). */
 	static inline final CODENAME_FOLLOW:Float = 0.04;
+	/** La chispa del motor, sin tinte y medio transparente (hasta el 29/12/2026 salia la de Psych). */
+	static inline final SPLASH:String = 'bikini/splashes/default';
 	/** Titulo de la ventana antes de la cancion: vuelve al salir. */
 	static var savedTitle:String = null;
 
 	var config:Dynamic;
 	var textures:Map<String, Dynamic>;
 	var hud:BikiniHUD;
+	/** null con `-oldfeel` (pruebas: como antes del 29/12/2026). */
+	var feel:CodenameFeel;
 	var videoCam:FlxCamera;
 	var lyrics:DustinLyrics;
 	var singers:ExtraSingers;
@@ -79,7 +99,7 @@ class BikiniStage extends CodenameStage
 	/** cameraPosition de cada personaje sin el cameraOffset de Codename (camOffsetBase). */
 	var camBases:Map<Character, Array<Float>>;
 	var holdChars:Array<String>;
-	/** Escala de Codename puesta con setCnScale y lo que movio dibujo y camara (su updateHitbox): [escala, dx, dy]. */
+	/** Escala de Codename puesta con setCnScale y lo que movio la camara (su updateHitbox): [escala, dx, dy]. */
 	var cnScaled:Map<Character, Array<Float>>;
 	/**
 	 * Personajes como las instancias precargadas del evento del mod (16/12/2026, SteamUnlocked): cada nombre vuelve con
@@ -88,6 +108,8 @@ class BikiniStage extends CodenameStage
 	 */
 	var persistentChars:Bool;
 	var charMemory:Map<String, Array<Float>>;
+	/** persistentChars: el shader con que se fue cada uno (el Cristobal grande vuelve al final con su interferencia). */
+	var charShaders:Map<String, flixel.system.FlxAssets.FlxShader>;
 
 	// --- camara (onCameraMove y postUpdate de PlayScripts.hx)
 	var camMoveOffset:Float;
@@ -98,6 +120,13 @@ class BikiniStage extends CodenameStage
 	var angleBase:Null<Float>;
 	/** camZooming de Codename: los "bops" y el lerp del zoom empiezan con la primera nota. */
 	var zooming:Bool;
+	/**
+	 * Golpes de zoom de Codename 1.1 (camZoomingMult sin su 1): no suman al zoom, lo multiplican, y solo al dibujar (zoomMultiplier de las camaras). Con
+	 * los de antes, por encima de 1,35 no habia ninguno: ni en Trick or Trouble (1,7) ni en Flintstone (2) (29/12/2026).
+	 */
+	var bopMult:Float;
+	/** Mientras se dibuja: camaras con el golpe puesto y su zoom de verdad. */
+	var bopped:Array<{cam:FlxCamera, zoom:Float}>;
 	/** defaultHudZoom de Codename ("Set Default Cam Zoom" en camHUD). */
 	var hudZoom:Float;
 	/** Ultimo paso que ha visto songStep (Psych se salta pasos si un fotograma tarda mas que un paso). */
@@ -130,6 +159,16 @@ class BikiniStage extends CodenameStage
 	var videos:Map<String, FlxVideoSprite>;
 	var curVideo:FlxVideoSprite;
 	var videoPlaying:Bool;
+	/**
+	 * Con mas de 0 (SteamUnlocked), cada video se abre este rato (ms) antes de salir y se suelta al acabar. Con 0 se abren todos al empezar y se quedan en
+	 * pausa: con sus cuatro de 1080p pasaba de 1,6 GB (29/12/2026).
+	 */
+	var videoLead:Float;
+	/** videoLead: los que quedan por abrir, por orden. */
+	var videoQueue:Array<{time:Float, name:String}>;
+	/** Hora de la cancion a la que empezo el video en marcha y lo que dura (`watchVideo`). */
+	var videoFrom:Float;
+	var videoLength:Float;
 	/** El video que arranca con la cancion y su aviso para saltarlo (26/12/2026: no se podia). */
 	var introVideo:FlxVideoSprite;
 	var introSkip:objects.HoldToSkip;
@@ -142,6 +181,7 @@ class BikiniStage extends CodenameStage
 	{
 		super.create();
 		episode = states.stages.objects.EpisodeIntro.wanted(play, Paths.formatToSongPath(PlayState.SONG.song)); // antes de la cuenta atras, que marca `seenCutscene`
+		if (!CodenameFeel.old && (PlayState.SONG.splashSkin == null || PlayState.SONG.splashSkin.length < 1)) PlayState.SONG.splashSkin = SPLASH;
 		// las imagenes de estas canciones, solo en la grafica (sin la copia en memoria): ver Paths.forceGPUCaching
 		Paths.forceGPUCaching = true;
 		config = loadConfig(songName);
@@ -159,6 +199,7 @@ class BikiniStage extends CodenameStage
 		cnScaled = new Map();
 		persistentChars = false;
 		charMemory = new Map();
+		charShaders = new Map();
 		camMoveOffset = 15;
 		camAngleOffset = 0.3;
 		tilt = 0;
@@ -166,6 +207,8 @@ class BikiniStage extends CodenameStage
 		angleBase = null;
 		zooming = false;
 		hudZoom = 1;
+		bopMult = 0;
+		bopped = [];
 		lastStep = -1;
 		replaySteps = true;
 		fxValues = ['bloom' => 1.0, 'contrast' => 1.0, 'saturation' => 1.0];
@@ -178,6 +221,8 @@ class BikiniStage extends CodenameStage
 		lateGameShaders = [];
 		#if VIDEOS_ALLOWED
 		videoPlaying = false;
+		videoLead = 0;
+		videoQueue = [];
 		#end
 	}
 
@@ -305,19 +350,27 @@ class BikiniStage extends CodenameStage
 		var cy:Float = cnY(char);
 		char.scale.set(s * k, s * k);
 		char.updateHitbox();
-		// En Codename el offset de updateHitbox (-(ancho - frameWidth) / 2) se queda (las animaciones van en frameOffset):
-		// el dibujo pasa a tener la esquina en x/y y la camara (getMidpoint) apunta a x + ancho / 2. Aqui cada animacion
-		// vuelve a poner su offset: se mueven dibujo y camara lo mismo que alli, (s - 1) * fotograma original / 2
-		// (16/12/2026: la camara y Bob en la transformacion y el epilogo de SteamUnlocked).
+		// En Codename playAnim vuelve a poner el offset (Character.playAnim: -globalOffset): el dibujo crece desde su centro, como aqui, y solo se
+		// mueve la camara, que mira a x + ancho / 2: (s - 1) * fotograma original / 2. Hasta el 29/12/2026 se movia tambien el dibujo, y el
+		// Cristobal grande del sotano salia 775 px a la derecha y 708 mas abajo (comparado con un video del mod).
 		var dx:Float = char.frameWidth * k * (s - 1) / 2;
 		var dy:Float = char.frameHeight * k * (s - 1) / 2;
 		var prev:Array<Float> = cnScaled.get(char);
 		var mx:Float = dx - (prev != null ? prev[1] : 0);
 		var my:Float = dy - (prev != null ? prev[2] : 0);
-		char.positionArray[0] += mx;
-		char.positionArray[1] += my;
 		char.cameraPosition[0] += mx;
 		char.cameraPosition[1] += my;
+		// los offsets de cada animacion van multiplicados por la escala; lo que compensa la textura reducida (keepX, keepY), no
+		var was:Float = prev != null ? prev[0] : base != null && base != 0 ? base : 1;
+		var keepX:Float = char.frameWidth / 2 * (1 - k);
+		var keepY:Float = char.frameHeight / 2 * (1 - k);
+		for (off in char.animOffsets)
+		{
+			off[0] = keepX + (off[0] - keepX) * s / was;
+			off[1] = keepY + (off[1] - keepY) * s / was;
+		}
+		var now:Array<Dynamic> = char.animOffsets.get(char.getAnimationName());
+		if (now != null) char.offset.set(now[0], now[1]);
 		var camBase:Array<Float> = camBases.get(char);
 		if (camBase != null)
 		{
@@ -337,6 +390,7 @@ class BikiniStage extends CodenameStage
 		var scaled:Array<Float> = cnScaled.get(char);
 		var sx:Float = scaled != null ? scaled[1] : 0;
 		var sy:Float = scaled != null ? scaled[2] : 0;
+		charShaders.set(char.curCharacter, char.shader);
 		charMemory.set(char.curCharacter, [cnX(char), cnY(char), scaled != null ? scaled[0] : 0, char.cameraPosition[0] - sx, char.cameraPosition[1] - sy, alpha]);
 	}
 
@@ -403,7 +457,14 @@ class BikiniStage extends CodenameStage
 		play.camZooming = false;
 		createCameras();
 		setupNotes();
+		if (!CodenameFeel.old)
+		{
+			feel = new CodenameFeel(play, RULES);
+			FlxG.signals.preDraw.add(bopOn);
+			FlxG.signals.preUpdate.add(bopOff);
+		}
 		hud = new BikiniHUD(play);
+		if (!CodenameFeel.old) raiseHud();
 		lyrics = new DustinLyrics(camHUD);
 		lyrics.font = 'bikini-krabbypatty';
 		lyrics.size = 34;
@@ -411,6 +472,7 @@ class BikiniStage extends CodenameStage
 		lyrics.borderSize = 2;
 		setupShaders();
 		setupVignette();
+		if (!CodenameFeel.old) lyrics.under = vignetteSpr != null ? vignetteSpr : play.uiGroup;
 		setupExtraLines();
 		preloadVideos();
 		var description:String = config.description != null ? Std.string(config.description) : null;
@@ -443,17 +505,30 @@ class BikiniStage extends CodenameStage
 		FlxG.cameras.add(camOther, false);
 	}
 
-	/** Las flechas del mod ya traen su color: sin el tinte de Psych (los chispazos si se tintan). */
+	/** Las flechas del mod ya traen su color: sin el tinte de Psych. */
 	function setupNotes()
 	{
+		var shift:Float = CodenameFeel.old || ClientPrefs.data.middleScroll ? 0 : CodenameFeel.STRUM_SHIFT;
 		for (group in [play.playerStrums, play.opponentStrums])
 			for (strum in group.members)
 			{
 				strum.useRGBShader = false;
 				if (strum.rgbShader != null) strum.rgbShader.enabled = false;
+				strum.x += shift;
 			}
+		var splashAlpha:Float = CodenameFeel.splashAlpha();
 		for (note in play.unspawnNotes)
+		{
 			if (note.rgbShader != null) note.rgbShader.enabled = false;
+			if (note.mustPress) note.noteSplashData.a = Math.min(note.noteSplashData.a, splashAlpha);
+		}
+	}
+
+	/** visible="false" en la fila del rival del chart: ni sus flechas ni sus notas (cada fotograma, despues de que PlayState las coloque). */
+	function hideRival()
+	{
+		for (strum in play.opponentStrums.members) strum.visible = false;
+		for (note in play.notes.members) if (note != null && !note.mustPress) note.visible = false;
 	}
 
 	/** Transparencia de los huecos del escenario (<gf alpha="0"/>): Codename la ponia en el personaje. */
@@ -582,7 +657,29 @@ class BikiniStage extends CodenameStage
 		fxTweens.set(key, FlxTween.num(fxValues.get(key), value, stepTime(steps), {ease: CodenameStage.easeOf(ease, type)}, function(v:Float) setFx(key, v)));
 	}
 
-	/** Screen Vignette del mod: la imagen vignette en negro a pantalla completa en camHUD (solo con shaders, como alli). */
+	/**
+	 * El orden de capas de camHUD en Codename (PlayState.create): letrero de acierto (BikiniHUD), flechas y notas, lo que
+	 * los guiones ponen en su create() (letras y, encima, la vineta: `addUnderHud`) y despues la barra de vida, los iconos
+	 * y los textos. En Psych la barra va debajo de las notas. Lo de postCreate() va encima de todo (`play.add`).
+	 */
+	function raiseHud()
+	{
+		play.remove(play.uiGroup, true);
+		play.insert(play.members.indexOf(play.noteGroup) + 1, play.uiGroup);
+	}
+
+	/** Pone algo donde lo dejaria el create() de un guion de la cancion: encima de las notas y debajo de la vineta y la barra. */
+	function addUnderHud(spr:FlxSprite)
+	{
+		var at:Int = CodenameFeel.old ? -1 : play.members.indexOf(vignetteSpr != null ? vignetteSpr : play.uiGroup);
+		if (at >= 0) play.insert(at, spr);
+		else play.add(spr);
+	}
+
+	/**
+	 * Screen Vignette del mod: la imagen vignette en negro a pantalla completa en camHUD (solo con shaders, como alli).
+	 * Oscurece las flechas y las letras, pero no la barra de vida (`raiseHud`).
+	 */
 	function setupVignette()
 	{
 		if (!hasEvent('Screen Vignette') || !ClientPrefs.data.shaders) return;
@@ -730,13 +827,14 @@ class BikiniStage extends CodenameStage
 		return out;
 	}
 
-	/** Change HUD Alpha: [tween?, alpha, pasos, ease, tipo] (un tween por elemento, como el mod). */
+	/** Change HUD Alpha: [tween?, alpha, pasos, ease, tipo] (un tween por elemento, como el mod; las colas, opacas). */
 	function hudAlpha(p:Array<Dynamic>)
 	{
 		var target:Float = CodenameStage.num(p[1], 1);
 		var elements:Array<FlxSprite> = hudAlphaElements();
 		if (p[0] == false)
 		{
+			if (!CodenameFeel.old) solidHolds(target);
 			for (e in elements)
 			{
 				FlxTween.cancelTweensOf(e, ['alpha']);
@@ -746,6 +844,7 @@ class BikiniStage extends CodenameStage
 		}
 		var time:Float = stepTime(p[2]);
 		var ease = CodenameStage.easeOf(p[3], p[4]);
+		if (!CodenameFeel.old) solidHolds(target, time, ease);
 		for (e in elements) FlxTween.tween(e, {alpha: target}, time, {ease: ease});
 	}
 
@@ -768,6 +867,7 @@ class BikiniStage extends CodenameStage
 	function setupExtraLines()
 	{
 		singers = new ExtraSingers();
+		if (!CodenameFeel.old) singers.repeats = function(char:Character) return !holdChars.contains(char.curCharacter);
 		var notes:Map<String, Array<ExtraSingerNote>> = ExtraSingers.load(songName);
 		var lines:Dynamic = config.extraLines;
 		if (lines == null) return;
@@ -946,6 +1046,7 @@ class BikiniStage extends CodenameStage
 		var ratio:Float = fpsRatio(0.05, elapsed);
 		if (!tweenZoom) camGame.zoom = FlxMath.lerp(camGame.zoom, play.defaultCamZoom, ratio);
 		camHUD.zoom = FlxMath.lerp(camHUD.zoom, hudZoom, ratio);
+		bopMult = FlxMath.lerp(bopMult, 0, ratio);
 	}
 
 	override function updateBops()
@@ -956,13 +1057,46 @@ class BikiniStage extends CodenameStage
 		play.camZooming = false;
 	}
 
+	override function bop(strength:Float)
+	{
+		if (feel == null) super.bop(strength);
+		else if (ClientPrefs.data.camZooms && bopMult < 9) bopMult += strength;
+	}
+
+	/** Camaras del juego que llevan el golpe (las que copian el zoomMultiplier de camGame en el script de la cancion). */
+	function bopCams():Array<FlxCamera>
+		return [camGame];
+
+	function bopOn()
+	{
+		bopOff();
+		if (bopMult < 0.001 || play.isDead) return;
+		for (cam in bopCams()) addBop(cam, bopGameZoom);
+		addBop(camHUD, bopHudZoom);
+	}
+
+	function addBop(cam:FlxCamera, amount:Float)
+	{
+		if (cam == null || cam.scroll == null) return;
+		bopped.push({cam: cam, zoom: cam.zoom});
+		cam.zoom *= 1 + bopMult * amount;
+	}
+
+	function bopOff()
+	{
+		for (b in bopped) if (b.cam.scroll != null) b.cam.zoom = b.zoom;
+		if (bopped.length > 0) bopped = [];
+	}
+
 	// ------------------------------------------------------------------ bucle
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if (feel != null) feel.keepWindow();
 		play.camZooming = false; // ni el lerp de Psych ni sus "bops": los hace esta clase
 		updateZoom(elapsed);
 		if (singers != null) singers.update();
+		watchVideo();
 	}
 
 	override function updatePost(elapsed:Float)
@@ -1001,12 +1135,14 @@ class BikiniStage extends CodenameStage
 	{
 		zooming = true; // en Codename cualquier nota activa los "bops"
 		if (hud != null) hud.popRating(note);
+		if (feel != null) feel.judged(note);
 		holdHit(note, boyfriend);
 	}
 
 	override function opponentNoteHit(note:Note)
 	{
 		zooming = true;
+		if (feel != null) feel.rivalGlow(note);
 		holdHit(note, note.gfNote ? gf : dad);
 	}
 
@@ -1070,6 +1206,7 @@ class BikiniStage extends CodenameStage
 				var ownAlpha:Float = mem != null && mem.length > 5 ? mem[5] : 1;
 				rememberChar(old, now.alpha);
 				now.alpha = ownAlpha;
+				now.shader = charShaders.get(now.curCharacter);
 			}
 			if (pose == null) setCnPos(now, cnX(old), cnY(old));
 			if (!(persistentChars && restoreChar(now, pose != null)) && pose != null) setCnPos(now, pose[0], pose[1]);
@@ -1105,6 +1242,8 @@ class BikiniStage extends CodenameStage
 				else play.defaultCamZoom = CodenameStage.num(p[0], 1);
 			case 'CameraSpeed':
 				play.cameraSpeed = CodenameStage.num(p[0], CODENAME_FOLLOW) / CODENAME_FOLLOW;
+				// en el mod cambia al instante; PlayState lo pone al fotograma siguiente y, si a la vez cambia el foco, la camara se movia con la velocidad de antes
+				if (feel != null) camGame.followLerp = CODENAME_FOLLOW * play.cameraSpeed * play.playbackRate;
 			case 'Stop Play Tweens':
 				stopPlayTweens = p[0] == true || Std.string(p[0]).toLowerCase() == 'true';
 			case 'Change Character':
@@ -1143,50 +1282,96 @@ class BikiniStage extends CodenameStage
 		if (list == null) return;
 		for (name in Reflect.fields(list))
 		{
-			var key:String = Std.string(Reflect.field(list, name));
-			var video:FlxVideoSprite = new FlxVideoSprite();
-			video.antialiasing = ClientPrefs.data.antialiasing;
-			video.cameras = [videoCam];
-			video.scrollFactor.set();
-			video.visible = false;
-			video.bitmap.onFormatSetup.add(function()
-			{
-				if (video == null || video.bitmap == null || video.bitmap.bitmapData == null) return;
-				// dentro de la pantalla sin deformar, centrado (como VideoSprite.hx)
-				var s:Float = Math.min(FlxG.width / video.bitmap.bitmapData.width, FlxG.height / video.bitmap.bitmapData.height);
-				video.scale.set(s, s);
-				video.updateHitbox();
-				video.screenCenter();
-				// OJO (ver DustinStage): pausar dentro de onFormatSetup podia bloquear el juego; al final del fotograma
-				FlxG.signals.postUpdate.addOnce(function()
-				{
-					if (video == null || video.bitmap == null || video == curVideo) return;
-					video.pause();
-					video.bitmap.time = 0;
-				});
-			});
-			video.bitmap.onEndReached.add(function() FlxG.signals.postUpdate.addOnce(function() endVideo(video)));
-			if (video.load(Paths.video(key)))
-			{
-				video.volumeAdjust = 0; // precarga: arranca mudo y se para en cuanto tiene imagen
-				video.play();
-			}
-			else trace('bikini: no se pudo cargar videos/$key');
-			add(video);
-			videos.set(name, video);
+			if (videoLead <= 0) loadVideo(name);
+			else for (event in PlayState.SONG.events)
+				for (e in (event[1] : Array<Dynamic>))
+					if (e[0] == 'CNE VideoSprite' && Std.string(e[1]).contains('"$name"')) videoQueue.push({time: event[0], name: name});
 		}
+		videoQueue.sort(function(a, b) return a.time < b.time ? -1 : (a.time > b.time ? 1 : 0));
+		openDueVideos(PlayState.startOnTime);
+		#if debug if (Sys.args().contains('-slowvideo')) Sys.sleep(4); #end // pruebas: una carga lenta, para que los videos cortos se gasten en la precarga
 		#end
 	}
+
+	#if VIDEOS_ALLOWED
+	/** Abre un video (bikini.json "videos") y lo deja en pausa en su primer fotograma. */
+	function loadVideo(name:String):FlxVideoSprite
+	{
+		var key:String = Std.string(Reflect.field(config.videos, name));
+		var video:FlxVideoSprite = new FlxVideoSprite();
+		video.antialiasing = ClientPrefs.data.antialiasing;
+		video.cameras = [videoCam];
+		video.scrollFactor.set();
+		video.visible = false;
+		video.bitmap.onFormatSetup.add(function()
+		{
+			if (video == null || !video.exists || video.bitmap == null || video.bitmap.bitmapData == null) return;
+			// dentro de la pantalla sin deformar, centrado (como VideoSprite.hx)
+			var s:Float = Math.min(FlxG.width / video.bitmap.bitmapData.width, FlxG.height / video.bitmap.bitmapData.height);
+			video.scale.set(s, s);
+			video.updateHitbox();
+			video.screenCenter();
+			// OJO (ver DustinStage): pausar dentro de onFormatSetup podia bloquear el juego; al final del fotograma
+			FlxG.signals.postUpdate.addOnce(function()
+			{
+				if (video == null || !video.exists || video.bitmap == null || video == curVideo) return;
+				video.pause();
+				video.bitmap.time = 0;
+			});
+		});
+		video.bitmap.onEndReached.add(function() FlxG.signals.postUpdate.addOnce(function() endVideo(video)));
+		if (video.load(Paths.video(key)))
+		{
+			video.volumeAdjust = 0; // precarga: arranca mudo y se para en cuanto tiene imagen
+			video.play();
+		}
+		else trace('bikini: no se pudo cargar videos/$key');
+		add(video);
+		videos.set(name, video);
+		return video;
+	}
+
+	/** videoLead: abre los que salen dentro de ese rato. Empezando a mitad, tambien los de poco antes, que pueden estar en marcha. */
+	function openDueVideos(pos:Float)
+	{
+		while (videoQueue.length > 0 && videoQueue[0].time - videoLead <= pos)
+		{
+			var due = videoQueue.shift();
+			if (due.time > pos - 30000 && !videos.exists(due.name)) loadVideo(due.name);
+		}
+	}
+
+	/** videoLead: el que ha acabado, fuera de la memoria (al final del fotograma: puede venir de un aviso del propio video). */
+	function dropVideo(video:FlxVideoSprite)
+	{
+		if (videoLead <= 0 || videos == null) return;
+		for (name => other in videos)
+			if (other == video)
+			{
+				videos.remove(name);
+				break;
+			}
+		FlxG.signals.postUpdate.addOnce(function()
+		{
+			if (!video.exists) return;
+			PlayState.instance.remove(video, true);
+			video.destroy();
+		});
+	}
+	#end
 
 	function playVideo(name:String)
 	{
 		#if VIDEOS_ALLOWED
 		var video:FlxVideoSprite = videos != null ? videos.get(name) : null;
+		// videoLead y vuelto atras (la jeringa): ya se habia soltado
+		if (video == null && videoLead > 0 && videos != null && play.replayAge <= 0) video = loadVideo(name);
 		if (video == null) return;
 		var at:Int = PlayState.instance.videoAt(video);
 		if (at < 0)
 		{
 			video.stop(); // empezando a mitad: ya habria acabado
+			dropVideo(video);
 			return;
 		}
 		if (curVideo != null && curVideo != video) endVideo(curVideo);
@@ -1194,8 +1379,28 @@ class BikiniStage extends CodenameStage
 		videoPlaying = true;
 		video.visible = true;
 		video.volumeAdjust = 1;
+		videoFrom = Conductor.songPosition - at;
+		videoLength = 0;
+		if (!video.bitmap.willPlay)
+		{
+			// se acabo en la precarga (bombacha, de Rempalago, dura 1 s): resume() no hace nada, hay que pararlo y empezar de nuevo (como en DustinStage)
+			video.stop();
+			video.play();
+		}
 		video.bitmap.time = at;
 		video.resume();
+		#end
+	}
+
+	/** Si el video no llega a salir o no avisa de que ha acabado, se quita igual a su hora: se quedaba tapando la escena (29/12/2026). */
+	function watchVideo()
+	{
+		#if VIDEOS_ALLOWED
+		if (videoQueue.length > 0) openDueVideos(Conductor.songPosition);
+		if (!videoPlaying || curVideo == null || curVideo.bitmap == null) return;
+		videoLength = Math.max(videoLength, haxe.Int64.toInt(curVideo.bitmap.length));
+		if (videoLength <= 0 && curVideo.bitmap.isPlaying) return; // aun no dice cuanto dura: que siga
+		if (Conductor.songPosition > videoFrom + Math.max(videoLength, 1000) * Math.max(play.playbackRate, 1) + 700) endVideo(curVideo);
 		#end
 	}
 
@@ -1227,9 +1432,10 @@ class BikiniStage extends CodenameStage
 		if (video == introVideo && introSkip != null) introSkip.finish();
 		video.stop();
 		video.visible = false;
-		if (video != curVideo) return;
+		if (video != curVideo) return; // uno que se acaba en la precarga se queda para su hora
 		curVideo = null;
 		videoPlaying = false;
+		dropVideo(video);
 	}
 	#end
 
@@ -1251,6 +1457,8 @@ class BikiniStage extends CodenameStage
 
 	override function destroy()
 	{
+		FlxG.signals.preDraw.remove(bopOn);
+		FlxG.signals.preUpdate.remove(bopOff);
 		Paths.forceGPUCaching = false;
 		if (savedTitle != null)
 		{

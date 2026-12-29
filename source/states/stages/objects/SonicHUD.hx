@@ -11,8 +11,8 @@ import objects.HealthIcon;
  * "Score | Misses" (en botplay, "SUNKY IS PLAYING" con los colores del arcoiris).
  * Los tamanos y desplazamientos salen de data/<cancion>/healthProps.json, como en el mod.
  * Sustituye a la barra, los iconos, la puntuacion y el rotulo de botplay de Psych.
- * Sin marco (frameImage null o ''): las canciones que no estan en la lista del script, como found-you (el
- * mod pedia hud/hud_general, que no existe, y no se veia nada).
+ * Las canciones que no estan en la lista del script llevan hud/hud_general (found-you). Sin marco
+ * (frameImage null o ''): godspeed, comprobado en un video del mod (28/12/2026).
  */
 @:access(states.PlayState)
 class SonicHUD

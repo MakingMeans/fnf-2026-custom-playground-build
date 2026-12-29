@@ -10,7 +10,7 @@ import sys.io.File;
 /**
  * Lo que Raymond toca del PC (decision del usuario, 25/12/2026; docs/specs/mischief.md), una sola vez cada cosa:
  *   - tras su charla del castillo de W5, diez txt suyos en el escritorio;
- *   - al caer del puente de W12, un fondo de pantalla suyo;
+ *   - al caer del puente de W12, un fondo de pantalla suyo (y, si Wallpaper Engine esta abierto, lo para: lo taparia);
  *   - la primera vez que se entra en W14, cierra Steam. Nunca con un juego de Steam abierto: entonces dice cual es y se burla.
  *
  * Al empezar a jugar se avisa (states/NoticeState): aceptar o cerrar el juego. Todo se deshace con `UNDO_EVERYTHING.bat`, que esta en su carpeta desde ese
@@ -22,6 +22,9 @@ class Mischief
 	static inline final UNDO:String = 'UNDO_EVERYTHING.bat';
 	static inline final WALLPAPER:String = 'raymond_was_here.jpg';
 	static inline final KEPT:String = 'your_wallpaper';
+	/** Wallpaper Engine: sus dos programas y la carpeta en la que lo instala Steam. */
+	static final LIVE:Array<String> = ['wallpaper32.exe', 'wallpaper64.exe'];
+	static inline final LIVE_FOLDER:String = 'wallpaper_engine';
 
 	static var data:Dynamic = null;
 
@@ -126,7 +129,10 @@ class Mischief
 			var before:String = pretend() ? '' : Native.wallpaper();
 			var folder:String = Path.directory(Path.normalize(mine));
 			if (!FileSystem.exists(folder)) FileSystem.createDirectory(folder);
-			if (Path.withoutDirectory(before.replace('\\', '/')) != WALLPAPER) // si el de ahora ya es suyo (otra partida), el bueno es el guardado
+			var live:String = liveWallpaper();
+			var saved:Array<String> = undoLines(folder);
+			var fresh:Bool = Path.withoutDirectory(before.replace('\\', '/')) != WALLPAPER;
+			if (fresh) // si el de ahora ya es suyo (otra partida), el bueno es el guardado
 			{
 				var kept:String = '';
 				if (before != '' && FileSystem.exists(before))
@@ -136,18 +142,52 @@ class Mischief
 					// si ya es la copia (se deshizo y el original no estaba), copiarla sobre si misma la vaciaria
 					if (Path.normalize(before).toLowerCase() != Path.normalize(Path.join([folder, kept])).toLowerCase()) File.copy(before, Path.join([folder, kept]));
 				}
-				// lo lee OfferingBox.exe al deshacerlo: la copia, donde estaba y como se ajustaba. De mentira, nunca: al deshacer quitaria el de verdad
-				if (!pretend()) File.saveContent(Path.join([folder, 'undo.txt']), [kept, before, Native.wallpaperStyle('WallpaperStyle'), Native.wallpaperStyle('TileWallpaper')].join('\n') + '\n');
+				saved = [kept, before, Native.wallpaperStyle('WallpaperStyle'), Native.wallpaperStyle('TileWallpaper'), saved[4]];
 			}
+			if (live != '') saved[4] = live;
+			// lo lee OfferingBox.exe al deshacerlo: la copia, donde estaba, como se ajustaba y el Wallpaper Engine que paro. De mentira, nunca: al
+			// deshacer quitaria el de verdad (salvo al probar esto ultimo, con -live-wallpaper)
+			if (live != '' || fresh && !pretend()) File.saveContent(Path.join([folder, 'undo.txt']), saved.join('\n') + '\n');
 			File.copy(Paths.getPath('images/raymond/wallpaper.jpg', IMAGE), mine);
 			OfferingBox.write(); // el .bat repone el fondo con su programa: que este
 			writeUndo();
 			hung = true;
+			if (live != '') Native.launch(live, Path.directory(live.replace('\\', '/')).replace('/', '\\'), '-control stop');
 			if (pretend()) File.saveContent('${Raymond.sandbox()}/wallpaper.txt', mine);
 			else sys.thread.Thread.create(() -> Native.setWallpaper(mine)); // Windows avisa a todas las ventanas: puede tardar
 		}
 		catch (e:Dynamic) trace('Raymond no ha podido cambiar el fondo');
 		#end
+	}
+
+	/**
+	 * Donde esta Wallpaper Engine, si esta abierto; vacio si no. Pinta encima del fondo de Windows, y el de ella no se veia (le paso al usuario, 29/12/2026).
+	 * No se cierra: se para con su propia orden, `-control stop` (help.wallpaperengine.io/en/functionality/cli.html), y al deshacerlo se le manda
+	 * `-control play`. En las pruebas, solo uno de mentira y solo ese: `-live-wallpaper <su .exe>`, que tiene que estar abierto.
+	 */
+	static function liveWallpaper():String
+	{
+		var fake:String = testing() ? given('-live-wallpaper') : null;
+		if (pretend() && fake == null) return '';
+		for (name in LIVE)
+		{
+			var path:String = Native.programPath(name);
+			var clean:String = Path.normalize(path.replace('\\', '/')).toLowerCase();
+			if (path == '' || Path.withoutDirectory(Path.directory(clean)) != LIVE_FOLDER) continue;
+			if (fake == null || clean == Path.normalize(fake.replace('\\', '/')).toLowerCase()) return path;
+		}
+		return '';
+	}
+
+	/** Las cinco lineas de undo.txt: la copia, donde estaba el fondo, sus dos ajustes y el Wallpaper Engine que paro (vacio: ninguno). */
+	static function undoLines(folder:String):Array<String>
+	{
+		var out:Array<String> = [];
+		#if sys
+		var file:String = Path.join([folder, 'undo.txt']);
+		if (FileSystem.exists(file)) out = [for (line in File.getContent(file).split('\n')) line.trim()];
+		#end
+		return [for (i in 0...5) out[i] ?? ''];
 	}
 
 	/** Lo que hace falta para reponer el fondo, si ahora mismo el del PC es el suyo: la partida de los eventos vacia su carpeta, y eso no se puede perder. */
@@ -263,6 +303,8 @@ class Mischief
 	public static function writeUndo()
 	{
 		var names:Array<String> = [for (note in (text().desktop : Array<Array<String>>)) note[0]];
+		var live:String = undoLines(Path.join([Raymond.place(), 'offering_box']))[4].replace('%', '%%');
+		var liveName:String = Path.withoutDirectory(live.replace('\\', '/'));
 		var out:Array<String> = [
 			'@echo off',
 			'rem FNF 2026 Playground: puts your PC back the way it was. Safe to run at any time, as many times as you want.',
@@ -285,6 +327,8 @@ class Mischief
 			'for %%f in ("%~dp0offering_box\\$KEPT.*") do reg add "HKCU\\Control Panel\\Desktop" /v Wallpaper /t REG_SZ /d "%%~ff" /f >nul',
 			'rundll32.exe user32.dll,UpdatePerUserSystemParameters 1, True',
 			'echo If the wallpaper has not changed yet, it will after you sign in to Windows again.',
+			live == '' ? 'rem    Wallpaper Engine was not open, so it was not touched.' : 'rem    She paused Wallpaper Engine. It only needs to be told to play again.',
+			live == '' ? 'rem' : 'if exist "$live" tasklist /fi "imagename eq $liveName" /nh | "%SystemRoot%\\System32\\find.exe" /i "$liveName" >nul && start "" "$live" -control play',
 			':steam',
 			'rem 3. Steam was only closed, never touched. Open it whenever you want.',
 			'if exist "%~dp0offering_box\\" echo done>"%~dp0offering_box\\$UNDONE"',

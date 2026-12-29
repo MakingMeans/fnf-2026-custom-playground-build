@@ -491,12 +491,8 @@ class FatalityStage extends SonicStage
 
 		// healthbar.lua: sin la barra de Psych; la del mod sale con "FatalityFlashin flash"
 		play.healthBar.visible = play.iconP1.visible = play.iconP2.visible = false;
-		// cleanResolution.hx: el combo dentro de la ventana; el resto del HUD, centrado en ella
-		if (!ClientPrefs.data.middleScroll)
-		{
-			play.comboGroup.x -= (FlxG.width - CAM_W) / 2;
-			play.comboGroup.y += 100 * (ClientPrefs.data.downScroll ? -1 : 1);
-		}
+		// cleanResolution.hx: el HUD, centrado en la ventana; el letrero entre las dos filas no cabe y va debajo
+		if (!ClientPrefs.data.middleScroll) ratings.shift.y = 80;
 		play.uiGroup.x -= (FlxG.width - CAM_W) / 2;
 
 		FlxSprite.defaultAntialiasing = false;

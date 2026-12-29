@@ -221,7 +221,7 @@ BLOCKS = {
     # W2X
     'ego-renegade-boy': [('yellow', 112)],
     'flowering-night': [('red', 78), ('red', 92)],
-    'crossed-out': [('brown', 78), ('brown', 148), ('brown', 250)],
+    'choma': [('red', 116.8), ('green', 228), ('red', 301.4)],  # antes de las notas de Sans, de la tinta y de todo junto (29/12/2026)
     'scarlet': [('red', 22), ('red', 56), ('red', 92)],
     'ievan-polkka': [('brown', 48), ('purple', 83)],
     'too-slow': [('purple', 120)],
@@ -295,7 +295,7 @@ def extras():
         'ievan-polkka': {'leeks': spaces('ievan-polkka', 2900, None, 2, 100), 'choruses': sec((34.3, 50.4), (82.7, 98.9), (114.9, 131))},
         # sin puerros mientras se dibuja: ESPACIO entrega la hoja
         'ievan-polkka-bf-mix': {'leeks': [t for t in spaces('ievan-polkka-bf-mix', 2900, None, 2, 110) if not 49000 < t < 81000],
-                                'choruses': sec((34.3, 50), (98.8, 115)), 'sketch': pages((49.4, 63.6, ['fumo_interview', 'code_best_movie', 'icon_valorant', 'meme_circus']), (65.2, 79.4, ['fumo_id_card', 'code_3_forms', 'icon_reimu', 'meme_cirno']))},
+                                'choruses': sec((34.3, 50), (98.8, 115)), 'sketch': pages((49.4, 63.6, ['fumo_interview', 'code_best_movie', 'icon_valorant', 'meme_circus', 'meme_tele_abrazo']), (65.2, 79.4, ['fumo_id_card', 'code_3_forms', 'icon_reimu', 'meme_cirno', 'meme_sombrero_ojos']))},
         'cataclysm': {
             'moves': sec((14, 90), (108, 157), (381, 399), (434, 447)),            # cielo; y luego, el rayo
             'drain': sec((165, 209), (399, 411), (428, 447)),                       # castigo
@@ -312,9 +312,9 @@ def extras():
                            'soul': sec((94.8, 104.5), (168.7, 179.7))},
         # solo una seccion de dibujo, en huecos sin notas del jugador (24/12/2026)
         'weathergirl': {'sketch': pages((137, 159.5, ['code_carried_away_1', 'code_carried_away_2', 'fumo_standing', 'code_good_end', 'meme_kitasan']), (161.5, 185, ['fumo_classic', 'code_fatherson', 'code_fernfern', 'code_happy_crima', 'meme_fusion']))},
-        'teto-the-31st': {'sketch': pages((59.8, 81.4, ['fumo_kart', 'code_carried_away_3', 'icon_troll', 'meme_evolution']))},
-        'bake-no-hana': {'sketch': pages((53.8, 64.2, ['fumo_gohei', 'code_carried_away_4', 'icon_vbuck']))},
-        'terminated': {'sketch': pages((124.6, 135.8, ['fumo_office', 'code_crima_again', 'icon_lol', 'code_carried_away_5', 'meme_number']))},
+        'teto-the-31st': {'sketch': pages((59.8, 81.4, ['fumo_kart', 'code_carried_away_3', 'icon_troll', 'meme_evolution', 'meme_terraria', 'meme_platino_undertale']))},
+        'bake-no-hana': {'sketch': pages((53.8, 64.2, ['fumo_gohei', 'code_carried_away_4', 'icon_vbuck', 'meme_ciervo_chibi', 'meme_ciervo_saludo']))},
+        'terminated': {'sketch': pages((124.6, 135.8, ['fumo_office', 'code_crima_again', 'icon_lol', 'code_carried_away_5', 'meme_number', 'meme_wifi_sakuya']))},
         # solo una seccion de alma, en los huecos sin notas del jugador (24/12/2026)
         'cornered': {'soul': sec((163.4, 176.4), (190.4, 198.2))},
         'kinemorto': {'soul': sec((87.6, 99.1))},

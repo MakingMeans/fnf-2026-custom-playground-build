@@ -172,6 +172,9 @@ class TripleTroubleStage extends SonicStage
 	var phantomDrop:Float;
 	var phantomTime:Float;
 
+	/** Los pasos en los que la camara salta de golpe (los pone el exe; el chart repite casi todos con "cameraSpeed"). */
+	static final SNAP_STEPS:Array<Int> = [1296, 2828, 2912, 2928, 2944, 3232, 3236, 3240, 3244, 3296, 3300, 3304, 3308];
+
 	// cutscene.lua
 	var firstPlay:Bool;
 	var introHold:Bool;
@@ -190,6 +193,10 @@ class TripleTroubleStage extends SonicStage
 		hudFrameOffset.set(-190, -65);
 		play.songCard = false; // su pantalla de inicio (StartScreen)
 		firstPlay = !PlayState.seenCutscene;
+		// TripleTroubleStage.onStepHit del exe
+		stepSpeed = function(step:Int):Float return step >= 1168 && step < 1264 ? 10 : (SNAP_STEPS.contains(step) ? 100000 : 1);
+		cueAt(448, function() bfCam.y = 950);
+		cueAt(1360, function() dadCam.set(1150, 850));
 		// en create: PlayState llama a startCallback antes que a createPost
 		setStartCallback(startIntro);
 		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: sin cuenta atras cuando ya se vio
@@ -390,7 +397,7 @@ class TripleTroubleStage extends SonicStage
 		ringText.cameras = [camHUD];
 		add(ringText);
 		keepRings();
-		// el mod movia comboGroup (-502, 520): con su motor quedaba abajo a la izquierda, con el nuestro saldria de la pantalla
+		ratings.shift.set(-502, 520); // el mod mueve su comboGroup: queda abajo a la izquierda, encima del icono del rival
 
 		// shaders.lua
 		if (ClientPrefs.data.shaders)
@@ -1034,17 +1041,19 @@ class TripleTroubleStage extends SonicStage
 	/**
 	 * Adonde mira la camara en cada escena (con Knuckles y en el segundo Xeno, BF esta a la izquierda). No esta en los
 	 * scripts del mod: lo cambia su exe (GameplayCamera.onEvent, "tripletroublebgchange"), que ademas suelta el zoom.
+	 * Con Knuckles los dos puntos empiezan en BF y el suyo llega en el paso 1360; en xeno2 y xeno3 el zoom va con quien canta.
 	 */
 	function sceneCamera(bg:String)
 	{
 		switch (bg)
 		{
 			case 'egg': bfCam.set(1200, 850); dadCam.set(700, 850);
-			case 'knux': bfCam.set(650, 850); dadCam.set(1150, 850);
+			case 'knux': bfCam.set(650, 850); dadCam.set(650, 850);
 			case 'xeno2': bfCam.set(650, 1000); dadCam.set(1200, 850);
 			case 'xeno', 'xeno3': bfCam.set(1250, 1000); dadCam.set(850, 850);
 			default: return;
 		}
+		if (bg != 'xeno') sectionZoom = bg.startsWith('xeno') ? [0.75, 0.6] : null;
 		restZoom();
 	}
 
@@ -1103,6 +1112,12 @@ class TripleTroubleStage extends SonicStage
 				destroyAll(knux);
 				glow.visible = true;
 				changeCharacters(XENO_RIGHT, BF_PERSPECTIVE);
+				// reflejado con la escala, como en la muerte de Fate: con flipX, flxanimate se guia por el ancho del fotograma anterior y salia unos 700 px a la derecha
+				if (dad.flipX)
+				{
+					dad.flipX = false;
+					dad.scale.x = -dad.scale.x;
+				}
 				dad.setPosition(1435, 695);
 				boyfriend.setPosition(130, 950);
 				setIdleSuffix('-knux');
@@ -1272,11 +1287,16 @@ class TripleTroubleGameOver extends GameOverCustom
 	var looping:Bool = false;
 	var confirmed:Bool = false;
 	var flashed:Bool = false;
-	var endSound:String;
 	var voice:FlxSound;
 	var hudCam:FlxCamera;
 	var subtitle:FlxText;
 	var subtitleBG:FlxSprite;
+
+	public function new()
+	{
+		super();
+		lateEnd = wholeLastFrame = true; // la musica sigue hasta que acaba la animacion de confirmar
+	}
 
 	override function create()
 	{
@@ -1287,8 +1307,6 @@ class TripleTroubleGameOver extends GameOverCustom
 		FlxG.camera.scroll.set();
 		FlxG.camera.targetOffset.set();
 		FlxG.camera.zoom = 0.7;
-		endSound = GameOverSubstate.endSoundName;
-		GameOverSubstate.endSoundName = '';
 
 		var key:String = line == 'xeno' ? Std.string(FlxG.random.int(1, 3)) : line;
 		hudCam = new FlxCamera();
@@ -1327,12 +1345,12 @@ class TripleTroubleGameOver extends GameOverCustom
 			voice.play();
 			if (hudCam != null) hudCam.alpha = 1;
 		}
-		if (confirmed && !flashed && anim == 'deathConfirm' && bf.isAnimationFinished())
+		if (confirmed && !flashed && anim == 'deathConfirm' && sub.animationOver())
 		{
 			flashed = true;
 			FlxG.camera.flash(0xFFFF0000, 1, null, true);
 			bf.visible = false;
-			if (endSound != null && endSound.length > 0) FlxG.sound.play(Paths.music(endSound));
+			sub.playEnd();
 		}
 	}
 

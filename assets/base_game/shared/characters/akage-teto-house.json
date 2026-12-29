@@ -18,8 +18,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-64,
-				-285
+				-47,
+				-279
 			]
 		},
 		{
@@ -29,8 +29,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-241,
-				-342
+				-257,
+				-339
 			]
 		},
 		{
@@ -40,8 +40,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-177,
-				-257
+				-179,
+				-250
 			]
 		},
 		{
@@ -51,8 +51,8 @@
 			"loop": false,
 			"indices": [],
 			"offsets": [
-				-216,
-				-407
+				-225,
+				-425
 			]
 		}
 	],
@@ -61,8 +61,8 @@
 	"sing_duration": 4,
 	"healthicon": "akage-teto",
 	"position": [
-		-784,
-		-595
+		-872,
+		-395
 	],
 	"camera_position": [
 		0,

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pieces.png">
+	<SubTexture name="buggy_s00000" x="0" y="0" width="104" height="104"/>
+	<SubTexture name="buggy_s10000" x="106" y="0" width="104" height="142"/>
+	<SubTexture name="buggy_s20000" x="212" y="0" width="94" height="152"/>
+	<SubTexture name="buggy_p00000" x="308" y="0" width="104" height="104"/>
+	<SubTexture name="buggy_p10000" x="414" y="0" width="104" height="142"/>
+	<SubTexture name="buggy_p20000" x="520" y="0" width="94" height="152"/>
+	<SubTexture name="bf_hiiya0000" x="616" y="0" width="19" height="27"/>
+	<SubTexture name="bf_oh0000" x="637" y="0" width="22" height="21"/>
+	<SubTexture name="bf_victory0000" x="661" y="0" width="25" height="25"/>
+	<SubTexture name="bf_front0000" x="688" y="0" width="18" height="25"/>
+	<SubTexture name="bf_duck0000" x="708" y="0" width="19" height="18"/>
+	<SubTexture name="bf_idle0000" x="729" y="0" width="20" height="25"/>
+	<SubTexture name="raymond_front0000" x="751" y="0" width="16" height="28"/>
+	<SubTexture name="raymond_idle0000" x="769" y="0" width="15" height="28"/>
+	<SubTexture name="raymond_back0000" x="786" y="0" width="16" height="28"/>
+	<SubTexture name="raymond_up0000" x="804" y="0" width="16" height="28"/>
+	<SubTexture name="raymond_burnt0000" x="822" y="0" width="16" height="29"/>
+	<SubTexture name="star10000" x="840" y="0" width="15" height="16"/>
+	<SubTexture name="star20000" x="857" y="0" width="15" height="16"/>
+	<SubTexture name="star30000" x="874" y="0" width="15" height="16"/>
+	<SubTexture name="star40000" x="891" y="0" width="15" height="16"/>
+	<SubTexture name="inside0000" x="908" y="0" width="44" height="50"/>
+	<SubTexture name="tube0000" x="954" y="0" width="48" height="62"/>
+	<SubTexture name="bar0000" x="1004" y="0" width="48" height="11"/>
+	<SubTexture name="lamp0000" x="1054" y="0" width="13" height="32"/>
+	<SubTexture name="shard10000" x="1069" y="0" width="7" height="7"/>
+	<SubTexture name="shard20000" x="1078" y="0" width="7" height="7"/>
+	<SubTexture name="shard30000" x="1087" y="0" width="7" height="7"/>
+</TextureAtlas>

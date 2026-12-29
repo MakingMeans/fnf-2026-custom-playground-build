@@ -409,7 +409,7 @@ class LevelListSubState extends MusicBeatSubstate
 			var all:Array<String> = [];
 			if (hasKeyItem(node)) all.push(Items.keyInfo(node.keyItem).name);
 			else if (node.item != null && Items.info(node.item) != null) all.push(Items.info(node.item).name);
-			if (OverworldData.hasSecret(file, node)) all.push(OverworldData.secretOpenAlready(world, node) ? 'a secret path (already open)' : 'a secret path');
+			if (OverworldData.hasSecret(file, node)) all.push('a secret path');
 			var parts:Array<String> = [];
 			if (node.note != null && node.note.length > 0) parts.push('Beat it: a note with a code'); // sale al superarlo, no con las estrellas
 			if (all.length > 0) parts.push((node.missions != null && node.missions.length > 0 ? 'All stars: ' : 'Secret exit: ') + all.join(' and '));

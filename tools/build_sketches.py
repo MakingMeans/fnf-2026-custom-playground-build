@@ -25,6 +25,9 @@ STEP = 4
 RATE = 44100
 FFMPEG = 'C:/Program Files/Krita (x64)/bin/ffmpeg.exe'
 
+# de los viejos, los tres en que el negro tapaba parte del rojo que puntua: tambien con la imagen tal cual (28/12/2026, con su si)
+SHARP = ('code_3_forms', 'code_crima_again', 'code_good_end')
+
 
 def even(points):
     """Los mismos trazos con un punto cada STEP px."""
@@ -197,7 +200,7 @@ def main():
         if name in SKIP or kind.lower() not in ('.jpg', '.png'):
             continue
         for key, part in PARTS.get(name, {name: None}).items():
-            layers[key], done, todo = sheet(os.path.join(SOURCE, file), part, name.startswith('meme_'))
+            layers[key], done, todo = sheet(os.path.join(SOURCE, file), part, name.startswith('meme_') or key in SHARP)
             layers[key].save(os.path.join(IMAGES, key + '.png'), optimize=True)
             data[key] = {'image': 'sketch/' + key, 'art': True, 'done': flat(done), 'todo': flat(todo)}
             print(key, 'hecho', sum(len(s) // 2 for s in data[key]['done']) * STEP, 'px; por hacer', sum(len(s) // 2 for s in data[key]['todo']) * STEP, 'px')

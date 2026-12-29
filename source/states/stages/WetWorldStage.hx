@@ -48,6 +48,8 @@ class WetWorldStage extends MarioStage
 	var contrast:BrightnessContrastShader;
 	var oldTv:OldTVShader;
 	var vcr:VCRMario85Shader;
+	/** Los filtros de la cámara del juego, que en el mod siguen puestos en el game over (PlayState los quita al morir). */
+	public var gameFilters:Array<openfl.filters.BitmapFilter>;
 
 	var wall:BGSprite;
 	var middle:BGSprite;
@@ -189,7 +191,6 @@ class WetWorldStage extends MarioStage
 		addBehindBF(front3d);
 		addBehindBF(front);
 		camHUD.alpha = 0; // noHUD del mod: hasta el "Ocultar HUD 2" de los 12,8 s
-		play.useModHealth();
 
 		for (note in unspawnNotes)
 		{
@@ -220,7 +221,7 @@ class WetWorldStage extends MarioStage
 		contrast = new BrightnessContrastShader();
 		var list:Array<openfl.filters.BitmapFilter> = [new ShaderFilter(contrast)];
 		if (camGame.filters != null) list = list.concat(camGame.filters);
-		camGame.filters = list;
+		camGame.filters = gameFilters = list;
 
 		lazyChars = LazyCharacters.create(play);
 		#if hxvlc
@@ -581,6 +582,8 @@ class WetWorldGameOver extends GameOverCustom
 		super();
 		this.stage = stage;
 		autoLoop = false;
+		endFadeDelay = 0.7; // endFadeTime 2 del mod: 35 % de espera y 65 % de fundido
+		endFadeTime = 1.3;
 	}
 
 	override function create()
@@ -590,6 +593,7 @@ class WetWorldGameOver extends GameOverCustom
 		FlxG.camera.target = null;
 		FlxG.camera.scroll.set();
 		FlxG.camera.zoom = 0.8;
+		FlxG.camera.filters = stage.gameFilters;
 
 		faceless = new FlxSprite();
 		faceless.frames = Paths.getSparrowAtlas('abandoned/Greenio_GameOver_Assets');

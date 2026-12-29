@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LEVELS = os.path.join(ROOT, 'assets', 'shared', 'data', 'platform')
 DEMOS = os.path.join(ROOT, '.claude', 'plataformas')
+ROOMS = os.path.join(ROOT, 'tools', 'platform_check', 'salas')
 COLORS = ['yellow', 'green', 'red', 'blue', 'orange', 'purple', 'brown', 'black']
 LOW = getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0)  # con prioridad baja: que no estorbe a quien este jugando mientras tanto
 LIMIT = 1500000  # por tramo (con la carrera guardada hay mas caminos que probar: el puente de pruebas pide 1,2 millones)
@@ -131,7 +132,10 @@ def replay(names):
                 options = {'replay': demo, **({'race': 0} if '_carrera' in demo else {}), **({'trace': 1} if os.environ.get('FNF_CHECK_TRACE') else {})}
                 with open(demo, encoding='utf-8') as file: skill = json.load(file).get('skill', 940)  # los niveles que cambia el autor se miran sin margen
                 result = subprocess.run(['node', script, path, ','.join(solid) or '-', '0', str(skill), '-', '-', json.dumps(options)], capture_output=True, text=True, creationflags=LOW)
-                fine = result.returncode == 0 and json.loads(result.stdout)['ok']
+                end = json.loads(result.stdout) if result.returncode == 0 else {}
+                fine = end.get('ok', False)
+                # con el motor y la carrera detras (The Uprising), la solucion del nivel acaba donde sale Raymond: la puerta es la de la carrera
+                if not fine and level.get('event') and level.get('race') and '_carrera' not in demo: fine = end.get('column', 0) >= level['event']['at']
                 bad += not fine
                 if 'trace' in options: print(result.stderr) # FNF_CHECK_TRACE=1: por donde va BF, para compararlo con el juego (-platform-trace)
                 print('%-4s %-10s %-24s %s' % ('ok' if fine else 'MAL', name, os.path.basename(demo), result.stdout.strip() or result.stderr[-300:]), flush=True)
@@ -167,6 +171,18 @@ def main(names):
             paths[name], level_tempo[name] = os.path.abspath(path), level.get('tempo')
             others = [c for c in COLORS if c != level.get('color')]
             demo = os.path.join(DEMOS, name)
+            if os.path.isfile(os.path.join(ROOMS, name + '.json')) and not level.get('edited'):  # los que van por salas (28/12/2026): sala tras sala, con atajos.py
+                import atajos
+                with atajos.Lab() as lab: wrong, _ = atajos.chain(lab, name, level, atajos.read(os.path.join(ROOMS, name + '.json')), ('black',) if name == 'cataclysm' else (), demo=demo + '.json')
+                bad += wrong
+                if name == 'cataclysm':
+                    walls = impossible(level, COLORS[:-1])
+                    print('%-4s %-10s sin el negro, huecos que ningun salto cruza en las columnas %s; con el, %s' % ('ok' if walls and not impossible(level, COLORS) else 'MAL', name, walls, impossible(level, COLORS)))
+                    bad += not walls
+                if level.get('race'): jobs.append((name, 'la carrera', [], 940, demo + '_carrera.json', True, {'race': 0, 'fast': 300}, []))
+                for i, (x, y) in enumerate(sorted((x, y) for y, row in enumerate(level['rows']) for x, char in enumerate(row) if char == 'C')):
+                    if level.get('race') and x > level['race']['x']: after.append((name, 'desde el punto %d' % (i + 1), [], 940, '-', True, {'from': demo + '_carrera.json', 'check': i, 'lap': 0, 'fast': 300}, []))
+                continue
             if name == 'cataclysm':
                 jobs += [(name, 'solo el negro', ['black'], 940, demo + '.json', True), (name, 'todos', COLORS, 940, demo + '_todos.json', True),
                          ]

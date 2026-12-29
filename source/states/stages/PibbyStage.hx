@@ -1,6 +1,5 @@
 package states.stages;
 
-import flixel.FlxObject;
 import flixel.tweens.FlxEase.EaseFunction;
 import openfl.filters.ShaderFilter;
 import openfl.filters.BitmapFilter;
@@ -13,7 +12,7 @@ import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
  * Pibby: Apocalypse (carpeta de mod de Psych Engine 0.7, todo en Lua). Escenario "pibby-lab" (su `lab`): Suffering
  * Siblings (tools/ports/pibby.py). Aqui va lo que hacian, juntos, sus Lua:
  *  - stages/lab.lua: el suelo, la oscuridad y la luz de la lampara (delante de los personajes, a x6) que parpadean sin
- *    parar (0,3 s de tween y 0,4 s entre uno y otro) y se balancean con la cancion; el negro del principio y las
+ *    parar; el negro del principio y las
  *    franjas de cine (Move1/Move2 en el HUD, Move1B/Move2B encima de todo).
  *  - scripts/ globales: la camara se inclina 1,5 grados hacia donde canta el que esta enfocado (Pibby apocalypse base),
  *    las flechas del rival con el sombreador NewGlitch2 temblando cada paso (opponentGlitchNote), los iconos en el centro
@@ -28,8 +27,8 @@ import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
  *    Jake (add2Icon), la camara que sigue al que canta y se asoma hacia su flecha (camMovement), las fuentes, los
  *    sombreadores de camara (Apocalypse shader: aberracion cromatica y desenfoque radial al azar con las notas del
  *    rival), Jake (Jake.lua), sus eventos "Ansfoxy" (events.lua) y los zooms por paso y pulso (script.lua).
- * El orden en que el mod corria sus Lua decide quien gana con el zoom de reposo; esta clase lo respeta (ver
- * updateZoom). Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
+ * Donde el port y el juego original no cuadran (sitios, camara, siluetas de la pelea...), manda el original: ver labOriginal.
+ * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
 @:access(objects.Bar)
@@ -43,14 +42,12 @@ class PibbyStage extends BaseStage
 	var bg1:FlxSprite;
 	var bg2:FlxSprite;
 	var bg3:FlxSprite;
-	var lightTween:Bool;
 	var black:FlxSprite;
 	var gameCover:FlxSprite;
 	var move1:FlxSprite;
 	var move2:FlxSprite;
 	var move1B:FlxSprite;
 	var move2B:FlxSprite;
-	var swing:Bool;
 
 	// personajes y HUD
 	var jake:Character;
@@ -85,18 +82,9 @@ class PibbyStage extends BaseStage
 	var blurVal:Float;
 
 	// estado de sus Lua
-	var mid:Bool;
-	var follow:Bool;
-	var followObj:FlxObject;
-	var followTween:FlxTween;
+	var mid:Bool; // la V3
 	var twoBeat:Bool;
 	var cam:Bool;
-	var focus:Bool;
-	var focado:Bool;
-	var focada:Bool;
-	var introFocada:Bool;
-	var foca2:Bool;
-	var prefight:Bool;
 	var noRating:Bool;
 	var noNotes:Bool;
 	var startCam:Bool;
@@ -111,21 +99,47 @@ class PibbyStage extends BaseStage
 	var strumBase:Array<FlxPoint>;
 	var defaultOppX:Array<Float>;
 
+	// lo que cambia de una cancion a otra (initState pone lo del mod; ver labOriginal)
+	var camBf:FlxPoint; // lo que se suma al centro de BF y del rival para la camara
+	var camDad:FlxPoint;
+	var hudBump:Float; // cuanto del zoom del HUD se usa en los golpes
+	var doubleHud:String; // zoom del HUD con cada nota doble
+	var doubleShake:Float; // y su temblor
+	var held:Bool; // Suffering Siblings: camara quieta en fixedCam (holdCam)
+	var fixedCam:FlxPoint;
+	var fixedZoom:Float; // y su zoom de reposo (0: el de cada seccion)
+	var silhouettes:Bool; // Suffering Siblings: la pelea, en blanco sobre negro
+	var fitted:Array<Character>;
+
 	override function create()
 	{
+		substates.GameOverSubstate.custom = new states.stages.objects.PibbyGameOver();
 		replaySteps = true;
 		initState();
-		mid = true;
+		labOriginal();
 		buildLab();
+	}
+
+	/**
+	 * Suffering Siblings se compara con el juego original (un exe), no con el port del que salen los scripts: medido en su video fotograma a fotograma (28/12/2026).
+	 * El port tenia el fondo un 15 % mas grande de lo que toca para sus personajes, y de ahi que todo quedara mas separado. Los sitios de los personajes, en
+	 * pibby-lab.json (tools/ports/pibby.py, STAGE_FIXES). Solo de esta cancion: en No Hero Remix y en la V3 vale lo de initState.
+	 */
+	function labOriginal()
+	{
+		camBf.set(-117, -81);
+		camDad.set(242, -54);
+		hudBump = 0.5;
+		doubleHud = '0.012';
+		doubleShake = 0.004;
 	}
 
 	/** El estado de sus Lua, comun a las dos canciones (sin valores iniciales en los campos: ver arriba). */
 	function initState()
 	{
 		mid = false;
-		follow = false;
 		twoBeat = false;
-		cam = focus = focado = focada = introFocada = foca2 = prefight = noRating = noNotes = startCam = false;
+		cam = noRating = noNotes = startCam = false;
 		camOffX = camOffY = 0;
 		dadSings = true;
 		gfSings = false;
@@ -138,23 +152,30 @@ class PibbyStage extends BaseStage
 		speedUp = [0, 0, 0, 0];
 		dadGlitchTimers = [-1, -1];
 		jakeGlitchTimers = [-1, -1];
-		swing = false;
-		lightTween = true;
-		followObj = new FlxObject(2150, 1200, 1, 1);
 		tiltTarget = 0;
+		// camMovement.lua, camZoom y camshake
+		camBf = FlxPoint.get(-100, -100);
+		camDad = FlxPoint.get(150, -100);
+		hudBump = 1;
+		doubleHud = '0.06';
+		doubleShake = 0.015;
+		silhouettes = held = false;
+		fixedCam = FlxPoint.get();
+		fixedZoom = 0;
+		fitted = [];
 	}
 
 	function buildLab()
 	{
-		// stages/lab.lua
-		bg0 = new FlxSprite(700, 490).loadGraphic(Paths.image('pibby/lab/bg'));
-		bg0.scale.set(3.2, 3.0);
+		// stages/lab.lua, con el tamano y el sitio del original (en el port: 700, 490 a 3,2 x 3)
+		bg0 = new FlxSprite(609, 426).loadGraphic(Paths.image('pibby/lab/bg'));
+		bg0.scale.set(2.783, 2.609);
 		bg0.updateHitbox();
 		bg0.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg0);
 		bg1 = labLight('dark');
 		bg2 = labLight('light');
-		bg3 = new FlxSprite(-50, 45).loadGraphic(Paths.image('pibby/lab/bulb'));
+		bg3 = new FlxSprite(-417, -12).loadGraphic(Paths.image('pibby/lab/bulb'));
 		bg3.scale.set(6, 6);
 		bg3.updateHitbox();
 		bg3.antialiasing = ClientPrefs.data.antialiasing;
@@ -170,10 +191,9 @@ class PibbyStage extends BaseStage
 
 	function labLight(name:String):FlxSprite
 	{
-		var spr = new FlxSprite(800, -780).loadGraphic(Paths.image('pibby/lab/' + name));
+		var spr = new FlxSprite(433, -837).loadGraphic(Paths.image('pibby/lab/' + name));
 		spr.scale.set(6, 6);
 		spr.updateHitbox();
-		spr.scale.x = 6.2; // su doTweenX de 0,004 s a 6,2
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		return spr;
 	}
@@ -190,7 +210,8 @@ class PibbyStage extends BaseStage
 		keepSwords();
 		preloadIntro();
 		addLabFront();
-		makeJake('pibby-jake', dad.x + 180, dad.y + 30);
+		makeJake('pibby-jake', 1080, 934);
+		fitFinn();
 
 		// events.lua: la letra
 		lyrics = new FlxText(170, 470, 0, ' ', 60);
@@ -206,17 +227,64 @@ class PibbyStage extends BaseStage
 		setupShaders();
 		introCharacters();
 
-		// stages/lab.lua: la luz se apaga y el negro se va a los 0,1 s; luego parpadea
-		new FlxTimer().start(0.1, function(_)
-		{
-			FlxTween.tween(bg2, {alpha: 0}, 0.1);
-			FlxTween.tween(black, {alpha: 0}, 0.1);
-		});
-		new FlxTimer().start(0.6, function(_) lightOn());
+		// stages/lab.lua: el negro se va a los 0,1 s
+		bg2.alpha = 0;
+		new FlxTimer().start(0.1, function(_) FlxTween.tween(black, {alpha: 0}, 0.1));
+		lampBlink(0);
 
-		// script.lua: "mid" desde el principio (encuadre fijo y zoom 0,65)
-		play.isCameraOnForcedPos = true;
-		camFollow.setPosition(1950, 1200);
+		holdCam(1950, 1138, 0); // la cuenta atras, con BF y Pibby
+		updateCamera();
+	}
+
+	/** Encuadre quieto (en las coordenadas de esta clase, medido en el video del original), hasta freeCam(). `cut`: de golpe. */
+	function holdCam(x:Float, y:Float, zoom:Float, cut:Bool = false)
+	{
+		held = true;
+		fixedCam.set(x, y);
+		fixedZoom = zoom;
+		if (!cut) return;
+		if (camTween != null) camTween.cancel();
+		defaultCamZoom = camGame.zoom = zoom;
+		updateCamera();
+		camGame.snapToTarget();
+	}
+
+	function freeCam()
+	{
+		held = false;
+		fixedZoom = 0;
+	}
+
+	/**
+	 * Los dibujos de Finn de esta cancion, como en el original: el normal un pelo mas pequeno y el de la espada un 10 % mas grande que en el port, y los de la segunda
+	 * mitad, mas arriba. Una vez por personaje (se vuelven a usar los mismos); los desplazamientos de sus animaciones crecen con el.
+	 */
+	function fitFinn()
+	{
+		if (dad == null || fitted.contains(dad)) return;
+		fitted.push(dad);
+		var scale:Float = 0;
+		switch (dad.curCharacter)
+		{
+			case 'pibby-finn':
+				scale = 2.83;
+			case 'pibby-finn-sword':
+				scale = 2.87;
+				dad.y -= 66;
+				dad.cameraPosition = [dad.cameraPosition[0], dad.cameraPosition[1] - 136];
+			case 'pibby-finn-slash' | 'pibby-finn-hurting':
+				dad.x -= 35;
+				dad.y -= 57;
+		}
+		if (scale == 0) return;
+		var ratio:Float = scale / dad.scale.x;
+		dad.scale.set(scale, scale);
+		for (off in dad.animOffsets)
+		{
+			off[0] *= ratio;
+			off[1] *= ratio;
+		}
+		dad.offset.set(dad.offset.x * ratio, dad.offset.y * ratio);
 	}
 
 	/** Los personajes de la cuenta atras y la Pibby enfadada, cargados ya. */
@@ -281,7 +349,8 @@ class PibbyStage extends BaseStage
 	/** Pibby apocalypse base: el logo de la esquina. */
 	function makeLogo()
 	{
-		asLogo = new FlxSprite(1050, 630).loadGraphic(Paths.image('pibby/aslogo'));
+		// con las flechas abajo, el logo sube a la otra esquina
+		asLogo = new FlxSprite(1050, ClientPrefs.data.downScroll ? 118 : 630).loadGraphic(Paths.image('pibby/aslogo'));
 		asLogo.scale.set(0.1, 0.1);
 		asLogo.updateHitbox();
 		asLogo.antialiasing = ClientPrefs.data.antialiasing;
@@ -300,31 +369,22 @@ class PibbyStage extends BaseStage
 		gf.playAnim('3', true);
 	}
 
+	/** events.lua (cam): el zoom de cada uno, el mismo en el port y en el original. */
+	static inline final ZOOM_BF:Float = 1.1;
+	static inline final ZOOM_DAD:Float = 0.9;
+
 	/**
-	 * La base, como en el juego original y no como en el port del que sale (24/12/2026, comparada con un video en los mismos segundos): `light` es la sombra que
-	 * tapa el cono de la lampara y el port la dejaba casi siempre puesta; la camara iba mucho mas cerca y mas alta, y BF tapaba a Pibby.
+	 * La lampara: `light` es la sombra que tapa el cono, y en el original va y viene sin parar cada cuarto de segundo, una vez hasta 0,6 y otra hasta 0,7 (medido en su
+	 * video; no se balancea). Sin destellos en las opciones, media luz quieta.
 	 */
-	static inline final LAMP_ON:Float = 0.08;
-	static inline final LAMP_BLINK:Float = 0.5;
-	static inline final ZOOM_BF:Float = 0.95;
-	static inline final ZOOM_DAD:Float = 0.86;
-	/** Lo que se suma al HUD y a la escena con cada nota doble (en el port, 0,06 y 0,01: el tiempo y la puntuacion se salian de la pantalla). */
-	static inline final DOUBLE_HUD:String = '0.012';
-
-	function lightOn()
+	function lampBlink(step:Int)
 	{
-		if (!lightTween) return;
-		FlxTween.tween(bg2, {alpha: LAMP_ON}, 0.12);
-		FlxTween.tween(bg3, {alpha: 1}, 0.12);
-		new FlxTimer().start(FlxG.random.float(1.5, 4), function(_) lightOff());
-	}
-
-	function lightOff()
-	{
-		if (!lightTween) return;
-		FlxTween.tween(bg2, {alpha: LAMP_BLINK}, 0.06);
-		FlxTween.tween(bg3, {alpha: 0.3}, 0.06);
-		new FlxTimer().start(0.14, function(_) lightOn());
+		if (!ClientPrefs.data.flashing)
+		{
+			bg2.alpha = 0.3;
+			return;
+		}
+		FlxTween.tween(bg2, {alpha: [0.6, 0, 0.7, 0][step % 4]}, 0.25, {ease: FlxEase.bounceInOut, onComplete: function(_) lampBlink(step + 1)});
 	}
 
 	function setupHud()
@@ -485,12 +545,9 @@ class PibbyStage extends BaseStage
 		FlxTween.tween(camHUD, {alpha: 0}, 0.5);
 		move1B.y = 0;
 		move2B.y = 620;
-		introFocada = true;
-		foca2 = true;
-		new FlxTimer().start(0.6, function(_) foca2 = false);
 		cam = true;
+		holdCam(1674, 1003, 0.7, true);
 		songStartCommon();
-		swing = true;
 	}
 
 	/** couldown.lua (onSongStart): vuelven BF y Pibby y el HUD. */
@@ -569,9 +626,9 @@ class PibbyStage extends BaseStage
 		{
 			if (lastDadNote == note.strumTime)
 			{
-				play.triggerEvent('Add Camera Zoom', '0.01', DOUBLE_HUD, Conductor.songPosition);
+				play.triggerEvent('Add Camera Zoom', '0.01', doubleHud, Conductor.songPosition);
 				camGame.shake(0.001, 0.1);
-				camHUD.shake(0.004, 0.1);
+				camHUD.shake(doubleShake, 0.1);
 			}
 			lastDadNote = note.strumTime;
 		}
@@ -612,7 +669,7 @@ class PibbyStage extends BaseStage
 		}
 		if (!note.isSustainNote)
 		{
-			if (lastBfNote == note.strumTime) play.triggerEvent('Add Camera Zoom', '0.01', DOUBLE_HUD, Conductor.songPosition);
+			if (lastBfNote == note.strumTime) play.triggerEvent('Add Camera Zoom', '0.01', doubleHud, Conductor.songPosition);
 			lastBfNote = note.strumTime;
 			// scoreMove.lua: se ladea y vuelve en 0,2 s; color de quien canta
 			FlxTween.cancelTweensOf(play.scoreTxt, ['angle']);
@@ -687,7 +744,7 @@ class PibbyStage extends BaseStage
 	/** glitchColor.lua: negativo un instante y distorsion un poco mas. */
 	function glitchChar(isDad:Bool, sustain:Bool)
 	{
-		if (!ClientPrefs.data.shaders) return;
+		if (!ClientPrefs.data.shaders || silhouettes) return;
 		var shader:ErrorHandledRuntimeShader = isDad ? glitchDad : glitchJake;
 		if (shader == null) return;
 		if (isDad) dad.shader = shader;
@@ -717,6 +774,8 @@ class PibbyStage extends BaseStage
 		{
 			case 'Change Character':
 				// camMovement.lua vuelve a leer las posiciones (cameraPosition) cada vez: se leen al usarlas
+				fitFinn();
+				if (silhouettes) for (char in [dad, boyfriend]) paintWhite(char, true);
 			case 'Pibby Cinema':
 				switch (value1)
 				{
@@ -783,25 +842,21 @@ class PibbyStage extends BaseStage
 				move1B.y = -110;
 				move2B.y = 720;
 				barsOut(0.6);
-				introFocada = false;
+				freeCam();
 			case 'pibby':
 				play.triggerEvent('Change Character', 'gf', 'pibby-pibby-angy', Conductor.songPosition);
 				ansfoxy('comeon');
 				if (gf != null) gf.playAnim('cmon', true);
 				if (gf != null) gf.specialAnim = true;
-				new FlxTimer().start(2, function(_)
-				{
-					focus = false;
-					cam = true;
-					prefight = false;
-				});
 			case 'white':
 				flash(camGame);
 			case 'white2':
 				setAlpha(black, 0, 0.001);
 				flash(camGame);
 			case 'blacker':
-				setAlpha(black, 1, 0.001);
+				// el segundo (antes de las siluetas del final) solo apaga el juego: en el original, el HUD se queda
+				if (curBeat < 616) setAlpha(black, 1, 0.001);
+				else gameCover.visible = true;
 			case 'blacker2':
 				setAlpha(black, 0, 6);
 				setAlpha(boyfriend, 0.5, 0.0001);
@@ -810,33 +865,33 @@ class PibbyStage extends BaseStage
 				setAlpha(dad, 1, 0.0001);
 			case 'bfaph':
 				setAlpha(boyfriend, 1, 0.5);
-			case 'prefight':
-				prefight = true;
+			case 'cinema3':
+				barsIn(0.8); // en el port se quedaba en nada; en el original bajan las franjas
 			case 'black1':
-				prefight = false;
+				// la pelea: siluetas blancas sobre negro y la camara quieta con los dos
 				cam = false;
-				focada = true;
+				holdCam(1674, 1003, 0.65, true);
+				silhouettes = true;
+				for (char in [dad, boyfriend]) paintWhite(char, true);
 				noRating = true;
 				barsIn(0.8);
 				flash(camGame);
 				setBgVisible(false);
 				setAlpha(gf, 0, 0.0001);
 				setAlpha(jake, 0, 0.0001);
-				focado = true;
 				noNotes = true;
 			case 'BFnormal':
 				setAlpha(boyfriend, 1, 0.0001);
 			case 'black2':
 				noRating = false;
-				focado = false;
 				noNotes = false;
-				focada = false;
-				prefight = true;
+				silhouettes = false;
+				for (map in [play.dadMap, play.boyfriendMap]) for (char in map) paintWhite(char, false);
+				holdCam(1674, 1003, 0.9);
 				flash(camGame);
 				setBgVisible(true);
 				setAlpha(gf, 1, 0.0001);
 				setAlpha(jake, 1, 0.0001);
-				defaultCamZoom = 0.85;
 				if (defaultOppX != null)
 					for (i in 0...play.opponentStrums.length) play.opponentStrums.members[i].x = defaultOppX[i];
 			case 'comeon':
@@ -845,24 +900,34 @@ class PibbyStage extends BaseStage
 				lyricsLine('WAAAAAAAAAAAH!', 300, 550);
 			case 'notext':
 				lyricsLine(' ', 300, 550);
+				// dos segundos despues de "COME ON": vuelve la camara de siempre
+				cam = true;
+				freeCam();
+				// la Pibby enfadada solo sale para su frase; el port la dejaba hasta el final
+				play.triggerEvent('Change Character', 'gf', 'pibby-pibby', Conductor.songPosition);
 			case 'black3':
 				play.triggerEvent('Change Character', 'gf', 'pibby-pibby', Conductor.songPosition);
 				cam = false;
+				fixedZoom = 0.78;
 				flash(camGame);
 				setAlpha(black, 0, 0.001);
-				for (char in [gf, boyfriend]) if (char != null)
-				{
-					char.colorTransform.redOffset = 255;
-					char.colorTransform.greenOffset = 255;
-					char.colorTransform.blueOffset = 255;
-				}
+				gameCover.visible = false;
+				for (char in [gf, boyfriend]) paintWhite(char, true);
 				setBgVisible(false);
 				setAlpha(dad, 0, 0.0001);
 				setAlpha(jake, 0, 0.0001);
 			case 'black4':
-				flash(camHUD);
+				flash(camGame);
 				gameCover.visible = true;
 		}
+	}
+
+	/** Un personaje entero de blanco (y vuelta a sus colores). */
+	function paintWhite(char:Character, on:Bool)
+	{
+		if (char == null) return;
+		var add:Float = on ? 255 : 0;
+		char.colorTransform.redOffset = char.colorTransform.greenOffset = char.colorTransform.blueOffset = add;
 	}
 
 	function lyricsLine(text:String, x:Float, y:Float)
@@ -892,22 +957,13 @@ class PibbyStage extends BaseStage
 	{
 		// script.lua
 		var s:Int = curStep;
-		if (s == 128)
-		{
-			mid = false;
-			defaultCamZoom = 1;
-		}
 		if (s % 4 == 0 && ((s > 128 && s < 256) || (s > 383 && s < 505) || (s > 511 && s < 641) || (s > 1279 && s < 1392)
 			|| (s > 1407 && s < 1664) || (s > 2464 && s < 2968) || (s > 3104 && s < 3348)))
 			bump();
 		if (s % 2 == 0 && ((s > 1119 && s < 1137) || (s > 2015 && s < 2047))) addZoom(0.03, 0.06);
 		if (s > 2047 && s < 2064) addZoom(0.03, 0.06);
-		if (s > 2080 && s < 2336) mid = true;
-		else if (s > 2336)
-		{
-			mid = false;
-			defaultCamZoom = 1;
-		}
+		// (su "mid", un encuadre fijo a 0,65 en los pulsos 352 a 416, 520 a 584 y 616 a 680, no esta en el original)
+		if (s > 2336) defaultCamZoom = 1;
 	}
 
 	function bump()
@@ -918,7 +974,7 @@ class PibbyStage extends BaseStage
 	}
 
 	inline function addZoom(game:Float, hud:Float)
-		play.triggerEvent('Add Camera Zoom', '$game', '${hud * 0.5}', Conductor.songPosition); // el HUD, la mitad que en el port
+		play.triggerEvent('Add Camera Zoom', '$game', '${hud * hudBump}', Conductor.songPosition);
 
 	override function beatHit()
 	{
@@ -930,26 +986,8 @@ class PibbyStage extends BaseStage
 
 		// script.lua
 		if (b % 2 == 0 && ((b > 160 && b < 192) || (b > 64 && b < 80))) bump();
-		if (b == 352 || b == 616)
-		{
-			barsIn(1);
-			mid = true;
-		}
-		if (b == 416 || b == 680)
-		{
-			defaultCamZoom = 1.05;
-			mid = false;
-		}
-		if (b == 512)
-		{
-			followTween = FlxTween.tween(followObj, {x: 1850}, 4, {ease: FlxEase.cubeOut});
-			follow = true;
-		}
-		if (b == 600)
-		{
-			defaultCamZoom = 1.05;
-			follow = false;
-		}
+		if (b == 352 || b == 616) barsIn(1);
+		if (b == 416 || b == 680) defaultCamZoom = 1.05;
 		if ((b > 191 && b < 257) || (b > 271 && b < 280) || (b > 487 && b < 503) || (b > 584 && b < 616)) addZoom(0.03, 0.06);
 		if (b % 2 == 0 && b > 254 && b < 273) addZoom(0.04, 0.08);
 
@@ -1086,13 +1124,6 @@ class PibbyStage extends BaseStage
 
 		placeIcons();
 
-		// stages/lab.lua: la luz se balancea
-		if (swing)
-		{
-			bg2.angle = Math.sin((Conductor.songPosition / 900) * (Conductor.bpm / 60)) * 6;
-			bg1.angle = bg2.angle;
-		}
-
 		// Apocalypse shader.lua
 		chromaShit = FlxMath.lerp(chromaShit, -0.02 / 300, Math.min(Math.max(elapsed * 20, 0), 1));
 		blurVal = FlxMath.lerp(blurVal, 0, Math.min(Math.max(elapsed * 7, 0), 500));
@@ -1119,49 +1150,26 @@ class PibbyStage extends BaseStage
 		tiltCamera(elapsed);
 	}
 
-	/**
-	 * El zoom de reposo, en el orden en que corrian sus Lua cada fotograma: events.lua (focado 0,7; introfocada 0,8;
-	 * focada 0,6; cam: ZOOM_DAD con el rival y ZOOM_BF con el jugador) y despues script.lua (mid: 0,65).
-	 */
+	/** El zoom de reposo: el del encuadre quieto o, con `cam` (events.lua), ZOOM_DAD con el rival y ZOOM_BF con el jugador. */
 	function updateZoom()
 	{
-		if (focado) defaultCamZoom = 0.7;
-		if (introFocada)
-		{
-			defaultCamZoom = 0.8;
-			if (foca2) zoomTween(0.8, 0.001);
-		}
-		if (focada) defaultCamZoom = 0.6;
-		if (cam) defaultCamZoom = mustHit() ? ZOOM_BF : ZOOM_DAD;
-		if (mid) defaultCamZoom = 0.65;
+		if (fixedZoom > 0) defaultCamZoom = fixedZoom;
+		else if (cam) defaultCamZoom = mustHit() ? ZOOM_BF : ZOOM_DAD;
 	}
 
 	/**
 	 * camMovement.lua: desde 0,4 s despues de empezar manda el siguiente punto de la camara: el centro de quien canta
-	 * (mas lo de aqui abajo y su cameraPosition) y 30 px hacia su flecha. En una seccion de la GF
-	 * el Lua daba error y no movia nada. Antes (y si no), sus "Camera Follow Pos": mid (1950, 1200), introfocada y
-	 * prefight (1950, 1100), focada (1900, 1200), focus (2200, 1200) y follow.
+	 * (mas camBf o camDad y su cameraPosition) y 30 px hacia su flecha. En una seccion de la GF
+	 * el Lua daba error y no movia nada. Los encuadres quietos de Suffering Siblings (holdCam) van por delante.
 	 */
 	function updateCamera()
 	{
-		if (!startCam)
+		if (held)
 		{
-			var pos:FlxPoint = null;
-			if (focus) pos = FlxPoint.get(2200, 1200);
-			if (introFocada) pos = FlxPoint.get(1950, 1100);
-			if (focada) pos = FlxPoint.get(1900, 1200);
-			if (prefight) pos = FlxPoint.get(1950, 1100);
-			if (mid) pos = FlxPoint.get(1950, 1200);
-			if (follow) pos = FlxPoint.get(followObj.x, followObj.y);
-			if (pos != null)
-			{
-				play.isCameraOnForcedPos = true;
-				camFollow.setPosition(pos.x, pos.y);
-				pos.put();
-			}
-			return;
+			play.isCameraOnForcedPos = true;
+			camFollow.setPosition(fixedCam.x, fixedCam.y);
 		}
-		camMovement();
+		else if (startCam) camMovement();
 	}
 
 	/** camMovement.lua, desde que empieza a seguir. */
@@ -1190,13 +1198,13 @@ class PibbyStage extends BaseStage
 		var y:Float;
 		if (must)
 		{
-			x = boyfriend.x + boyfriend.width / 2 - 243 - boyfriend.cameraPosition[0];
-			y = boyfriend.y + boyfriend.height / 2 - 15 + boyfriend.cameraPosition[1];
+			x = boyfriend.x + boyfriend.width / 2 + camBf.x - boyfriend.cameraPosition[0];
+			y = boyfriend.y + boyfriend.height / 2 + camBf.y + boyfriend.cameraPosition[1];
 		}
 		else
 		{
-			x = dad.x + dad.width / 2 + 484 + dad.cameraPosition[0];
-			y = dad.y + dad.height / 2 - 29 + dad.cameraPosition[1];
+			x = dad.x + dad.width / 2 + camDad.x + dad.cameraPosition[0];
+			y = dad.y + dad.height / 2 + camDad.y + dad.cameraPosition[1];
 		}
 		play.isCameraOnForcedPos = true;
 		camFollow.setPosition(x + camOffX, y + camOffY);
@@ -1273,6 +1281,7 @@ class PibbyStage extends BaseStage
 		camGame.filters = null;
 		camHUD.filters = null;
 		if (strumBase != null) for (p in strumBase) p.put();
+		for (p in [camBf, camDad, fixedCam]) p.put();
 		super.destroy();
 	}
 }

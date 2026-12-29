@@ -108,7 +108,8 @@ class NesBeatStage extends NesBeatBase
 				level7(sub);
 			case 8: // el final falso del mod (YCBUEndingShader): no sale en el chart
 			case 9:
-				var fading:Array<Dynamic> = [play.timeBar, play.timeTxt, healthFrame, play.iconP1, play.iconP2];
+				// En el mod la barra y la puntuación copian siempre la opacidad del marco: aquí no queda nada del HUD
+				var fading:Array<Dynamic> = [play.timeBar, play.timeTxt, healthFrame, play.healthBar, play.scoreTxt, play.iconP1, play.iconP2];
 				for (obj in fading) tw(obj, {alpha: 0}, 1);
 				nomiss = true;
 			case 10:
@@ -171,7 +172,9 @@ class NesBeatStage extends NesBeatBase
 				play.triggerEvent('Screen Shake', '2, 0.003', '2, 0.003', time);
 				cutbg.visible = cutskyline.visible = cutstatic.visible = funnylayer0.visible = gf.visible = false;
 				dad.alpha = 0;
-				// el codigo publico quita aqui a BF y a su GF; en la version publicada (video) siguen cantando sobre negro hasta el final
+				// Las dos ultimas notas largas, solas sobre negro: BF y su GF se van con el fogonazo (en la 2.0 de los videos de 2023 seguian cantando)
+				boyfriendGroup.visible = false;
+				starmanGF.kill();
 			case 26:
 				eventTweens.push(FlxTween.num(0, 1000000, 0.75, {ease: FlxEase.cubeOut}, function(v:Float) ycbuText('score;' + Math.floor(v), '1')));
 			case 27:
@@ -191,7 +194,8 @@ class NesBeatStage extends NesBeatBase
 					camHUD.visible = true;
 				}
 			case 30:
-				var newhealth:Float = play.health - (sub == 0 ? 1 : MarioStage.parseNum(raw2));
+				var hit:Float = MarioStage.parseNum(raw2); // con decimales: el 23 pide 0,5, y `sub` lo redondeaba a 0, que es quitar 1
+				var newhealth:Float = play.health - (hit == 0 ? 1 : hit);
 				if (newhealth < 0.2) newhealth = 0.2;
 				healthTo(newhealth);
 			case 31:
@@ -219,7 +223,7 @@ class NesBeatStage extends NesBeatBase
 		var square:FlxSprite = null;
 		if (ClientPrefs.data.flashing)
 		{
-			square = new FlxSprite(icon.x, icon.y).makeGraphic(Std.int(icon.width), Std.int(icon.height), FlxColor.WHITE);
+			square = new FlxSprite(icon.x + 60, icon.y + 30).makeGraphic(Std.int(icon.width / 2), Std.int(icon.height / 2), FlxColor.WHITE);
 			square.cameras = [camHUD];
 			add(square);
 		}
@@ -310,7 +314,11 @@ class NesBeatStage extends NesBeatBase
 		extraTimers.push(new FlxTimer().start(time, function(_) bird.destroy()));
 	}
 
-	/** Nivel 2 del chart: cambio con estática al cazador, a Mr. SYS o a los dos (disparador 6). */
+	/**
+	 * Nivel 2 del chart: cambio con estática al cazador, a Mr. SYS o a los dos (disparador 6).
+	 * El mod llama aquí (y en `level7`) al disparador 30, que baja 1 de vida, y a la vez baja 0,5: sus dos tweens escriben la misma vida y manda el
+	 * último, así que solo se pierde 0,5. Las bajadas de `smoothHealth` se suman (1,5 de golpe: se moría sin fallar), y por eso el 30 no se llama.
+	 */
 	function level6(sub:Int)
 	{
 		switch (sub)
@@ -318,7 +326,6 @@ class NesBeatStage extends NesBeatBase
 			case 0:
 				changeChar(1, NesBeatBase.HUNTER);
 			case 1:
-				unbeatable(30, '', 0);
 				setBarColors(gf, boyfriend);
 				gf.x = dad.x - 25;
 				gf.y = dad.y + 50;
@@ -327,7 +334,6 @@ class NesBeatStage extends NesBeatBase
 				dad.alpha = 0.00001;
 			case 2:
 				changeChar(1, NesBeatBase.SYS);
-				unbeatable(30, '', 0);
 				dad.alpha = 1;
 				dad.y += 1000;
 				reinsert(gfGroup, dadGroup, -1);
@@ -355,7 +361,6 @@ class NesBeatStage extends NesBeatBase
 		{
 			case 0:
 				changeChar(1, NesBeatBase.KOOPA);
-				unbeatable(30, '', 0);
 				estatica.alpha = 0.6;
 				tw(estatica, {alpha: 0.05}, 0.5, {ease: FlxEase.quadInOut});
 			case 1:
@@ -480,7 +485,9 @@ class NesBeatStage extends NesBeatBase
 			ycbuLakitu.y -= 350;
 			ycbuGyromite.y = ycbuLakitu.y;
 			gf.visible = funnylayer0.visible = true;
-			// el codigo publico apaga aqui la barra de vida y los iconos; en la version publicada (video) se quedan hasta el final
+			// La barra de vida, la puntuacion y los iconos se van y ya no vuelven (en la 2.0 de los videos de 2023 se quedaban hasta el final)
+			var fading:Array<Dynamic> = [healthFrame, play.healthBar, play.scoreTxt, play.iconP1, play.iconP2, icons.sys, icons.hunter, icons.bowser];
+			for (obj in fading) tw(obj, {alpha: 0}, 0.5, {ease: FlxEase.quadInOut});
 		}
 		else
 			FlxTween.tween(ycbuWhite, {alpha: 0}, 0.25, {ease: FlxEase.quadOut});

@@ -1,6 +1,6 @@
 # Objetos del inventario
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 24/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 29/12/2026
 > Diseño aprobado: `docs/PLAN_W1.md` (maquetas 12 a 15, locales); los doce genéricos, `docs/PLAN_SIGUIENTE.md` (lista del usuario, 20/12/2026);
 > los catorce de Super Mario World, maqueta 05e (`.claude/maquetas-plan-siguiente/`, local), aprobada el 20/12/2026
 
@@ -9,7 +9,7 @@ vez**, también iguales; las cartas van aparte (`cards.md`). Solo valen en las c
 
 | Objeto | Qué hace | De dónde sale | Se vende por |
 |---|---|---|---|
-| **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Tiendas de Gaster e Infemme, 450 EXP. El primero lo regala Poems n' Thorns (W1, desde el 25/12/2026), para llegar con ayuda a Ursed; World Is Mine da un Super Mushroom (él, 26/12/2026) | 75 |
+| **1-Up** (`one_up`; el hongo de SMW en verde, desde el 20/12/2026) | Al ir a perder, sigue con media vida y 2 s sin poder perderla. Una vez | Las cuatro tiendas, 450 EXP (30 de star power). El primero lo regala Poems n' Thorns (W1, desde el 25/12/2026), para llegar con ayuda a Ursed; World Is Mine da un Super Mushroom (él, 26/12/2026) | 75 |
 | **Sunky's Cereal** (`sunky_cereal`) | Cura el 2 % de la vida cada segundo | Todas las estrellas de Chocolate Milk (W1). Único | 540 |
 | **Tarnished Oil** (`tarnished_oil`) | Cada nota cura un 35 % más | Todas las estrellas de Red Terror (W1). Único | 390 |
 | **Paracetamol** (`paracetamol`) | Una vez: cuando la vida baja al 20 % o menos, sube al 60 % (`itemsHealth`, antes que el Starman; solo donde la vida es la barra) | Todas las estrellas de Paracetamol (W2, castillo). Único | 516 (el doble de su EXP, 258; antes 442 con la dificultad 3) |
@@ -35,7 +35,7 @@ canción está en `source/objects/SpecialItems.hx`; la Return by Death Syringe, 
 | **Papyrus' Spaghetti** (`papyrus_spaghetti`) | Mientras canta el rival, cura un 3 % por segundo | W11, Kinemorto | 386 |
 | **Cirno's 9** (`cirno_9`) | Las 9 primeras notas malas que toques no hacen nada | W11, Perfect Math | 188 |
 | **Moon Dial** (`moon_dial`) | Las ventanas de acierto son un 20 % más anchas | W12, Lunadial | 456 |
-| **Pet Rock** (`pet_rock`) | Nada: se queda en el HUD mirándote (a la izquierda, encima de los objetos) | W2X, Crossed Out | 1788 |
+| **Pet Rock** (`pet_rock`) | Nada: se queda en el HUD mirándote (a la izquierda, encima de los objetos) | W2X, Choma (Crossed Out hasta el 29/12/2026) | 1788 |
 | **Leek** (`leek`) | Las notas largas curan el doble | W2X, Ievan Polkka | 616 |
 | **Catnip** (`catnip`) | Nada: un gato da vueltas en el HUD al ritmo de la canción (`items/catnip_cat`), en el mismo sitio que la piedra | WL, OEEA | 320 |
 | **Wind-up Key** (`wind_up_key`) | El contador propio de la canción (batería, termómetro, rumores, mecha, ego, aplausos, calor, miedo, cartuchos o HP) empieza con un 25 % a favor (`Items.windReserve`): esa reserva se gasta antes. En Power Hour, el sueño tarda un 25 % más | W13, Lore | 470 |
@@ -54,7 +54,6 @@ el verde del semáforo) se quedan en su sitio, porque son los que dicen cuándo 
 | Perseverance | El cartel de ESPACIO del Blaster, con el aviso suave (200,9 s en vez de 201,4) |
 | Trick or Trouble | La luz roja del semáforo |
 | Broken Reality | La barra de ataque y su sonido |
-| Crossed Out y su Nightmare | La señal de las balas, el hadoken y los huesos; la flecha del salto de Bendy |
 | Machine Love | El captcha: hay 4,5 s para marcarlo |
 | Prey | Al revés: los peligros salen al azar, así que el aviso sale cuando siempre y **el peligro llega** medio segundo después. La abeja suelta su «!» antes de bajar |
 | Last Course | Un aviso suave (`qt/alert`) medio segundo antes de los tres de la lengua |
@@ -64,7 +63,7 @@ el verde del semáforo) se quedan en su sitio, porque son los que dicen cuándo 
 | Violent, Vivacious, Execution Clap, Fantasy Girl 01, Avulsion | Ahí el aviso es la propia nota (o el machaqueo): suena un aviso suave (`qt/alert`, `PlayState.earsCue()`) medio segundo antes de la primera de cada tanda (hueco de más de 1,1 s) |
 
 **Donde la vida es del escenario** (revisión del 26/12/2026, canción a canción): lo que quita o da vida pasa por las mismas puertas que la barra normal (`PlayState.shielded`, `noteHeal`, `smoothHealth`, `stageMiss`, `loseNow`), así que los
-objetos que protegen o curan valen también en So Sorry, Shotgun Shell, Last Course, Crossed Out, DDTO, Vamp y demás; las notas de ESPACIO cuentan para ellos; la goma y el anillo cubren las naranjas de Gorefield que se escapan, aunque no cuenten como fallo (`spareMiss`); y la Syringe devuelve los contadores propios (anillos, vidas, corazones) además de la
+objetos que protegen o curan valen también en So Sorry, Shotgun Shell, Last Course, DDTO, Vamp y demás; las notas de ESPACIO cuentan para ellos; la goma y el anillo cubren las naranjas de Gorefield que se escapan, aunque no cuenten como fallo (`spareMiss`); y la Syringe devuelve los contadores propios (anillos, vidas, corazones) además de la
 barra. Excepciones: las bombas de Hakurei, Tetoris y el tope de Termination. La Wind-up Key no hace nada en Tetoris, Abandoned, Rot for Clout, Fatality, Ursed, Somari, Prey, SteamUnlocked ni Hakurei II. En esas, y en todas las que no tienen contador, el
 menú previo la pone en gris con **«No effect here»** encima (él, 26/12/2026; `Items.idle`, y al dar un contador a otra canción, apuntarla en `WIND_SONGS`).
 
@@ -83,6 +82,16 @@ las alas del Skip Ticket y el 1-Up salen de las hojas de SMW (`art/overworld_sou
 | **Energy Drink** | Empieza la canción con la vida llena (donde la vida es propia, no hace nada) | 350 | 58 |
 | **Two-Faced Coin** | Al ganar, cara: el doble de EXP (suena el `extend`); cruz: nada de EXP (suena `overworld/wrong`) | 300 | 50 |
 | **Skip Ticket** | Se usa **en el mapa**, parado en un nivel cerrado del todo: se abre el camino de delante como si se hubiera superado, y el nivel sigue sin superar (`#skip`). No vale en castillos ni interruptores | 1500 | 250 |
+
+**Los cinco del 29/12/2026** (dibujos y efectos con su sí; `docs/PLAN_NOCHE_2026-12-29.md`, 3.8). Corrientes: se compran, se venden, sirven de ofrenda y Diplopia los copia, menos a sí misma.
+
+| Objeto | Qué hace | Precio | Se vende por |
+|---|---|---|---|
+| **R Key** (`r_key`) | Al ganar, los demás objetos que se hayan gastado en esa canción vuelven a la bolsa **sin estar en uso** (también un 1-Up que haya salvado). Ella se gasta siempre, y con varias puestas se gastan todas: ninguna devuelve a otra. El Yoshi Egg sigue su cuenta y el premio del nodo no tiene nada que ver. Sin otro objeto en uso, el menú previo la pone en gris con «No effect here» | 600 | 100 |
+| **Diplopia** (`diplopia`) | Se usa **en el mapa**: se elige un objeto corriente de la bolsa y ella se convierte en otro igual, sin estar en uso. No copia los únicos ni otra Diplopia. Sin nada que copiar, no deja usarla | 800 | 133 |
+| **Plan C** (`plan_c`) | Al ir a perder (después de los 1-Up y de la jeringa), 30 s sin poder morir (`Items.PLAN_SECONDS`); los cinco últimos suenan. Después, **el siguiente fallo mata**, con el icono de BF y el del objeto latiendo en rojo. La goma y los anillos se siguen comiendo su fallo, con el Starman en marcha un fallo no mata, y con otro Plan C puesto entra el segundo. En las canciones que cuentan golpes en vez de vida (los corazones de *Ursed*), el contador se rehace cada vez que se agota dentro de esos 30 s. Ganar así cuenta como ganar, con sus estrellas; el fallo que mata es una derrota normal | 400 | 66 |
+| **Steam Sale** (`steam_sale`) | Se usa **en el mapa**: la siguiente compra en una tienda, a mitad de precio, sea lo que sea (también la Star Shard, el hueco de carta o un traje; no los rezos). El precio de antes sale tachado. Una a la vez: con una en marcha no deja usar otra. Se guarda en la partida (`steamSale`) | 500 | 83 |
+| **Old Twitter** (`twitter_old`) | Al ganar, 20 EXP por cada 140 notas acertadas en esa canción (`Items.TWEET_NOTES`, `TWEET_EXP`); cada 140 lo avisa el HUD. EXP fija: las monedas no la tocan. Con dos puestos, el doble | 250 | 41 |
 
 La **Star Shard** (2000 EXP) también se compra en las tiendas pero no va al inventario: da 1 de star power (`OverworldData.addStarShard`).
 
@@ -106,7 +115,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 | **Gray P-Switch** | Al ganar, 5 EXP por cada SICK! de los últimos 30 s | 500 | 83 |
 | **P-Balloon** | Se usa **en el mapa**: se abre la lista de niveles (`level-list.md`) para elegir un nodo abierto de cualquier mundo ya visitado **y con camino hasta él** (25/12/2026: los que el JSON trae abiertos dejaban saltarse media historia); BF sale volando (como por una estrella) y baja en él, sin entrar. Se gasta al elegir; volviendo atrás sin elegir, se queda | 300 | 50 |
 
-- La EXP fija (P-Switch, Gray P-Switch, bayas rosa y verde, `Items.bonusXP`) se suma aparte: las monedas, la calavera y la de dos caras no la tocan.
+- La EXP fija (P-Switch, Gray P-Switch, bayas rosa y verde, Old Twitter, `Items.bonusXP`) se suma aparte: las monedas, la calavera y la de dos caras no la tocan.
 - Los que curan o protegen la barra (Super Mushroom, Starman, Fire Flower, Red Berry) no hacen nada en las canciones con vida propia (`itemHealRate` = 0).
 - **Cualquier objeto sirve de ofrenda** contra una maldición (`Curses.offer`, `curses.md`): se pierde. Uno corriente falla el 20 % de las veces; uno único (`unique`), nunca, y la pregunta avisa de que no vuelve (él, 28/12/2026).
 - La **llave** de Bad Day (`stages/SuperBad`) es la de SMW (`images/items/key.png`) y la **nota** con un código, el bloque de mensaje de SMW.
@@ -129,11 +138,11 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
 
 ## Datos
 
-- Partida: `items` (`[{id, on}]`, `on` = en uso; el Yoshi Egg lleva `wins`) e `itemsGiven` (`"mundo::nodo"` que ya dieron el suyo).
+- Partida: `items` (`[{id, on}]`, `on` = en uso; el Yoshi Egg lleva `wins`), `itemsGiven` (`"mundo::nodo"` que ya dieron el suyo) y `steamSale` (la próxima compra, a mitad de precio).
 - Nodo: campo `item`. Lo da con **todas** sus estrellas (`overworld-data.md`).
 
-**Un objeto nuevo**: su ficha en `Items.ALL`, su dibujo de 16x16 en `tools/build_items.py` y lo que haga en `PlayState`. Si se vende, en `assets/shared/data/gaster_shop/items.json`
-(`shop`: en qué tiendas).
+**Un objeto nuevo**: su ficha en `Items.TABLE`, su nombre y descripción en `descriptions.json`, su dibujo de 16x16 en `art/items/<id>.png` y en el atlas, y lo que haga en `PlayState`. Si se vende, en
+`assets/shared/data/gaster_shop/items.json` (`shop`: en qué tiendas), con la frase de cada dueño que lo tenga y su línea en `tools/shop_use.py`. Si se usa en el mapa, `onMap` en su ficha y su caso en `InventorySubState` (`mapProblem`, `confirm`).
 
 ## Comportamiento
 
@@ -144,7 +153,7 @@ Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se 
   «Drop X and take the Y?»: **YES, DROP IT** tira el objeto y da el premio (`Items.swapFromNode`, que apunta el nodo como dado), **NO, LEAVE THE PRIZE** vuelve a la cuadrícula
   (empieza en NO: lo tirado no vuelve). Elegir el premio o volver lo deja esperando en el nodo, como antes (se da al pisarlo con sitio). Las cartas y los objetos
   ya puestos en el equipo no son de la bolsa: no salen. Solo sale al volver de ganar el nivel (`wonStars`); pisándolo después con la bolsa llena no pregunta.
-- **Al ganar** una canción se gastan los que estaban en uso, menos los 1-Up que no hayan hecho falta, que siguen en uso. **Al perder** no se gasta nada.
+- **Al ganar** una canción se gastan los que estaban en uso, menos los 1-Up que no hayan hecho falta, que siguen en uso; con la R Key, los gastados vuelven a la bolsa. **Al perder** no se gasta nada.
 - Al sacar la última estrella de un nodo con objeto, al volver al mapa sale el cuadro. Si el inventario está lleno, el cuadro lo dice una vez y el objeto
   espera: se da al pisar el nodo con sitio. Si esa victoria abre un camino nuevo, el cuadro sale antes de que BF se vaya andando por él (`walkAfterPrize`).
 - El 1-Up no salva si se pulsa RESET ni hace nada en modo práctica. Si se lleva la carta café, actúa ella antes y el 1-Up se guarda. Suena el `extend` de
@@ -192,6 +201,7 @@ El otro, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **no 
 
 - `-keys love_letter,heart_locket` (con esos key items), `-power <n>` (star power), `-overworld <mundo> -shot -inventory key:0`.
 - `-items one_up,sunky_cereal+on` (la partida de la prueba empieza con ellos; `+on`, en uso), `-overworld world1 -shot -itemfull super_mushroom -items <ocho objetos>` (a los 1,5 s, el cuadro de la bolsa llena; con `-press "ow_right@3"`... se mueve), `-overworld world1 -shot -inventory 0`.
+- `-inventory item:<n>:use:do[:<fila>]` usa de verdad el objeto `n` de `-items` (la Diplopia copia la fila que se diga) y `-sale` empieza con la Steam Sale en marcha.
 - En una canción: `-item one_up,tarnished_oil` (como si estuvieran en uso; no toca la partida). Con `-test -lifelog`, la vida, los fallos y el combo de
   cada segundo y la EXP fija; `-missevery <n>` hace que el bot falle una de cada n notas y `-letgo`, que suelte las largas a la mitad.
 
@@ -199,6 +209,7 @@ El otro, `spell_bookmark`, lo **vende Gaster** en W3 (1200 EXP, una vez) y **no 
 
 | Fecha | Cambio |
 |---|---|
+| 29/12/2026 | Cinco objetos: R Key, Diplopia, Plan C, Steam Sale y Old Twitter. El 1-Up, en las cuatro tiendas |
 | 25/12/2026 | Aviso en el inventario, sin prohibirlo, al ponerse algo que no va a servir (con la carta morada, café, roja o azul) o un segundo Skull (`Items.warning`); el Butcher's Knife, tres salvadas por canción; la piedra y el gato, a la izquierda |
 | 24/12/2026 | Dibujos nuevos de GPT (`tools/apply_remaster.py`, originales en `tools/remaster/`). Con la maldición «Beggar» no se usan ni se gastan (`Items.startSong`) |
 | 24/12/2026 | Colocados los de W10 a W3X; nuevos la Return by Death Syringe, la Wind-up Key, la Ice Flower y el Lemon; tres key items de Raymond; la página KEY ITEMS, como la de objetos |

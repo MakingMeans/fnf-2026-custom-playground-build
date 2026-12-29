@@ -62,7 +62,12 @@
 		"green_berry": ["Green Berry", "When you win: 20 more EXP."],
 		"skull": ["Skull", "Misses hurt you twice as much,\nbut you get double EXP."],
 		"gray_p_switch": ["Gray P-Switch", "When you win: 5 EXP for every\nSICK! in the last 30 seconds."],
-		"p_balloon": ["P-Balloon", "On the map: fly to any open level.\nYou pick it from the level list."]
+		"p_balloon": ["P-Balloon", "On the map: fly to any open level.\nYou pick it from the level list."],
+		"r_key": ["R Key", "When you win, you get back the items\nyou used in the song. Not this one."],
+		"diplopia": ["Diplopia", "It turns into a copy of an item you\ncarry. Not of a one of a kind."],
+		"plan_c": ["Plan C", "When you would lose: 30 seconds where\nyou can't. After that, one miss kills."],
+		"steam_sale": ["Steam Sale", "Use it on the map: the next thing\nyou buy in any shop costs half."],
+		"twitter_old": ["Old Twitter", "When you win: 20 EXP for every\n140 notes you hit."]
 	},
 	"keys": {
 		"heart_locket": ["Heart Locket", "There's a tiny picture inside.\nThe uprising was for them."],
@@ -183,7 +188,7 @@
 		"star_power_120": ["Every Star in the Sky", "Reach 120 star power."],
 		"star_power_200": ["Respect", "Reach 200 star power."],
 		"star_power_350": ["Brighter Than Her", "Reach 350 star power."],
-		"star_power_437": ["There Are No More Stars", "Reach 437 star power."],
+		"star_power_436": ["There Are No More Stars", "Reach 436 star power."],
 		"death_1": ["First Blue Balls", "Die for the first time."],
 		"death_10": ["Getting Used to It", "Die 10 times."],
 		"death_50": ["Still Standing?", "Die 50 times."],

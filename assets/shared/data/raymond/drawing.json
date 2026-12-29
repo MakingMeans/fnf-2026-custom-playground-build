@@ -1,0 +1,120 @@
+{
+	"map_first": [
+		["marisad", "", "Hey! Perfect timing! I got a surprise for ya, ze!"],
+		["marisad", "", "But ya gotta stand in the right spot."]
+	],
+	"map_orders": [
+		["marisad", "", "To the left!"],
+		["marisad", "", "Down! More down!"],
+		["marisad", "", "Up a bit."],
+		["marisad", "", "Now a bit forward..."]
+	],
+	"map_still": [
+		["marisad", "", "Perfect. Don't move."]
+	],
+	"map_second": [
+		["marisad", "", "Oh! You're back! Same surprise, ze!"]
+	],
+	"map_again": [
+		["marisad", "", "Try number {AGAIN}! Ya remember where to stand, ze?"]
+	],
+	"open": [
+		["marisad", "", "Ladies and gentlemen! Tonight's surprise... YOU, ze!", "", "lift"]
+	],
+	"raymond_in": [
+		["raymond", "", "I'll admit it. This is a good plan.", "", "front"],
+		["marisad", "", "Did ya hear that?! She said GOOD!", "", "wave"],
+		["raymond", "", "Don't get used to it.", "", "idle"]
+	],
+	"buggy_new": [
+		["raymond", "", "That's Buggy. The only one of us who can drink Star Power.", "", "front"],
+		["marisad", "", "He's gonna suck you dry!"],
+		["raymond", "", "Don't phrase it like that..."]
+	],
+	"buggy_known": [
+		["raymond", "", "You remember Buggy, right? He remembers you and wants to play with you again.", "", "front"],
+		["marisad", "", "He's gonna suck you STAR POWER dry!"],
+		["raymond", "", "Don't phrase it like that..."]
+	],
+	"cup": [
+		["marisad", "", "The capsule's just the cup, ze!", "", "point"]
+	],
+	"why": [
+		["raymond", "", "We made a list. First of all, she can't outrun you.", "", "idle"]
+	],
+	"race_one": [
+		["marisad", "", "I-I let ya win!", "", "fall"]
+	],
+	"race_both": [
+		["marisad", "", "I-I let ya win! Twice!", "", "fall"]
+	],
+	"why_after": [
+		["raymond", "", "Her danmaku blew up in her face.", "", "front"],
+		["marisad", "", "It worked the first two times!", "", "fall"],
+		["raymond", "", "And in a fair fight, you jumped on her head like, a lot.", "", "idle"],
+		["marisad", "", "So she asked what I'm actually good at.", "", "front"],
+		["marisad", "", "AND I..."],
+		["marisad", "", "I can draw, ze!", "", "lift"],
+		["raymond", "", "..."],
+		["raymond", "", "Yeah she can draw.", "", "front"],
+		["marisad", "", "I just never finish 'em. I get bored at the red parts.", "", "front"]
+	],
+	"rules": [
+		["raymond", "", "Finish her drawings, I think are like thirty-eight of them.", "", "front"],
+		["raymond", "", "Anything under ninety percent, and Buggy takes a sip of your STAR POWER.", "", "idle"],
+		["raymond", "", "Let's see what you are without your stars.", "creepy", "front"]
+	],
+	"second": [
+		["raymond", "", "Again? Buggy just ate.", "", "idle"]
+	],
+	"again": [
+		["raymond", "", "The audience knows it by heart.", "", "idle"]
+	],
+	"rules_again": [
+		["raymond", "", "Thirty-eight drawings... Ninety percent... You know the rest.", "", "front"]
+	],
+	"act_2": [
+		["marisad", "", "Act two!", "", "lift"],
+		["raymond", "", "There are acts?", "", "front"],
+		["marisad", "", "Four, ze.", "", "point"]
+	],
+	"act_3": [
+		["marisad", "", "Halfway! My hand hurts just from watchin'.", "", "fall"],
+		["raymond", "", "You're just sitting down, doing nothing...", "", "idle"]
+	],
+	"act_4": [
+		["marisad", "", "Final act! I saved my best one for the end.", "", "lift"],
+		["raymond", "", "Please don't say the angry TERRARIAN grandmother.", "", "back"],
+		["marisad", "", "THE ANGRY TERRARIAN GRANDMOTHER, ze!", "", "lift"]
+	],
+	"quip_bad": [
+		["raymond", "", "Sloppy, Buggy loves it."],
+		["raymond", "", "That was an eye, I think."],
+		["marisad", "", "Hey! I worked hard on half of that!"]
+	],
+	"quip_good": [
+		["marisad", "", "Hey! That's better than mine!"],
+		["marisad", "", "So THAT'S what goes there!"],
+		["raymond", "", "Hmm."]
+	],
+	"quip_last": [
+		["raymond", "", "One more sip, and you're going down."]
+	],
+	"empty": [
+		["raymond", "", "Empty, not a single drop.", "", "front"],
+		["marisad", "", "We won?! WE WON!", "", "lift"],
+		["raymond", "", "All that skill at singing and 4K, yet you lose here... Buggy! Dessert!", "", "up"]
+	],
+	"win_full": [
+		["marisad", "", "Buggy's FULL?! Buggy's never full, ze!", "", "burnt"],
+		["raymond", "", "You had one good plan...", "", "burnt"]
+	],
+	"win_fridge": [
+		["marisad", "", "Landlady, look! They're all done! I never seen 'em done!", "", "wave"],
+		["raymond", "", "...Put them on the fridge.", "", "back"],
+		["marisad", "", "We have a FRIDGE?!", "", "lift"]
+	],
+	"win_bye": [
+		["marisad", "", "Gotta go practice hands. See ya, ze!", "", "front"]
+	]
+}

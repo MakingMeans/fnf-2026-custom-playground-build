@@ -154,6 +154,7 @@ class SteamUnlockedStage extends BikiniStage
 		super.create();
 		// Cristobal vuelve con la escala y el sitio con que se fue (epilogo: glitch y normal a 1,25 en 1666,1300)
 		persistentChars = true;
+		#if VIDEOS_ALLOWED videoLead = 10000; #end
 		loader = new BackgroundImageLoader();
 		// por detras de los personajes (orden del XML; el vacio y las columnas tambien: en Psych los personajes van en
 		// sus grupos, y los del POV y el vacio tienen que quedar delante)
@@ -403,7 +404,7 @@ class SteamUnlockedStage extends BikiniStage
 			heart.x = x + i * heart.width * (scale / 1.25);
 			heart.y = y;
 			heart.antialiasing = false;
-			play.add(heart);
+			addUnderHud(heart);
 			hearts.push(heart);
 			heartState.push('1');
 		}
@@ -440,7 +441,6 @@ class SteamUnlockedStage extends BikiniStage
 
 	function createGameplayHud()
 	{
-		var index:Int = play.members.indexOf(play.uiGroup);
 		for (name in ['hud_d6', 'hud_map', 'hud_d6_red', 'hud_map_red'])
 		{
 			var spr:FlxSprite = new FlxSprite(name.startsWith('hud_d6') ? 40 : FlxG.width - 130, name.startsWith('hud_d6') ? 100 : 80);
@@ -451,7 +451,7 @@ class SteamUnlockedStage extends BikiniStage
 			spr.scale.set(3, 3);
 			spr.antialiasing = false;
 			spr.alpha = 0;
-			play.insert(index, spr);
+			play.insert(0, spr); // como el mod: detras de todo lo de camHUD
 			gameplayHud.set(name, spr);
 		}
 	}
@@ -509,8 +509,7 @@ class SteamUnlockedStage extends BikiniStage
 	{
 		super.updatePost(elapsed);
 		// la strumline del rival va oculta en el chart (visible: false): ni sus flechas ni sus notas
-		for (strum in play.opponentStrums.members) strum.visible = false;
-		for (note in play.notes.members) if (note != null && !note.mustPress) note.visible = false;
+		hideRival();
 		if (!activateCamZoom) zooming = false;
 		if (bgCam != null)
 		{
@@ -521,6 +520,10 @@ class SteamUnlockedStage extends BikiniStage
 		}
 		updateHearts();
 	}
+
+	/** modchart.hx copia el golpe de zoom en la camara del fondo; en la de las notas decorativas, no. */
+	override function bopCams():Array<FlxCamera>
+		return bgCam != null ? [camGame, bgCam] : [camGame];
 
 	// ------------------------------------------------------------------ columnas del POV (bucle vertical)
 	var columnHeight:Float = 0;
@@ -922,7 +925,7 @@ class SteamUnlockedStage extends BikiniStage
 				FlxTween.tween(camGame, {zoom: 0.55}, 0.5, {ease: FlxEase.expoIn});
 			case 328:
 				p('fly').cameras = [bgCam];
-				activateCamZoom = true;
+				activateCamZoom = zooming = true;
 				p('bg_glitch').alpha = 1;
 				p('lightGlitch').alpha = 0.5;
 				p('front_glitch').alpha = 1;
@@ -1134,7 +1137,7 @@ class SteamUnlockedStage extends BikiniStage
 				coloredSings = false; // el mod solo lo saca de la strumline: Isaac angel sigue ahi
 			case 3077:
 				camGame.target = play.camFollow;
-				activateCamZoom = true;
+				activateCamZoom = zooming = true;
 			case 3092:
 				createHearts(35, FlxG.height - 45, 5);
 				for (txt in [hud.accuracyTxt, hud.missesTxt, hud.scoreTxt]) txt.alpha = 1;
@@ -1143,7 +1146,7 @@ class SteamUnlockedStage extends BikiniStage
 				setCnPos(dad, 1666, 1300);
 			case 3587:
 				redTint.alpha = 0.5;
-				activateCamZoom = true;
+				activateCamZoom = zooming = true;
 				setCnPos(dad, 1666, 1300);
 				glitchValues = [0.01, 0.1, 0.5, 0.75, 1, 2, 3];
 				glitchTimer = 0.02;
@@ -1160,7 +1163,9 @@ class SteamUnlockedStage extends BikiniStage
 					setCnPos(dad, 1666, 1300);
 				});
 			case 3880:
-				applyGlitch(dad);
+				// en el mod el paso va antes que el cambio de personaje de ese mismo instante: le toca al Bob roto, no al que entra
+				if (dad.curCharacter == 'su-cristobal2glitch') applyGlitch(dad);
+				else if (glitchShader != null) charShaders.set('su-cristobal2glitch', glitchShader);
 			case 3940:
 				downpour(0.001);
 			case 3944:

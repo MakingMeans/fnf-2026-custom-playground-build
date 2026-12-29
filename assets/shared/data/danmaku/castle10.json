@@ -20,7 +20,7 @@
 		{"at": 16, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 38, "patterns": ["SH10_BLOOM"]},
 		{"at": 19, "enemy": "minispirit", "path": "straight", "x": [30, 226], "y": -16, "count": 10, "gap": 0.2, "patterns": ["SH10_SPARK"]},
 		{"at": 22, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 30, "patterns": ["SH10_SPLASH"]},
-		{"at": 26, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH10_CANNON"]},
+		{"at": 26, "enemy": "fairycannon", "gift": "bomb", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH10_CANNON"]},
 		{"at": 28, "enemy": "fairy_red", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH10_RING"]},
 		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH10_RING"]},
 		{"at": 33, "enemy": "spirit_red", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH10_COIL"]},
@@ -30,9 +30,6 @@
 		{"at": 48, "enemy": "nenuphar", "path": "nenuphar", "x": [60, 196], "y": -16, "count": 2, "gap": 0.3, "patterns": ["SH10_LOTUS"]},
 		{"at": 50, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 16, "patterns": ["SH10_PAIR"]}
 	],
-	"midboss": {"at": 25.5, "boss": "mystia", "name": "Mystia Lorelei", "color": "#C070FF", "phases": [
-		{"bar": 0, "name": "Song Sign \"Requests Are Not Accepted\"", "hp": 380, "time": 30, "drift": 60, "every": 3.72, "moveAt": 1.5, "veil": {"lanterns": 0, "rise": 0, "light": 74, "grow": 150}, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH10_MELODY", "SH10_REFRAIN"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "happy", "text": "Good evening! Do you have a minute to talk about frogs?"},
@@ -58,9 +55,10 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 380, "time": 32, "drift": 50, "every": 2.99, "moveAt": 2.3, "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH10_STARS", "SH10_BREEZE"]},
+		{"bar": 0, "hp": 380, "time": 32, "drift": 50, "every": 2.99, "moveAt": 2.3, "keep": true, "drops": {"point": 3}, "patterns": ["SH10_STARS", "SH10_BREEZE"]},
 		{"bar": 0, "name": "Miracle Sign \"Rated Five Stars by the Local Frogs\"", "hp": 430, "time": 40, "stars": {"at": 0.4, "every": 2.62, "time": 0.9, "size": 42, "steps": 45, "spots": [[-62, 8], [62, 8]], "pattern": "SH10_STROKE"}, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH10_WISHES", "SH10_ANSWER"]},
 		{"bar": 1, "hp": 390, "time": 32, "drift": 50, "every": 2.58, "moveAt": 1.5, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH10_SNAKES", "SH10_FROGS", "SH10_DRIZZLE"]},
-		{"bar": 1, "name": "Divine Sign \"Forecast: Frogs, Then Faith\"", "hp": 480, "time": 44, "drift": 50, "every": 3.1, "moveAt": 1.6, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH10_PILLARS", "SH10_HALO", "SH10_LATE_FROGS"]}
+		{"bar": 1, "name": "Star Sign \"Wish Upon Something Closer\"", "hp": 410, "time": 34, "drift": 44, "every": 3.2, "moveAt": 2.4, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH10_CLOSER", "SH10_RIBBONS"]},
+		{"bar": 2, "name": "Divine Sign \"Forecast: Frogs, Then Faith\"", "hp": 480, "time": 44, "drift": 50, "every": 3.1, "moveAt": 1.6, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH10_PILLARS", "SH10_HALO", "SH10_LATE_FROGS"]}
 	]
 }

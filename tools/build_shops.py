@@ -1,6 +1,6 @@
 """Dibujos, letras y sonidos de las tiendas de Femme, Tetoling y Spongephanes (24/12/2026; docs/specs/shops.md).
 
-    python tools/build_shops.py [femme] [tetoling] [tetos] [phanes] [quiz] [letras] [sonidos]     (sin nada, todo)
+    python tools/build_shops.py [femme] [tetoling] [tetos] [phanes] [quiz] [letras] [sonidos] [trajes]     (sin nada, todo)
 
 Fuentes, todas de solo lectura: los dibujos y sonidos del juego de Femme (Downloads del usuario), su mod de FNF (goddess-femme) y Bikini Horrors
 (tools/mods_root.py). Las 100 Tetos salen de `.claude/super-plan/tetohd/` (local; las rehace `.claude/super-plan/maquetas/tetohd.py`), y las voces, de
@@ -291,6 +291,25 @@ def sonidos():
     copy(bik() + 'sounds/splat.ogg', 'sounds/shops/phanes/splat.ogg'); print('sonidos', len(SOUNDS) + 21)
 
 
+# ------------------------------------------------------------------ los trajes que se venden (29/12/2026)
+def trajes():
+    """Reimu y Marisa como los dibujo GPT (`art/danmaku_original/sprites`), solo de pie y solo los que vende alguna tienda: en el danmaku van los de Touhou."""
+    import json, xml.etree.ElementTree as ET
+    sold = [i['id'][7:] + '_' for i in json.load(open(ROOT + 'assets/shared/data/gaster_shop/items.json', encoding='utf-8'))['items'] if i['id'].startswith('outfit_')]
+    src = ROOT + 'art/danmaku_original/sprites'; sheet = op(src + '.png'); rows = []
+    for tag in ET.parse(src + '.xml').getroot().iter('SubTexture'):
+        name = tag.get('name')
+        if name.rstrip('0123456789') in sold: rows.append((name, sheet.crop([int(tag.get(k)) for k in 'xy'] + [int(tag.get('x')) + int(tag.get('width')), int(tag.get('y')) + int(tag.get('height'))])))
+    assert {n.rstrip('0123456789') for n, _ in rows} == set(sold), sold
+    w, h = max(i.width for _, i in rows) + 2, max(i.height for _, i in rows) + 2; cols = 8
+    out = blank((w * cols, h * -(-len(rows) // cols))); xml = '<?xml version="1.0" encoding="utf-8"?>\n<TextureAtlas imagePath="outfits.png">\n'
+    for k, (name, im) in enumerate(sorted(rows, key=lambda r: r[0])):
+        x, y = k % cols * w, k // cols * h; out.paste(im, (x, y)); xml += f'\t<SubTexture name="{name}" x="{x}" y="{y}" width="{im.width}" height="{im.height}"/>\n'
+    out.save(ROOT + 'assets/shared/' + OUT + 'outfits.png', optimize=True)
+    with open(ROOT + 'assets/shared/' + OUT + 'outfits.xml', 'w', encoding='utf-8', newline='\n') as f: f.write(xml + '</TextureAtlas>\n')
+    print('trajes', len(sold), 'en', len(rows), 'dibujos', out.size)
+
+
 if __name__ == '__main__':
-    todo = {'femme': femme, 'tetoling': tetoling, 'tetos': tetos, 'quiz': quiz, 'phanes': phanes, 'letras': letras, 'sonidos': sonidos}
+    todo = {'femme': femme, 'tetoling': tetoling, 'tetos': tetos, 'quiz': quiz, 'phanes': phanes, 'letras': letras, 'sonidos': sonidos, 'trajes': trajes}
     for name in sys.argv[1:] or todo: todo[name]()

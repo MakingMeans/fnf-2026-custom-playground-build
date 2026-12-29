@@ -281,8 +281,6 @@
    "id": "crossed_out",
    "name": "Indie Cross: Crossed Out",
    "songs": [
-    "crossed-out",
-    "crossed-out-nightmare",
     "choma"
    ]
   },
@@ -497,7 +495,7 @@
   },
   "godspeed": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 7,
+   "difficulty": 8,
    "length": 364,
    "mechanics": [
     "No healing"
@@ -596,7 +594,7 @@
   },
   "broken-reality": {
    "mod": "Friday Night Dustin'",
-   "difficulty": 9,
+   "difficulty": 10,
    "length": 455,
    "mechanics": [
     "Misses x2",
@@ -719,7 +717,7 @@
   },
   "dismantle": {
    "mod": "Vs Ourple Guy",
-   "difficulty": 5,
+   "difficulty": 4,
    "length": 197,
    "mechanics": [
     "Moving arrows"
@@ -891,7 +889,7 @@
    "mod": "Vocaloid Pack",
    "difficulty": 4,
    "length": 186,
-   "mechanics": []
+   "mechanics": ["6 keys halfway"]
   },
   "bake-no-hana": {
    "mod": "Vocaloid Pack",
@@ -907,7 +905,8 @@
    "difficulty": 3,
    "length": 219,
    "mechanics": [
-    "Silhouette notes"
+    "Silhouette notes",
+    "Ghost notes"
    ]
   },
   "popipo": {
@@ -1082,7 +1081,7 @@
   },
   "im-talking-to-you": {
    "mod": "Vocaloid Pack",
-   "difficulty": 4,
+   "difficulty": 3,
    "length": 138,
    "mechanics": [
     "Silence drains health"
@@ -1144,7 +1143,8 @@
    "difficulty": 3,
    "length": 231,
    "mechanics": [
-    "Silhouette notes"
+    "Silhouette notes",
+    "Ghost notes"
    ]
   },
   "konton-boogie-sekai": {
@@ -1320,7 +1320,7 @@
   },
   "worship": {
    "mod": "Mid-Fight Masses",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 112,
    "mechanics": [
     "Health drain"
@@ -1462,32 +1462,11 @@
   },
   "scarlet": {
    "mod": "Touhou Funkin'",
-   "difficulty": 6,
+   "difficulty": 8,
    "length": 121,
    "mechanics": [
     "Middlescroll",
-    "Don't hit Flandre",
-    "6 keys halfway"
-   ]
-  },
-  "crossed-out": {
-   "mod": "Indie Cross: Crossed Out",
-   "difficulty": 8,
-   "length": 344,
-   "mechanics": [
-    "Dodge with SPACE",
-    "Notes to avoid",
-    "Parry with SHIFT"
-   ]
-  },
-  "crossed-out-nightmare": {
-   "mod": "Indie Cross: Crossed Out",
-   "difficulty": 8,
-   "length": 344,
-   "mechanics": [
-    "Dodge with SPACE",
-    "Notes to avoid",
-    "Soul battle"
+    "Don't hit Flandre"
    ]
   },
   "choma": {

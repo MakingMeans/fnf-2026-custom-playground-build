@@ -529,6 +529,24 @@
 		},
 		"outfit_marisa_purple": {
 			"text": "Purple, for Marisa, in the castles.\nShe is not stronger. Just prettier."
+		},
+		"iron_plate": {
+			"text": "Under the dress, sugar, not over it.\nMisses hurt you 25% less."
+		},
+		"p_switch": {
+			"text": "Miss once, and every note pays you\n3 EXP for 10 seconds. Happy hour."
+		},
+		"gray_p_switch": {
+			"text": "Last call! Win, and every SICK! of\nthe final 30 seconds pays 5 EXP."
+		},
+		"twitter_old": {
+			"text": "A little blue bird. When you win,\n20 EXP for every 140 notes."
+		},
+		"plan_c": {
+			"text": "When you would lose: 30 seconds\nsafe. After that, one miss kills."
+		},
+		"r_key": {
+			"text": "Win, and what you used goes back\nto your bag. Not this one, sugar."
 		}
 	},
 	"words": {

@@ -14,6 +14,8 @@ import substates.GameOverSubstate;
  *  - camEst: cámara entre la del juego y la del HUD (rótulo, avisos, fundidos...).
  *  - HUD: fuente mario2, tiempo en rojo (verde con botplay), marco healthBarNEW, bote de iconos. El color
  *    (`hudColor`) y el marco (`healthFrameImage`) los puede cambiar cada escenario (Golden Land: gris).
+ *  - Como se siente (setupFeel, 29/12/2026): ventanas, vida por nota y por trozo de larga, largas que se vuelven a coger y reloj del mod. El
+ *    letrero y los numeros van en el mundo, no en el HUD (setupRatings), y el marcador lleva sus notas (F a SS+).
  *  - Eventos comunes: Triggers Universal, Show Song, Set Cam Zoom, Set Cam Pos, Camera Zoom Chain y
  *    Ocultar HUD. Cada canción añade los suyos (ver TurmoilSweep y SuperBad).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
@@ -24,6 +26,18 @@ class MarioStage extends BaseStage
 {
 	public static inline var HUD_RED:FlxColor = 0xFFF42626;
 	public static inline var HUD_BOTPLAY:FlxColor = 0xFF25CD49;
+	/** Las notas del mod (ratingStuff): hasta que parte de aciertos llega cada una; con todo, SS+. */
+	static final GRADES:Array<Array<Dynamic>> = [['F', 0.2], ['E', 0.4], ['D', 0.5], ['C', 0.6], ['B', 0.69], ['A', 0.7], ['A+', 0.8], ['S', 0.9], ['S+', 1]];
+	/** popUpScore del mod: hasta que parte de su ventana (10 fotogramas, 166,7 ms) llega cada calificacion. */
+	static inline final MOD_WINDOW:Float = 1000 / 6;
+	static final WINDOWS:Map<String, Float> = ['sick' => 0.25, 'good' => 0.5, 'bad' => 0.75];
+	/** Note.hx del mod: vida por acierto y por fallo, tambien en cada trozo de una larga; y las de Psych 1.0, que son las que se cambian. */
+	static inline final HEAL:Float = 0.023;
+	static inline final HURT:Float = 0.0475;
+	static inline final PSYCH_HEAL:Float = 0.02;
+	static inline final PSYCH_HURT:Float = 0.1;
+	/** El letrero sale al 55 % del ancho en el mod y al 35 en Psych 1.0. */
+	static inline final RATINGS_SHIFT:Float = 0.2;
 
 	public var camEst:FlxCamera;
 	/** Color del HUD (tiempo, puntuación, rótulo). Cada escenario puede cambiarlo en su create(), tras super.create(). */
@@ -65,6 +79,8 @@ class MarioStage extends BaseStage
 	var subTitle:FlxText;
 	var zoomChainBeats:Int;
 	var zoomChainEvery:Float;
+	/** Si esta cancion ensena los numeros del combo (No Party y Mario Sing, no). */
+	var comboNumbers:Bool;
 
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
@@ -120,6 +136,8 @@ class MarioStage extends BaseStage
 	{
 		styleHud();
 		createTitleCard();
+		setupFeel();
+		setupRatings();
 
 		// Iconos como en el mod: sin el bote suave de Psych 1.0 (ver iconBop) y recolocados en cada
 		// fotograma con updateHitbox(), que además anula cualquier desplazamiento de su offset
@@ -134,6 +152,83 @@ class MarioStage extends BaseStage
 		var target:FlxPoint = (section == null || section.mustHitSection) ? bfCam : dadCam;
 		snapCamPos(target.x, target.y);
 	}
+
+	/**
+	 * Como se siente jugar en el mod (29/12/2026). Las largas van trozo a trozo: soltarla un poco pronto no es fallar, se puede volver a coger, y cada
+	 * trozo cura o quita vida. Lo suyo se queda: la que se deja pasar entera no cuenta, y soltarla cuenta un solo fallo (PlayState.looseHolds).
+	 * Las notas con vida propia, las flechas negras y lo de cada carta u objeto no se tocan.
+	 */
+	function setupFeel()
+	{
+		play.guitarHeroSustains = false;
+		play.looseHolds = true;
+		play.sustainsHeal = true;
+		play.musicClock = true; // fixedTimestep = false en su PlayState
+		var dial:Float = backend.Items.count(backend.Items.MOON_DIAL) > 0 ? backend.Items.DIAL_WINDOW : 1;
+		for (rating in play.ratingsData)
+			if (WINDOWS.exists(rating.name)) rating.hitWindow = MOD_WINDOW * WINDOWS.get(rating.name) * dial;
+		for (note in play.unspawnNotes)
+		{
+			if (note.isSustainNote) continue;
+			var share:Float = pieceShare(note);
+			setLife(note, 1);
+			for (part in note.tail)
+			{
+				setLife(part, share);
+				part.earlyHitMult = 0.5;
+			}
+		}
+	}
+
+	static function setLife(note:Note, share:Float)
+	{
+		if (note.hitHealth == PSYCH_HEAL) note.hitHealth = HEAL * share;
+		if (note.missHealth == PSYCH_HURT && note.noteType != Note.BLACK_NOTE) note.missHealth = HURT * share;
+	}
+
+	/** Cuanto vale cada trozo nuestro de esa larga en trozos del mod, que la partia en uno mas por cada paso entero. */
+	static function pieceShare(head:Note):Float
+	{
+		if (head == null || head.tail.length < 1) return 1;
+		var steps:Int = Math.floor(head.sustainLength / (15000 / PlayState.SONG.bpm));
+		return steps > 0 ? (steps + 1) / head.tail.length : 1;
+	}
+
+	/** El mod anade el letrero y los numeros al escenario, sin camara propia: se mueven y crecen con el. */
+	function setupRatings()
+	{
+		comboNumbers = play.showComboNum;
+		play.comboGroup.cameras = [camGame];
+		play.comboGroup.x = FlxG.width * RATINGS_SHIFT;
+		ratingsToFront();
+		play.updateScoreText = modScoreText;
+		modScoreText();
+	}
+
+	/** Delante de lo que haya hasta ahora; con add() volveria a un hueco de los de antes. */
+	function ratingsToFront()
+	{
+		remove(play.comboGroup, true);
+		insert(members.length, play.comboGroup);
+	}
+
+	/** La nota del mod con su porcentaje entero, o "?" antes de la primera. */
+	function modGrade():String
+	{
+		if (play.totalPlayed == 0) return '?';
+		var grade:String = 'SS+';
+		for (step in GRADES)
+			if (play.ratingPercent < step[1])
+			{
+				grade = step[0];
+				break;
+			}
+		return '$grade (${Math.floor(play.ratingPercent * 100)}%)';
+	}
+
+	/** El marcador del mod: con huecos y no con barras. */
+	function modScoreText()
+		play.scoreTxt.text = 'Score: ${play.songScore}      Misses: ${play.songMisses}      Rating: ${modGrade()}';
 
 	function styleHud()
 	{
@@ -200,6 +295,8 @@ class MarioStage extends BaseStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		// el mod: los numeros, solo desde 10 o tras un fallo
+		play.showComboNum = comboNumbers && (play.combo >= 10 || play.combo == 0);
 		updateCamera(elapsed);
 	}
 
@@ -438,16 +535,24 @@ class MarioGameOver extends GameOverCustom
 {
 	var loopEvery:Float;
 	var loopTime:Float = -1;
+	/** La cámara va hacia BF desde este fotograma de 'firstDeath' (0 = desde el principio) y con este ritmo (0.01 = el 60 % por segundo). */
+	var followFrame:Int = 12;
+	var followLerp:Float = 0.01;
+	var following:Bool = false;
 
 	public function new(loopEvery:Float)
 	{
 		super();
 		this.loopEvery = loopEvery;
+		endFadeDelay = 0.7; // endFadeTime 2 del mod: 35 % de espera y 65 % de fundido
+		endFadeTime = 1.3;
 	}
 
 	override function create()
 	{
 		centerCamera();
+		if (followFrame > 0) FlxG.camera.target = null;
+		else following = true;
 	}
 
 	function centerCamera()
@@ -466,6 +571,12 @@ class MarioGameOver extends GameOverCustom
 
 	override function update(elapsed:Float)
 	{
+		var bf = sub.boyfriend;
+		if (!following && bf.getAnimationName() == 'firstDeath' && bf.animation.curAnim != null && bf.animation.curAnim.curFrame >= followFrame)
+		{
+			following = true;
+			FlxG.camera.follow(sub.camFollow, LOCKON, followLerp);
+		}
 		if (loopTime < 0 || sub.isEnding) return;
 		loopTime += elapsed;
 		if (loopTime >= loopEvery)

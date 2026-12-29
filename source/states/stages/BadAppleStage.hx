@@ -1,12 +1,15 @@
 package states.stages;
 
 import objects.Note;
+import states.stages.objects.GhostNotes;
 
 /**
  * Bad Apple!!, el video y la version de Project Sekai (pack Vocaloid V10, W6; 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): **notas en silueta**. En los
  * estribillos y en la mitad de los puentes, las notas pierden el color y se quedan en una sombra con borde, como los dibujos del video:
  * blancas donde el video va sobre negro y negras donde va sobre blanco. Hay que leerlas por la forma y el carril. Con la carta o el bloque
  * verde llevan su color. Dibujo: images/w6/silhouette-white y -black (tools/build_w6_w7_art.py, de las flechas de siempre).
+ * Desde el 29/12/2026 (pedido por el), tambien las **notas fantasma** de Crucify (Yuri Mix), las mismas (GhostNotes): una de cada tres se borra a
+ * mitad de camino. Con la carta o el bloque verde se ven enteras.
  */
 @:access(states.PlayState)
 class BadAppleStage extends VocaloidVideoStage
@@ -17,6 +20,7 @@ class BadAppleStage extends VocaloidVideoStage
 	static final BLACK:Array<Array<Float>> = [[154.3, 168.2]];
 
 	var shift:Float;
+	var ghosts:GhostNotes;
 
 	override function createPost()
 	{
@@ -32,6 +36,7 @@ class BadAppleStage extends VocaloidVideoStage
 			note.extraData.set('silhouette', skin);
 			if (!play.distractionsHidden()) note.texture = skin;
 		}
+		ghosts = new GhostNotes(play, 3, note -> note.badNote || note.blockColor.length > 0);
 	}
 
 	function skinAt(ms:Float):String
@@ -45,6 +50,7 @@ class BadAppleStage extends VocaloidVideoStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if (ghosts != null) ghosts.update(elapsed);
 		// el bloque verde les devuelve el color mientras dura
 		var hidden:Bool = play.distractionsHidden();
 		for (note in play.notes.members)

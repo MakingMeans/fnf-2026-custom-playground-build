@@ -55,7 +55,10 @@ class PibbyV3Stage extends PibbyStage
 
 	override function create()
 	{
+		substates.GameOverSubstate.custom = new states.stages.objects.PibbyGameOver();
 		initState();
+		// BF, como en los videos de la V3 (con lo de camMovement.lua salia mas arriba y a la izquierda); el rival, lo del mod (initState)
+		camBf.set(-243, -15);
 		mid = true;
 		cmon = false;
 		op = 0;
@@ -120,6 +123,7 @@ class PibbyV3Stage extends PibbyStage
 		keepSwords();
 		preloadIntro();
 		play.addCharacterToList('pibby-bf-scared', 0);
+		dad.cameraPosition = [dad.cameraPosition[0], dad.cameraPosition[1] - 65]; // el primer Finn: en los videos, la camara va algo mas alta
 
 		// delante de los personajes: lab5.lua y test shoot.lua
 		for (spr in [dark, light, bulb, lights]) add(spr);

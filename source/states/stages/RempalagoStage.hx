@@ -10,6 +10,7 @@ import openfl.display.BlendMode;
 import objects.Character;
 import objects.Note;
 import objects.StrumNote;
+import states.stages.objects.CodenameFeel;
 import states.stages.objects.ExtraSingers;
 import states.stages.objects.ExtraSingers.ExtraSinger;
 import states.stages.objects.ExtraSingers.ExtraSingerNote;
@@ -28,7 +29,7 @@ import states.stages.objects.ExtraSingers.ExtraSingerNote;
  * propia fila en el mod y se turna con la de Shaggy (pasos 443-737, 890-1057 y 1585-1841): aqui es la misma fila con las
  * notas de quien toca (el conversor pasa las de Mattpants a "GF Sing" y las de Shaggy a cantante extra en esos ratos) y
  * el cambio se hace saliendo y entrando. El icono y el color del rival cambian como en health_bar.hx. Desde el 1825 cada
- * nota del rival (tambien las de los cantantes extra) tiembla la camara y quita vida sin bajar de 0,32 (drainHealth).
+ * nota del rival (tambien las de los cantantes extra) tiembla la camara y quita vida sin bajar de 0,32 (drainHealth); por debajo, la sube a 0,32.
  *
  * Carta morada: las flechas del jugador ya estan en su sitio de 6 teclas y nada se desliza.
  *
@@ -77,9 +78,12 @@ class RempalagoStage extends BikiniStage
 	var jeepeta:FlxSprite;
 	var blackOverlay:FlxSprite;
 
+	/** Las dos filas del rival del mod: Shaggy (camStrumOpp) y Mattpants (camStrumMtt). Las flechas son las mismas en las dos camaras; cada nota va en la de quien la canta. */
 	var oppCam:FlxCamera;
+	var mttCam:FlxCamera;
 	var plyCam:FlxCamera;
 	var oppCams:Array<FlxCamera>;
+	var mttCams:Array<FlxCamera>;
 	var plyCams:Array<FlxCamera>;
 	var alphaTweens:Map<FlxCamera, FlxTween>;
 	var xTweens:Map<FlxCamera, FlxTween>;
@@ -138,6 +142,7 @@ class RempalagoStage extends BikiniStage
 	override function createPost()
 	{
 		super.createPost();
+		hud.fitGap = false; // sus 6 flechas son del mod, y el letrero va donde dice su guion
 		play.singAnimations = SING_6K.copy();
 
 		// los otros dos personajes de la strumline del jugador (bikini.json "extraLines" 11 y 12)
@@ -228,17 +233,23 @@ class RempalagoStage extends BikiniStage
 		oppCam = new FlxCamera();
 		oppCam.bgColor = FlxColor.TRANSPARENT;
 		oppCam.alpha = 0;
+		mttCam = new FlxCamera();
+		mttCam.bgColor = FlxColor.TRANSPARENT;
+		mttCam.alpha = 0;
+		if (!purple) mttCam.x = -200;
 		plyCam = new FlxCamera();
 		plyCam.bgColor = FlxColor.TRANSPARENT;
 		plyCam.alpha = 0;
 		plyCam.x = purple ? CAM_6K : CAM_4K;
 		FlxG.cameras.remove(camOther, false);
 		FlxG.cameras.add(oppCam, false);
+		FlxG.cameras.add(mttCam, false);
 		FlxG.cameras.add(plyCam, false);
 		FlxG.cameras.add(camOther, false);
 		oppCams = [oppCam];
+		mttCams = [mttCam];
 		plyCams = [plyCam];
-		for (strum in play.opponentStrums.members) strum.cameras = oppCams;
+		for (strum in play.opponentStrums.members) strum.cameras = [oppCam, mttCam];
 		// con la morada las 6 del jugador estan en el centro desde el principio: las del rival, a los lados para no
 		// pisarlas (se colocan al empezar y no se mueven)
 		if (purple)
@@ -346,7 +357,7 @@ class RempalagoStage extends BikiniStage
 	function noteCameras()
 	{
 		for (note in play.notes.members)
-			if (note != null) note.cameras = note.mustPress ? plyCams : oppCams;
+			if (note != null) note.cameras = note.mustPress ? plyCams : note.gfNote || note.noteType == 'No Animation' ? mttCams : oppCams;
 	}
 
 	override function updatePost(elapsed:Float)
@@ -392,7 +403,8 @@ class RempalagoStage extends BikiniStage
 			var anim:String = SING_6K[note.noteData];
 			if (!c.hasAnimation(anim)) anim = SING_6K[note.noteData % 4];
 			if (!c.hasAnimation(anim)) continue;
-			if (!note.isSustainNote || c.getAnimationName() != anim) c.playAnim(anim, true);
+			// cada trozo de una larga la repite, como a Zarrior
+			if (!CodenameFeel.old || !note.isSustainNote || c.getAnimationName() != anim) c.playAnim(anim, true);
 			c.holdTimer = 0;
 		}
 	}
@@ -411,6 +423,8 @@ class RempalagoStage extends BikiniStage
 		var amount:Float = Math.min(verySHAKE ? 0.02 : 0.01, play.health - HEALTH_FLOOR);
 		if (play.blockOn('blue')) amount = verySHAKE ? 0.02 : 0.01; // con el bloque azul cura, tambien desde abajo del todo
 		if (amount > 0) play.drainHealth(amount);
+		// el mod pone la vida en max(0,32, vida - golpe): por debajo del suelo, cada nota suya la sube hasta el (29/12/2026)
+		else if (amount < 0 && !CodenameFeel.old && play.health > 0) play.health = HEALTH_FLOOR;
 	}
 
 	// ------------------------------------------------------------------ pasos (karate.hx y health_bar.hx)
@@ -427,10 +441,10 @@ class RempalagoStage extends BikiniStage
 			case 438:
 				FlxTween.tween(gf, {x: mattFirstX}, 1, {ease: FlxEase.expoOut});
 			case 443, 890, 1585:
-				swapOpponentStrums();
+				swapOpponentStrums(oppCam, mttCam);
 				switchEnemy(2);
 			case 737, 1057:
-				swapOpponentStrums();
+				swapOpponentStrums(mttCam, oppCam);
 				switchEnemy(0);
 			case 705:
 				FlxTween.tween(gf, {x: gf.x + 200}, 0.1, {ease: FlxEase.quadOut});
@@ -461,7 +475,7 @@ class RempalagoStage extends BikiniStage
 				toSixKeys();
 				switchEnemy(0);
 			case 1880:
-				oppCam.visible = false; // las filas del rival ya no vuelven
+				oppCam.visible = mttCam.visible = false; // las filas del rival ya no vuelven
 			case 2401, 2913, 3201:
 				switchEnemy(2);
 			case 2529, 3041, 3297:
@@ -508,17 +522,13 @@ class RempalagoStage extends BikiniStage
 		xTweens.set(cam, FlxTween.tween(cam, {x: x}, time, {ease: ease}));
 	}
 
-	/** Cambio de camStrumOpp a camStrumMtt (o al reves): la fila sale (0,25 s) y entra con las notas del otro (0,5 s). */
-	function swapOpponentStrums()
+	/** Cambio de fila del rival: una sale (0,25 s) mientras entra la otra con sus notas (0,5 s), como en el mod. */
+	function swapOpponentStrums(out:FlxCamera, enter:FlxCamera)
 	{
-		camAlpha(oppCam, 0, 0.25, FlxEase.expoOut);
-		camX(oppCam, -200, 0.25, FlxEase.expoOut);
-		new FlxTimer().start(0.25, function(_)
-		{
-			if (!purple) oppCam.x = -200;
-			camAlpha(oppCam, 1, 0.5, FlxEase.expoOut);
-			camX(oppCam, 0, 0.5, FlxEase.expoOut);
-		});
+		camAlpha(out, 0, 0.25, FlxEase.expoOut);
+		camX(out, -200, 0.25, FlxEase.expoOut);
+		camAlpha(enter, 1, 0.5, FlxEase.expoOut);
+		camX(enter, 0, 0.5, FlxEase.expoOut);
 	}
 
 	/** Paso 1841: 6 teclas. La fila de Mattpants se va (y la de Shaggy no vuelve), las flechas del jugador se abren. */
@@ -526,8 +536,8 @@ class RempalagoStage extends BikiniStage
 	{
 		play.sawMechanic('6k');
 		play.keysArray = KEYS_6K.copy();
-		camAlpha(oppCam, 0, 0.45, FlxEase.linear);
-		camX(oppCam, -200, 0.45, FlxEase.linear);
+		camAlpha(mttCam, 0, 0.45, FlxEase.linear);
+		camX(mttCam, -200, 0.45, FlxEase.linear);
 		FlxTween.tween(hud, {comboX: 115}, 0.55, {ease: FlxEase.expoOut});
 		if (!purple)
 		{

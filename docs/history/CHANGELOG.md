@@ -662,3 +662,64 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 28/12/2026 | | **Las carreras contra MariSAD llevan llave y puerta** (The Uprising y Hakurei II): ella coge la suya, se le ve llevarla, y la puerta que abre uno queda abierta para el otro |
 | 28/12/2026 | | **Las carreras, arregladas**: si MariSAD ganaba una vez, en el siguiente intento salía de su última bandera y se mataba, así que ya no competía. Y tras caerse BF, los pilares y las tablas siguen a la par de los de ella |
 | 28/12/2026 | | **Cornered**: las flechas amarillas de Undyne empiezan a colocarse 0,5 s antes de tocarlas (0,34 en el mod), decisión suya |
+| 28/12/2026 | | **La pelea contra MariSAD, tras probarla él**: cámara quieta con la sala entera, dos Master Spark que funcionan (de lado y desde el aire), filas de estrellas y cuatro orbes; el último Spark se corta con la música y le explota. Nombre de carta en sus ataques y retrato en los grandes |
+| 28/12/2026 | | **Raymond y MariSAD se pican**: Raymond mira la pelea desde una nube y le tira las setas; charlas nuevas antes, durante y después, y en las dos carreras (`raymond/duet.json`, en `dialogos.bat`) |
+| 28/12/2026 | | **El mapa (M)**: el mundo elegido lleva su cuadro amarillo también en los ocho del mapa principal, ceñido a su tierra |
+| 28/12/2026 | | **Créditos**: de los mundos sin ver no sale ni el título, ni las canciones, ni las capturas (tarjeta con «?»); de lo bloqueado de un mundo visto, tampoco su captura |
+| 28/12/2026 | | **Los finales**: cada imagen puede llevar varios textos; en `dialogos.bat` se ve la imagen de cada frase y se cambia pulsándola. Segundas frases de ejemplo en los nueve |
+| 28/12/2026 | | Broken Reality pasa a dificultad 10 |
+| 28/12/2026 | | **Los logros de los finales** saltan al empezar los créditos, no encima de las imágenes |
+| 28/12/2026 | | **El teatro de MariSAD (W14)**: entre Ballistic y Mesmerizer, los 38 dibujos seguidos con un 90 % o más, y Buggy bebiéndose el Star Power (`docs/specs/drawing-show.md`) |
+| 28/12/2026 | | El teatro, después de verlo él: dos músicas (`raymond/show_before` antes de empezar y `raymond/show` dibujando), la risa de Buggy en cada fallo, el público siempre en movimiento, Raymond también quemada al ganar y MariSAD de pie |
+| 29/12/2026 | | **Friday Night Dustin', como en su motor** (`DustinStage.modFeel`, solo en sus diez canciones): ventanas, vida, notas largas que se recuperan y golpes de cámara; la cámara, los fundidos y los ataques van con la música aunque bajen los FPS, y las notas ya no se retrasan |
+| 29/12/2026 | | **Broken Reality**: ya no se queda en negro tras el vídeo de los 74 s si la carga tarda; la vida baja al ritmo del mod, la barra se pone azul cuando descansa y el aviso de saltar se desvanece (también en You Are) |
+| 29/12/2026 | | Las demás de Dustin': Perseverance y Kinemorto ya no pierden el color de los personajes; Avulsion, sus siete fogonazos a pantalla llena; Thermal Shock, sin vídeo en negro; The Uprising, el paneo de su mod en cinco cambios de plano; Bonetravaganza, la franja oscura tras las flechas; y ninguna luz o zoom se queda puesto tras un tirón |
+| 29/12/2026 | | **Nodos rojos**: los siete que abrían todo al ganar tienen ya su camino secreto con todas las estrellas (`secretFrom` donde se llega por los dos lados); `world_graph.py` avisa si falta alguno |
+| 29/12/2026 | | **Hellbent y Fate - Gotta Go** cambian de mundo, con sus misiones, premios y secretos; lo ganado se muda con ellas (`OverworldData.migrateSwaps`) |
+| 29/12/2026 | | **Crossed Out y su Nightmare**, fuera del juego, con todo lo suyo guardado en `art/crossed_out/` (264 archivos, los dos escenarios y los game over que Choma no usa); **Choma**, en su nodo de W2X, con dificultad 7 ahí y 6 en Freeplay (`together`) |
+| 29/12/2026 | | Misiones y dificultades cambiadas por él, y 436 estrellas; las 6 teclas de Scarlet pasan a Butcher Vanity; las notas de error de Override quitan un 25 % y la mirilla de Monitoring, un 50 % |
+| 29/12/2026 | | Repaso de todo lo pedido antes (`docs/VERIFICACION_PEDIDOS_2026-12-29.md`): seis grupos de frases que seguían en el código, a `dialogos.bat`; Heatwave da el logro de la batalla de alma; Gotta Go, escondida también en Freeplay y en los créditos; fuera las siete escenas que él marcó |
+| 29/12/2026 | | Fuera «Road already open!» del menú previo, la lista de niveles y el mapa |
+| 29/12/2026 | | **Los game over de Vs Sonic.exe**, rehechos fotograma a fotograma con el mod delante, reintentar incluido; y su letrero de aciertos, en todas sus canciones |
+| 29/12/2026 | | **Game over propios** en Crossed Out, su Nightmare, Choma, Unbeatable, Mario Sing y Winter Horrorland; el de las tres de Pibby, corregido |
+| 29/12/2026 | | **Fate** ya no se cierra cerca del final (4:20), al llegar el grito de Lord X a dos de sus dibujos |
+| 29/12/2026 | | **Akage**: cámara, sitios, rótulos y barra, como en el juego original |
+| 29/12/2026 | | **Dad Battle y Winter Horrorland**: fondos, luces, marcador, línea del tiempo, subtítulos y nieve de las teles |
+| 29/12/2026 | | Fate, Godspeed y Too Slow: imágenes que salían encogidas, y el desenfoque rebajado en seis atlas de Sonic.exe |
+| 29/12/2026 | | **Vídeos de mitad de canción**, a su hora: el solo de Dad Battle y los de Crossed Out y su Nightmare entraban unos 0,3 s tarde y ahora se abren antes. Y la barra de vida de Too Slow, que salía vacía |
+| 29/12/2026 | | Suffering Siblings, V3 y No Hero: cámara, fondo y siluetas. Mario Sing: el foco va a quien habla. Found You: marco de la barra. Unbeatable: marcador y final |
+| 29/12/2026 | | **Cinco niveles de plataformas, rehechos por salas** (The Uprising, Cataclysm, World of Chaos, Hakurei II y Black Switch): de una vez y media a dos veces más largos (Cataclysm, algo menos), con más puntos de control y sin atajos (`tools/platform_check/atajos.py`). La sala de la pelea contra MariSAD, igual |
+| 29/12/2026 | | **La música del teatro**: *CACO_PHONY* se repite de estribillo a estribillo y su final (`raymond/show_end`) suena al acabar, cuadrado con la cápsula que revienta al ganar o con la risa de Buggy al perder |
+| 29/12/2026 | | **Choma, en el mapa, con las mecánicas de su mod**: huesos azules y naranjas, tinta y sustos de Bendy y ocho batallas de alma de todos los colores (`ChomaMechanics`); en Freeplay, como en el mod. Sus salpicaduras, en su sitio |
+| 29/12/2026 | | **Godspeed**: el vídeo de en medio ya no se salta, y las notas que tapa su final las toca el juego |
+| 29/12/2026 | | **Triple Trouble**: el segundo Xeno ya se ve; estaba fuera de la pantalla |
+| 29/12/2026 | | Sonic.exe: seis canciones llevan los cambios de cámara que su mod hace por pasos, y todas recogen los golpes de zoom a su velocidad |
+| 29/12/2026 | | Winter Horrorland: el letrero de acierto, donde en el mod. Barnacles: el fuego del final es fuego, no un ruido pardo. Pop-a-Corn: el tramo apagado, con sus colores |
+| 29/12/2026 | | **Mario's Madness, las diez**, repasadas con el código del mod y con vídeos: vida, notas largas, ventanas de acierto, letrero y marcador; en Paranoia, Dictator y Demise un fallo quitaba el doble |
+| 29/12/2026 | | Paranoia: vuelve el decorado de GF (de los 106 a los 134 s). Unbeatable: en el nivel 4 ya no se puede morir sin fallar una nota. Game over de Bad Day, Dictator, Demise, Abandoned y Unbeatable, como en el mod |
+| 29/12/2026 | | **Worship, Zavodila y Gospel**: barras negras y colores apagados en los momentos clave (`CinemaBars`) |
+| 29/12/2026 | | Bad Apple y su remix: notas fantasma, las de Crucify. Dismantle: las flechas se mueven a compás. Beathoven: los cupcakes quemados quitan el doble (30 %) |
+| 29/12/2026 | | **Gorefield y Bikini Horrors**, con las reglas de su motor (`CodenameFeel`): ventanas, vida, notas largas, letreros en la escena, chispas y golpes de zoom, y varios sitios y textos corregidos |
+| 29/12/2026 | | **Gaster Blasters** de las batallas de alma, animados como los de Undertale (`SoulBlaster`) |
+| 29/12/2026 | | **Danmakus, los fondos de verdad**: la fase de cada jefa en su juego, en 3D, con su cámara, su niebla y su cambio al salir ella; también el de cada carta (`DmStage`, `tools/danmaku_stages.py`) |
+| 29/12/2026 | | **Danmakus más fáciles**, entre Easy y Normal (`tools/danmaku_sim.py` los mide); fuera los mid-bosses, y diez jefas ganan una carta propia |
+| 29/12/2026 | | Danmakus: tres bombas al empezar, una en el camino y una con la jefa. Fuera los trajes Kourindou y PC-98 (`art/danmaku_trajes_fuera/`). Las 28 pistas, comprobadas |
+| 29/12/2026 | | **Las dos carreras contra MariSAD**, rehechas con la filosofía de los niveles y más largas (50 y 54 s jugando perfecto); el menú de sus trajes, como la maqueta A; y monedas que señalan el camino en mis cinco niveles |
+| 29/12/2026 | | **Cinco objetos nuevos**: R Key, Diplopia, Plan C, Steam Sale y Old Twitter (`docs/specs/items.md`) |
+| 29/12/2026 | | **Tiendas**: siempre el hueco de carta, Super Mushroom, 1-Up, P-Balloon, Starman, Star Shard y Skip Ticket; lo demás, según las canciones de alrededor (`tools/shop_use.py`). Los trajes se ven con los dibujos de GPT |
+| 29/12/2026 | | Freeplay: la carta se puede llevar con sus pegas o sin ellas |
+| 29/12/2026 | | **Maldiciones**: desde el cuarto castillo cae siempre una, y el séptimo roba siempre la carta. Una de las frases la anunciaba sin que cayera nada |
+| 29/12/2026 | | Raymond para Wallpaper Engine cuando cambia el fondo de pantalla, y `UNDO_EVERYTHING.bat` lo pone otra vez en marcha |
+| 29/12/2026 | | **OfferingBox.exe**: guía de todos los objetos, con sus dibujos, sus números y consejos; lo que no se ha visto sale como «???» |
+| 29/12/2026 | | Freeplay contaba 175 canciones: Crossed Out y su Nightmare seguían en su semana |
+| 29/12/2026 | | Gorefield y Bikini Horrors: los personajes extra repiten su animación en cada paso de una nota larga, como en su motor (en Rempalago ya se ven el rayo y el portal de Mattpants) |
+| 29/12/2026 | | SteamUnlocked: unos 180 MB menos de pico; cada vídeo se abre poco antes de salir y se suelta al acabar |
+| 29/12/2026 | | **EXIT, en el menú**: BF llega a la puerta de un nivel y, si ya se conoce a Raymond, ella espera dentro |
+| 29/12/2026 | | **Yourself: el vídeo de la ruptura (1:20) ya sale**; no salía nunca. Los vídeos cortos que se gastaban durante la carga vuelven a empezar (`SyncedVideo`) |
+| 29/12/2026 | | Chaos: la fila de esmeraldas se queda puesta al tener las siete, como en el mod |
+| 29/12/2026 | | Los cambios que caen en el mismo instante, en el orden de Codename, en Barnacles, Powerscaling, Pool-Parti, Trick or Trouble, Paracetamol y Mondaylovania (solo el orden de los eventos; ni una nota) |
+| 29/12/2026 | | **Bikini Horrors, el orden de las capas, como en el mod**: el letrero de acierto, por detrás de las flechas; la viñeta, por delante (en Barnacles salían casi blancas), y la barra de vida, por encima de las notas. Las notas largas, opacas donde el mod las pone así |
+| 29/12/2026 | | Bikini Horrors: el icono de quien va perdiendo ya no sonríe tras un cambio de personaje, y con 6 teclas (Pop-a-Corn y Paracetamol) el letrero cabe entre las dos filas |
+| 29/12/2026 | | Pool-Parti: el ojo de pez del final del duelo (7:42), centrado; salía con arcos negros y la roca cortada |
+| 28/12/2026 | | **Hojas de dibujo**: ocho dibujos nuevos suyos (38), siete repartidos en Ievan BF Mix, Teto the 31st, Bake no Hana y Terminated; lápiz más fino y menos margen; 3 forms, crima again y good end, más nítidos |
+| 28/12/2026 | | **Yourself**: las grietas del espejo, claras como los brillos del cristal; en azul oscuro se oían pero no se veían. Y se quedan hasta que el cristal se rompe (81,6 s): antes se borraban a los 52 y el espejo volvía a estar entero |

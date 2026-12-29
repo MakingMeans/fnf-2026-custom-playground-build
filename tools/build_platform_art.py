@@ -285,6 +285,46 @@ def marisad():
     return first
 
 
+def marisa_shots():
+    """Lo suyo de Touhou en la pelea (28/12/2026), de las hojas de Touhou 11 y a su tamano, sin suavizar: las estrellas de colores y los orbes de Marisa. Y sus Master Spark, de lado y
+    de arriba abajo: la textura del danmaku (`danmaku/masterspark`), hecha pixeles de los del nivel."""
+    from_ = lambda n: Image.open(os.path.join(ROOT, 'art', 'touhou_combate', 'th11', n + '.png')).convert('RGBA')
+    big, hers = from_('etama6_balas'), from_('pl01_marisa')
+    frames = []
+    for k, x in enumerate((6, 1, 5, 3, 2, 4)):  # amarilla, roja, verde, azul, rosa y celeste
+        im = big.crop((x * 32, 0, x * 32 + 32, 32)).resize((20, 20), Image.LANCZOS)
+        frames.append(('star%d_0000' % k, crisp(im), 0, 0, 20, 20))
+    for k, (x, y) in enumerate(((64, 160), (80, 160), (96, 160), (112, 160))):
+        frames.append(('orb%d_0000' % k, crisp(hers.crop((x, y, x + 16, y + 16))), 0, 0, 16, 16))
+    out = pack(frames, 'marisa_shots', 128)
+    spark = Image.open(os.path.join(ROOT, 'assets', 'shared', 'images', 'danmaku', 'masterspark.png')).convert('RGBA')
+    wide = spark.width // 4
+    for name, thick, long in (('marisa_spark', 46, 300), ('marisa_spark_down', 50, 150)):
+        strip = Image.new('RGBA', (long, thick * 4))
+        for k in range(4):
+            ray = Image.new('RGBA', (thick, long))  # la punta, encogida: a dos dedos de ella ya quema todo su ancho
+            ray.paste(spark.crop((k * wide + 6, 0, (k + 1) * wide - 8, 236)).resize((thick, long - 26), Image.LANCZOS), (0, 0))
+            ray.paste(spark.crop((k * wide + 6, 236, (k + 1) * wide - 8, spark.height)).resize((thick, 26), Image.LANCZOS), (0, long - 26))
+            strip.paste(ray.rotate(90, expand=True).transpose(Image.FLIP_LEFT_RIGHT), (0, k * thick))  # la punta, a la izquierda
+        art = np.array(strip).astype(int)
+        art[..., :3] = (art[..., :3] // 24) * 24 + 12  # pocos tonos, como el resto del nivel
+        art[..., 3] = np.where(art[..., 3] > 110, 255, 0)
+        strip = Image.fromarray(art.clip(0, 255).astype(np.uint8))
+        if name.endswith('down'):
+            tall = Image.new('RGBA', (thick * 4, long))
+            for k in range(4): tall.paste(strip.crop((0, k * thick, long, (k + 1) * thick)).rotate(-90, expand=True), (k * thick, 0))
+            strip = tall
+        strip.save(os.path.join(OUT, name + '.png'), optimize=True)
+    return out
+
+
+def crisp(im):
+    """Sin bordes a medio transparentar: o se ve o no."""
+    art = np.array(im)
+    art[..., 3] = np.where(art[..., 3] > 96, 255, 0)
+    return Image.fromarray(art)
+
+
 def plants():
     """Lo que crece en el suelo (26/12/2026), de su hoja de suelos de SMW: los arbustos, detras de la tierra, y los trozos de hierba que van dentro de ella."""
     art = sheet(os.path.join(SRC, 'smw_ground.png'), [(53, 171, 253)])
@@ -356,6 +396,7 @@ if __name__ == '__main__':
     a, c = things(), raymond()
     marisa()
     marisad()
+    marisa_shots()
     plants()
     folder = os.path.join(mod_dir('power-star-archives'), 'assets', 'images', 'characters')
     for end in ('png', 'xml'): shutil.copy(os.path.join(folder, 'bfsmwpixel.' + end), os.path.join(OUT, 'bf.' + end))

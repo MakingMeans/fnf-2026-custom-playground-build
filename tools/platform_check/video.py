@@ -31,11 +31,11 @@ NAMES = {'w1': 'W1 · interruptor amarillo', 'w2': 'W2 · interruptor verde', 'w
 TEXTS = {'w1': 'Nuevo: salto en la pared. El primer pozo tiene suelo; se sube de pared en pared. Y las nubes azules.', 'w2': 'El suelo que solo se pisa una vez y los bloques que se caen.',
          'w4': 'Bloques que arrancan, suelo que se rompe y, nuevo, una chimenea sobre la lava (salto en la pared).', 'w5': 'Interruptores que abren compuertas, en tres pisos, y muelles de pared.',
          'w8': 'Burbujas que disparan a BF y nubes rosas de un solo uso.', 'w9': 'El viento, que sube o empuja, y los cristales que dan un salto más.',
-         'w10': 'El bloque con flecha, que se dirige con arriba y abajo; troncos y tentáculos.', 'wl': 'Los bloques de casete, que se turnan al compás de la música, y cristales.',
+         'w10': 'El bloque con flecha, que se dirige con arriba y abajo; troncos y tentáculos.', 'wl': 'Rehecho: el suelo lleva el ritmo y el cristal es el contratiempo. Al final, MariSAD.',
          'test_boss': 'Se lleva el interruptor, caen dos pilares y hay que pisarla cinco veces.', 'test_engine': 'Se cuelga de la cuerda y se encienden las trampas, que estaban apagadas.', 'test_fire': 'Tira la antorcha y el fuego persigue a BF hasta la meta.',
          'test_bridge': 'Corta el puente, BF cae a otra parte del nivel y vuelve a subir.',
-         'uprising': 'Llaves y puertas cerradas. Al final, nuevo: Raymond presenta a MariSAD y se corre contra ella.', 'cataclysm': 'Bloques que caen, arrancan y van por turnos. Dos huecos solo los cruza el negro.',
-         'chaos': 'La pluma, para volar un rato, con viento y nubes.', 'hakurei': 'Un repaso de todo (con el salto en la pared) y, al final, la aparición de Raymond.'}
+         'uprising': 'Rehecho: el asalto a un castillo, con foso, montacargas, torre y almenas. Al final, la carrera contra MariSAD.', 'cataclysm': 'Rehecho: nada se queda quieto. Al final, la huida del fuego, más larga.',
+         'chaos': 'Rehecho: se cae con el puente y se sube la torre por dentro, con nubes, viento, burbujas y plumas.', 'hakurei': 'Rehecho: cada sala junta dos cosas ya sabidas. Al final, la segunda carrera contra MariSAD.'}
 
 
 def slashes(path):
@@ -48,7 +48,11 @@ def record(level, work, demo=None, extra=''):
     demo = demo or os.path.join(DEMOS, level + '.json')
     with open(demo, encoding='utf-8') as file: data = json.load(file)
     # grabando, el juego va mas despacio que de verdad (lo que se ve se rehace por pasos, abajo): margen de sobra, que al pasar el nivel se cierra solo
-    most = int(len(data['acts']) * data['hold'] / 10) + (150 if level in ('hakurei', 'uprising') else 30)  # hay niveles que grabando van a 11 pasos por segundo
+    steps, race = len(data['acts']) * data['hold'], demo.replace('.json', '_carrera.json')
+    if os.path.isfile(race):  # detras va la carrera, con su solucion: sin contarla, el video se cortaba a mitad (29/12/2026)
+        with open(race, encoding='utf-8') as file: lap = json.load(file)
+        steps += len(lap['acts']) * lap['hold'] + 60 * 60  # y la escena
+    most = int(steps / 10) + 30  # hay niveles que grabando van a 11 pasos por segundo
     args = '-platform %s -platform-solid %s -platform-demo %s -platform-record %s %d -recsound %s -raymond-pc Sam %s' % (
         level, 'black' if level == 'cataclysm' else '-', slashes(demo), slashes(frames), most, slashes(log), extra)
     done = subprocess.run([shutil.which('bash'), '.claude/lineas/carriles.sh', 'plataformas_v_%s|%s|%d' % (level, args, most + 40)], cwd=ROOT,

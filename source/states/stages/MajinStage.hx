@@ -43,6 +43,8 @@ class MajinStage extends SonicStage
 	/** Splashes que pone el evento changenoteSkin (NOTE_assets_ENDLESS); null = ese evento no los cambia. */
 	var skinSwapSplashes:Array<String>;
 
+	static final UNCENTERED_STEPS:Array<Int> = [912, 1248, 1376, 2528, 2656];
+
 	override function create()
 	{
 		super.create();
@@ -60,6 +62,14 @@ class MajinStage extends SonicStage
 		shadersOn = ClientPrefs.data.shaders;
 		startScreenPath = 'endless-us/StartScreen';
 		skinSwapSplashes = ['noteSplashes-endless-us', 'noteSplashesHOLD-endless-us'];
+		// MajinStage.onStepHit del exe: el plano centrado se enciende y se apaga aqui, no en el chart (la japonesa no lo tiene)
+		if (!Std.isOfType(this, MazinStage))
+			for (step in [784, 912, 1184, 1248, 1312, 1376, 2464, 2528, 2592, 2656, 2736])
+				cueAt(step, function()
+				{
+					cameraCenter = !UNCENTERED_STEPS.contains(step);
+					restZoom();
+				});
 	}
 
 	override function createPost()
@@ -227,12 +237,13 @@ class MajinGameOver extends GameOverCustom
 {
 	static inline final ZOOM:Float = 0.85;
 	/**
-	 * Donde sale la animacion de Majin (fija en pantalla): centrada, para que el zoom final (x1.75 y
-	 * luego x1.55) la encuadre entera. En el mod iba en (BF + 190, BF - 700) sin fijar a la pantalla,
-	 * y su sitio dependia de por donde iba la camara.
+	 * Donde sale la animacion final, fija en pantalla. En el mod no va fija: la camara se va hacia donde estaba BF en pantalla al morir, y
+	 * segun el momento sale centrada o cortada por el borde derecho. Aqui, siempre centrada, medida en un video suyo (28/12/2026).
 	 */
-	static inline final MAJIN_X:Float = 451;
-	static inline final MAJIN_Y:Float = 135;
+	static inline final MAJIN_X:Float = 348;
+	static inline final MAJIN_Y:Float = -28;
+	/** La altura del BF del mod, de la que salen los majins. El nuestro va 31 px mas abajo: el mod escala el atlas desde otro punto. */
+	static inline final BF_Y:Float = 80;
 
 	var started:Bool = false;
 	var caught:Bool = false;
@@ -245,11 +256,17 @@ class MajinGameOver extends GameOverCustom
 	var blueVG:FlxSprite;
 	var timers:Array<FlxTimer> = [];
 
+	public function new()
+	{
+		super();
+		wholeLastFrame = true;
+	}
+
 	override function create()
 	{
 		var bf:Character = sub.boyfriend;
 		bf.scrollFactor.set();
-		bf.setPosition(320, 80);
+		bf.setPosition(324, BF_Y + 31);
 		FlxG.camera.targetOffset.set();
 		FlxG.camera.zoom = ZOOM;
 	}
@@ -281,6 +298,8 @@ class MajinGameOver extends GameOverCustom
 		majinBF = new FlxAnimate(MAJIN_X, MAJIN_Y);
 		Paths.loadAnimateAtlas(majinBF, 'endless-us/gameover/us');
 		majinBF.anim.addBySymbol('dying', 'majinbf', 24, false);
+		// sin esto, la risa y su destello llegaban con medio segundo de parón
+		for (name in ['firstLOOK', 'secondLOOK']) Paths.sound('endless-us/' + name);
 		majinBF.scale.set(0.7, 0.7);
 		majinBF.scrollFactor.set();
 		majinBF.alpha = 0;
@@ -301,7 +320,7 @@ class MajinGameOver extends GameOverCustom
 			var scale:Float = 1 - i * 0.05;
 			var bell:Float = 1 - Math.abs(i - 3) * 0.2;
 			var dynamicSpacing:Float = spacing * (1 + bell);
-			var y:Float = bf.y + (i == 1 ? 70 : 65);
+			var y:Float = BF_Y + (i == 1 ? 70 : 65);
 			var leftX:Float = i >= 3 ? baseLeft + (i - 3) * (i - 3) * 30 : baseLeft - i * dynamicSpacing;
 			var rightX:Float = i >= 3 ? baseRight - (i - 3) * (i - 3) * 30 : baseRight + i * dynamicSpacing;
 			var targetAlpha:Float = Math.max(0.5, 1 - i * 0.08);
@@ -312,7 +331,7 @@ class MajinGameOver extends GameOverCustom
 				FlxTween.tween(majin, {alpha: targetAlpha}, 2 + i * 0.3);
 			}
 		}
-		for (majin in [makeMajin(baseLeft, bf.y + 70, true, 1), makeMajin(baseRight, bf.y + 70, false, 1)])
+		for (majin in [makeMajin(baseLeft, BF_Y + 70, true, 1), makeMajin(baseRight, BF_Y + 70, false, 1)])
 		{
 			sub.add(majin);
 			FlxTween.tween(majin, {alpha: 1}, 1.5);

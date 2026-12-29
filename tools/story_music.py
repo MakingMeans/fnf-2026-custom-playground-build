@@ -15,7 +15,10 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_sounds import measure  # noqa: E402
 from mods_root import mod_dir  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,6 +63,9 @@ def tracks():
         'raymond/before_song': (*ice('persecucion/persecucion-de-p1-a-p2-a'), TALK),
         'raymond/good_end': (*ice('finales/finales-siesta-de-primavera'), TALK),
         'raymond/fall': (*mod('vs-sonic-exe/assets/shared/music/minigame/thevalley/thevalley'), TALK),
+        # el teatro de MariSAD en W14 (28/12/2026), elegidas por el: antes de empezar, la del hub de Power Star Archives (34 compases a 130, sin el silencio del final); y dibujando, CACO_PHONY (el, 29/12; probe tambien 2MUCH2BEAR, de la misma carpeta)
+        'raymond/show_before': (mod('power-star-archives/assets/music/Floor1')[0], None, TALK),
+        **{'raymond/' + key: (os.path.join(DOWNLOADS, 'musica-caco-phony-y-2much2bear', 'CACO_PHONY.ogg'), None, FIGHT) for key in ('show', 'show_end')},
         # W13 antes del incendio (el, 26/12/2026). La parte -b de su juego es el final de esta: entera una vez y luego desde ahi; cada vuelta, 46,897 s (68 pulsos a 87)
         'overworld/world13_cold': (*ice('aldea-silenciosa/aldea-silenciosa-a', 46888.8), TALK, 93.7931),
         'danmaku/raymond1_boss': (*th('07', '18'), FIGHT),  # Necrofantasia
@@ -75,6 +81,14 @@ def tracks():
         'shops/spongephanes': (*mod(PHANES), TALK),
         'shops/quiz': ([ice('gran-altar-hakurei/gran-altar-hakurei-nuevo-juego-recreativo-bucle-' + p)[0] for p in 'ab'], None, TALK),
     }
+
+
+CACO = lambda bar: 5.278 + bar * 240 / 151  # el compas `bar` de CACO_PHONY: a 151, y el 0 es donde arranca
+# Canciones con final propio: (desde, vuelta, fin, cola, fundido) en segundos. Se quita lo de antes de `desde` y, al llegar a `fin`, sigue el trozo que empieza en `vuelta` (`cola` segundos, para que el
+# corte del archivo no caiga en la union). Sin fundido, lo que queda sonando tras `fin` se mezcla entero: es para un final que ya se apaga. Con fundido, se pasa de uno a otro en ese tiempo.
+# Floor1: 34 compases a 130. CACO_PHONY: el ultimo estribillo (compas 60) repite el primero, asi que tras sus ocho primeros compases sigue por el noveno del primero. Lo de despues, con su paron y su
+# remate, es `show_end`: DrawingShowState lo pone al acabar los dibujos
+SEAMS = {'raymond/show_before': (0, 0, 34 * 240 / 130, 1, 0), 'raymond/show': (CACO(-1), CACO(8), CACO(68), 1, .012), 'raymond/show_end': (CACO(70), None, 125.9, 0, 0)}
 
 
 def PLATFORMS():
@@ -98,8 +112,8 @@ FEMME = 'sonidos-drunken-goddess-reflux/musica/flac/bgm120.flac'
 PHANES = 'bikini-horrors/mods/bikini-horrors/music/gnomes_garden'
 
 
-def run(args):
-    return subprocess.run([FFMPEG, '-hide_banner'] + args, capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
+def run(args, data=None):
+    return subprocess.run([FFMPEG, '-hide_banner'] + args, input=data, capture_output=True).stderr.decode('utf-8', 'replace')
 
 
 def length(path):
@@ -110,7 +124,8 @@ def length(path):
 def make(item):
     key, (src, loop, target, *cut) = item  # `cut`: segundos, para quitar el silencio del final
     files = src if isinstance(src, list) else [src]
-    if loop is None:  # la segunda parte es lo que se repite
+    seam = SEAMS.get(key)
+    if loop is None and not seam:  # la segunda parte es lo que se repite
         loop = length(files[0]) * 1000
     inputs = [a for f in files for a in ('-i', f)]
     joined = '%sconcat=n=%d:v=0:a=1,' % (''.join('[%d:a]' % i for i in range(len(files))), len(files)) if len(files) > 1 else '[0:a]'
@@ -120,10 +135,26 @@ def make(item):
     gain = min(target - mean, MAX_PEAK - peak)
     out = os.path.join(MUSIC, *key.split('/')) + '.ogg'
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    data = None
+    if seam:  # muestra a muestra: con los filtros de ffmpeg se colaban 9 ms de silencio en la costura
+        wave = np.frombuffer(subprocess.run([FFMPEG, '-v', 'error', '-i', files[0], '-ac', '2', '-ar', '44100', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, 2)
+        start, back, end, tail, fade = (None if s is None else round(s * 44100) for s in seam)
+        again = wave[:0]
+        if back is not None:
+            again = wave[back:back + tail].copy()
+            ring = wave[end:end + (fade or tail)]
+            if fade:
+                again[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)[:, None]
+                ring = ring * np.linspace(1, 0, fade, dtype=np.float32)[:, None]
+            again[:len(ring)] += ring
+        data = np.concatenate([wave[start:end], again]).tobytes()
+        inputs, joined = ['-f', 'f32le', '-ar', '44100', '-ac', '2', '-i', '-'], '[0:a]'
     err = run(['-loglevel', 'error', '-y'] + inputs + ['-filter_complex', joined + 'volume=%.2fdB,aresample=44100' % gain, '-ac', '2'] + (['-t', str(cut[0])] if cut else []) + ['-c:a', 'vorbis', '-strict', '-2',
-               '-b:a', '160k', out])
+               '-b:a', '160k', out], data)
     if err.strip():
         sys.exit(key + ': ' + err)
+    if seam:  # con lo que suena en el juego: el codificador se come los ultimos 23 ms
+        loop = 0 if back is None else (measure(out)[2] - (end - back)) / 44.1
     return key, round(loop, 1), out, '%-24s %6.1f s, bucle desde %6.2f s, %+.1f dB, %d KB' % (key, length(out), loop / 1000, gain, os.path.getsize(out) // 1024)
 
 

@@ -26,6 +26,20 @@ def sheet(name, parts, size):
     out.save(os.path.join(IMAGES, name + '.png'), optimize=True)
 
 
+def hearts():
+    """Las almas: las cinco de Undertale y, desde el 29/12/2026 (Choma), las otras dos, que en el juego no salen: la roja con su color."""
+    sheet('hearts', ['spr_heart_0', 'spr_heartblue_0', 'spr_heartgreen_0', 'spr_heartyellow_flip_0', 'spr_heartpurple_0', 'spr_heart_0', 'spr_heart_0'], (16, 16))
+    path = os.path.join(IMAGES, 'hearts.png')
+    out = Image.open(path).convert('RGBA')
+    for i, color in ((5, (66, 252, 255)), (6, (252, 166, 0))):
+        for x in range(i * 16, i * 16 + 16):
+            for y in range(16):
+                r, g, b, a = out.getpixel((x, y))
+                if a:
+                    out.putpixel((x, y), tuple(c * r // 255 for c in color) + (a,))
+    out.save(path, optimize=True)
+
+
 def ice():
     """Un carambano de 10x18, blanco (el juego le pone el color)."""
     out = Image.new('RGBA', (10, 18))
@@ -53,7 +67,7 @@ def main():
     sheet('spider', ['spr_spiderbullet1_0'], (24, 24))
     sheet('croissant', ['spr_croissantl_0'], (24, 24))
     sheet('donut', ['spr_donutbullet_0'], (24, 24))
-    sheet('hearts', ['spr_heart_0', 'spr_heartblue_0', 'spr_heartgreen_0', 'spr_heartyellow_flip_0', 'spr_heartpurple_0'], (16, 16))
+    hearts()
     ice()
     egg()
     for name in ('arrow', 'bell', 'impact', 'break1', 'squeak', 'vaporized'):

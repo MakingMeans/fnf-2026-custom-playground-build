@@ -13,16 +13,18 @@ import os
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 from check import LEVELS, build
 
-# que tropiezos lleva cada carrera (sus numeros, en el orden del nivel): tres de los seis, repartidos (cuatro antes del tramo nuevo del 28/12, dos en el)
-RUNS = [(0, 2, 4), (1, 3, 5), (0, 3, 4)]
-DAZED = (12, 8, 4, 1, 0)  # turnos que se queda aturdida tras tropezar (si justo ahi resbala, menos)
+# en que sitios tropieza cada carrera (sus numeros, en el orden del nivel; hay nueve, uno por sala). La medida (29/12/2026, con ocho partidas del jugador normal de mentira por carrera): que ese jugador
+# le gane mas o menos una de cada dos en The Uprising y una de cada tres en Hakurei II. Con tres a cinco tropiezos no le ganaba nunca, y el pidio que no fuera tan dificil
+RUNS = {'uprising': [(0, 1, 2, 4, 5, 6, 8), (0, 1, 3, 5, 6, 7, 8), (1, 2, 3, 4, 5, 6, 7)], 'hakurei': [(0, 1, 2, 3, 5, 6, 8), (0, 1, 3, 4, 6, 7), (1, 2, 3, 5, 6, 8)]}
+DAZED = (30, 26, 22, 16, 12, 8, 4, 1, 0)  # turnos que se queda aturdida tras tropezar (si justo ahi resbala, menos)
 
 
 def search(script, level, target, options):
-    args = ['node', '--max-old-space-size=1500', script, level, '-', '600000', '940', target, '-', json.dumps(options)]
+    args = ['node', '--max-old-space-size=1500', script, level, '-', '1500000', '940', target, '-', json.dumps(options)]
     done = subprocess.run(args, capture_output=True, text=True)
     if done.returncode: sys.exit(done.stderr[-600:])
     return json.loads(done.stdout.strip().splitlines()[-1])
@@ -66,15 +68,14 @@ def main(LEVEL):
     if '--ver' not in sys.argv:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
             script = build(folder)
-            clean = record(script, level, folder, 'limpia', [])
+            plans = [[]] + ([[slips[i] for i in run if i < len(slips)] for run in RUNS.get(LEVEL.split('_')[-1], RUNS['hakurei'])] if slips else [[]])
+            with ThreadPoolExecutor(int(os.environ.get('FNF_CHECK_JOBS', '2'))) as pool:
+                clean, *runs = pool.map(lambda job: record(script, level, folder, 'carrera%d' % job[0], job[1]), enumerate(plans))
             if clean is None: sys.exit('No llega: el tramo no se puede pasar.')
             print('sin fallar: %.1f s' % seconds(clean))
-            runs = []
-            for n, which in enumerate(RUNS if slips else [()]):
-                acts = record(script, level, folder, 'carrera%d' % n, [slips[i] for i in which if i < len(slips)])
-                if acts is None: continue
-                runs.append(acts)
-                print('carrera %d, tropezando en %s: %.1f s' % (n + 1, [slips[i] for i in which if i < len(slips)], seconds(acts)))
+            for n, (acts, spots) in enumerate(zip(runs, plans[1:])):
+                if acts: print('carrera %d, tropezando en %s: %.1f s' % (n + 1, spots, seconds(acts)))
+            runs = [acts for acts in runs if acts]
             if not runs: sys.exit('Ninguna carrera llega.')
             os.makedirs(os.path.dirname(OUT), exist_ok=True)
             with open(OUT, 'w', encoding='utf-8', newline='\n') as file: file.write(json.dumps(dict(hold=6, acts=runs[0], runs=runs)) + '\n')

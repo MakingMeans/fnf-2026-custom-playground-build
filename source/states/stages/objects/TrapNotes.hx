@@ -4,7 +4,7 @@ import objects.Note;
 
 /**
  * Notas malas que un escenario mete entre las del jugador (23/12/2026, W8 y W9), como los cupcakes quemados de Beathoven (DDTOStage): caen por un
- * carril con sitio, no hay que tocarlas y dejarlas pasar no cuesta nada. Tocar una cuenta como fallo y quita un 15 %. Se pueden quitar con la carta
+ * carril con sitio, no hay que tocarlas y dejarlas pasar no cuesta nada. Tocar una cuenta como fallo y quita un 15 % (o `damage`). Se pueden quitar con la carta
  * roja (`PlayState.cardIgnoresBadNote`), un bloque rojo o Cirno's 9, y las cuenta la mision 'bad'. El bot no las toca (con `-hit <tipo>`, si).
  * Son notas del jugador: no hay nada del rival que ensenar en las canciones que lo esconden.
  */
@@ -14,8 +14,8 @@ class TrapNotes
 	/** Lo que quita tocar una (la barra entera es 2). */
 	static inline final DAMAGE:Float = 0.3;
 
-	/** `list`: ms y carril (0 a 3) de cada una. `image`: un atlas con las cuatro notas (purple0, blue0, green0 y red0). */
-	public static function add(play:PlayState, type:String, image:String, list:Array<Array<Int>>):Array<Note>
+	/** `list`: ms y carril (0 a 3) de cada una. `image`: un atlas con las cuatro notas (purple0, blue0, green0 y red0). `damage`: lo que quita tocar una. */
+	public static function add(play:PlayState, type:String, image:String, list:Array<Array<Int>>, damage:Float = DAMAGE):Array<Note>
 	{
 		var out:Array<Note> = [];
 		for (data in list)
@@ -32,7 +32,7 @@ class TrapNotes
 			note.hitCausesMiss = true;
 			note.ignoreNote = true;
 			note.hitHealth = 0;
-			note.missHealth = DAMAGE;
+			note.missHealth = damage;
 			note.lateHitMult = 0.5; // hay que darle bien para tocarla
 			note.earlyHitMult = 0.5;
 			note.copyAngle = false;

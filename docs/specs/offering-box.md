@@ -1,8 +1,8 @@
 # El programa de Raymond (`OfferingBox.exe`)
 
-> Estado: programado, pendiente de la prueba del usuario · Última revisión: 26/12/2026
+> Estado: programado, pendiente de la prueba del usuario · Última revisión: 29/12/2026
 
-Un exe de verdad que el juego deja en `VERY_IMPORTANT_STUFF`: la tienda de Raymond, los ocho candados del TASK KILLER y la página de apagarla, en una sola ventana (decisión suya).
+Un exe de verdad que el juego deja en `VERY_IMPORTANT_STUFF`: la tienda de Raymond, los ocho candados del TASK KILLER y la página de apagarla, en una sola ventana (decisión suya). Desde el 29/12/2026, también la **guía de objetos** del juego.
 
 ## Archivos
 
@@ -15,22 +15,40 @@ Un exe de verdad que el juego deja en `VERY_IMPORTANT_STUFF`: la tienda de Raymo
 
 Para recompilarlo hace falta Visual Studio 2019 y el SDK `Microsoft.Web.WebView2` (nuget.org) en `.claude/webview2/sdk`, que no va al repositorio.
 
+## La guía de objetos (él, 29/12/2026)
+
+«Que la utilidad de esa tienda también sea para dar una explicación más técnica de todos los ítems existentes». Es la página *Item guide* de la tienda (`shop.html#items`), desde que acaba la primera sesión con Raymond.
+A la izquierda, todos los objetos; a la derecha, el que se pulse: dibujo, si es común o único, si se usa en el mapa, qué hace con números, uno o dos consejos, qué nivel lo da, qué tiendas lo venden, a cuánto y con qué star power, y lo que pagan por él.
+
+| Pieza | Qué lleva |
+|---|---|
+| `source/backend/ItemGuide.hx` | Decide qué conoce el jugador y prepara los datos (`json`), que entran en la página por `{{ITEMS}}` como los demás (`Raymond.shopPage`). Nombres, descripciones, precios, tiendas y lo que paga cada tendero los lee en el momento de donde los lee el juego |
+| `assets/shared/data/raymond/item_guide.json` | Qué objetos hay, su dibujo y qué nivel lo da. **Lo escribe `python tools/offering_box/guia.py`**: ejecutarlo al añadir un objeto, cambiarle el dibujo o moverlo de nivel |
+| `assets/shared/data/raymond/item_guide_text.json` | Lo escrito a mano, en inglés: qué hace, consejos, reglas y rótulos. **Textos de ejemplo**; se cambian en `dialogos.bat` («Guía de objetos»). `{hot_tea}` o `{red_card}` pone ese nombre |
+
+- **Sin destripar**: lo que no se ha tenido ni visto a la venta sale en silueta y «???», y ni su nombre ni su texto llegan a la página. Un consejo que nombra algo que no se conoce sale cerrado; una tienda sin visitar, sin nombre. Lo visto se guarda en `itemsSeen` de la partida.
+- Los cuatro key items del secreto salen en silueta, como en el inventario; el Spell Bookmark, solo cuando se conoce. La Shutdown Note, el objeto glitcheado y el TASK KILLER **no salen nunca**: Raymond no debe saber que se tienen.
+- `guia.py --comprobar` avisa si falta el texto de un objeto, si `item_guide.json` se ha quedado viejo o si un texto ya no dice el número que hay en `Items.hx`.
+- La página se reescribe al cambiar de pantalla si se ha conocido algo nuevo, y si está abierta se le avisa (`items`).
+- Ella lo cuenta una vez en el mapa (`item_guide` en `acts.json`), cuando ya se conocen tres objetos.
+
 ## Cómo hablan
 
 - Dos archivos en `VERY_IMPORTANT_STUFF/offering_box/`: `in.txt` (del juego a la página) y `out.txt` (al revés), un mensaje por línea.
-- Del juego: `page <página>`, `front`, `quit` y, para la página, `code_on`, `code_bad`, `code_off`, `tasks`, `help`, `stop`, `open <seis números>`.
+- Del juego: `page <página>`, `front`, `quit` y, para la página, `code_on`, `code_bad`, `code_off`, `tasks`, `help`, `stop`, `items`, `open <seis números>`.
 - De la página: `typing <lo escrito>`, `code <código>`, `held <n>`, `cut`, `opened`, `closed`, `nowebview`.
 - El juego sabe si está abierto por un mutex. Mientras lo está va en **ventana** (`ScreenGrip.release('box')`) y no se para al perder el foco.
 - **El orden al abrirlo, siempre** (él, 26/12/2026; antes a veces se abría con el juego a pantalla completa): `OfferingBox.open` sale de la pantalla completa, `ScreenGrip.inWindow` comprueba que la ventana ya tiene su barra de título (dos fotogramas; como mucho 3 s) y entonces `launch` lo abre. Vale también para ponerlo delante si ya estaba. Si la pantalla no era aún de Raymond, al cerrarlo vuelve a como estaba. La ventana que se mira es la de SDL (`Native.getHandle`): antes era la primera del proceso, que podía ser un indicador de Windows, y entonces nunca tenía barra de título. Con `-grip`, las pruebas sin `-box` hacen todo eso y lo apuntan en el `.txt` de `-selfshots` sin abrir nada.
 
 ## Cuándo existe (él, 26/12/2026)
 
-El juego pone dos mutex y el programa los mira. Si el juego se cierra o se cae, Windows los suelta solo.
+El juego pone tres mutex y el programa los mira. Si el juego se cierra o se cae, Windows los suelta solo.
 
 | Señal | Cuándo la pone el juego | Qué hace el programa |
 |---|---|---|
-| `…_OfferingBox_Wanted` | La pantalla de ahora lo ha abierto; Raymond está pidiendo la key card; o el TASK KILLER está a medias (sus notas mandan abrirlo a mano) | Sin ella no se abre: a mano, un error («Nobody is asking for an offering right now…», **texto de ejemplo**); lanzado por el juego y ya fuera de sitio, nada. Abierto y sin ella, se cierra solo |
+| `…_OfferingBox_Wanted` | La pantalla de ahora lo ha abierto; Raymond está pidiendo la key card; o el TASK KILLER está a medias (sus notas mandan abrirlo a mano) | Sin ella no se abre: a mano, un error («Nobody is asking for an offering right now. Open the game first…», **texto de ejemplo**); lanzado por el juego y ya fuera de sitio, nada. Abierto y sin ella, se cierra solo |
 | `…_OfferingBox_Held` | Se está esperando algo de él: la key card (escena de Raymond), el código del final, los cinco procesos y el anillo de Gaster | No se deja cerrar: ni la X, ni Alt+F4, ni la barra de tareas, ni el botón de la página. Tiembla |
+| `…_OfferingBox_Guide` | El juego está abierto y la primera sesión con Raymond, acabada (29/12/2026) | Se puede abrir **a mano** (doble clic), en la guía de objetos, y se queda hasta que se cierre o se cierre el juego. El que lanza el juego no la mira |
 
 - **Se cierra solo** al meter la key card buena, al entrar en la intro (lo abre una frase de la escena del susto y antes se quedaba), y en general al salir de la pantalla que lo abrió.
 - Durante el TASK KILLER se puede abrir y cerrar a mano: no se está esperando nada.
@@ -40,7 +58,7 @@ El juego pone dos mutex y el programa los mira. Si el juego se cierra o se cae, 
 ## Comportamiento
 
 - **Al cerrar el juego se cierra también** (él, 25/12/2026).
-- La ventana se escapa las **tres** primeras veces que se pulsa la X con el ratón. Después, y con Alt+F4, la barra de tareas o el menú, se cierra salvo que se esté esperando algo de él.
+- La ventana se escapa las **tres** primeras veces que se pulsa la X con el ratón, si la necesita el juego (abierta a mano para leer la guía, no). Después, y con Alt+F4, la barra de tareas o el menú, se cierra salvo que se esté esperando algo de él.
 - Ella comenta cada página que se abre y escribe sola en el libro de visitas.
 - Tras Unbeatable, el código de la Shutdown Note se escribe en el cuadro del juego **o** en su web; lo de su web va saliendo también en el juego. Antes de eso, su web se ríe.
 - Con el TASK KILLER se ven los cinco procesos en su ventana a la vez que en el juego.
@@ -51,7 +69,7 @@ El juego pone dos mutex y el programa los mira. Si el juego se cierra o se cae, 
 
 - **Sin red**: resolución de nombres cortada, solo se navega a las dos páginas y las dos llevan `default-src 'none'`. Las comprobaciones de `tools/build_task_killer.py` no se quitan.
 - La tarjeta sigue siendo **inventada**: empieza por 0000, no cumple Luhn y la página rechaza cualquier otra cosa sin guardarla.
-- No lee ni toca ningún otro archivo ni programa. Su única otra función es `undo` (reponer el fondo de pantalla: `mischief.md`).
+- No lee ni toca ningún otro archivo ni programa. Su única otra función es `undo` (reponer el fondo de pantalla y mandar seguir a Wallpaper Engine si lo paró ella: `mischief.md`).
 - Un antivirus puede desconfiar de él: es un exe sin firmar.
 
 ## Cómo se prueba
@@ -63,6 +81,7 @@ El orden de la pantalla: `-raymond code -raymond-phase 9 -grip -mute` y `-press`
 
 | Fecha | Cambio |
 |---|---|
+| 29/12/2026 | Guía de objetos, y el programa se puede abrir a mano con el juego abierto desde que acaba la primera sesión |
 | 26/12/2026 | Solo existe mientras hace falta y, mientras se le espera, no se deja cerrar; se cierra solo con la key card buena y antes de la intro (antes se cerraba siempre con Alt+F4 y se podía abrir a mano cuando fuera) |
 | 26/12/2026 | Se abre siempre fuera de la pantalla completa y con la ventana ya comprobada |
 | 25/12/2026 | Si se cierra su ventana mientras ella espera la tarjeta o el código, lo dice; y si falta el `.exe`, lo vuelve a poner al abrir la tienda y lo comenta en el mapa (`player-acts.md`) |

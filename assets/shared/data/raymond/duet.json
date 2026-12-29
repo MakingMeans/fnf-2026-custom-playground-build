@@ -1,0 +1,63 @@
+{
+	"boss_watch": [
+		["raymond", "", "Don't mind me. I'm not stopping anyone today.", "", "front"],
+		["marisad", "", "Landlady! Ya came to watch me win!", "", "point"],
+		["raymond", "", "I came to see what breaks first. You, or the wall.", "", "idle"]
+	],
+	"boss_after": [
+		["raymond", "", "So the new laser works.", "", "front"],
+		["marisad", "", "Told ya, ze!", "", "idle"],
+		["raymond", "", "Twice. Then it blew up in your face.", "", "idle"],
+		["marisad", "", "...Do I still get dinner?", "", "front"],
+		["raymond", "", "You're an AI."],
+		["marisad", "", "...Is that a no?", "", "idle"],
+		["raymond", "", "Just leave and go train.", "", "front"]
+	],
+	"race_again": [
+		["marisad", "", "Watch this, landlady! I practiced the corners!", "", "point"],
+		["raymond", "", "It's a hallway. There are no corners."]
+	],
+	"race_gloat": [
+		["raymond", "", "Stop bragging. You started before the music."],
+		["marisad", "", "That's called strategy, ze!"]
+	],
+	"fight_spark": [
+		[["marisad", "", "See that?! It WORKS!"], ["raymond", "", "You burned the fucking wall."]],
+		[["marisad", "", "Landlady! Did ya see it?!"], ["raymond", "", "Everyone saw it. It's a giant laser."]]
+	],
+	"fight_meteor": [
+		[["marisad", "", "Everyone's so tiny from up here!"], ["raymond", "", "Get down from my ceiling."]],
+		[["raymond", "", "I never taught you that one."], ["marisad", "", "I borrowed it from a game!"]]
+	],
+	"fight_food": [
+		[["raymond", "", "Eat. You look terrible."], ["marisad", "", "Thanks, honey!"], ["raymond", "", "Never call me that."]],
+		[["raymond", "", "That's coming out of your allowance."], ["marisad", "", "I get an allowance?!"]]
+	],
+	"fight_stars": [
+		[["raymond", "", "And who's going to sweep that?"], ["marisad", "", "Not me, ze!"]]
+	],
+	"fight_blaze": [
+		[["raymond", "", "No flying indoors."], ["marisad", "", "It's a REALLY low flight!"]]
+	],
+	"fight_orbs": [
+		[["marisad", "", "Check it out! I got planets!"], ["raymond", "", "Those are orbs."]]
+	],
+	"fight_half": [
+		[["marisad", "", "Landlady! My hat is getting stomped on!"], ["raymond", "", "It was ugly anyway."]],
+		[["raymond", "", "You're losing to someone who only jumps."], ["marisad", "", "I'm warmin' up!"]]
+	],
+	"fight_got": [
+		[["marisad", "", "Did ya see that, landlady?!"], ["raymond", "", "Don't wave at me. Fight."]],
+		[["marisad", "", "That's one for beating me!"], ["raymond", "", "Didn't know you were THAT resentful..."]]
+	],
+	"fight_retry": [
+		[["raymond", "", "Back again? She was getting bored."], ["marisad", "", "Was not!"]],
+		[["marisad", "", "One more time, landlady!"], ["raymond", "", "Take your time. I brought snacks."]]
+	],
+	"fight_final": [
+		[["marisad", "", "This is it! Full power, ze!"], ["raymond", "", "That one isn't finished."], ["marisad", "", "It's FINE!"]]
+	],
+	"fight_broken": [
+		[["marisad", "", "...Huh?"], ["raymond", "", "Told you."], ["marisad", "", "C'mon, c'mon, c'mon..."]]
+	]
+}

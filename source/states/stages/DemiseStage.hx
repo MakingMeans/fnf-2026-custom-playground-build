@@ -5,6 +5,7 @@ import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.util.FlxAxes;
 import objects.Character;
 import objects.VideoSprite;
+import openfl.filters.BitmapFilter;
 import openfl.filters.ShaderFilter;
 import shaders.VCRBorderShader;
 import shaders.VCRMario85Shader;
@@ -76,6 +77,8 @@ class DemiseStage extends MarioStage
 	var mxArm:FlxSprite;
 
 	var vcr:VCRMario85Shader;
+	/** El filtro de tele, que en el mod sigue puesto en el game over (PlayState quita los de la cámara al morir). */
+	public var tvFilters:Array<BitmapFilter>;
 	var lazyChars:LazyCharacters;
 	var loader:BackgroundImageLoader;
 	var underTime:Float;
@@ -125,7 +128,7 @@ class DemiseStage extends MarioStage
 		play.skipCountdown = true; // el mod la empezaba en 0, sin cuenta atras
 		// el video de entrada: la primera vez (en el mod, "isWarp && !seenCutscene"), no al reintentar ni empezando a mitad
 		if (!PlayState.seenCutscene && PlayState.startOnTime <= 0) setStartCallback(startIntro);
-		GameOverSubstate.custom = new DemiseGameOver();
+		GameOverSubstate.custom = new DemiseGameOver(this);
 
 		demFlash = false;
 		underground = false;
@@ -237,6 +240,7 @@ class DemiseStage extends MarioStage
 			vcr = new VCRMario85Shader();
 			var vcrFilter:ShaderFilter = new ShaderFilter(vcr);
 			var border:ShaderFilter = new ShaderFilter(new VCRBorderShader());
+			tvFilters = [vcrFilter, border];
 			for (cam in [camGame, camEst, camHUD])
 			{
 				MarioStage.setCameraFilter(cam, vcrFilter, true);
@@ -777,16 +781,24 @@ class DemiseStage extends MarioStage
 	}
 }
 
-/** Game over de Demise (GameOverSubstate.hx del mod, 106 BPM): 'deathLoop' cada floor(1 + 106/60) = 2 s. */
+/** Game over de Demise (GameOverSubstate.hx del mod, 106 BPM): 'deathLoop' cada floor(1 + 106/60) = 2 s, y con el filtro de tele puesto. */
 @:access(substates.GameOverSubstate)
 class DemiseGameOver extends MarioGameOver
 {
+	var stage:DemiseStage;
 	var started:Bool = false;
 
-	public function new()
+	public function new(stage:DemiseStage)
 	{
 		super(2);
+		this.stage = stage;
 		autoLoop = false;
+	}
+
+	override function create()
+	{
+		super.create();
+		FlxG.camera.filters = stage.tvFilters;
 	}
 
 	override function update(elapsed:Float)

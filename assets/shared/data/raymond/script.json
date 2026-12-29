@@ -412,13 +412,13 @@
 		["sinister", "Because maybe it's your last chance to read it all.", "creepy"]
 	],
 	"castle_at_world1": [
-		["mocking", "The frog goddess thinks that shrine is hers. I painted it on a Tuesday."]
+		["mocking", "The frog goddess thinks that shrine is hers. Cute."]
 	],
 	"castle_at_world2": [
 		["smug", "Satori read my mind once. She asked to be moved to another world."]
 	],
 	"castle_at_world3": [
-		["mocking", "You beat Cirno. CIRNO. Do you want a diploma?"],
+		["mocking", "You beat Cirno. CIRNO. Do you want a star?"],
 		["happy", "She's telling everyone she won, by the way."]
 	],
 	"castle_at_world4": [
@@ -857,12 +857,16 @@
 		["", "Nobody clicks twice on something that already said no."]
 	],
 	"ending1": [
-		["", "I'll keep this. It was in the contract. You didn't read the contract."],
-		["", "The Lost World stays lost.", "creepy"]
+		["", "I'll keep this. It was in the contract. You didn't read the contract.", "", "art:ending1_a"],
+		["", "Page nine. Very small letters. I was proud of page nine.", "", "art:ending1_a"],
+		["", "Don't worry. I dust the shelf on Sundays.", "", "art:ending1_b"],
+		["", "The Lost World stays lost.", "creepy", "art:ending1_b"]
 	],
 	"ending1_cheat": [
-		["", "I turned your stars off. Just for a second."],
-		["", "A second is a long time in here. The Lost World stays lost.", "creepy"]
+		["", "I turned your stars off. Just for a second.", "", "art:ending1_hospital"],
+		["", "Your heart monitor went flat too. Funny how that works.", "", "art:ending1_hospital"],
+		["", "I got a soda, by the way. Your card still works.", "", "art:ending1_vending"],
+		["", "A second is a long time in here. The Lost World stays lost.", "creepy", "art:ending1_vending"]
 	],
 	"ending1_card": [
 		"BAD ENDING 1",
@@ -871,16 +875,22 @@
 		"{STARS} star power was enough. So she cheated."
 	],
 	"ending2": [
-		["", "I pulled the plug on your health bar. Again. And you fell for it. AGAIN."],
-		["", "Your stars held me back for a while. Then you ran out of stars.", "creepy"]
+		["", "I pulled the plug on your health bar. Again. And you fell for it. AGAIN.", "", "art:ending2_pose"],
+		["", "I even did the pose. Did you see the pose?", "", "art:ending2_pose"],
+		["", "Up you go. You weigh nothing, you know that?", "", "art:ending2_grab"],
+		["", "Your stars held me back for a while. Then you ran out of stars.", "creepy", "art:ending2_take"]
 	],
 	"ending2_cheat": [
-		["", "You had everything you needed. Everything.", "creepy"],
-		["", "So I cheated. What are you going to do? Call the shopkeeper?"]
+		["", "You had everything you needed. Everything.", "creepy", "art:ending2_mate"],
+		["", "Checkmate. I saw it three moves ago. I just didn't mention it.", "", "art:ending2_mate"],
+		["", "Oops. The table slipped.", "", "art:ending2_flip"],
+		["", "So I cheated. What are you going to do? Call the shopkeeper?", "", "art:ending2_flip"]
 	],
 	"ending2_keys": [
-		["", "Thirty-two characters. All of them correct. And for nothing.", "creepy"],
-		["", "I've changed the code, by the way. No, I haven't. Or have I?"]
+		["", "Thirty-two characters. All of them correct. And for nothing.", "creepy", "art:ending2_grave"],
+		["", "I picked the stone myself. It has your hat on it.", "", "art:ending2_grave"],
+		["", "Smile! This one's going in the folder.", "", "art:ending2_selfie"],
+		["", "I've changed the code, by the way. No, I haven't. Or have I?", "", "art:ending2_selfie"]
 	],
 	"ending2_card": [
 		"BAD ENDING 2",
@@ -889,12 +899,16 @@
 		"You had everything you needed. So she cheated."
 	],
 	"ending3": [
-		["", "I'll be in the list. You know the one. All the way down."],
-		["", "Every time you open this, I'll be the first thing that loads.", "creepy"]
+		["", "I'll be in the list. You know the one. All the way down.", "", "art:ending3_pet"],
+		["", "Nice wallpaper. I might move your icons around.", "", "art:ending3_pet"],
+		["", "Close the lid if you want. I don't sleep.", "", "art:ending3_night"],
+		["", "Every time you open this, I'll be the first thing that loads.", "creepy", "art:ending3_night"]
 	],
 	"ending3_cheat": [
-		["", "Five names in the list. All of them running."],
-		["", "Every time you open this, we'll be the first thing that loads.", "creepy"]
+		["", "Five names in the list. All of them running.", "", "art:ending3_five"],
+		["", "We took a vote. Nobody voted for you.", "", "art:ending3_five"],
+		["", "You can knock on the glass. It's thicker than it looks.", "", "art:ending3_hand"],
+		["", "Every time you open this, we'll be the first thing that loads.", "creepy", "art:ending3_hand"]
 	],
 	"ending3_card": [
 		"BAD ENDING 3",
@@ -1116,16 +1130,16 @@
 		["", "Nobody gets this far. I never even had to decide what comes after this."],
 		["", "And I'm getting so tired of it."],
 		["", "Every time I look, you're one step closer to my door."],
-		["", "This valley was asleep, you know. I liked it that way."],
-		["", "Let's see how far you walk when it's burning.", "creepy"]
+		["", "This valley kind of my home, you know. I liked it with you away from it."],
+		["", "Let's see how far you walk on foreign territory.... when it's burning!", "creepy"]
 	],
 	"world_fire_end": [
-		["", "There. It doesn't go out. I never learned how to do that part."],
+		["", "There. Happy now? This is your fault!"],
+		["", "What? Does it burn so HARD? Sounds like a you problem."],
 		["", "Mind your feet and just die already."]
 	],
 	"world_fire_isle": [
-		["", "Wait. How did you get in here?"],
-		["", "The bridge is still up. I checked. Twice."],
+		["", "Wait. How did you get in here? Did you take a shortcut?"],
 		["", "So either you found a hole in my map, or you're cheating."],
 		["", "And don't tell me it was a star. Nobody gets THAT many stars."],
 		["", "You want to skip my valley? Fine. Then nobody gets a valley.", "creepy"]
@@ -1156,11 +1170,11 @@
 	],
 	"platform_hakurei": [
 		["", "You've turned into a real nuisance, {PLAYER}."],
-		["", "I lied to you. I robbed you. I cursed you. I broke things that weren't even mine.", "", "front"],
+		["", "I lied to you. I robbed you. I cursed you. I even broke things that weren't even mine.", "", "front"],
 		["", "I did everything I could think of so you'd never stand right here.", "", "idle"],
 		["", "And even so..."],
 		["", "...you're still standing.", "creepy"],
-		["", "...Whatever. Go on, the door's right behind me.", "", "up"]
+		["", "...Whatever. I will just go, the door's right behind me.", "", "up"]
 	],
 	"cursed": [
 		["surprised", "Oh. You came all the way up here with THAT on you?"],
@@ -1176,9 +1190,12 @@
 		["grab", "Anyways... Come here.", "creepy"]
 	],
 	"ending4": [
-		["", "Good boy, Buggy. Not a drop left."],
-		["", "Look at you, {PLAYER}. No stars. No light. Nothing in the way."],
-		["", "I'll take the soul too, then. You won't be needing it.", "creepy"]
+		["", "Good boy, Buggy. Not a drop left.", "", "art:ending4_drink"],
+		["", "He's going to be sick tonight. Worth it.", "", "art:ending4_drink"],
+		["", "Look at you, {PLAYER}. No stars. No light. Nothing in the way.", "", "art:ending4_alone"],
+		["", "It's quiet without them, isn't it?", "", "art:ending4_alone"],
+		["", "Hold still. It doesn't hurt. That's what I told the others.", "", "art:ending4_hand"],
+		["", "I'll take the soul too, then. You won't be needing it.", "creepy", "art:ending4_hand"]
 	],
 	"ending4_card": [
 		"SECRET BAD ENDING",
@@ -1186,8 +1203,10 @@
 		"Buggy drank all {STARS} of your star power. He would like more."
 	],
 	"ending5": [
-		["", "No song. No fight. You just walked in and handed it over."],
-		["", "That's the nicest thing anyone has ever done for me.", "creepy"]
+		["", "No song. No fight. You just walked in and handed it over.", "", "art:ending5_a"],
+		["", "I had a whole speech ready for this. I didn't need any of it.", "", "art:ending5_a"],
+		["", "Come on, everybody. Say hi to the new one.", "", "art:ending5_b"],
+		["", "That's the nicest thing anyone has ever done for me.", "creepy", "art:ending5_b"]
 	],
 	"ending5_card": [
 		"SECRET BAD ENDING",
@@ -1205,7 +1224,8 @@
 		["mocking", "No. And your {LANGUAGE} isn't that good anyway."],
 		["puzzled", "{LANGUAGE}, now? Are you just pressing them one by one?"],
 		["smug", "Go and ask Toby Fox for {LANGUAGE}. Tell me how that goes."],
-		["angry", "It's ENGLISH. It has always been English. Stop looking for an exit in there."]
+		["angry", "It's ENGLISH. It has always been English. Stop looking for an exit in there."],
+		["puzzled", "So... how is {LANGUAGE} again?"]
 	],
 	"screen_first": [
 		["puzzled", "...A window? You want a WINDOW?"],
@@ -1213,7 +1233,7 @@
 		["sinister", "No. It's full screen now. It's my screen.", "creepy"]
 	],
 	"fate_troll": [
-		["", "Oh hell nah! You aren't gonna avoid this one!"]
+		["", "Oh hell nah! You aren't gonna get away from this one!"]
 	],
 	"fate_first": [
 		["", "\"I am God.\" That's what he says. A blue hedgehog with red eyes and a scratched CD."],

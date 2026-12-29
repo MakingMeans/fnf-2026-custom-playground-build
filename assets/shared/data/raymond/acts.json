@@ -39,6 +39,11 @@
 		["mocking", "My folder is still on your computer. Did you think I would forget?"],
 		["happy", "But okay! Let's pretend! I love pretending. Ahem."]
 	],
+	"item_guide": [
+		["happy", "I added a page to my shop! It explains every item you have seen, with numbers and everything."],
+		["smug", "The box is still in VERY_IMPORTANT_STUFF. {FOLDER} Open it while the game is running."],
+		["innocent", "It's free. I already have your card."]
+	],
 	"left_song": [
 		["fedup", "You left in the middle of {SONG}. I won by W."],
 		["smug", "{SONG} kept playing when you left. I let it finish."],

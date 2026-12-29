@@ -22810,18 +22810,8 @@
 			0,
 			[
 				[
-					"CNE Camera Movement",
-					"[1,true,4,\"CLASSIC\",\"In\",0,0]",
-					""
-				],
-				[
-					"CNE VideoSprite",
-					"[\"helados_y_gacelas\"]",
-					""
-				],
-				[
-					"CNE Stop Play Tweens",
-					"[true]",
+					"CNE Screen Coverer",
+					"[false,-16777216,1,4,\"linear\",\"In\",\"camHUD\",\"front\"]",
 					""
 				],
 				[
@@ -22830,8 +22820,18 @@
 					""
 				],
 				[
-					"CNE Screen Coverer",
-					"[false,-16777216,1,4,\"linear\",\"In\",\"camHUD\",\"front\"]",
+					"CNE Stop Play Tweens",
+					"[true]",
+					""
+				],
+				[
+					"CNE VideoSprite",
+					"[\"helados_y_gacelas\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[1,true,4,\"CLASSIC\",\"In\",0,0]",
 					""
 				]
 			]
@@ -22850,8 +22850,13 @@
 			810.810810810811,
 			[
 				[
+					"CNE Change HUD Alpha",
+					"[true,0,2,\"linear\",\"In\"]",
+					""
+				],
+				[
 					"CNE Lyrics",
-					"[\"Add Text\",\"On Halloween night, lost souls rise from their graves to play,\",-16777216,false]",
+					"[\"Set Border Color\",\"\",-16777216,false]",
 					""
 				],
 				[
@@ -22861,12 +22866,7 @@
 				],
 				[
 					"CNE Lyrics",
-					"[\"Set Border Color\",\"\",-16777216,false]",
-					""
-				],
-				[
-					"CNE Change HUD Alpha",
-					"[true,0,2,\"linear\",\"In\"]",
+					"[\"Add Text\",\"On Halloween night, lost souls rise from their graves to play,\",-16777216,false]",
 					""
 				]
 			]
@@ -22985,13 +22985,13 @@
 			39020.2702702703,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[1.5,\"camGame\"]",
+					"CNE Screen Coverer",
+					"[false,-16777216,0,4,\"linear\",\"In\",\"camHUD\",\"front\"]",
 					""
 				],
 				[
-					"CNE Screen Coverer",
-					"[false,-16777216,0,4,\"linear\",\"In\",\"camHUD\",\"front\"]",
+					"CNE Set Default Cam Zoom",
+					"[1.5,\"camGame\"]",
 					""
 				]
 			]
@@ -23010,13 +23010,8 @@
 			45405.4054054054,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Camera Modulo Change",
+					"[4,1,\"BEAT\",0]",
 					""
 				],
 				[
@@ -23025,8 +23020,13 @@
 					""
 				],
 				[
-					"CNE Camera Modulo Change",
-					"[4,1,\"BEAT\",0]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23065,13 +23065,13 @@
 			58378.3783783784,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				]
 			]
@@ -23140,18 +23140,8 @@
 			71351.3513513514,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,4,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Cinematic Bars",
-					"[true,0.2,4,\"linear\",\"In\",\"camHUD\"]",
-					""
-				],
-				[
-					"CNE Saturation Effect",
-					"[true,0.6,4,\"linear\",\"In\"]",
+					"CNE CameraSpeed",
+					"[\"0.02\"]",
 					""
 				],
 				[
@@ -23160,8 +23150,18 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.02\"]",
+					"CNE Saturation Effect",
+					"[true,0.6,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Cinematic Bars",
+					"[true,0.2,4,\"linear\",\"In\",\"camHUD\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0,true,4,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -23170,13 +23170,13 @@
 			76216.2162162162,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.83,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,2,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,2,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.83,\"camGame\"]",
 					""
 				]
 			]
@@ -23195,13 +23195,13 @@
 			76621.6216216216,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.76,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,2,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,2,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.76,\"camGame\"]",
 					""
 				]
 			]
@@ -23220,13 +23220,13 @@
 			77027.027027027,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.73,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,2,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,2,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.73,\"camGame\"]",
 					""
 				]
 			]
@@ -23245,13 +23245,13 @@
 			77432.4324324324,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.67,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,2,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,2,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.67,\"camGame\"]",
 					""
 				]
 			]
@@ -23270,13 +23270,8 @@
 			77837.8378378378,
 			[
 				[
-					"CNE Camera Movement",
-					"[1,true,4,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Saturation Effect",
-					"[true,1,4,\"linear\",\"In\"]",
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
 					""
 				],
 				[
@@ -23285,8 +23280,13 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
+					"CNE Saturation Effect",
+					"[true,1,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[1,true,4,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -23305,13 +23305,8 @@
 			84324.3243243243,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,4,\"CLASSIC\",\"Out\"]",
-					""
-				],
-				[
-					"CNE Contrast Effect",
-					"[true,1.4,8,\"linear\",\"In\"]",
+					"CNE CameraSpeed",
+					"[\"0.03\"]",
 					""
 				],
 				[
@@ -23320,8 +23315,13 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.03\"]",
+					"CNE Contrast Effect",
+					"[true,1.4,8,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0,true,4,\"CLASSIC\",\"Out\"]",
 					""
 				]
 			]
@@ -23370,8 +23370,8 @@
 			97297.2972972973,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE CameraSpeed",
+					"[\"0.08\"]",
 					""
 				],
 				[
@@ -23380,8 +23380,8 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.08\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				]
 			]
@@ -23410,13 +23410,13 @@
 			116554.054054054,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,4,\"quad\",\"InOut\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.8,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.8,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0,true,4,\"quad\",\"InOut\"]",
 					""
 				]
 			]
@@ -23455,18 +23455,8 @@
 			123243.243243243,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,1,4,\"linear\",\"In\"]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"20\"]",
+					"CNE Cinematic Bars",
+					"[false,0.2,4,\"linear\",\"In\",\"camHUD\"]",
 					""
 				],
 				[
@@ -23475,8 +23465,18 @@
 					""
 				],
 				[
-					"CNE Cinematic Bars",
-					"[false,0.2,4,\"linear\",\"In\",\"camHUD\"]",
+					"CNE CameraSpeed",
+					"[\"20\"]",
+					""
+				],
+				[
+					"CNE Bloom Effect",
+					"[false,1,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23485,13 +23485,13 @@
 			124054.054054054,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23500,13 +23500,13 @@
 			124864.864864865,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23515,13 +23515,13 @@
 			125675.675675676,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23540,13 +23540,13 @@
 			126486.486486486,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.3,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.3,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23555,13 +23555,13 @@
 			127297.297297297,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,0.7,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,0.7,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23570,13 +23570,13 @@
 			128108.108108108,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23585,13 +23585,13 @@
 			128918.918918919,
 			[
 				[
-					"CNE Camera Movement",
-					"[2]",
+					"CNE Camera Zoom",
+					"[false,0.9,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,0.9,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[2]",
 					""
 				]
 			]
@@ -23600,13 +23600,13 @@
 			129729.72972973,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23615,13 +23615,13 @@
 			130540.540540541,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23630,13 +23630,13 @@
 			131351.351351351,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23645,13 +23645,13 @@
 			132162.162162162,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23670,13 +23670,13 @@
 			132972.972972973,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.3,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.3,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23685,13 +23685,13 @@
 			133783.783783784,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,0.7,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,0.7,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -23700,13 +23700,13 @@
 			134594.594594595,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23745,23 +23745,8 @@
 			136216.216216216,
 			[
 				[
-					"CNE Camera Movement",
-					"[2]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
-					""
-				],
-				[
-					"CNE Stop Play Tweens",
-					"[false]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -23770,8 +23755,23 @@
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Stop Play Tweens",
+					"[false]",
+					""
+				],
+				[
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[2]",
 					""
 				]
 			]
@@ -23790,13 +23790,13 @@
 			142702.702702703,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -23855,13 +23855,13 @@
 			147567.567567568,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE Screen Vignette",
+					"[true,0.5,8]",
 					""
 				],
 				[
-					"CNE Screen Vignette",
-					"[true,0.5,8]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				]
 			]
@@ -23870,23 +23870,8 @@
 			149189.189189189,
 			[
 				[
-					"Bikini Change Character",
-					"dad",
-					"tot-horror-first"
-				],
-				[
-					"Bikini Change Character",
-					"bf",
-					"tot-warlord-horror"
-				],
-				[
-					"CNE Camera Flash",
-					"[false,-16711691,2,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Screen Vignette",
+					"[false,0,4]",
 					""
 				],
 				[
@@ -23895,9 +23880,24 @@
 					""
 				],
 				[
-					"CNE Screen Vignette",
-					"[false,0,4]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
+				],
+				[
+					"CNE Camera Flash",
+					"[false,-16711691,2,\"camGame\"]",
+					""
+				],
+				[
+					"Bikini Change Character",
+					"bf",
+					"tot-warlord-horror"
+				],
+				[
+					"Bikini Change Character",
+					"dad",
+					"tot-horror-first"
 				]
 			]
 		],
@@ -23955,13 +23955,13 @@
 			162162.162162162,
 			[
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				]
 			]
@@ -24060,28 +24060,8 @@
 			175135.135135135,
 			[
 				[
-					"Bikini Change Character",
-					"dad",
-					"tot-dumped"
-				],
-				[
-					"Bikini Change Character",
-					"bf",
-					"tot-warrior-2"
-				],
-				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[true,1,4,\"linear\",\"In\"]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"0.01\"]",
+					"CNE Screen Coverer",
+					"[true,-16711691,0,4,\"linear\",\"In\",\"camHUD\",\"back\"]",
 					""
 				],
 				[
@@ -24090,8 +24070,28 @@
 					""
 				],
 				[
-					"CNE Screen Coverer",
-					"[true,-16711691,0,4,\"linear\",\"In\",\"camHUD\",\"back\"]",
+					"CNE CameraSpeed",
+					"[\"0.01\"]",
+					""
+				],
+				[
+					"CNE Bloom Effect",
+					"[true,1,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"Bikini Change Character",
+					"bf",
+					"tot-warrior-2"
+				],
+				[
+					"Bikini Change Character",
+					"dad",
+					"tot-dumped"
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -24100,13 +24100,13 @@
 			181621.621621622,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE CameraSpeed",
+					"[\"0.04\"]",
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.04\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -24115,13 +24115,13 @@
 			186486.486486486,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,12,\"CLASSIC\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0,true,12,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -24130,18 +24130,8 @@
 			187702.702702703,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,4,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Play Animation",
-					"[0,\"cough\",true,\"NONE\"]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"20\"]",
+					"CNE Saturation Effect",
+					"[false,0.2,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -24150,8 +24140,18 @@
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[false,0.2,4,\"linear\",\"In\"]",
+					"CNE CameraSpeed",
+					"[\"20\"]",
+					""
+				],
+				[
+					"CNE Play Animation",
+					"[0,\"cough\",true,\"NONE\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0,true,4,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -24160,13 +24160,8 @@
 			188108.108108108,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Saturation Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
 					""
 				],
 				[
@@ -24175,8 +24170,13 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
+					"CNE Saturation Effect",
+					"[false,1,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				]
 			]
@@ -24195,13 +24195,13 @@
 			194594.594594595,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Set Default Cam Zoom",
+					"[0.5,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.5,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -24220,13 +24220,13 @@
 			200270.27027027,
 			[
 				[
-					"CNE Camera Zoom",
-					"[true,1.3,\"camGame\",2,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[false,0.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[false,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[true,1.3,\"camGame\",2,\"linear\",\"In\",\"direct\",true]",
 					""
 				]
 			]
@@ -24245,8 +24245,8 @@
 			201081.081081081,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Saturation Effect",
+					"[false,1,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -24255,8 +24255,8 @@
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				]
 			]
@@ -24325,13 +24325,13 @@
 			210000,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -24380,8 +24380,8 @@
 			213243.243243243,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,10,\"circ\",\"InOut\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.75,\"camGame\"]",
 					""
 				],
 				[
@@ -24390,8 +24390,8 @@
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.75,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0,true,10,\"circ\",\"InOut\"]",
 					""
 				]
 			]
@@ -24400,8 +24400,8 @@
 			214054.054054054,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -24410,8 +24410,8 @@
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				]
 			]
@@ -24440,13 +24440,8 @@
 			238378.378378378,
 			[
 				[
-					"CNE Camera Movement",
-					"[2,true,8,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[true,1,8,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.5,\"camGame\"]",
 					""
 				],
 				[
@@ -24455,8 +24450,13 @@
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.5,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[true,1,8,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[2,true,8,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -24475,8 +24475,8 @@
 			240000,
 			[
 				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -24485,8 +24485,8 @@
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
 					""
 				]
 			]
@@ -24655,8 +24655,8 @@
 			252668.918918919,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
@@ -24665,8 +24665,8 @@
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -24675,13 +24675,13 @@
 			252972.972972973,
 			[
 				[
-					"CNE Camera Movement",
-					"[2]",
+					"CNE Set Default Cam Zoom",
+					"[0.4,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.4,\"camGame\"]",
+					"CNE Camera Movement",
+					"[2]",
 					""
 				]
 			]
@@ -24690,23 +24690,8 @@
 			265945.945945946,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"20\"]",
-					""
-				],
-				[
-					"CNE Cinematic Bars",
-					"[false,0.2,4,\"linear\",\"In\",\"camHUD\"]",
-					""
-				],
-				[
-					"CNE Saturation Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE Stop Play Tweens",
+					"[true]",
 					""
 				],
 				[
@@ -24715,8 +24700,23 @@
 					""
 				],
 				[
-					"CNE Stop Play Tweens",
-					"[true]",
+					"CNE Saturation Effect",
+					"[false,1,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Cinematic Bars",
+					"[false,0.2,4,\"linear\",\"In\",\"camHUD\"]",
+					""
+				],
+				[
+					"CNE CameraSpeed",
+					"[\"20\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -24755,13 +24755,13 @@
 			266959.459459459,
 			[
 				[
-					"CNE Camera Zoom",
-					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[true,0.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[true,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				]
 			]
@@ -24770,8 +24770,8 @@
 			267567.567567568,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -24780,8 +24780,8 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -24820,13 +24820,13 @@
 			268581.081081081,
 			[
 				[
-					"CNE Camera Zoom",
-					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[true,0.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[true,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				]
 			]
@@ -24835,8 +24835,8 @@
 			269189.189189189,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -24845,8 +24845,8 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -24885,13 +24885,13 @@
 			270202.702702703,
 			[
 				[
-					"CNE Camera Zoom",
-					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[true,0.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[true,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				]
 			]
@@ -24900,8 +24900,8 @@
 			270810.810810811,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -24910,8 +24910,8 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -24940,13 +24940,13 @@
 			271621.621621622,
 			[
 				[
-					"CNE Saturation Effect",
-					"[true,0.5,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.4,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.4,\"camGame\"]",
+					"CNE Saturation Effect",
+					"[true,0.5,4,\"linear\",\"In\"]",
 					""
 				]
 			]
@@ -24955,8 +24955,8 @@
 			272432.432432432,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.5,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -24965,8 +24965,8 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.5,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25005,13 +25005,13 @@
 			273445.945945946,
 			[
 				[
-					"CNE Camera Zoom",
-					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[true,0.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[true,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				]
 			]
@@ -25020,8 +25020,8 @@
 			274054.054054054,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -25030,8 +25030,8 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -25070,13 +25070,13 @@
 			275067.567567568,
 			[
 				[
-					"CNE Camera Zoom",
-					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[true,0.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[true,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				]
 			]
@@ -25085,8 +25085,8 @@
 			275675.675675676,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -25095,8 +25095,8 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.2,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25135,13 +25135,13 @@
 			276689.189189189,
 			[
 				[
-					"CNE Camera Zoom",
-					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[true,0.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[true,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[true,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				]
 			]
@@ -25150,13 +25150,8 @@
 			277297.297297297,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,16,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
 					""
 				],
 				[
@@ -25165,8 +25160,13 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0,true,16,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -25175,43 +25175,8 @@
 			278918.918918919,
 			[
 				[
-					"Bikini Change Character",
-					"bf",
-					"tot-warrior-2-blue"
-				],
-				[
-					"Bikini Change Character",
-					"dad",
-					"tot-horrorbob-2"
-				],
-				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Camera Flash",
-					"[false,-16711691,2,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Screen Vignette",
-					"[false,0,4]",
-					""
-				],
-				[
-					"CNE Stop Play Tweens",
-					"[false]",
+					"CNE Play Animation",
+					"[0,\"idle\",true,\"NONE\"]",
 					""
 				],
 				[
@@ -25220,8 +25185,43 @@
 					""
 				],
 				[
-					"CNE Play Animation",
-					"[0,\"idle\",true,\"NONE\"]",
+					"CNE Stop Play Tweens",
+					"[false]",
+					""
+				],
+				[
+					"CNE Screen Vignette",
+					"[false,0,4]",
+					""
+				],
+				[
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Flash",
+					"[false,-16711691,2,\"camGame\"]",
+					""
+				],
+				[
+					"Bikini Change Character",
+					"dad",
+					"tot-horrorbob-2"
+				],
+				[
+					"Bikini Change Character",
+					"bf",
+					"tot-warrior-2-blue"
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25290,8 +25290,8 @@
 			303243.243243243,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Set Default Cam Zoom",
+					"[0.85,\"camGame\"]",
 					""
 				],
 				[
@@ -25300,8 +25300,8 @@
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.85,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25310,8 +25310,8 @@
 			304864.864864865,
 			[
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
@@ -25320,8 +25320,8 @@
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				]
 			]
@@ -25350,13 +25350,13 @@
 			311139.374668786,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25385,13 +25385,13 @@
 			317215.324035875,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25440,13 +25440,13 @@
 			323104.894588022,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25485,18 +25485,8 @@
 			328819.180302308,
 			[
 				[
-					"Bikini Change Character",
-					"dad",
-					"tot-squidward"
-				],
-				[
-					"Bikini Change Character",
-					"bf",
-					"tot-warlord-3"
-				],
-				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Screen Coverer",
+					"[true,-16711691,0,4,\"linear\",\"In\",\"camHUD\",\"back\"]",
 					""
 				],
 				[
@@ -25505,8 +25495,18 @@
 					""
 				],
 				[
-					"CNE Screen Coverer",
-					"[true,-16711691,0,4,\"linear\",\"In\",\"camHUD\",\"back\"]",
+					"Bikini Change Character",
+					"bf",
+					"tot-warlord-3"
+				],
+				[
+					"Bikini Change Character",
+					"dad",
+					"tot-squidward"
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25575,8 +25575,8 @@
 			335755.596487279,
 			[
 				[
-					"CNE Screen Coverer",
-					"[false,-16777216,0,4,\"linear\",\"In\",\"camGame\",\"front\"]",
+					"CNE Camera Modulo Change",
+					"[4,1,\"BEAT\",0]",
 					""
 				],
 				[
@@ -25585,8 +25585,8 @@
 					""
 				],
 				[
-					"CNE Camera Modulo Change",
-					"[4,1,\"BEAT\",0]",
+					"CNE Screen Coverer",
+					"[false,-16777216,0,4,\"linear\",\"In\",\"camGame\",\"front\"]",
 					""
 				]
 			]
@@ -25615,13 +25615,13 @@
 			339917.446198262,
 			[
 				[
-					"CNE Stop Play Tweens",
-					"[false]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Stop Play Tweens",
+					"[false]",
 					""
 				]
 			]
@@ -25650,23 +25650,8 @@
 			341304.729435256,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Stop Play Tweens",
-					"[false]",
-					""
-				],
-				[
-					"CNE Cinematic Bars",
-					"[true,0,4,\"linear\",\"In\",\"camHUD\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Saturation Effect",
+					"[false,1,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -25675,8 +25660,23 @@
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Cinematic Bars",
+					"[true,0,4,\"linear\",\"In\",\"camHUD\"]",
+					""
+				],
+				[
+					"CNE Stop Play Tweens",
+					"[false]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25695,13 +25695,13 @@
 			346853.862383233,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -25710,13 +25710,8 @@
 			349628.428857221,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"20\"]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -25725,8 +25720,13 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE CameraSpeed",
+					"[\"20\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25735,13 +25735,13 @@
 			350322.070475718,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -25750,13 +25750,13 @@
 			351015.712094216,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25765,13 +25765,13 @@
 			351362.532903464,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -25780,8 +25780,8 @@
 			351709.353712713,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
@@ -25790,8 +25790,8 @@
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25800,13 +25800,13 @@
 			352056.174521961,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -25815,13 +25815,8 @@
 			352402.99533121,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
@@ -25830,8 +25825,13 @@
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -25840,13 +25840,13 @@
 			353790.278568204,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"walk\",true,\"NONE\"]",
+					"CNE Camera Movement",
+					"[1,true,4,\"CLASSIC\",\"In\"]",
 					""
 				],
 				[
-					"CNE Camera Movement",
-					"[1,true,4,\"CLASSIC\",\"In\"]",
+					"CNE Play Animation",
+					"[0,\"walk\",true,\"NONE\"]",
 					""
 				]
 			]
@@ -25855,13 +25855,13 @@
 			354310.509782077,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,4,\"CLASSIC\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.8,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.8,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0,true,4,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -25870,13 +25870,13 @@
 			355177.561805198,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -25915,13 +25915,13 @@
 			357605.307469938,
 			[
 				[
-					"CNE Saturation Effect",
-					"[false,0.5,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[false,0.5,4,\"linear\",\"In\"]",
 					""
 				]
 			]
@@ -25930,13 +25930,13 @@
 			357778.717874562,
 			[
 				[
-					"CNE Saturation Effect",
-					"[false,0.01,4,\"linear\",\"In\"]",
+					"CNE Camera Zoom",
+					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,1.1,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Saturation Effect",
+					"[false,0.01,4,\"linear\",\"In\"]",
 					""
 				]
 			]
@@ -25945,18 +25945,8 @@
 			357952.128279187,
 			[
 				[
-					"CNE Camera Movement",
-					"[2,true,20,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"0.02\"]",
+					"CNE Saturation Effect",
+					"[false,1,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -25965,8 +25955,18 @@
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE CameraSpeed",
+					"[\"0.02\"]",
+					""
+				],
+				[
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[2,true,20,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -25985,13 +25985,8 @@
 			360726.694753175,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE Stop Play Tweens",
+					"[true]",
 					""
 				],
 				[
@@ -26000,8 +25995,13 @@
 					""
 				],
 				[
-					"CNE Stop Play Tweens",
-					"[true]",
+					"CNE Bloom Effect",
+					"[false,1,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -26020,13 +26020,13 @@
 			362113.977990169,
 			[
 				[
-					"CNE Camera Movement",
-					"[2]",
+					"CNE Camera Zoom",
+					"[false,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
 					""
 				],
 				[
-					"CNE Camera Zoom",
-					"[false,0.8,\"camGame\",4,\"linear\",\"In\",\"direct\",true]",
+					"CNE Camera Movement",
+					"[2]",
 					""
 				]
 			]
@@ -26065,13 +26065,8 @@
 			363501.261227163,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Stop Play Tweens",
+					"[false]",
 					""
 				],
 				[
@@ -26080,8 +26075,13 @@
 					""
 				],
 				[
-					"CNE Stop Play Tweens",
-					"[false]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -26090,13 +26090,13 @@
 			365582.186082655,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"walk\",true,\"NONE\"]",
+					"CNE Camera Movement",
+					"[1,true,4,\"CLASSIC\",\"In\"]",
 					""
 				],
 				[
-					"CNE Camera Movement",
-					"[1,true,4,\"CLASSIC\",\"In\"]",
+					"CNE Play Animation",
+					"[0,\"walk\",true,\"NONE\"]",
 					""
 				]
 			]
@@ -26145,13 +26145,13 @@
 			369050.39417514,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -26160,13 +26160,13 @@
 			371131.319030632,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"walk\",true,\"NONE\"]",
+					"CNE Camera Movement",
+					"[1,true,4,\"CLASSIC\",\"In\"]",
 					""
 				],
 				[
-					"CNE Camera Movement",
-					"[1,true,4,\"CLASSIC\",\"In\"]",
+					"CNE Play Animation",
+					"[0,\"walk\",true,\"NONE\"]",
 					""
 				]
 			]
@@ -26215,13 +26215,13 @@
 			374599.527123117,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				]
 			]
@@ -26310,18 +26310,8 @@
 			385697.793019071,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
-					""
-				],
-				[
-					"CNE CameraSpeed",
-					"[\"0.02\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Cinematic Bars",
+					"[true,0.3,4,\"linear\",\"In\",\"camHUD\"]",
 					""
 				],
 				[
@@ -26330,8 +26320,18 @@
 					""
 				],
 				[
-					"CNE Cinematic Bars",
-					"[true,0.3,4,\"linear\",\"In\",\"camHUD\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE CameraSpeed",
+					"[\"0.02\"]",
+					""
+				],
+				[
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				]
 			]
@@ -26400,8 +26400,8 @@
 			407894.324810978,
 			[
 				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Cinematic Bars",
+					"[true,0,4,\"linear\",\"In\",\"camHUD\"]",
 					""
 				],
 				[
@@ -26410,8 +26410,8 @@
 					""
 				],
 				[
-					"CNE Cinematic Bars",
-					"[true,0,4,\"linear\",\"In\",\"camHUD\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
 				]
 			]
@@ -26430,13 +26430,13 @@
 			410668.891284967,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"walk\",true,\"NONE\"]",
+					"CNE Camera Movement",
+					"[1,true,4,\"CLASSIC\",\"In\"]",
 					""
 				],
 				[
-					"CNE Camera Movement",
-					"[1,true,4,\"CLASSIC\",\"In\"]",
+					"CNE Play Animation",
+					"[0,\"walk\",true,\"NONE\"]",
 					""
 				]
 			]
@@ -26475,13 +26475,13 @@
 			416218.024232944,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"walk\",true,\"NONE\"]",
+					"CNE Camera Movement",
+					"[1,true,4,\"CLASSIC\",\"In\"]",
 					""
 				],
 				[
-					"CNE Camera Movement",
-					"[1,true,4,\"CLASSIC\",\"In\"]",
+					"CNE Play Animation",
+					"[0,\"walk\",true,\"NONE\"]",
 					""
 				]
 			]
@@ -26550,8 +26550,8 @@
 			421767.157180921,
 			[
 				[
-					"CNE Play Animation",
-					"[0,\"walk\",true,\"NONE\"]",
+					"CNE CameraSpeed",
+					"[\"0.03\"]",
 					""
 				],
 				[
@@ -26560,8 +26560,8 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.03\"]",
+					"CNE Play Animation",
+					"[0,\"walk\",true,\"NONE\"]",
 					""
 				]
 			]
@@ -26570,13 +26570,13 @@
 			424541.723654909,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE CameraSpeed",
+					"[\"0.08\"]",
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.08\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -26615,13 +26615,13 @@
 			427316.290128898,
 			[
 				[
-					"CNE Camera Movement",
-					"[2]",
+					"CNE CameraSpeed",
+					"[\"0.03\"]",
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.03\"]",
+					"CNE Camera Movement",
+					"[2]",
 					""
 				]
 			]
@@ -26640,8 +26640,8 @@
 			430090.856602886,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Set Default Cam Zoom",
+					"[0.8,\"camGame\"]",
 					""
 				],
 				[
@@ -26650,8 +26650,8 @@
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.8,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -26670,13 +26670,8 @@
 			435639.989550863,
 			[
 				[
-					"CNE Camera Movement",
-					"[1,true,12,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Saturation Effect",
+					"[false,1,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -26685,8 +26680,13 @@
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[1,true,12,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -26725,13 +26725,8 @@
 			439801.839261846,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
 					""
 				],
 				[
@@ -26740,8 +26735,13 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -26750,23 +26750,8 @@
 			441189.12249884,
 			[
 				[
-					"Bikini Change Character",
-					"dad",
-					"tot-horrorbob-final"
-				],
-				[
-					"Bikini Change Character",
-					"bf",
-					"tot-warlord-end"
-				],
-				[
-					"CNE Camera Flash",
-					"[false,-16711691,2,\"camGame\"]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
+					"CNE Screen Vignette",
+					"[false,0,4]",
 					""
 				],
 				[
@@ -26775,9 +26760,24 @@
 					""
 				],
 				[
-					"CNE Screen Vignette",
-					"[false,0,4]",
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
 					""
+				],
+				[
+					"CNE Camera Flash",
+					"[false,-16711691,2,\"camGame\"]",
+					""
+				],
+				[
+					"Bikini Change Character",
+					"bf",
+					"tot-warlord-end"
+				],
+				[
+					"Bikini Change Character",
+					"dad",
+					"tot-horrorbob-final"
 				]
 			]
 		],
@@ -26795,13 +26795,13 @@
 			452287.388394794,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -26810,13 +26810,13 @@
 			456969.469319649,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.7,\"camGame\"]",
+					"CNE Saturation Effect",
+					"[true,0.2,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[true,0.2,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.7,\"camGame\"]",
 					""
 				]
 			]
@@ -26825,8 +26825,8 @@
 			457836.52134277,
 			[
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE Saturation Effect",
+					"[false,1,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -26835,8 +26835,8 @@
 					""
 				],
 				[
-					"CNE Saturation Effect",
-					"[false,1,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				]
 			]
@@ -26855,13 +26855,13 @@
 			460611.087816759,
 			[
 				[
-					"CNE Camera Position",
-					"[1200,600,true,8,\"quad\",\"InOut\",false]",
+					"CNE Set Default Cam Zoom",
+					"[0.75,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.75,\"camGame\"]",
+					"CNE Camera Position",
+					"[1200,600,true,8,\"quad\",\"InOut\",false]",
 					""
 				]
 			]
@@ -26880,18 +26880,8 @@
 			463385.654290747,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,8,\"quad\",\"InOut\",0,0]",
-					""
-				],
-				[
-					"CNE Bloom Effect",
-					"[false,4,4,\"linear\",\"In\"]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.4,\"camGame\"]",
+					"CNE Screen Coverer",
+					"[true,-1,0,4,\"linear\",\"In\",\"camHUD\",\"back\"]",
 					""
 				],
 				[
@@ -26900,8 +26890,18 @@
 					""
 				],
 				[
-					"CNE Screen Coverer",
-					"[true,-1,0,4,\"linear\",\"In\",\"camHUD\",\"back\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.4,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Bloom Effect",
+					"[false,4,4,\"linear\",\"In\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0,true,8,\"quad\",\"InOut\",0,0]",
 					""
 				]
 			]
@@ -26920,8 +26920,8 @@
 			474483.920186701,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Modulo Change",
+					"[2,1,\"BEAT\",0]",
 					""
 				],
 				[
@@ -26930,8 +26930,8 @@
 					""
 				],
 				[
-					"CNE Camera Modulo Change",
-					"[2,1,\"BEAT\",0]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -26940,13 +26940,13 @@
 			477258.486660689,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Set Default Cam Zoom",
+					"[0.4,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.4,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -26955,8 +26955,8 @@
 			480033.053134678,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Camera Modulo Change",
+					"[1,1,\"BEAT\",0]",
 					""
 				],
 				[
@@ -26965,8 +26965,8 @@
 					""
 				],
 				[
-					"CNE Camera Modulo Change",
-					"[1,1,\"BEAT\",0]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -26995,13 +26995,13 @@
 			482807.619608666,
 			[
 				[
-					"CNE Camera Movement",
-					"[0]",
+					"CNE Set Default Cam Zoom",
+					"[0.4,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.4,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0]",
 					""
 				]
 			]
@@ -27030,13 +27030,8 @@
 			486969.469319649,
 			[
 				[
-					"CNE Camera Movement",
-					"[2,false,4,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.5,\"camGame\"]",
+					"CNE Contrast Effect",
+					"[false,1.5,4,\"linear\",\"In\"]",
 					""
 				],
 				[
@@ -27045,8 +27040,13 @@
 					""
 				],
 				[
-					"CNE Contrast Effect",
-					"[false,1.5,4,\"linear\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.5,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[2,false,4,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -27305,13 +27305,13 @@
 			509166.001111557,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,4,\"CLASSIC\",\"In\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.4,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.4,\"camGame\"]",
+					"CNE Camera Movement",
+					"[0,true,4,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -27320,13 +27320,13 @@
 			510553.284348551,
 			[
 				[
-					"CNE Camera Movement",
-					"[1]",
+					"CNE Set Default Cam Zoom",
+					"[0.6,\"camGame\"]",
 					""
 				],
 				[
-					"CNE Set Default Cam Zoom",
-					"[0.6,\"camGame\"]",
+					"CNE Camera Movement",
+					"[1]",
 					""
 				]
 			]
@@ -27335,13 +27335,8 @@
 			511940.567585545,
 			[
 				[
-					"CNE Camera Movement",
-					"[0,true,16,\"CLASSIC\",\"In\"]",
-					""
-				],
-				[
-					"CNE Set Default Cam Zoom",
-					"[0.4,\"camGame\"]",
+					"CNE CameraSpeed",
+					"[\"0.05\"]",
 					""
 				],
 				[
@@ -27350,8 +27345,13 @@
 					""
 				],
 				[
-					"CNE CameraSpeed",
-					"[\"0.05\"]",
+					"CNE Set Default Cam Zoom",
+					"[0.4,\"camGame\"]",
+					""
+				],
+				[
+					"CNE Camera Movement",
+					"[0,true,16,\"CLASSIC\",\"In\"]",
 					""
 				]
 			]
@@ -27360,13 +27360,13 @@
 			513327.850822539,
 			[
 				[
-					"CNE Screen Coverer",
-					"[false,-16777216,1,4,\"linear\",\"In\",\"camGame\",\"front\"]",
+					"CNE Change HUD Alpha",
+					"[false,0,4,\"linear\",\"In\"]",
 					""
 				],
 				[
-					"CNE Change HUD Alpha",
-					"[false,0,4,\"linear\",\"In\"]",
+					"CNE Screen Coverer",
+					"[false,-16777216,1,4,\"linear\",\"In\",\"camGame\",\"front\"]",
 					""
 				]
 			]

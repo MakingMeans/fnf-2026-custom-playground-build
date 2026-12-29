@@ -3,7 +3,7 @@
 		{
 			"loop": false,
 			"offsets": [
-				318.7,
+				-359.2,
 				316.9
 			],
 			"anim": "idle",
@@ -14,7 +14,7 @@
 		{
 			"loop": false,
 			"offsets": [
-				280.1,
+				-523.9,
 				317.5
 			],
 			"anim": "singRIGHT",
@@ -25,7 +25,7 @@
 		{
 			"loop": false,
 			"offsets": [
-				558.6,
+				-112.6,
 				301.2
 			],
 			"anim": "singLEFT",
@@ -36,7 +36,7 @@
 		{
 			"loop": false,
 			"offsets": [
-				445.8,
+				-371.4,
 				210.5
 			],
 			"anim": "singDOWN",
@@ -47,7 +47,7 @@
 		{
 			"loop": false,
 			"offsets": [
-				432.3,
+				-415.5,
 				379.2
 			],
 			"anim": "singUP",
@@ -58,7 +58,7 @@
 		{
 			"loop": false,
 			"offsets": [
-				511.0,
+				-188.9,
 				81.3
 			],
 			"anim": "laugh",

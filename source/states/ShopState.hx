@@ -441,6 +441,10 @@ class ShopState extends MusicBeatState
 	}
 
 	inline function cost(item:ShopItem):Int
+		return Items.saleOn() ? Math.ceil(usual(item) * Items.SALE_PRICE) : usual(item);
+
+	/** Lo que pide su dueno por el, sin contar la Steam Sale (29/12/2026: la proxima compra, a mitad de precio). */
+	inline function usual(item:ShopItem):Int
 		return Shops.price(owner, item.id, item.price);
 
 	/** Los precios de Gaster llevan detras la moneda; en los demas se ve de otra forma. */
@@ -513,14 +517,16 @@ class ShopState extends MusicBeatState
 	{
 		loadItems();
 		var power:Int = OverworldData.starPower();
+		var sale:Bool = Items.saleOn();
 		var rows:Array<ShopRow> = [
 			for (item in items)
 			{
 				var need:Int = needsStars(item);
-				var mood:Int = Shops.mood(owner, item.id);
+				var mood:Int = sale ? -1 : Shops.mood(owner, item.id); // rebajado, como lo que vende barato
 				need > power ? {name: '? ? ?', price: '$need', text: written('NEEDS $need STAR POWER.'), picture: '?', pick: notYet.bind(need), stars: need} : {
 					name: nameOf(item), price: coins(cost(item)), text: written(item.text), picture: item.id, pick: buy.bind(item), mood: mood,
-					was: mood == 0 ? null : '${item.price}', remark: mood == 0 ? '' : word(mood < 0 ? 'cheap' : 'dear'), facts: facts('PRICE', cost(item), item.id)
+					was: sale ? '${usual(item)}' : mood == 0 ? null : '${item.price}',
+					remark: sale ? written(backend.GameLines.at('steam_sale').toUpperCase()) : mood == 0 ? '' : word(mood < 0 ? 'cheap' : 'dear'), facts: facts('PRICE', cost(item), item.id)
 				};
 			}
 		];
@@ -723,6 +729,7 @@ class ShopState extends MusicBeatState
 	function pay(item:ShopItem)
 	{
 		OverworldData.addXP(-cost(item));
+		Items.endSale(); // la Steam Sale vale para una
 		if (item.id == Items.STAR_SHARD) OverworldData.addStarShard();
 		else if (Items.info(item.id) != null) Items.give(item.id);
 		else if (!Items.giveKey(item.id)) Cards.giveItem(item.id); // los key items van a su pagina del inventario

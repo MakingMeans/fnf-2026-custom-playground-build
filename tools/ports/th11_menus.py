@@ -34,8 +34,8 @@ BOSSES = {'suwako': ('The Highest of the Native Gods', 'happy'), 'satori': ('The
           'meiling': ('Chinese Girl', 'confident'), 'mokou': ('Figure of the Person of Hourai', 'confident'), 'flandre': ("Sister of the Devil", 'happy'),
           'mystia': ('Night Sparrow Apparition', 'happy'), 'rumia': ('Youkai of the Dusk', 'happy')}
 PLAYERS = {'reimu': ('Shrine Maiden of Paradise', 'Reimu Hakurei', '#ff6a5c', '#50a088'), 'marisa': ('Ordinary Magician', 'Marisa Kirisame', '#c878ff', '#7a6ac8')}
-FITS = {'reimu': {'default': 'Red Dress', 'kourindou': 'Kourindou Outfit', 'pc98': 'PC-98 Outfit', 'blue': 'Blue Dress', 'green': 'Green Dress', 'black': 'Black Dress'},
-        'marisa': {'default': 'Black Dress', 'kourindou': 'Kourindou Outfit', 'pc98': 'PC-98 Outfit', 'blue': 'Blue Dress', 'purple': 'Purple Dress', 'green': 'Green Dress'}}
+FITS = {'reimu': {'default': 'Red Dress', 'blue': 'Blue Dress', 'green': 'Green Dress', 'black': 'Black Dress'},
+        'marisa': {'default': 'Black Dress', 'blue': 'Blue Dress', 'purple': 'Purple Dress', 'green': 'Green Dress'}}
 
 # ------------------------------------------------------------------ piezas
 _f = {}

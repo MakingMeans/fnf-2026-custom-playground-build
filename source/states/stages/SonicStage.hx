@@ -5,6 +5,7 @@ import objects.Note;
 import psychlua.LuaUtils;
 import states.stages.objects.SonicHUD;
 import states.stages.objects.SonicLyrics;
+import states.stages.objects.SonicRatings;
 import states.stages.objects.SonicSplashes;
 import states.stages.objects.SonicSplashes.SonicSplashStyle;
 
@@ -20,6 +21,7 @@ import states.stages.objects.SonicSplashes.SonicSplashStyle;
  *  - El zoom sin eventos: MiddleZoom con el plano centrado y OGZoom sin el. "cameracenter", al encender y al apagar,
  *    vuelve a ese zoom (GameplayCamera.update de su exe, leido el 25/12/2026).
  *  - "Tweening Camera": tween del desplazamiento de la camara (camGame.targetOffset).
+ *  - Lo que cada cancion cambia de la camara desde dentro del exe, sin guion ni evento: `cueAt`, `stepSpeed` y `sectionZoom`.
  *  - HealthStuff.lua: cada nota (no sostenida) del rival quita vida mientras quede el doble de ese
  *    dano; "Change Health Damage" lo cambia (por defecto 0.007).
  *  - customHealthBar.lua (SonicHUD), "Normal Lyrics" (SonicLyrics) y noteSplashGlobal.lua
@@ -27,6 +29,8 @@ import states.stages.objects.SonicSplashes.SonicSplashStyle;
  *    sin marco, null = sin barra del mod) y sus splashes con splashSkin/splashHoldSkin (estilo normal)
  *    o con splashStyle (otro estilo, p. ej. SonicSplashes.blood()).
  *  - custom_events/Flash.lua (global del mod): v1 = "color, segundos", v2 = camara (game, camHUD...).
+ *  - Lo que su motor pinta por su cuenta, visto en los videos de todas (28/12/2026): el letrero y el combo entre las flechas
+ *    (SonicRatings), sin barra de tiempo y con las notas largas opacas.
  *  - Su menu de pausa (SonicPauseSubState), con el Sonic en miniatura de pauseMini (null = el de la cancion).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
@@ -41,6 +45,7 @@ class SonicStage extends BaseStage
 	var hud:SonicHUD;
 	var lyrics:SonicLyrics;
 	var splashes:SonicSplashes;
+	var ratings:SonicRatings;
 	/** Marco de la barra de vida (hud/hud_<...> del mod) y su posicion respecto a ella; '' = sin marco. */
 	var hudFrame:String;
 	var hudFrameOffset:FlxPoint;
@@ -87,6 +92,17 @@ class SonicStage extends BaseStage
 	/** `OverrideZoom` del motor del mod: un "Tween Camera Zoom" manda sobre el zoom del plano hasta el siguiente `restZoom`. */
 	var overrideZoom:Bool;
 
+	/**
+	 * Retoques de camara que no estan en los guiones del mod sino en su exe, en pasos fijos de la cancion (una clase por escenario con su
+	 * onStepHit, leida el 28/12/2026): puntos, zooms y plano centrado. En orden de pasos; se apuntan con `cueAt`.
+	 */
+	var cues:Array<{step:Int, run:Void->Void}>;
+	/** La velocidad de la camara en cada paso, si el exe la pone en todos (null = mandan los eventos del chart). */
+	var stepSpeed:Int->Float;
+	/** OGZoom de cada compas: [canta BF, canta el rival] (null = el mismo siempre). Es el onSectionHit del exe. */
+	var sectionZoom:Array<Float>;
+	var cueStep:Int;
+
 	/** Lo que dice cameraSettings.json de la cancion (null = no lo tiene). */
 	var cameraSettings:Dynamic;
 	/** `cpuAssist`: hay un trozo en marcha en el que las notas se tocan solas, y si el bot ya estaba puesto antes. */
@@ -114,6 +130,10 @@ class SonicStage extends BaseStage
 		pauseMini = null;
 		cameraSettings = null;
 		assisting = botBefore = overrideZoom = false;
+		cues = [];
+		stepSpeed = null;
+		sectionZoom = null;
+		cueStep = -1;
 		homeStrumX = homeStrumY = homeStrumAlpha = null;
 		cinemaBars = null;
 		flashSheet = null;
@@ -299,6 +319,7 @@ class SonicStage extends BaseStage
 		play.pauseMenuFactory = function() return new substates.SonicPauseSubState(pauseMini);
 		lyrics = new SonicLyrics(play);
 		splashes = new SonicSplashes(play, splashSkin, splashHoldSkin, splashStyle);
+		ratings = new SonicRatings(play);
 
 		// camFollow ya existe aqui (no en create): desde ahora la camara la lleva esta clase
 		if (!hasCameraSettings) return;
@@ -318,6 +339,44 @@ class SonicStage extends BaseStage
 	{
 		if (hud != null) hud.update(elapsed);
 		if (splashes != null) splashes.update(elapsed);
+		runCues(Conductor.songPosition);
+		if (play.camZooming)
+		{
+			// PlayState ya ha dado su paso: con otro igual, la camara vuelve al doble de velocidad, como en el motor del mod
+			var decay:Float = zoomDecay(elapsed);
+			camGame.zoom = FlxMath.lerp(play.defaultCamZoom, camGame.zoom, decay);
+			camHUD.zoom = FlxMath.lerp(1, camHUD.zoom, decay);
+		}
+	}
+
+	/** Lo que baja un golpe de zoom en este fotograma con la velocidad de Psych; el mod va al doble (medido en sus videos, 29/12/2026). */
+	inline function zoomDecay(elapsed:Float):Float
+		return Math.exp(-elapsed * 3.125 * play.camZoomingDecay * play.playbackRate);
+
+	/** Apunta un retoque de camara del exe en un paso de la cancion (en orden). */
+	inline function cueAt(step:Int, run:Void->Void) cues.push({step: step, run: run});
+
+	/**
+	 * Los retoques que ya tocan. En el exe van despues de los eventos del chart de ese mismo paso (se ve en el Knuckles de Triple Trouble),
+	 * asi que esperan un pelo; y con `time` se adelantan a los eventos de despues, para que al empezar a mitad salgan en su orden.
+	 */
+	function runCues(time:Float)
+	{
+		if (time < 0 || (cues.length < 1 && stepSpeed == null)) return;
+		var step:Int = Math.floor(Conductor.getStep(time) - 0.15);
+		while (cues.length > 0 && step >= cues[0].step) cues.shift().run();
+		if (stepSpeed != null && step != cueStep && step >= 0) play.cameraSpeed = stepSpeed(step);
+		cueStep = step;
+	}
+
+	/** El zoom del compas (`sectionZoom`), si manda el plano y no un "Tween Camera Zoom". */
+	override function sectionHit()
+	{
+		super.sectionHit();
+		if (sectionZoom == null) return;
+		var section = PlayState.SONG.notes[play.curSection];
+		ogZoom = section != null && section.mustHitSection ? sectionZoom[0] : sectionZoom[1];
+		if (!overrideZoom) restZoom();
 	}
 
 	override function beatHit()
@@ -328,6 +387,7 @@ class SonicStage extends BaseStage
 	override function goodNoteHit(note:Note)
 	{
 		if (splashes != null) splashes.noteHit(note);
+		if (ratings != null) ratings.hit(note);
 	}
 
 	override function noteMiss(note:Note)
@@ -384,8 +444,13 @@ class SonicStage extends BaseStage
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
 	{
+		runCues(strumTime);
 		switch (eventName)
 		{
+			// la velocidad de cada paso manda sobre la del chart, que va antes en el mismo fotograma
+			case 'Set Property' if (stepSpeed != null && value1.trim() == 'cameraSpeed'):
+				play.cameraSpeed = stepSpeed(Math.floor(Conductor.getStep(strumTime) + 0.1));
+
 			case 'Normal Lyrics':
 				if (lyrics != null) lyrics.event(value1, value2);
 

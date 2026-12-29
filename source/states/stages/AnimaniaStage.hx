@@ -171,6 +171,32 @@ class AnimaniaStage extends VSliceStage
 			}
 		}
 		buildHud();
+		buildSongLine();
+	}
+
+	/** La barra de tiempo del mod: una linea pegada arriba, de lado a lado y sin numeros, blanca al 40 %, que coge el color de cada borron.
+	 *  No va con el resto del HUD (en su video se ve antes de que entre y despues de que se vaya). */
+	var songLine:FlxSprite;
+	static inline final LINE_ALPHA:Float = 0.4;
+
+	function buildSongLine()
+	{
+		play.timeBar.visible = play.timeTxt.visible = false;
+		if (ClientPrefs.data.timeBarType == 'Disabled') return;
+		songLine = new FlxSprite().makeGraphic(1, 7, FlxColor.WHITE);
+		songLine.origin.set();
+		songLine.scale.x = 0;
+		songLine.alpha = LINE_ALPHA;
+		songLine.scrollFactor.set();
+		songLine.cameras = [camOther];
+		add(songLine);
+	}
+
+	function fadeSongLine(on:Bool)
+	{
+		if (songLine == null) return;
+		FlxTween.cancelTweensOf(songLine, ['alpha']);
+		FlxTween.tween(songLine, {alpha: on ? LINE_ALPHA : 0}, 1, {ease: on ? FlxEase.sineOut : FlxEase.sineIn});
 	}
 
 	function addFilter(shader:ErrorHandledRuntimeShader)
@@ -432,16 +458,20 @@ class AnimaniaStage extends VSliceStage
 		return off == null ? [0.0, 0.0] : off;
 	}
 
-	function popupSprite(anim:String, scale:Float):DustinZoomSprite
+	/**
+	 * Una pieza del cartel. `sized`: el mod la mide antes de ponerle su animacion, o sea con el primer dibujo de la hoja ("bad0000"),
+	 * y de ese tamano salen su sitio, su centro y el de las demas. Es lo que cuadra con su video (28/12/2026).
+	 */
+	function popupSprite(anim:String, scale:Float, sized:Bool = false):AnimaniaPopup
 	{
-		var spr = new DustinZoomSprite();
+		var spr = new AnimaniaPopup();
 		spr.frames = ratingFrames;
 		spr.animation.addByPrefix('a', anim, 24, false);
-		spr.animation.play('a');
+		if (!sized) spr.animation.play('a');
 		spr.scale.set(scale, scale);
 		spr.updateHitbox();
+		if (sized) spr.animation.play('a');
 		spr.zoomFactor = 0.5;
-		spr.scrollFactor.set(0.85, 0.85);
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		return spr;
 	}
@@ -460,7 +490,7 @@ class AnimaniaStage extends VSliceStage
 		var failed:Bool = rating == 'fuck up';
 		var at:Array<Float> = ratingsAt();
 		blotOther = !blotOther;
-		var blot = popupSprite(blotOther ? 'blot0' : 'blot 2', 0.6);
+		var blot = popupSprite(blotOther ? 'blot0' : 'blot 2', 0.6, true);
 		blot.setPosition(FlxG.width * 0.474 + at[0] + ClientPrefs.data.comboOffset[0], camGame.height * 0.45 - 60 + at[1] - ClientPrefs.data.comboOffset[1]);
 		blot.offset.x += 15;
 		if (!blotOther) blot.offset.y += 15;
@@ -475,19 +505,20 @@ class AnimaniaStage extends VSliceStage
 				if (combo < BLOT_AT[i]) break;
 			}
 			var from:Float = BLOT_AT[p] - (p > 0 ? BLOT_AT[p - 1] : BLOT_AT[p]);
-			color = FlxColor.interpolate(BLOT_COLORS[p], BLOT_COLORS[p + 1], FlxMath.bound((combo - from) / (BLOT_AT[p] - from), 0, 1));
+			// sin limite, como el mod: pasado el ultimo escalon sigue de largo y acaba en verde agua (0, 255, 153)
+			color = FlxColor.interpolate(BLOT_COLORS[p], BLOT_COLORS[p + 1], (combo - from) / (BLOT_AT[p] - from));
 		}
 		blot.color = color;
-		if (play.timeBar != null && play.timeBar.leftBar != null) play.timeBar.leftBar.color = color;
+		if (songLine != null) songLine.color = color;
 
-		var word = popupSprite(rating, 0.55);
+		var word = popupSprite(rating, 0.55, true);
 		word.setPosition(blot.x - 100, blot.y + 35);
-		if (rating == 'good') word.offset.add(-10, -10);
+		word.offset.set(rating == 'good' ? -10 : 0, rating == 'good' ? -10 : 0);
 		var all:Array<FlxSprite> = [blot, word];
 
 		if (combo >= 25)
 		{
-			var label = popupSprite('combo', 0.55);
+			var label = popupSprite('combo', 0.55 * word.frames.getByIndex(0).sourceSize.x / ratingFrames.getByName('combo0000').sourceSize.x);
 			label.setPosition(word.x + word.width - label.width / 1.5, word.y + word.height);
 			if (failed) label.color = FlxColor.GRAY;
 			all.push(label);
@@ -644,6 +675,30 @@ class AnimaniaStage extends VSliceStage
 	}
 
 	// ------------------------------------------------------------------ eventos
+	/** Un "FocusCamera" con `stagePoint` mira a ese punto del escenario (`cameraPoints`) y no al personaje. */
+	override function focusCamera(v:Dynamic, instant:Bool)
+	{
+		var points:Array<Dynamic> = vsData == null ? null : vsData.cameraPoints;
+		if (points != null) for (point in points)
+		{
+			if (point.name != v.stagePoint) continue;
+			focusOn(-1, point.x + VSliceStage.num(v.x, 0), point.y + VSliceStage.num(v.y, 0), v.ease, v.easeDir, VSliceStage.num(v.duration, 4));
+			return;
+		}
+		super.focusCamera(v, instant);
+	}
+
+	/**
+	 * Coloca un atlas de Animate como el mod: su posicion es la esquina del dibujo entero, no el origen del simbolo.
+	 * `left` y `top`, los bordes del dibujo (la union de todos sus fotogramas).
+	 */
+	static function fromCorner(spr:FlxAnimate, left:Float, top:Float):FlxAnimate
+	{
+		spr.x -= left;
+		spr.y -= top;
+		return spr;
+	}
+
 	override function focusOn(which:Int, x:Float, y:Float, ease:String, easeDir:String, duration:Float)
 	{
 		super.focusOn(which, x, y, ease, easeDir, duration);
@@ -665,7 +720,8 @@ class AnimaniaStage extends VSliceStage
 	override function charFocus(which:Int, out:FlxPoint):Bool
 	{
 		var camera:Dynamic = vsData == null ? null : vsData.camera;
-		var at:Array<Float> = camera == null ? null : (which == 0 ? camera.bf : camera.dad);
+		// el de GF es suyo aunque no se la vea: Winter Horrorland la mira diez veces, y se iba al del rival
+		var at:Array<Float> = camera == null ? null : (which == 0 ? camera.bf : (which == 2 && camera.gf != null ? camera.gf : camera.dad));
 		if (at == null) return super.charFocus(which, out);
 		out.set(at[0], at[1]);
 		return true;
@@ -798,6 +854,7 @@ class AnimaniaStage extends VSliceStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
+		if (songLine != null && play.songLength > 0) songLine.scale.x = FlxG.width * FlxMath.bound(Conductor.songPosition / play.songLength, 0, 1);
 		if (play.paused || nudge == null) return;
 		var keep:Float = Math.pow(0.01, elapsed);
 		nudge.x *= keep;
@@ -863,5 +920,28 @@ class AnimaniaFC extends FlxSprite
 			origin.subtract(5, 5);
 		}
 		super.draw();
+	}
+}
+
+/**
+ * Una pieza del letrero de acierto. Encoge la mitad que la camara (`zoomFactor` 0,5) y ese encogido se hace antes de restar el scroll: el letrero se mueve como el
+ * fondo. El 0,85 de scroll que le pone el guion del mod no cuenta, porque su grupo le pone el suyo (1). Medido en su video a los 60, 62, 64 y 75 s de Winter Horrorland (29/12/2026).
+ */
+class AnimaniaPopup extends DustinZoomSprite
+{
+	override function drawComplex(camera:FlxCamera):Void
+	{
+		_frame.prepareMatrix(_matrix, flixel.graphics.frames.FlxFrame.FlxFrameAngle.ANGLE_0, checkFlipX(), checkFlipY());
+		_matrix.translate(-origin.x, -origin.y);
+		_matrix.scale(scale.x, scale.y);
+		updateTrig();
+		if (angle != 0) _matrix.rotateWithTrig(_cosAngle, _sinAngle);
+		var z:Float = camera.scaleX == 0 ? 1 : camera.scaleX;
+		var s:Float = Math.max(0, (1 - zoomFactor) / z + zoomFactor);
+		var cx:Float = camera.width * 0.5;
+		var cy:Float = camera.height * 0.5;
+		_matrix.scale(s, s);
+		_matrix.translate((x - offset.x + origin.x - cx) * s + cx - camera.scroll.x, (y - offset.y + origin.y - cy) * s + cy - camera.scroll.y);
+		camera.drawPixels(_frame, framePixels, _matrix, colorTransform, blend, antialiasing, shader);
 	}
 }

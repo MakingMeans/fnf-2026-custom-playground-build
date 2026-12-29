@@ -1,7 +1,8 @@
 """Importa AKAGE: Reimagined (LinesAnil y su equipo; port de V-Slice 0.8 de Scooby2372, mod 1.1.0) a este juego
 (noche del 18/12/2026).
 
-Uso:  python tools/ports/akage.py   (carpeta del mod con mod_dir('akage-reimagined'))
+Uso:  python tools/ports/akage.py            (carpeta del mod con mod_dir('akage-reimagined'))
+      python tools/ports/akage.py --sitios   (solo vuelve a poner los sitios de los personajes, de SITIOS)
 
 Una canción, "Akage Reimagined" (la 'hard' del mod), en el escenario `blanco` ('akage-blanco', **`AkageStage`**).
 - Personajes: los 28 que cambia el chart (evento ChangeCharacter del mod, aquí el 'Change Character' de Psych, que los
@@ -104,10 +105,77 @@ def idle_frame_size(data):
     return (float(pick.get('frameWidth', pick['width'])), float(pick.get('frameHeight', pick['height'])))
 
 
-# El tramo de Miku (80-114 s), medido en el video del mod (28/12/2026): V-Slice suma los offsets del personaje dos veces (sin escalar al colocarlo y
-# escalados al pintar) y el escenario se ajusto a ojo solo para Teto y BF, asi que las Miku salian hasta 300 px arriba y a la izquierda.
-MIKU_SECTION = {'miku', 'aishite1', 'mikuaishite2', 'miku motto', 'mikuaishi3', 'miku kuroshi', 'miku hodo', 'miku miiii', 'tetohappy'}
-MIKU_SHIFT = (280, 45)
+# Sitio de cada personaje en el juego ORIGINAL (de Psych), medido el 28/12/2026 en su video (bDaqAFWd0WM) encajando cada fotograma de nuestros atlas en
+# la imagen (error, unos 3 px). El port a V-Slice los aproxima con `offsets` que su motor suma dos veces, y copiarlos dejaba a BF, las Tetos y las siluetas
+# de 25 a 200 px fuera de sitio. Son los (x, y) que se suman a la caja del personaje, con el escenario en (0, 0); en el diccionario, las animaciones
+# cuyo sitio no es el del "idle". La camara esta en 0, -490 o 550 (AkageStage) y `bfdraw` se mide desde la suya (FocusCamera, -200 y -167).
+SITIOS = {
+    'nothing': (0, 150, {}),
+    'nothing alt': (0, 150, {}),
+    'teto shadow': (3, 186, {'singUP': (0, 181), 'singDOWN': (1, 190), 'singLEFT': (-9, 187), 'singRIGHT': (15, 191)}),
+    'teto shadow alt': (377, 128, {'singUP': (374, 123), 'singDOWN': (378, 132), 'singLEFT': (367, 129), 'singRIGHT': (389, 133)}),
+    'bf shadow': (17, 179, {'singUP': (20, 175), 'singRIGHT': (26, 179)}),
+    'bf shadow alt': (396, 180, {'singUP': (399, 176), 'singRIGHT': (403, 180)}),
+    'teto estandar': (-169, 77, {'singUP': (-173, 74), 'singDOWN': (-166, 95), 'singLEFT': (-199, 88), 'singRIGHT': (-154, 86)}),
+    'teto animation': (-302, 153, {}),
+    'teto chef': (-88, 226, {'singUP': (-86, 206), 'singDOWN': (-76, 245), 'singLEFT': (-103, 226), 'singRIGHT': (-71, 236)}),
+    'teto house': (-88, 200, {'singUP': (-86, 193), 'singDOWN': (-79, 218), 'singLEFT': (-105, 194), 'singRIGHT': (-72, 197)}),
+    'teto medic': (-88, 200, {'singUP': (-87, 176), 'singDOWN': (-84, 226), 'singLEFT': (-105, 192), 'singRIGHT': (-73, 215)}),
+    'teto classic': (-88, 226, {'singUP': (-92, 217), 'singDOWN': (-80, 250), 'singLEFT': (-106, 220), 'singRIGHT': (-76, 228)}),
+    'bf estandar': (172, 188, {'singDOWN': (170, 192), 'singLEFT': (165, 187), 'singRIGHT': (178, 188)}),
+    'bf estandar alt': (237, 216, {'singDOWN': (235, 220), 'singLEFT': (230, 220), 'singRIGHT': (245, 214)}),
+    'gfpico': (330, 475, {'gf': (332, 458), 'bf': (324, 475)}),
+    'bf animation': (309, 357, {}),
+    'bfdraw': (-207, 29, {}),
+    'aishite1': (80, 363, {}),
+    'mikuaishite2': (67, 382, {}),
+    'miku motto': (33, 378, {}),
+    'mikuaishi3': (55, 381, {}),
+    'miku kuroshi': (48, 384, {}),
+    'miku hodo': (46, 384, {}),
+    'miku miiii': (48, 394, {}),
+    'miku': (-203, 275, {}),
+    'tetohappy': (-85, 294, {}),
+}
+# Escenario: BF y Teto, en su sitio de SITIOS; la columna roja (el hueco de GF, con el scroll 0,95 de Psych que le pone AkageStage), medida igual
+STAGE_PLACES = {'boyfriend': [0, 0], 'opponent': [0, 0], 'girlfriend': [60, 418], 'camera_speed': 2.4}
+JUMP_SCALE = 0.25
+
+
+def place_char(cid, char, data, factors):
+    """Pone en el JSON de Psych el sitio de SITIOS: el del "idle" en `position` y lo que se aparta cada animacion, en sus offsets."""
+    scale = float(data.get('scale', 1) or 1)
+    idle, goff = idle_frame_size(data), data.get('offsets') or [0, 0]
+    x, y, anims = SITIOS.get(cid, (0, 0, {}))  # sin medir solo queda la columna (GF): su sitio va en el escenario
+    char['position'] = [round(-idle[0] * scale / 2 + goff[0] * scale) + x, round(-idle[1] * scale + goff[1] * scale) + y]
+    for a, src in zip(char['animations'], data['animations']):
+        off = anim_offsets(src.get('offsets') or [0, 0], scale, *factors)
+        ax, ay = anims.get(src['name'].replace('miss', ''), (x, y))
+        a['offsets'] = [off[0] - (ax - x), off[1] - (ay - y)]
+
+
+def place_stage():
+    path = os.path.join(vs.SHARED, 'stages', STAGE + '.json')
+    stage = vs.read_json(path)
+    stage.update(STAGE_PLACES)
+    cn.write_json(path, stage)
+
+
+def places_only():
+    """--sitios: vuelve a poner solo los sitios (personajes y escenario) y las dos caras que saltan, sin tocar lo demas."""
+    for cid in SITIOS:
+        path = os.path.join(vs.SHARED, 'characters', char_name(cid) + '.json')
+        char = vs.read_json(path)
+        data = vs.read_json(os.path.join(MOD, 'data', 'characters', cid + '.json'))
+        old = vs.first_frame_size(vs.find_asset(MOD, data['assetPath'], '.xml'))
+        new = vs.first_frame_size(os.path.join(vs.SHARED, 'images', char['image'] + '.xml'))
+        place_char(cid, char, data, (float(data.get('scale', 1) or 1) / char['scale'], old, new))
+        cn.write_json(path, char)
+    place_stage()
+    path = os.path.join(vs.SHARED, 'stages', STAGE + '.json')
+    stage = vs.read_json(path)
+    stage['vslice']['akage']['jump'] = jump_images()
+    cn.write_json(path, stage)
 
 
 def port_char(cid):
@@ -124,21 +192,16 @@ def port_char(cid):
                       'fps': a.get('frameRate', 24), 'loop': bool(a.get('looped', False)),
                       'indices': a.get('frameIndices', []) or [],
                       'offsets': anim_offsets(a.get('offsets') or [0, 0], scale, f, old, new)})
-    goff = data.get('offsets') or [0, 0]
     cam = data.get('cameraOffsets') or [0, 0]
-    idle = idle_frame_size(data)
-    W, H = idle[0] * scale, idle[1] * scale  # caja de V-Slice (ver idle_frame_size); anim_offsets sigue con `old`
+    H = idle_frame_size(data)[1] * scale  # caja de V-Slice (ver idle_frame_size); anim_offsets sigue con `old`
     out = char_name(cid)
-    position = [round(-W / 2 + goff[0] * scale), round(-H + goff[1] * scale)]
-    if cid in MIKU_SECTION:
-        position = [round(position[0] + goff[0] + MIKU_SHIFT[0]), round(position[1] + goff[1] + MIKU_SHIFT[1])]
-    cn.write_json(os.path.join(vs.SHARED, 'characters', out + '.json'), {
+    char = {
         'animations': anims,
         'image': image,
         'scale': scale / f,
         'sing_duration': data.get('singTime', 8.0),
         'healthicon': 'bf' if is_player else ICON,
-        'position': position,
+        'position': [0, 0],  # la pone place_char
         'camera_position': [round(cam[0]), round(-H / 2 + cam[1])],
         # igual que en V-Slice, tambien en el jugador: alli Stage.addCharacter lo gira (flipX = !flipX) y aqui lo hace Character
         'flip_x': bool(data.get('flipX', False)),
@@ -146,7 +209,9 @@ def port_char(cid):
         'healthbar_colors': GREEN if is_player else COLOR,
         'vocals_file': '',
         '_editor_isPlayer': is_player,
-    })
+    }
+    place_char(cid, char, data, (f, old, new))
+    cn.write_json(os.path.join(vs.SHARED, 'characters', out + '.json'), char)
     cn.add_to_list(os.path.join(vs.LISTS, 'data', 'characterList.txt'), out)
     return out
 
@@ -196,6 +261,18 @@ def screen_crop(src_rel, dst_rel, margin=24):
     return [round(x0 + vis[0] + box[0]), round(y0 + vis[1] + box[1])]
 
 
+def jump_images():
+    """Las caras que saltan ("Jump Image"): en el juego original salen a un cuarto de su tamaño (medido en su video), no al que pide el port."""
+    jump = {}
+    for name in ['BfHappy', 'TetoHappy']:
+        src = src_image('Jump/' + name)
+        W, H = Image.open(src).size
+        f = JUMP_SCALE * 1.03  # golpe de cámara del HUD
+        tf.fit_image(src, dst_image('jump/' + name.lower() + '.png'), f)
+        jump[name] = {'w': W, 'h': H, 'f': f, 'scale': JUMP_SCALE}
+    return jump
+
+
 def port_images():
     hud = {}
     for name in ['a', 'ak', 'aka', 'akage', 'AHH', 'dropit', 'yep']:
@@ -204,14 +281,7 @@ def port_images():
     for name in ['tetored1', 'tetored2', 'tetored3', 'tetosmile1', 'tetosmile2', 'tetosmile3', 'tetoslender1',
                  'tetoslender2', 'tetoslender3', 'tet1', 'tet2', 'bfscared']:
         game[name] = screen_crop('Game/' + name, 'game/' + name)
-    jump = {}
-    for name in ['BfHappy', 'TetoHappy']:
-        src = src_image('Jump/' + name)
-        W, H = Image.open(src).size
-        sc = min(SCREEN[0] * 0.9 / W, SCREEN[1] * 0.84 / H, 1.0)
-        f = min(1.0, sc * 1.03)  # golpe de cámara del HUD
-        tf.fit_image(src, dst_image('jump/' + name.lower() + '.png'), f)
-        jump[name] = {'w': W, 'h': H, 'f': f}
+    jump = jump_images()
     for name in ['tetobg', 'otherbg', 'whitebg', 'akagetransparent', 'akageword']:
         cn.copy_file(src_image('bg/' + name), dst_image('bg/' + name + '.png'))
     cn.copy_file(src_image('Game/meme'), dst_image('game/meme.png'))
@@ -294,10 +364,11 @@ def main():
     print('personajes: %.0f MB -> %.0f MB decodificados' % (before / 2**20, after / 2**20))
     extra = port_images()
     vs.convert_stage(MOD, 'blanco', STAGE, IMG, extra={'akage': extra})
+    place_stage()
     port_chart(names)
     print('audio:', vs.copy_audio(MOD, SONG, SONG, opponent_voice='nothing'))
     vs.write_week(WEEK, 'Akage Reimagined', [(TITLE, ICON, COLOR)])
 
 
 if __name__ == '__main__':
-    main()
+    places_only() if '--sitios' in sys.argv else main()

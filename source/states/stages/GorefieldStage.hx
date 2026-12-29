@@ -7,6 +7,8 @@ import objects.StrumNote;
 import openfl.filters.BitmapFilter;
 import openfl.filters.ShaderFilter;
 import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
+import states.stages.objects.CodenameFeel;
+import states.stages.objects.CodenameRatings;
 import states.stages.objects.ExtraSingers;
 import states.stages.objects.GorefieldHUD;
 import states.stages.objects.GorefieldTrail;
@@ -43,6 +45,9 @@ import substates.GorefieldPauseSubState;
  *        fallo se cancelaba) y desaparece. Al tocarla no hay chispazo ni brillo en la flecha.
  *      Las flechas del jugador se tinen de naranja/azul 250 ms antes de que llegue una de esas notas.
  *      Los 0.25 van por `specialDamageMult` (1; Ultra Field lo pone a 2: revision del usuario, 16/12/2026).
+ *  - Como se siente (29/12/2026): las ventanas, calificaciones, vida, notas largas, reloj y vuelta al reposo del motor del mod, en
+ *    objects/CodenameFeel con los numeros de `RULES`. Los carteles de acierto (Lasagna, Pooky, Nermal, Jon) salen en el mundo, donde diga cada
+ *    escenario (`addRatings`): objects/CodenameRatings. Las chispas, las del motor (gorefield/splashes/default) si el chart no pide otras.
  *  - Estelas (FlxTrail con beforeCache/afterCache): objects/GorefieldTrail. Color como FlxInterpolateColor:
  *    `GorefieldColor`. Shaders: `makeShader` / `setCameraShaders` (CodenameStage) y `setGameShaders` (sobre FlxG.game,
  *    como `FlxG.game.addShader` del mod; se quitan al salir).
@@ -74,6 +79,21 @@ class GorefieldStage extends CodenameStage
 	static inline final SPECIAL_SOUND:String = 'gorefield/arrow_sansfield';
 	static inline final BLUE_LATE_MULT:Float = 0.4;
 	static inline final ORANGE_WINDOW_MULT:Float = 0.5;
+	/** Un poco antes de que Psych la cuente como fallo (en el mismo fotograma, su cuenta iria primero). */
+	static inline final ORANGE_MARGIN:Float = 20;
+	/** Codename 0.1.0 (PlayState.goodNoteHit y noteMiss, StrumLine): el motor con el que se hizo Gorefield, sin tocar. */
+	static final RULES:CodenameRules = {
+		window: 250,
+		ratings: ['sick' => [0.2, 1], 'good' => [0.75, 0.75], 'bad' => [0.9, 0.45], 'shit' => [0, 0.25]],
+		heal: 0.023,
+		hurt: 0.0475,
+		early: 0.5,
+		drop: 0,
+		ratingHeal: null,
+		shit: 0,
+		beatRest: true
+	};
+	static inline final DEFAULT_SPLASH:String = 'gorefield/splashes/default';
 	/** song_mechanic.hx (hitWindow 250 ms de Codename): de cuanto antes / despues se tine la flecha. */
 	static inline final TINT_AHEAD:Float = 250;
 	static inline final TINT_BEHIND_ORANGE:Float = 25;
@@ -116,6 +136,9 @@ class GorefieldStage extends CodenameStage
 	// --- pasos, HUD, cantantes extra, rotulo
 	var lastStep:Int;
 	var hud:GorefieldHUD;
+	/** null con `-oldfeel` (pruebas: como antes del 29/12/2026). */
+	var feel:CodenameFeel;
+	var ratings:CodenameRatings;
 	var singers:ExtraSingers;
 	var extraNotes:Map<String, Array<ExtraSingerNote>>;
 	var titleData:Dynamic;
@@ -166,6 +189,8 @@ class GorefieldStage extends CodenameStage
 		fixedZoomSprites = [];
 		gameShaders = [];
 
+		// la chispa del escenario (splashSkin): "default" es la del motor, no la de Psych
+		if (PlayState.SONG.splashSkin == null || PlayState.SONG.splashSkin.length < 1) PlayState.SONG.splashSkin = DEFAULT_SPLASH;
 		play.songCard = false; // el rotulo es el del mod (intro_title_cards.hx)
 		play.skipArrowStartTween = true; // Gorefield quitaba la entrada de las flechas (__doAnimation = false)
 		play.pauseMenuFactory = function() return new GorefieldPauseSubState();
@@ -196,15 +221,27 @@ class GorefieldStage extends CodenameStage
 		if (custom != null) custom.musicBpm = gameOverBpm;
 
 		setupNotes();
+		if (!CodenameFeel.old) feel = new CodenameFeel(play, RULES);
 		hud = new GorefieldHUD(play, healthBarColor);
 		extraNotes = ExtraSingers.load(songName);
 		singers = new ExtraSingers();
+		if (!CodenameFeel.old) singers.repeats = function(char:Character) return true;
 		loadTitleCard();
 
 		// stage_cammovement.hx: la camara empieza en el personaje de la strumline enfocada, 100 px mas arriba
 		updateCamera();
 		camFollow.y -= 100;
 		camGame.snapToTarget();
+	}
+
+	/** Los carteles de acierto, por delante de lo que ya haya en el escenario; `x` e `y`, lo que su guion corre el comboGroup del motor. */
+	function addRatings(x:Float = 0, y:Float = 0)
+	{
+		if (CodenameFeel.old) return;
+		ratings = new CodenameRatings(play, 'gorefield/score/');
+		ratings.x += x;
+		ratings.y += y;
+		add(ratings);
 	}
 
 	/** Un cantante extra (strumline oculta de Codename) en la strumline `line`, con las notas `name` de extra-singers.json. */
@@ -218,15 +255,19 @@ class GorefieldStage extends CodenameStage
 	// ------------------------------------------------------------------ notas
 	function setupNotes()
 	{
+		var shift:Float = CodenameFeel.old || ClientPrefs.data.middleScroll ? 0 : CodenameFeel.STRUM_SHIFT;
 		for (group in [play.playerStrums, play.opponentStrums])
 			for (strum in group.members)
 			{
 				strum.useRGBShader = false; // la piel del mod ya trae sus colores
 				strum.rgbShader.enabled = false;
+				strum.x += shift;
 			}
+		var splashAlpha:Float = CodenameFeel.splashAlpha();
 		for (note in play.unspawnNotes)
 		{
 			if (note.rgbShader != null) note.rgbShader.enabled = false;
+			if (note.mustPress) note.noteSplashData.a = Math.min(note.noteSplashData.a, splashAlpha);
 			if (note.noteType == null || note.noteType.length == 0) continue;
 			var skin:String = TYPE_SKINS.get(note.noteType);
 			switch (note.noteType)
@@ -316,7 +357,8 @@ class GorefieldStage extends CodenameStage
 		for (note in play.notes.members)
 		{
 			if (note == null || !note.alive || !note.mustPress || note.isSustainNote || note.wasGoodHit || kindOf(note) != 'orange') continue;
-			if (Conductor.songPosition - note.strumTime <= Conductor.safeZoneOffset * note.lateHitMult) continue;
+			// en el mod se puede tocar hasta los 125 ms, pero no se da por perdida hasta los 250
+			if (Conductor.songPosition - note.strumTime <= (feel != null ? Conductor.safeZoneOffset - ORANGE_MARGIN : Conductor.safeZoneOffset * note.lateHitMult)) continue;
 			if (missed == null) missed = [];
 			missed.push(note);
 		}
@@ -369,6 +411,7 @@ class GorefieldStage extends CodenameStage
 		// sin super: en Gorefield las notas no activan el zoom de Psych (onNoteHit: enableCamZooming = false)
 		if (!note.isSustainNote) laneHit[note.noteData % 4] = true;
 		var kind:String = kindOf(note);
+		if (ratings != null && kind != 'blue') ratings.pop(note);
 		if (kind == null || note.isSustainNote) return;
 		// sin brillo en la flecha (strumGlowCancelled)
 		var strum:StrumNote = play.playerStrums.members[note.noteData % 4];
@@ -381,12 +424,16 @@ class GorefieldStage extends CodenameStage
 		if (kind == 'blue') specialDamage();
 	}
 
-	override function opponentNoteHit(note:Note) {}
+	override function opponentNoteHit(note:Note)
+	{
+		if (feel != null) feel.rivalGlow(note);
+	}
 
 	// ------------------------------------------------------------------ bucle
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if (feel != null) feel.keepWindow();
 		play.camZooming = false; // el zoom es de esta clase (stage_camzooming.hx)
 		runSteps();
 		updateZoom(elapsed);
@@ -398,8 +445,11 @@ class GorefieldStage extends CodenameStage
 			// una animacion de "Play Animation" no impide cantar (en Codename las notas la cortan)
 			var pos:Float = Conductor.songPosition;
 			for (singer in singers.singers)
-				if (singer.char != null && singer.char.specialAnim && singer.next < singer.notes.length && singer.notes[singer.next].time <= pos)
+				if (singer.char != null && singer.next < singer.notes.length && singer.notes[singer.next].time <= pos)
+				{
 					singer.char.specialAnim = false;
+					play.vocals.volume = 1; // unmuteVocals: la voz va en una sola pista, y tras un fallo del jugador seguia callada
+				}
 			singers.update();
 		}
 	}
@@ -421,6 +471,11 @@ class GorefieldStage extends CodenameStage
 	override function beatHit()
 	{
 		if (singers != null) singers.beatHit(curBeat);
+		if (feel == null) return;
+		var chars:Array<Character> = [dad, boyfriend];
+		if (gf != null) chars.push(gf);
+		if (singers != null) for (singer in singers.singers) if (!chars.contains(singer.char)) chars.push(singer.char);
+		feel.beat(chars);
 	}
 
 	override function updateBops() {} // los bops van en runSteps (beatHit de stage_camzooming.hx)

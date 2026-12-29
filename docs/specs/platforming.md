@@ -1,6 +1,6 @@
 # Los niveles de plataformas
 
-> Estado: programado, pendiente de la prueba del usuario · Última revisión: 27/12/2026
+> Estado: programado, pendiente de la prueba del usuario · Última revisión: 28/12/2026
 
 Doce niveles cortos, al estilo de Super Mario World (él, 25/12/2026): **ocho llevan al botón de cada interruptor** (sustituyen a la sala con el botón delante) y **cuatro están a la entrada de los castillos
 amarillos con un key item**. Cada uno se pasa una vez y ya no vuelve a salir. No dan estrellas.
@@ -14,11 +14,11 @@ amarillos con un key item**. Cada uno se pasa una vez y ya no vuelve a salir. No
 | `w8` | Naranja | Burbujas; nubes rosas | 2 |
 | `w9` | Morado | Viento; cristales | 2 |
 | `w10` | Marrón | Bloque con flecha; troncos, suelo de tentáculos y pinchos | 2 |
-| `wl` | Negro | Bloques de casete; cristales. Luego MariSAD en su sala aparte y, detrás, el botón | 2 |
-| `uprising` | The Uprising (W1X, `x1-4`) | Patio, pilares con púas, ascensores, tres salas con interruptores, muralla, torre y llave. Al final, MariSAD, el motor de las trampas y la primera carrera | 4 |
-| `cataclysm` | Cataclysm (W2X, `castillo`) | Los dos huecos del negro, el bloque con flecha por una garganta, bloques que arrancan, un horno de casetes y, al final, la huida del fuego | 6 |
-| `chaos` | World of Chaos (W3X, `castillo`) | La pluma; viento, el puente que se corta, burbujas, nubes y las rosas | 5 |
-| `hakurei` | Hakurei II (Lost World, `castillo`) | Repaso de todo en siete tramos; camino con la escena de Raymond y, detrás, la carrera contra MariSAD | 3 |
+| `wl` | Negro | Al compás: bloques de casete, y cristales para saltar a contratiempo; la escalera, el pasillo y las cortinas de colores. Luego MariSAD en su sala aparte y, detrás, el botón | 9 |
+| `uprising` | The Uprising (W1X, `x1-4`) | El castillo por dentro, en tres plantas: llaves y puertas, pilares, montacargas, interruptores, suelo que muerde y bloques que arrancan. En el patio, MariSAD, el motor de las trampas y la primera carrera | 14 |
+| `cataclysm` | Cataclysm (W2X, `castillo`) | Nada se queda quieto: lo que se cae, los dos huecos del negro, tirones, casetes, el bloque con flecha, el horno y las prensas; y al final, la huida del fuego (nueve tramos, 471 casillas), que lo vuelve a pedir todo sin pararse | 21 |
+| `chaos` | World of Chaos (W3X, `castillo`) | El camino es el aire: el puente que se corta y una torre de nueve pisos con nubes, rosas, corrientes, rachas, burbujas y plumas, hasta caer sobre la puerta | 10 |
+| `hakurei` | Hakurei II (Lost World, `castillo`) | De dos en dos: cada sala junta dos piezas que se necesitan. Camino con la escena de Raymond y, detrás, la carrera contra MariSAD | 12 |
 
 En los ocho de interruptor, al final está el botón (los bloques de ese color se llenan y sale su carta); en los cuatro de castillo, la puerta (se abre el menú de la canción). **Cataclysm es imposible sin el
 interruptor negro**: dos huecos que solo se cruzan sobre sus bloques. Cada uno enseña su pieza sin peligro, la usa en serio, le da una vuelta y acaba con un tramo que lo junta (él, 26/12/2026).
@@ -39,22 +39,24 @@ interruptor negro**: dos huecos que solo se cruzan sobre sus bloques. Cada uno e
 - Las teclas son suyas, en Opciones → Controles → PLATFORMING: mover (A y D, o flechas), **arriba** (W o flecha arriba), abajo (S), saltar (ESPACIO o Z) y correr (SHIFT o X). También con mando.
   Hasta el 26/12, arriba y abajo movían la cámara para mirar; con BF siempre en el centro, ya no.
 
-## Los castillos y el Black Switch, largos (él, 27/12/2026, tras hacer los otros siete)
+## Los castillos y el Black Switch, por salas (él, 28/12/2026)
 
-Los cinco que no son suyos (`uprising`, `cataclysm`, `chaos`, `hakurei`, `wl`) se rehicieron mirando los suyos: **más largos** y que **no parezcan cajas** (suyo), pero ordenados para moverse bien. Cada uno es una fila de salas (`u_*`, `c_*`, `x_*`,
-`h_*`, `w_*` en `tools/build_platform_levels.py`), y cada sala enseña algo, lo usa en serio y deja un respiro:
+Los cinco que no son suyos (`uprising`, `cataclysm`, `chaos`, `hakurei`, `wl`) se han vuelto a hacer, con sus palabras delante: «más largos todavía, con más dinámicas, que se sienta rico y fluido pasarlos, que no se pueda saltar una cosa porque sí, que
+todo tenga una razón de ser». Cada uno tiene su constructor (`tools/build_platform_<nivel>.py`) y su papel, con la idea y las salas en orden (`.claude/paralelo/plataformas/`, local):
 
-- **Nada de cajas**: techos de roca mellados con algún colmillo (`rock`), islas con la panza rota (`crag`), fosos con suelo (`trench`), colinas, arcos de piedra sobre las puertas (`shut`) y pilares.
-- **Tamaño**: unas 600 columnas The Uprising y Hakurei II, 800 Cataclysm (lo más que admite el editor), 265 el Black Switch; World of Chaos es una torre de 100 de ancho y 84 de alto.
-- **Los sucesos de Raymond, ya en sus castillos**: el motor en The Uprising, el fuego en Cataclysm (con su huida al final) y el puente en World of Chaos. Los niveles `test_*` siguen para probarlos sueltos.
+- **Una idea por nivel**: el asalto a un castillo (The Uprising), nada se queda quieto (Cataclysm), el camino es el aire (World of Chaos), de dos en dos (Hakurei II) y al compás (Black Switch).
+- **Son salas talladas en roca**, por plantas, unas encima de otras: no hay techo por el que saltárselas. Cada sala pide una cosa, la siguiente le da la vuelta, y la última lo junta.
+- **Cada pieza lleva escrito su porqué** al ponerla (`por`, `por_suelo`), y hay una prueba que quita las piezas una a una: si la sala se pasa igual, está mal hecha (`atajos.py`, en «Cómo se prueba»). Las que empiezan por `libre:` sobran a propósito
+  (el muelle para salir de un foso), las de `estorbo:` son lo que hay que esquivar y las de `cortina:` cierran el paso.
+- **Medidas que salen de ahí**: huecos de siete casillas y tres de suelo (saltarse uno pide diecisiete, y un salto a tope da doce); el borde de la orilla lleva un pincho de lado para que quedarse corto y patear no valga; y las paredes por las que no se sube, forradas.
+- **Quien lo conoce, no se para**: lo que va con reloj está puesto para que, llegando corriendo, toque pasar.
+- **Un punto de control por sala.** El constructor no deja guardar el nivel si una bandera queda tapada.
 - Si él hace o toca uno en el editor, pasa a ser `edited` y el generador lo respeta.
+- **Los sucesos de Raymond, en sus castillos**: el motor en The Uprising, el fuego en Cataclysm (con su huida al final) y el puente en World of Chaos. Los niveles `test_*` siguen para probarlos sueltos.
 
 **Antes de cada suceso hay un paseo corto y un punto de control** (él, 28/12/2026: «no tiene que ser apenas uno llegue»). Se prueban en su castillo con `plataformas.bat`, 22 (el incendio) y 23 (el puente).
 
-**Morir devuelve cerca** (él, 28/12/2026): además de los de cada sala, hay punto de control a la puerta de la sala de MariSAD, tras los pilares de The Uprising, tras la pluma de Hakurei II y a media huida de Cataclysm; las carreras llevan tres cada una.
-
-- **World of Chaos**: el paseo (un hueco con nube, un muelle y tablas que se rompen), el puente con la puerta enfrente y, al caer, un túnel bajo el castillo y **cuatro pisos** hacia arriba, cada uno con lo suyo y su punto de control: foso y chimenea de salto en pared, nubes sobre púas, columnas de aire, y burbujas con pluma. La roca va en dientes de sierra: de repisa a repisa hay más de lo que BF sube, para que no haya atajo por el hueco del puente.
-- **Cataclysm**: la huida pasa de unas 170 columnas a unas 430, con un punto de control cada tanto: tras el primer tramo, suelo que se derrumba, una garganta de techo bajo con un hueco de bloques negros, muelle e islas altas, y la recta final.
+**Morir devuelve cerca** (él, 28/12/2026): al principio de la sala. También hay punto de control a la puerta de la sala de MariSAD y a media huida de Cataclysm; las carreras llevan tres cada una.
 
 ## La escena de Hakurei II
 
@@ -66,6 +68,7 @@ SMW, sin luces ni parpadeos: no estaba y está, con el sonido de aparición de S
 La Marisa de estos niveles es **MariSAD**, una IA que Raymond está creando a partir de Marisa porque se quedó sin «amigos», y que aún entrena (`docs/HISTORIA.md`; la idea, en `docs/PLAN_MARISAD.md`). Se la ve tres veces: carrera en The Uprising, carrera en Hakurei II y pelea en el Black Switch.
 
 - **El traje** (él, 28/12/2026): en el primer encuentro, Raymond deja elegir entre cinco (negro, blanco, verde, morado y azul oscuro; `PlatformSuit`), pregunta si estás seguro y vale para toda la partida. Si el primer encuentro es en Hakurei II, Raymond comenta que ahí no tocaba conocerse (`suit_hakurei`). Probarlo: `-suit <black | white | green | purple | blue>`.
+  El menú es **el escaparate**, su maqueta A (él, 29/12/2026): ella en grande y de frente, respirando, sobre el color del traje, y al cambiar da una vuelta; a la derecha, el nombre en su color y los cinco en casillas con el corazón debajo. Al preguntar, YES y NO con el corazón en NO, y la frase de Raymond sigue debajo hasta que se contesta (`asked`). Acaba por encima de la etiqueta de Raymond. Los nombres, en `suit_names` (`game_lines.json`). `-suit-tour`, con `-platform-demo`, pasa solo por los cinco.
 - **Sin contorno azul**, ni ella ni lo que tira; la piel, la de Raymond (él, 28/12).
 - **Personalidad** (él, 28/12): la de Marisa de verdad, directa y coloquial. Se presenta con la broma de la Marisa triste (con la foto que él puso, `platform/marisad_cry`). **Lleva la cuenta** de las carreras ganadas y perdidas y de las veces que BF cae ante ella (`PlatformLevels.count`), y lo suelta antes y durante la pelea, con frases cortas encima de ella que no paran nada.
 
@@ -82,35 +85,43 @@ La Marisa de estos niveles es **MariSAD**, una IA que Raymond está creando a pa
 - **Empieza** a cuatro casillas del borde: BF se para, ella coge el interruptor (o ya lo tiene, en su sala), lo levanta, dice algo y lo tira fuera de la vista. **No es un cuarto** (él): caen del cielo **dos pilares** del mismo terreno, y al irse ella se levantan. Se vuelve ahí si se pierde, sin repetir la escena.
 - **Ella, diez pisotones** (él, 28/12/2026: cinco se quedaban cortos); **BF, tres golpes** (él). Los tres corazones van en el centro del marcador, con el dibujo de Power Star (él), y las diez cabezas de ella, bajo los puntos, en dos filas. Solo se ven en la pelea: fuera, BF cae de un golpe, como siempre.
 - **Aviso, ataque, descanso, siempre en ese orden**: 0,8 s con lo que va a usar encima de la cabeza, el ataque, y de 2 a 4 s quieta. Se la pisa cuando se quiera, menos con algo en alto o volando: entonces BF solo rebota. Tocarla no hace daño, salvo cuando cae en picado.
-- **Cada pisotón trae su ataque** (`PlatformBoss.ORDER`): cosas prestadas, flor de fuego, Blazing Star, estrellas, Master Spark; capa, Stardust Reverie, estrellas, Earthlight Ray, Master Spark. Si no consigue pisarla, el siguiente es otro al azar, para que no se repita.
+- **Cada pisotón trae su ataque** (`PlatformBoss.ORDER`): cosas prestadas, flor de fuego, Blazing Star, **Master Spark**, estrellas; capa, Asteroid Belt o Earthlight Ray (según el intento), Master Spark desde el aire, los orbes o Stardust Reverie, y el Master Spark que se le estropea. Si no consigue pisarla, el siguiente es otro al azar, para que no se repita.
   - **Lo prestado**, de Super Mario World: huevo, calabaza, llave y bola que caen donde está BF y botan cada una a su manera; flor de fuego (tres bolas bajas); capa (su sombra la sigue y dice dónde cae; se queda clavada); estrellas (tres que rebotan).
-  - **Lo suyo, de Touhou** (él, 28/12/2026), con sonidos de Touhou: **Blazing Star** (embiste dos veces de lado a lado: la primera por el suelo, se salta; la segunda por alto, se queda uno abajo), **Stardust Reverie** (desde arriba le llueven estrellas), **Earthlight Ray** (columnas de luz con su aviso, hechas con la textura del Master Spark) y el **Master Spark**, que le explota en la cara.
-- **La seta** (aprobada por él): cae después de las estrellas, **justo encima de ella** (él, 28/12/2026: que tenga más fácil cogerla), y hay una por vuelta, dos en total. Si le llega, recupera un pisotón; si BF la coge antes (saltando, o quitándosela mientras está bajo el sombrero), recupera un corazón.
+  - **Lo suyo, de Touhou** (él, 28/12/2026), con sonidos de Touhou: **Blazing Star** (embiste dos veces de lado a lado: la primera por el suelo, se salta; la segunda por alto, se queda uno abajo), **Stardust Reverie** (desde arriba le llueven estrellas), **Earthlight Ray** (columnas de luz con su aviso, hechas con la textura del Master Spark), **Asteroid Belt** (filas de estrellas de colores que cruzan la sala y dejan un hueco) y **los cuatro orbes** (le dan vueltas y los va lanzando).
+  - **Los Master Spark** (él, 28/12/2026: los primeros, de verdad; solo se le estropea el último). El de lado sale de sus manos hasta la pared: apunta 2,2 s sin cambiar de lado, con una franja que parpadea cada vez más deprisa, y hay que ponerse detrás o saltarla antes. El de arriba lo dispara desde el aire hacia el suelo, después de seguir a BF y pararse. **El último**, con un solo pisotón por dar: sale a tirones y sin quemar, y a los 0,4 s se corta el rayo, **su sonido y la música, en seco**. Suena cómo se queda sin corriente (`spark_dies`), ella lo sacude y tose dos veces (`spark_sputter`), y a los tres segundos le explota en la cara. La música vuelve al rato (`PlatformDuel.hush`).
+  - **La capa, con la pluma y en Blazing Star** (él, 29/12/2026). Stardust Reverie, **de un salto y señalando**, y el Master Spark desde arriba, **girando** como en SMW: despacio mientras sigue a BF, y deprisa al subir, al disparar y al bajar (`PlatformDuel.whirl`). La embestida se probó tumbada y sin capa, y al verla en vídeo prefirió la de siempre: no volver a proponerlo. Solo cambia el dibujo: ni tiempos ni daño. Maqueta: `.claude/maquetas-pelea/` (local).
+- **Sus cartas** (él, 28/12/2026: «así como sale en los danmakus»): los ocho ataques de Touhou llevan su nombre abajo a la derecha, con la misma letra, raya y movimiento que en los danmakus. Con los tres Master Spark y con Stardust Reverie cruza además el **retrato de Marisa**, el de la carta de los danmakus con el traje que lleve, y las franjas de «Spell Card Attack». Todo eso va **detrás del nivel**, para que no tape nada que haga daño. Los nombres, en `marisad_cards` (`game_lines.json`).
+- **La cámara, quieta con la sala entera a la vista** (él, 28/12/2026: «para que la batalla sea visualmente más cómoda»), como con los jefes de Super Mario World. Es la única excepción a BF en el centro. Va desde que MariSAD habla hasta que la escena acaba, llega y se va en 0,8 s, y al perder ya se empieza con ella puesta. Peleando se ven tres filas de suelo y el resto es sala; hablando sube un poco, para que el cuadro no tape a nadie (`PlatformDuel.frame`).
+- **Raymond la mira desde una nube** (él, 28/12/2026: más piques entre las dos), arriba a la izquierda. Aparece de golpe al empezar, se ríe de ella, **le tira las setas**, se da la vuelta cuando el Spark se estropea y, al acabar, le echa la bronca y desaparece. Lo que se dicen peleando sale encima de cada una, en su color y sin parar nada, y cada conversación una vez por intento (`PlatformDuet`, `raymond/duet.json`).
+- **La seta** (aprobada por él): la tira Raymond desde su nube, **justo encima de ella** (él, 28/12/2026: que tenga más fácil cogerla), después de las estrellas y después del Master Spark desde el aire: dos en total. Si le llega, recupera un pisotón; si BF la coge antes (saltando, o quitándosela mientras está bajo el sombrero), recupera un corazón.
 - **Los efectos de la pelea son de Super Mario World** (él, 28/12/2026): `sounds/platform/smw_*.ogg`, copiados de los mods que él descargó.
 - Tras un golpe, BF sale empujado, parpadea y no le pueden dar otra vez durante segundo y medio. Tras un pisotón, ella se mete bajo el sombrero y corre al otro lado.
 - **El cielo cambia con la pelea**: sus mismas estrellas, de azul a amarillo y a rojo (`ColorSwap`).
 - **Al vencerla** se queda quemada, dice su frase, se sacude y se va corriendo a entrenar. El interruptor cae otra vez del cielo y BF lo pisa como siempre. Volviendo con él ya pulsado, ella no está; desde PLATFORMING, en el menú, sí.
 - En las escenas el nivel está parado (`PlatformDuel.frozen`): por eso valen las soluciones de `check.py`.
-- **Dificultad**: `tools/platform_check/Duel.hx` la juega sin un golpe (`check.py`) y también como tres clases de jugador, con reflejos y puntería peores (`python tools/platform_check/duel.py`). El 28/12, con diez pisotones y los ataques nuevos: el bueno casi nunca pierde, el normal unas cinco veces antes de ganar (antes de los ataques nuevos, cuatro) y el torpe no suele ganar. Dura unos 70 s.
+- **Dificultad**: `tools/platform_check/Duel.hx` la juega sin un golpe (`check.py`) y también como tres clases de jugador, con reflejos y puntería peores (`python tools/platform_check/duel.py`). El 28/12 por la tarde, con los Master Spark de verdad, sale igual que antes: el bueno casi nunca pierde, el normal casi siempre gana antes del sexto intento y el torpe pierde hasta treinta veces. Dura unos 75 s. `duel.py --grabar` deja una partida entera para verla en el juego con `-platform-demo` (en el Black Switch, con `-platform-solid none`).
 - Dibujos: `marisad` en `build_platform_art.py`, todos de la hoja de siempre y de SMW. **La bola de fuego de la flor no la tenemos**: es la bola naranja de los fuegos artificiales de SMW. El rojo del traje de fuego está puesto por ese programa, que en la hoja se lo había comido la compresión.
 - Verla: `plataformas.bat` 21, o `-platform test_boss`.
 
 ## Las carreras contra MariSAD (él, 26 y 27/12/2026)
 
-**La de The Uprising** va con lo del motor, en este orden (él): Raymond aparece, BF frena, ella presenta a MariSAD, que cae del cielo; MariSAD se cuelga de la cuerda y enciende las trampas; Raymond se va y se corre hasta la puerta con las trampas en marcha. Lleva `event` y `race` en el JSON, y `race` es la salida: la puerta no se mueve. Como Hakurei II, la escena sale en cada visita. Su camino, `race/uprising.json`: unos 41 a 45 s con sus tropiezos (35 sin fallar).
+**La de The Uprising** va con lo del motor, en este orden (él): Raymond aparece, BF frena, ella presenta a MariSAD, que cae del cielo; MariSAD se cuelga de la cuerda y enciende las trampas; Raymond se va y se corre hasta la puerta con las trampas en marcha. Lleva `event` y `race` en el JSON, y `race` es la salida: la puerta no se mueve. Como Hakurei II, la escena sale en cada visita. Su camino, `race/uprising.json`: de 67 a 71 s con sus tropiezos (49 sin fallar).
 
 **La de Hakurei II**: al llegar a la puerta, tiembla, le salen las alas de SMW y se va volando por la derecha. Cae MariSAD del cielo (su hoja de SMW, la misma de Raymond) y reta a BF: el primero que entre.
 
-- **Reglas** (28/12/2026, él: «morir devuelve cerca»): cada carrera lleva **tres puntos de control** (uno a mitad y dos en sus tramos nuevos). Caer antes del primero devuelve a la salida y la carrera empieza de nuevo; después, se vuelve a la bandera y **ella sigue corriendo**: caerse cuesta tiempo (`PlatformWorld.raceChecked`, `raceAgain`). Que llegue ella antes devuelve a la salida, sin repetir la escena. Si gana ella, entra, un pilar con púas aplasta la puerta, suelta una frase (que pasa sola; no repite
+- **Reglas** (28/12/2026, él: «morir devuelve cerca»): cada carrera lleva **tres puntos de control**. Caer antes del primero devuelve a la salida y la carrera empieza de nuevo; después, se vuelve a la bandera y **ella sigue corriendo**: caerse cuesta tiempo (`PlatformWorld.raceChecked`, `raceAgain`). Que llegue ella antes devuelve a la salida, sin repetir la escena. Si gana ella, entra, un pilar con púas aplasta la puerta, suelta una frase (que pasa sola; no repite
   hasta que las ha dicho todas) y se vuelve a empezar. Si llegan a la vez, gana BF. Arriba, una barra con las dos cabezas.
 `objects/platform/PlatformRace.hx`, las dos:
 
-- **Ella corre de verdad**: es otro `PlatformWorld` del mismo nivel con las teclas de una solución grabada (`data/platform/race/<nivel>.json`). No choca con BF. **No espera a nadie, pero se equivoca** (él, 27/12/2026): en el nivel van los sitios donde puede meter la pata (`slips`: un foso, un saliente que no lleva a ningún lado), y
-  `tools/platform_check/marisa.py` graba tres carreras, cada una tropezando en tres de ellos y quedándose aturdida un momento (`RUNS`, `DAZED`). En cada intento sale una distinta de la anterior (`PlatformRace`). **Al cambiar ese tramo hay que volver a buscarle el camino**: `python tools/platform_check/marisa.py <nivel>`, o el botón del editor. Si se quedara sin camino, no estorba: BF gana igual.
-- **Más largas desde el 28/12** (él): las dos llevan un tramo más (`r_saltos` en el generador): carrerilla y salto largo, un foso con trampolines y tablas por encima, y una columna de aire a rachas que sube a un atajo por arriba; y detrás, **una sala de burbujas** (`r_burbujas`): dos sobre un foso con suelo, que por abajo también se pasa, más despacio.
+- **Ella corre de verdad**: es otro `PlatformWorld` del mismo nivel con las teclas de una solución grabada (`data/platform/race/<nivel>.json`). No choca con BF. **No espera a nadie, pero se equivoca** (él, 27/12/2026): en el nivel van los sitios donde puede meter la pata (`slips`: nueve por carrera, uno por sala), y
+  `tools/platform_check/marisa.py` graba tres carreras, cada una con sus tropiezos (`RUNS`: siete en The Uprising, de 67 a 71 s; seis o siete en Hakurei II, de 77 a 80 s) y quedándose aturdida hasta tres segundos (`DAZED`). La medida: que el jugador normal simulado le gane más o menos una de cada dos en la primera y una de cada tres en la segunda. En cada intento sale una distinta de la anterior (`PlatformRace`). **Al cambiar ese tramo hay que volver a buscarle el camino**: `python tools/platform_check/marisa.py <nivel>`, o el botón del editor. Si se quedara sin camino, no estorba: BF gana igual.
+- **Rehechas el 29/12/2026 con la filosofía de los niveles** (él: «que bajo esa misma filosofía en la que diseñó los niveles, aplicase esa misma filosofía también a las carreras»). Una sala de nivel pregunta si sabes pasar; una de carrera, **por dónde**. Cada una lleva una pieza ya conocida del nivel y casi todas dos caminos que la usan: el
+  *llano*, seguro, y el *fino*, que ahorra hasta un par de segundos y castiga el fallo con tiempo (los fosos tienen suelo). No se enseña nada nuevo, y hay techo para que no se rodee por arriba.
+  - **The Uprising** (`tools/build_platform_race_uprising.py`), el mismo castillo con el motor encendido: la salida (tres parejas de zanjas), los pinchos del techo, los montacargas, la torre (escalera a la izquierda o chimenea a patadas a la derecha), las prensas, la llave entre burbujas, la puerta y las almenas. 50 s de una punta a otra jugando perfecto (antes, 36).
+  - **Hakurei II** (`tools/build_platform_race_hakurei.py`), de dos en dos y en dos pisos: el precipicio y la carrera, pinchos y cristal, pared y pilar, tabla y viento, trampolines y llave, puerta y pinchos, prensa y pared, burbujas y pared, todo a la vez, y la recta de la puerta que se va. 54 s (antes, 41,5).
 - **En ese tramo, solo piezas que van con el reloj o que no se gastan** (pinchos, muelles, pilares, tablas que van y vienen, paredes, cristales): ella y BF no comparten nivel, y un tranvía o un bloque que se cae estaría en un
   sitio para cada uno. Los casetes se callan.
-- **Una llave y una puerta cerrada en cada una** (él, 28/12/2026). En The Uprising, la llave está entre las dos burbujas (desde el suelo del foso se alcanza de un salto) y la puerta, en el pasillo del final. En Hakurei II, encima de la tabla de en medio del foso de los trampolines, y la puerta, al salir de él.
+- **Una llave y una puerta cerrada en cada una** (él, 28/12/2026). En The Uprising, la llave está entre las burbujas (desde el foso hay un escalón para alcanzarla); en Hakurei II, encima del segundo pilar de los trampolines. La puerta, en la sala siguiente.
   **Ella no cruza puertas cerradas**: coge su llave (la de BF sigue en su sitio), se le ve llevarla y espera a que se abra, como BF. **La puerta que abre ella queda abierta para BF** (`PlatformWorld.openFor`): quien va detrás se ahorra la llave. La que abre BF, ella la abre igualmente con la suya, porque corre lo que lleva grabado: se la ve pararse un momento.
 - **Al volver a la salida, las dos partidas con `raceAgain`** (no `restart`: ella también toca los puntos de control). Al volver BF a su bandera con la carrera en marcha, las piezas siguen por donde las lleva ella (`PlatformRace.pace`).
 - **Derrapa** (él, 26/12/2026) con el cuadro de su hoja, los pies por delante, y con polvo: al pararse tras un tropiezo, al cambiar de lado y al llegar a la puerta (`PlatformRace.skid`).
@@ -141,7 +152,7 @@ interruptores «!»: ella hace algo y desde ahí el nivel cambia.
 
 ## La cámara (él, 26 y 28/12/2026)
 
-**BF va en el centro** (suyo, innegociable): ni adelantos ni zonas muertas. **Desde el 28/12, solo cerca de los límites del nivel la vista se para** (él aprobó la maqueta 8), para no enseñar pantallas enteras de tierra:
+**BF va en el centro** (suyo, innegociable): ni adelantos ni zonas muertas. La única excepción la pidió él el 28/12: **en la pelea contra MariSAD la vista se queda quieta con la sala entera** (`PlatformDuel.frame`). **Desde el 28/12, solo cerca de los límites del nivel la vista se para** (él aprobó la maqueta 8), para no enseñar pantallas enteras de tierra:
 
 - **Abajo**, cuando ya se ven tres filas de suelo macizo. **A los lados**, con dos columnas de la pared del límite. **Arriba**, dos filas del techo del nivel. Nunca queda BF a menos de cinco casillas del borde hacia el que va.
 - El tope se calcula una vez por nivel y se suaviza a lo ancho (`PlatformCamera.fence`): al alejarse, BF vuelve al centro poco a poco.
@@ -166,7 +177,9 @@ Se comprueba con `python tools/platform_check/camera.py`: fuera de los límites,
 - En la rejilla, `$`. Para `PlatformWorld` es aire: no cambian por dónde se pasa. Las dibuja `PlatformCoins`.
 - Van **en grupos**, porque una suelta no dice nada: tres en arco sobre un salto, tres en fila por el suelo, en columna hacia arriba, y el rastro entero en un vuelo. Al menos ocho casillas entre un grupo y otro.
 - `tools/platform_coins.py --proponer` las saca del recorrido de la solución de cada nivel y las apunta en `tools/platform_coins.json`; `--poner` las pasa a los niveles, y `build_platform_levels.py` las vuelve a poner al generar.
+  Los cinco niveles largos las llevan desde el 29/12/2026, con `--separadas 14`: así salen tan juntas como en los suyos.
   A un nivel suyo (`edited`), solo si se le nombra, con copia antes y sin tocar nada más. Él las pone en su editor, grupo «Para señalar el camino».
+- **Ninguna en una escena ni en la sala de la pelea** (29/12/2026): quedaban encima de Raymond o alrededor de MariSAD. `platform_coins.py` no lo sabe: si se vuelve a pasar, quitarlas a mano en `platform_coins.json`.
 
 ## Cómo se explican las teclas (él, 26/12/2026)
 
@@ -340,12 +353,18 @@ La fruta de Celeste **no está en el juego** (él, 26/12/2026). El *dash* y lo q
 | `source/states/PlatformState.hx` | La pantalla: fondo, suelo, piezas, BF, menú, botón y carta, puerta y la escena de Raymond |
 | `source/objects/platform/PlatformRace.hx` | MariSAD, sus dos carreras, la puerta con alas y lo que pasa si gana ella |
 | `source/backend/platform/PlatformBoss.hx`, `source/objects/platform/PlatformDuel.hx` | La pelea contra MariSAD: las reglas, y lo que se ve y se oye |
+| `source/objects/platform/PlatformDuet.hx`, `data/raymond/duet.json` | Lo que se dicen Raymond y MariSAD, en las carreras y en la pelea |
+| `tools/build_marisad_sounds.py` | Los dos sonidos del Master Spark roto, hechos con los de Touhou y Super Mario World |
 | `source/objects/platform/PlatformEvent.hx` | El motor, el incendio y el puente que se corta |
 | `source/objects/platform/PlatformFx.hx`, `PlatformDecor.hx`, `PlatformSounds.hx` | Polvo, muerte y partículas; hierba y cadenas; qué suena |
 | `source/states/OverworldState.hx` | `enterPlatform`, `backFromPlatform` y la puerta de los castillos, antes del menú de la canción |
 | `assets/shared/data/platform/*.json` | Los niveles, de `tools/build_platform_levels.py`. Los que llevan `edited` los ha cambiado él y ese programa no los toca |
 | `tools/niveles.py`, `tools/niveles/index.html`, `tools/bat/niveles.bat` | **Su editor de niveles** |
 | `tools/platform_check/check.py` | Busca solo, con el mismo `PlatformWorld`, cómo pasar cada nivel, y comprueba que Cataclysm no se puede sin el negro |
+| `tools/build_platform_uprising.py`, `_cataclysm.py`, `_chaos.py`, `_hakurei.py`, `_lost.py` | Las salas de los cinco que no son suyos. Los llama `build_platform_levels.py` |
+| `tools/platform_check/atajos.py`, `Rooms.hx`, `salas/<nivel>.json` | La prueba de atajos, sala por sala, y lo que mide de cada una. Las salas las apunta el constructor (`sala`) |
+| `tools/platform_check/lamina.py` | Junta en una imagen los dibujos de las salas (`.claude/plataformas/salas/`), con el camino y los atajos |
+| `tools/build_platform_race_uprising.py`, `tools/build_platform_race_hakurei.py` | Las salas de las dos carreras |
 | `tools/platform_check/marisa.py` | Por dónde corre MariSAD en cada carrera: busca la solución más rápida y le mete los tropiezos |
 | `tools/platform_check/Duel.hx`, `duel.py` | La pelea, jugada sin un golpe y por jugadores de mentira más o menos torpes |
 | `tools/platform_check/camera.py`, `CameraCheck.hx` | Repite esas soluciones, comprueba que BF no se va del centro y apunta por dónde pasa (`.claude/plataformas/camara/`) |
@@ -387,11 +406,14 @@ Partida: `platformsDone` (los cuatro de los castillos; los de los interruptores 
 
 ## Cómo se prueba
 
-- Jugarlos: **`tools/bat/plataformas.bat`** (`herramientas.bat`, 14), con el número o el nombre del nivel (`w1`, `cataclysm all`...); 13, la escena de Hakurei II; 14 y 15, la carrera; 20, MariSAD en The Uprising; 21, la pelea. Abre el juego de debug más nuevo, el normal o el de pruebas, como `raymond-escenas.bat`
+- Jugarlos: **`tools/bat/plataformas.bat`** (`herramientas.bat`, 14), con el número o el nombre del nivel (`w1`, `cataclysm all`...); 13, la escena de Hakurei II; 14 y 15, la carrera; 20, MariSAD en The Uprising; 24, su carrera, sin escena; 21, la pelea; 22 y 23, el incendio y el puente. **Al cambiar de sitio un suceso, cambiar ahí su casilla (`-platform-at`) y en `tools/dialogos/contexto.py`**: el 29/12 seguían en los recorridos viejos. Abre el juego de debug más nuevo, el normal o el de pruebas, como `raymond-escenas.bat`
   y `eventos.bat`. O `eventos.bat`, grupo PLATAFORMAS, desde el mapa.
 - `python tools/platform_check/check.py`: todos se pasan (también volviendo desde cada punto de control, y entrando en cualquier momento del turno de los casetes), y Cataclysm solo con el negro. Repetirlo al tocar un
   nivel o el movimiento (`FNF_CHECK_JOBS=1` si él está jugando; con los casetes tarda más de diez minutos).
 - **Por dónde se pasa** (`route` en el JSON): en los niveles largos la búsqueda va de sitio en sitio. Se ponen en `build_platform_levels.py` con `.w()` (en la última pieza), `through` (en el aire) y `air` (saliendo
+- **`python tools/platform_check/atajos.py <nivel> [sala…] [--ver]`**: por cada sala, si se pasa (con el BF de verdad y con uno un 6 % peor), cuánto tarda, cuánto se está parado, cuánto se corre y los saltos a ciegas; y **la prueba de atajos**: quita cada pieza,
+  y además prueba por encima del techo, pateando, con la velocidad y el salto extra que se traen de la sala de antes, y volviendo atrás. `MAL … se pasa sin X` es que X sobra. `~` es que solo lo haría un BF un 6 % mejor que el que hay; `-`, que sobra a propósito; `?`, que no
+  sale en un millón y medio de intentos pero no se ha mirado todo. `--cadena`: el nivel entero, sala tras sala y desde cada bandera (es lo que usa `check.py` con estos cinco). `--gente`: tres jugadores de mentira, de torpe a bueno; corrigen tras cada patada en la pared, y dice aparte cuándo no han muerto sino que se les ha ido el minuto y medio. `--fondo`: los `?`, con mucho más tiempo.
   de un muelle). Al mover algo de sitio, revisar que sigan teniendo sentido; el fallo dice en qué número de sitio se queda (`stuck`).
 - A cada solución se le quitan **las esperas** que nadie haría (se salta cada trozo en el que BF no se mueve, si sin él sigue llegando): es la que se ve en los vídeos. `check.py --recortar` lo hace con las ya
   guardadas.
@@ -405,6 +427,10 @@ Partida: `platformsDone` (los cuatro de los castillos; los de los interruptores 
 
 ## Historial
 
+- 28/12/2026 (él, por la tarde): los cinco niveles que no son suyos, hechos otra vez por salas, más largos y sin atajos, con una prueba que los busca. La sala de la pelea contra MariSAD, la misma casilla a casilla.
+- 29/12/2026 (él): las dos carreras contra MariSAD, con la filosofía de los niveles y más largas; el menú de trajes, como su maqueta A; monedas en los cinco niveles largos.
+- 28/12/2026 (él, por la tarde, tras probarlos): en la pelea contra MariSAD, cámara quieta, Master Spark que funcionan, el último que se estropea con su sonido, cartas con retrato y nombre, y Raymond mirando desde una nube; más piques entre las dos también en las carreras.
+- 29/12/2026 (él): MariSAD ya no lleva la capa en Stardust Reverie (salta y señala) ni en el Master Spark desde arriba (gira). En la embestida, sí: la original le gusta más.
 - 27/12/2026 (él, de madrugada): los cuatro castillos y el Black Switch, rehechos y más largos; MariSAD corre sin descansos y con tropiezos, y la pelea, en su sala.
 - 27/12/2026 (él, por la noche): borde verde con el salto extra, la carrera guardada al girar y en el salto en la pared, y el bloque con flecha, que entra en los huecos sin ir cuadrado al píxel.
 - 27/12/2026 (él): MariSAD, sus dos carreras y la pelea del Black Switch; Raymond aparece antes de que BF frene; The Uprising crece con el motor y la carrera.

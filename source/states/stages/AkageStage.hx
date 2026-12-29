@@ -18,6 +18,8 @@ import substates.GameOverSubstate;
  * - modules/AkageHealthbar.hxc: la barra propia (Life Bar) con los iconos animados de BF, Teto, Miku y Teto que da
  *   miedo, "Hurt Player" (quita hasta 0,25, sin bajar de 0,05) y los eventos de iconos y color.
  * - AkageGameOver.hxc: el BF pera sobre blanco ('akage-bf-pear').
+ * El port a V-Slice se aparta del juego original (de Psych) en la camara, los sitios y las estelas; el 28/12/2026 se midio todo en su video y manda el
+ * original: los sitios de los personajes, en `SITIOS` de tools/ports/akage.py; lo demas, en las constantes de esta clase.
  * Los cambios de personaje son el 'Change Character' de Psych (el chart, convertido); PlayAnimation y FocusCamera, de
  * VSliceStage.
  * V-Slice no tiene barra ni texto de tiempo: se esconden junto a lo demás del HUD de Psych (`hidePsychHud`); el
@@ -27,7 +29,9 @@ import substates.GameOverSubstate;
 class AkageStage extends VSliceStage
 {
 	static inline var IMG:String = 'akage/';
-	static final WORD_OFFSETS:Array<Float> = [0, -2, -4, -6, -8, -12, -16, -12, -8, -6, -4, -2, 0];
+	/** La palabra AKAGE flota como un seno del tiempo de la cancion: 12 px arriba y abajo, dos radianes por segundo. */
+	static inline final WORD_X:Float = -269.5;
+	static inline final WORD_Y:Float = -359.5;
 	static final GHOST_CHARS:Array<String> = ['akage-teto-chef', 'akage-teto-house', 'akage-teto-medic', 'akage-teto-classic'];
 
 	var ak:Dynamic;
@@ -37,13 +41,13 @@ class AkageStage extends VSliceStage
 	var akagetransparent:FlxSprite;
 	var whitebg:FlxSprite;
 	var akageword:FlxSprite;
-	var wordY:Float = 0;
-	var wordIndex:Int = 0;
 	var memeSprite:FlxSprite;
 	var mikuGhost:FlxSprite;
 	var whiteScreen:FlxSprite;
 	/** Rótulos (camOther) y caras (camHUD) por el nombre de su evento, en minúsculas. */
 	var toggles:Map<String, FlxSprite> = new Map();
+	/** Solo las caras, que tapan la pantalla entera. */
+	var faces:Array<FlxSprite> = [];
 	var jumps:Map<String, FlxSprite> = new Map();
 
 	// personajes: sitio de cada uno sin mover (el mod los vuelve a poner en su sitio al cambiarlos)
@@ -56,6 +60,15 @@ class AkageStage extends VSliceStage
 	var floatSpeed:Float = 1.5;
 	var floatRange:Float = 12;
 	var floatDelta:Float = 0;
+
+	/** "Move Characters" del original, que el port no trae: cuanto se han apartado de su sitio el rival y BF. */
+	var dadMove:Float = 0;
+	var bfMove:Float = 0;
+	/** Tras Miku, el BF de esa parte sale 50 px mas a la derecha que antes. */
+	var bfAltMove:Float = 0;
+	var moveTween:FlxTween;
+	/** Segundo de la cancion (ms) en que los dos se apartan para dejar sitio al fantasma de Miku. */
+	var partAt:Float = -1;
 
 	// estela del rival
 	var ghostSets:Map<String, Array<Character>> = new Map();
@@ -79,6 +92,7 @@ class AkageStage extends VSliceStage
 	var iconTetoScary:FlxSprite;
 	var healthLerp:Float = 1;
 	var iconBounce:Bool = false;
+	var iconsBounced:Bool = false;
 	var iconTweens:Array<FlxTween> = [];
 	var scaryActive:Bool = false;
 	var scaryCap:Float = 2;
@@ -94,15 +108,23 @@ class AkageStage extends VSliceStage
 		tetobg = bgSprite('bg/tetobg', -2000, -750, 2, 1.5, 489);
 		otherbg = bgSprite('bg/otherbg', -2000, -750, 2, 1.5, 900);
 		otherbg.alpha = 0;
-		akagetransparent = bgSprite('bg/akagetransparent', -160, -30, 1.2, 1.2, 901);
+		akagetransparent = bgSprite('bg/akagetransparent', -141, -54, 1.2, 1.2, 901);
 		akagetransparent.scrollFactor.set(0.7, 0.7);
 		akagetransparent.alpha = 0;
 		whitebg = bgSprite('bg/whitebg', -1500, -750, 2, 1.5, 490);
-		akageword = bgSprite('bg/akageword', -300, -370, 0.5, 0.5, 8000);
-		wordY = akageword.y;
-		memeSprite = bgSprite('game/meme', -1100, -360, 0.3, 0.3, 950);
+		akageword = bgSprite('bg/akageword', WORD_X, WORD_Y, 0.5, 0.5, 8000);
+		memeSprite = bgSprite('game/meme', -1410, -358, 0.3, 0.3, 950);
 		memeSprite.alpha = 0;
 		memeSprite.visible = false;
+		// el fantasma de Miku, blanco, crece sobre la columna roja y por detras de los personajes
+		mikuGhost = new FlxSprite(-348, -322);
+		mikuGhost.frames = Paths.getSparrowAtlas(IMG + 'miku-ghost');
+		mikuGhost.animation.addByPrefix('idle', 'Símbolo', 24, true);
+		mikuGhost.animation.play('idle', true);
+		mikuGhost.antialiasing = ClientPrefs.data.antialiasing;
+		mikuGhost.visible = false;
+		add(mikuGhost);
+		propZ.set(mikuGhost, 1500);
 
 		// lo que se cambia a media canción, ya cargado
 		Paths.getSparrowAtlas(IMG + 'notes/miku');
@@ -125,12 +147,12 @@ class AkageStage extends VSliceStage
 	{
 		super.createPost();
 		var play:PlayState = PlayState.instance;
-		// V-Slice: GF con scroll 1 y todos bailan en cada pulso
-		gfGroup.scrollFactor.set(1, 1);
+		// GF (la columna roja) con el scroll 0,95 de Psych, como en el original; todos bailan en cada pulso
+		gfGroup.scrollFactor.set(0.95, 0.95);
 		for (map in [play.boyfriendMap, play.dadMap, play.gfMap])
 			for (char in map) char.danceEveryNumBeats = 1;
-		for (char in play.gfMap) char.scrollFactor.set(1, 1);
-		if (gf != null) gf.scrollFactor.set(1, 1);
+		for (char in play.gfMap) char.scrollFactor.set(0.95, 0.95);
+		if (gf != null) gf.scrollFactor.set(0.95, 0.95);
 
 		// estela: tres copias de cada Teto que la usa, detrás del rival
 		for (name in GHOST_CHARS) ghostSet(name);
@@ -149,6 +171,7 @@ class AkageStage extends VSliceStage
 				var spr:FlxSprite = screenSprite('game/' + key, Reflect.field(game, key), camHUD);
 				play.insert(at++, spr);
 				toggles.set(key.toLowerCase(), spr);
+				faces.push(spr);
 			}
 		var hud:Dynamic = ak != null ? ak.hud : null;
 		if (hud != null)
@@ -164,16 +187,6 @@ class AkageStage extends VSliceStage
 		whiteScreen.cameras = [camOther];
 		whiteScreen.alpha = 0;
 		play.add(whiteScreen);
-		// el fantasma de Miku va en camCutscene con el sitio de la palabra (como en el mod: arriba a la izquierda)
-		mikuGhost = new FlxSprite(akageword.x - 100, akageword.y + 30);
-		mikuGhost.frames = Paths.getSparrowAtlas(IMG + 'miku-ghost');
-		mikuGhost.animation.addByPrefix('idle', 'Símbolo', 24, true);
-		mikuGhost.animation.play('idle', true);
-		mikuGhost.antialiasing = ClientPrefs.data.antialiasing;
-		mikuGhost.visible = false;
-		mikuGhost.cameras = [camOther];
-		play.add(mikuGhost);
-
 		// caras que saltan (camHUD, debajo de la barra) y la barra
 		var hudAt:Int = play.members.indexOf(play.noteGroup);
 		var jumpData:Dynamic = ak != null ? ak.jump : null;
@@ -182,7 +195,7 @@ class AkageStage extends VSliceStage
 			var d:Dynamic = jumpData != null ? Reflect.field(jumpData, key) : null;
 			if (d == null) continue;
 			var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image(IMG + 'jump/' + key.toLowerCase()));
-			var sc:Float = Math.min(Math.min(FlxG.width * 0.9 / d.w, FlxG.height * 0.84 / d.h), 1.0);
+			var sc:Float = d.scale; // el del juego original: un 20 % mas grandes que en el port
 			spr.scale.set(sc / d.f, sc / d.f);
 			spr.updateHitbox();
 			spr.scrollFactor.set();
@@ -195,7 +208,6 @@ class AkageStage extends VSliceStage
 		createBar(hudAt);
 
 		focusOn(-1, 0, 0, 'INSTANT', null, 0); // camBetter 'other' (0, 0) al empezar
-		startWordBounce();
 	}
 
 	function screenSprite(image:String, pos:Array<Float>, cam:FlxCamera):FlxSprite
@@ -219,19 +231,11 @@ class AkageStage extends VSliceStage
 		if (play.timeTxt != null) play.timeTxt.visible = false;
 	}
 
-	function startWordBounce()
-	{
-		FlxTween.tween(akageword, {y: wordY + WORD_OFFSETS[wordIndex]}, 0.8, {ease: FlxEase.sineInOut, onComplete: function(_) {
-			wordIndex = (wordIndex + 1) % WORD_OFFSETS.length;
-			startWordBounce();
-		}});
-	}
-
 	// ------------------------------------------------------------------ barra de vida
 	function createBar(at:Int)
 	{
 		var play:PlayState = PlayState.instance;
-		var baseX:Float = FlxG.width / 2 - BAR_W / 2;
+		var baseX:Float = FlxG.width / 2 - BAR_W / 2 - BAR_LEFT;
 		barY = ClientPrefs.data.downScroll ? FlxG.height * 0.1 : FlxG.height * 0.9 - BAR_UP; // healthBarBG de V-Slice
 		barBG = barRect(0xFFEEDCDB, baseX + 6.5, barY + 8.5);
 		mikuBar = barRect(0xFF2CD6E2, baseX + 8.5, barY + 6.5);
@@ -249,7 +253,7 @@ class AkageStage extends VSliceStage
 		iconMiku.visible = false;
 		iconBF = barIcon('icon-bf', 'Bf icon');
 		iconBF.scale.set(0.85, 0.85);
-		iconTeto.scale.set(0.9, 0.9);
+		for (icon in [iconTeto, iconTetoScary, iconMiku]) icon.scale.set(0.9, 0.9);
 		for (spr in [barBG, mikuBar, tetoBar, lifeBar, iconTeto, iconTetoScary, iconMiku, iconBF])
 		{
 			spr.scrollFactor.set();
@@ -295,16 +299,18 @@ class AkageStage extends VSliceStage
 		healthLerp = FlxMath.bound(FlxMath.lerp(healthLerp, FlxMath.bound(play.health, 0, 2), FlxMath.bound(elapsed * 9, 0, 1)), 0, 2);
 		var ratio:Float = healthLerp / 2;
 		tetoBar.scale.x = mikuBar.scale.x = FlxMath.bound(1 - ratio, 0, 1);
-		var divider:Float = FlxMath.bound(barBG.x + BAR_W * (1 - ratio), barBG.x + 95, barBG.x + BAR_W - 95);
-		iconBF.x = divider - 26;
-		iconTeto.x = divider - 150;
-		iconMiku.x = divider - 165;
-		iconTetoScary.x = divider - 150;
-		if (!iconBounce) for (icon in [iconBF, iconTeto, iconTetoScary, iconMiku]) icon.y = barBG.y - 70;
+		iconBF.x = ICON_MID + ICON_RUN * (1 - healthLerp);
+		iconTeto.x = iconTetoScary.x = iconBF.x - 154;
+		iconMiku.x = iconBF.x - 180;
+		if (!iconBounce) for (icon in [iconBF, iconTeto, iconTetoScary, iconMiku]) icon.y = iconRest(icon);
 		var cur:String = iconTeto.animation.curAnim != null ? iconTeto.animation.curAnim.name : '';
 		if (healthLerp < 1.6 && cur != 'idle') iconTeto.animation.play('idle', true);
 		else if (healthLerp >= 1.6 && cur != 'losing') iconTeto.animation.play('losing', true);
 	}
+
+	/** Alto de cada icono en reposo: los dos iguales hasta el primer "Icon Beat Bounce" y, desde entonces, el del rival 10 px por encima. */
+	function iconRest(icon:FlxSprite):Float
+		return barBG.y - 70 + (!iconsBounced ? 7 : icon == iconBF ? 1 : -9);
 
 	function barEvent(name:String, v1:String):Bool
 	{
@@ -329,6 +335,7 @@ class AkageStage extends VSliceStage
 				}
 			case 'Icon Beat Bounce':
 				iconBounce = on;
+				if (on) iconsBounced = true;
 			case 'Toggle Teto Icon':
 				iconTeto.visible = tetoBar.visible = on;
 			case 'Toggle Miku Icon':
@@ -351,53 +358,83 @@ class AkageStage extends VSliceStage
 
 	// ------------------------------------------------------------------ bucle
 	/**
-	 * La base, como en el juego original y no como en el port a V-Slice (24/12/2026, comparada con un video en los mismos segundos): la camara va a 500 px de cada
-	 * lado, no a 625, y se corre 30 px hacia la nota que se canta (`noteFollow`, que el port ya no hacia con 'other'); la barra, 36 px mas arriba. BF y Teto
-	 * estan mas separados: sus sitios, en stages/akage-blanco.json.
+	 * El unico "FocusCamera" (133,8 s, el dibujo del final) llega antes que el cambio a 'akage-bfdraw' y se media desde el BF de antes, con su bote:
+	 * el dibujo salia unos 120 px mas abajo. Aqui va al punto fijo del que salen sus sitios (`SITIOS` de tools/ports/akage.py).
 	 */
-	static inline final CAMERA_REACH:Float = 0.8;
-	static inline final BAR_UP:Float = 36;
-	var noteFollow:Float = 0;
+	override function focusCamera(v:Dynamic, instant:Bool)
+		focusOn(-1, VSliceStage.num(v.x, 0), DRAW_CAM_Y, 'INSTANT', null, 0);
 
-	function followNotes()
-	{
-		var x:Float = 0, y:Float = 0;
-		for (char in [dad, boyfriend])
-		{
-			var anim:String = char == null ? '' : char.getAnimationName();
-			if (anim.startsWith('singLEFT')) x = -noteFollow;
-			else if (anim.startsWith('singRIGHT')) x = noteFollow;
-			else if (anim.startsWith('singUP')) y = -noteFollow;
-			else if (anim.startsWith('singDOWN')) y = noteFollow;
-		}
-		camGame.targetOffset.set(x, y);
-	}
+	/**
+	 * Camara del juego original, medida en su video (28/12/2026): va a tres puntos fijos (0, -490 y 550; el port pide 0, -625 y 630 o 635) y no se corre
+	 * con las notas. La barra, 30 px mas arriba y 8 a la izquierda que la del port.
+	 */
+	static inline final CAMERA_LEFT:Float = -490;
+	static inline final CAMERA_RIGHT:Float = 550;
+	static inline final BAR_UP:Float = 30;
+	static inline final BAR_LEFT:Float = 8;
+	static inline final DRAW_CAM_Y:Float = -167;
+	/** Los iconos, medidos en el mismo video: el de BF con media vida y lo que corre por cada punto (de 176 a 1060, sin el tope de 95 px del port). */
+	static inline final ICON_MID:Float = 618;
+	static inline final ICON_RUN:Float = 442;
 
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
 		var play:PlayState = PlayState.instance;
 		if (play.paused) return;
-		followNotes();
 		hidePsychHud();
 		updateBar(elapsed);
+		// con una cara puesta, lo que destapa el temblor es negro, como en el mod: sin esto asomaba el escenario blanco por los bordes
+		var covered:Bool = false;
+		for (face in faces) if (face.visible) covered = true;
+		camGame.visible = !covered;
 
 		if (floatActive)
 		{
 			floatTimer += elapsed * floatSpeed;
 			floatDelta = Math.sin(floatTimer) * floatRange;
 		}
+		akageword.y = WORD_Y + 12 * Math.sin(Conductor.songPosition / 500);
+		if (partAt >= 0 && Conductor.songPosition >= partAt)
+		{
+			partAt = -1;
+			moveCharacters(0, -700, 0, 700);
+		}
 		var moveY:Float = floatDelta + bounceDelta;
-		if (boyfriend != null) boyfriend.y = base(boyfriend).y + moveY;
+		if (boyfriend != null)
+		{
+			var p:FlxPoint = base(boyfriend);
+			boyfriend.x = p.x + bfMove + (boyfriend.curCharacter == 'akage-bf-estandar-alt' ? bfAltMove : 0);
+			boyfriend.y = p.y + moveY;
+		}
 		if (dad != null)
 		{
 			var p:FlxPoint = base(dad);
-			dad.x = p.x + dadShift;
+			dad.x = p.x + dadShift + dadMove;
 			dad.y = p.y + moveY;
 			updateGhosts();
 		}
 		for (note in play.notes.members)
 			if (note != null && note.alive && !note.mustPress) note.visible = false;
+	}
+
+	/** "Move Characters" del original: medio segundo con cubeOut. */
+	function moveCharacters(dadFrom:Float, dadTo:Float, bfFrom:Float, bfTo:Float)
+	{
+		if (moveTween != null) moveTween.cancel();
+		dadMove = dadFrom;
+		bfMove = bfFrom;
+		moveTween = FlxTween.num(0, 1, 0.5, {ease: FlxEase.cubeOut, onComplete: function(_) moveTween = null}, function(v:Float) {
+			dadMove = FlxMath.lerp(dadFrom, dadTo, v);
+			bfMove = FlxMath.lerp(bfFrom, bfTo, v);
+		});
+	}
+
+	function charactersHome()
+	{
+		if (moveTween != null) moveTween.cancel();
+		moveTween = null;
+		dadMove = bfMove = 0;
 	}
 
 	function base(char:Character):FlxPoint
@@ -426,9 +463,9 @@ class AkageStage extends VSliceStage
 		{
 			for (t in iconTweens) t.cancel();
 			iconTweens = [];
-			var y:Float = barBG.y - 70;
 			for (icon in [iconBF, iconTeto, iconMiku, iconTetoScary])
 			{
+				var y:Float = iconRest(icon);
 				icon.y = y + 24;
 				iconTweens.push(FlxTween.tween(icon, {y: y}, 0.24, {ease: FlxEase.sineOut}));
 			}
@@ -519,30 +556,30 @@ class AkageStage extends VSliceStage
 		switch (mode)
 		{
 			case 'ghostleft1':
-				ghostShift(-110, 0);
+				ghostShift(-402, 0);
 				ghostOffsets = [0, 0, 0];
 				ghostAlphas = [0, 0, 0];
 				hideGhosts();
 			case 'ghostleft2':
-				ghostOffsets[0] = 170;
+				ghostOffsets[0] = 192;
 				ghostAlphas[0] = 0.75;
 			case 'ghostleft3':
-				ghostOffsets[1] = 340;
-				ghostAlphas[1] = 0.5;
+				ghostOffsets[1] = 384;
+				ghostAlphas[1] = 0.55;
 			case 'ghostleft4':
-				ghostOffsets[2] = 510;
-				ghostAlphas[2] = 0.25;
+				ghostOffsets[2] = 576;
+				ghostAlphas[2] = 0.35;
 			case 'ghostright1':
-				ghostShift(140, 0);
+				ghostShift(0, 0);
 				ghostOffsets = [0, 0, 0];
 				ghostAlphas = [0, 0, 0];
 				hideGhosts();
 			case 'ghostright2':
-				if (dadShift <= 0) ghostShift(140, 0);
-				ghostOffsets[0] = -210;
+				if (dadShift != 0) ghostShift(0, 0);
+				ghostOffsets[0] = -308;
 				ghostAlphas[0] = 0.67;
 			case 'ghostright3':
-				ghostOffsets[1] = -420;
+				ghostOffsets[1] = -616;
 				ghostAlphas[1] = 0.34;
 			case 'noghost':
 				for (i in 0...3)
@@ -578,12 +615,14 @@ class AkageStage extends VSliceStage
 		{
 			case 'camBetter':
 				camGame.targetOffset.set(0, 0);
-				noteFollow = v.noteFollow == true ? VSliceStage.num(v.noteOffset, 0) : 0;
-				if (v.char == 'other') focusOn(-1, VSliceStage.num(v.xPos, 0) * CAMERA_REACH, VSliceStage.num(v.yPos, 0), 'CLASSIC', null, 0);
+				var x:Float = VSliceStage.num(v.xPos, 0);
+				if (v.char == 'other') focusOn(-1, x == 0 ? 0 : (x < 0 ? CAMERA_LEFT : CAMERA_RIGHT), VSliceStage.num(v.yPos, 0), 'CLASSIC', null, 0);
 				else focusOn(v.char == 'dad' ? 1 : (v.char == 'gf' ? 2 : 0), VSliceStage.num(v.xPos, 0), VSliceStage.num(v.yPos, 0), 'CLASSIC', null, 0);
 			case 'Flash Camera':
 				var dur:Float = Std.parseFloat(v1);
 				if (Math.isNaN(dur) || dur <= 0) dur = 1;
+				FlxTween.cancelTweensOf(whiteScreen);
+				whiteScreen.alpha = 0;
 				if (ClientPrefs.data.flashing) camHUD.flash(FlxColor.WHITE, dur);
 			case 'White Screen':
 				var speed:Float = Std.parseFloat(v2);
@@ -616,7 +655,7 @@ class AkageStage extends VSliceStage
 				if (on)
 				{
 					floatTimer = 0;
-					floatSpeed = 1.5;
+					floatSpeed = 1.4;
 					floatRange = 12;
 					if (v2 != '')
 					{
@@ -644,6 +683,10 @@ class AkageStage extends VSliceStage
 					case 'blanco':
 						whitebg.alpha = 1;
 						akageword.alpha = 1;
+						// en el original, todo en blanco (tambien el HUD) hasta el destello que viene detras
+						FlxTween.cancelTweensOf(whiteScreen);
+						whiteScreen.alpha = 1;
+						bfAltMove = 50;
 				}
 			case 'colorbg':
 				if (v1 == 'on')
@@ -657,20 +700,20 @@ class AkageStage extends VSliceStage
 					akagetransparent.alpha = 1;
 				}
 			case 'Show Miku Ghost':
-				mikuGhost.alpha = 1;
 				mikuGhost.visible = on;
-				if (on) mikuGhost.animation.play('idle', true);
+				if (on)
+				{
+					mikuGhost.animation.play('idle', true);
+					partAt = strumTime + 308; // un pulso despues, BF y Teto se apartan
+				}
+				else charactersHome();
 			case 'Akage Word':
 				akageword.alpha = on ? 1 : 0;
 			case 'Meme Appear':
-				FlxTween.cancelTweensOf(memeSprite);
 				memeSprite.visible = on;
 				memeSprite.alpha = on ? 1 : 0;
-				if (on)
-				{
-					memeSprite.x = -1100;
-					FlxTween.tween(memeSprite, {x: -1300}, 0.6, {ease: FlxEase.circOut});
-				}
+				if (on) moveCharacters(200, 0, 0, 250); // a la vez que la camara, los dos cambian de sitio
+				else charactersHome();
 			default:
 				var spr:FlxSprite = toggles.get(name.toLowerCase());
 				if (spr != null) spr.visible = on;
@@ -683,10 +726,10 @@ class AkageStage extends VSliceStage
 		if (spr == null) return;
 		FlxTween.cancelTweensOf(spr);
 		spr.visible = true;
-		spr.x = (FlxG.width - spr.width) / 2 + (key == 'BfHappy' ? -60 : 15);
+		spr.screenCenter(X);
 		spr.y = FlxG.height;
-		FlxTween.tween(spr, {y: FlxG.height - spr.height + 20}, 0.2, {ease: FlxEase.circOut, onComplete: function(_) {
-			new FlxTimer().start(0.12, function(_) {
+		FlxTween.tween(spr, {y: 20}, 0.2, {ease: FlxEase.circOut, onComplete: function(_) {
+			new FlxTimer().start(0.08, function(_) {
 				FlxTween.tween(spr, {y: FlxG.height}, 0.18, {ease: FlxEase.circIn, onComplete: function(_) spr.visible = false});
 			});
 		}});

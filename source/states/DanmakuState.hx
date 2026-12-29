@@ -34,6 +34,10 @@ import objects.danmaku.DmPortrait;
 import objects.danmaku.DmSound;
 import objects.danmaku.DmSprite;
 import objects.danmaku.DmSprite.DmTarget;
+import objects.danmaku.DmStage;
+#if debug
+import objects.danmaku.DmTour;
+#end
 import objects.danmaku.DmTricks;
 import openfl.display.BlendMode;
 
@@ -208,7 +212,7 @@ class DanmakuState extends MusicBeatState
 	/** Solo debug: `-dm-skip <s>` salta el dialogo de la jefa a esos segundos de empezar (la ruta de `skipTalk`; mantener ESPACIO no se puede simular). */
 	public static var debugSkip:Float = -1;
 	var debugSkipClock:Float = 0;
-	/** Solo debug: `-dm-talk <n>` entra la jefa nada mas empezar, sin oleadas ni jefa intermedia, y el dialogo arranca en esa linea (desde 0). */
+	/** Solo debug: `-dm-talk <n>` entra la jefa nada mas empezar, sin oleadas, y el dialogo arranca en esa linea (desde 0). */
 	public static var debugTalk:Int = -1;
 
 	var levelId:String;
@@ -225,6 +229,8 @@ class DanmakuState extends MusicBeatState
 
 	// campo
 	var fieldBg:FlxBackdrop;
+	/** El escenario en 3D de la fase de su jefa (29/12/2026); sin el (las batallas de Raymond), la imagen que baja y la carta que gira. */
+	var stage3:DmStage = null;
 	var boss:DmTarget;
 	var enemies:FlxTypedGroup<DmEnemy>;
 	var items:FlxTypedGroup<DmItem>;
@@ -352,12 +358,8 @@ class DanmakuState extends MusicBeatState
 	var damageSoundTimer:Float = 0;
 
 	var phase:String = 'waves'; // waves, enter, talk, attack, break, dying, leave, clear, over
-	var stageTime:Float = 0; // el reloj de las oleadas: tras la jefa intermedia vuelve atras
+	var stageTime:Float = 0; // el reloj de las oleadas
 	var playTime:Float = 0; // lo jugado de verdad: la pausa, los resultados y el mejor tiempo
-	/** El minijefe (`midboss` del nivel): sale a su segundo, las oleadas se paran mientras dura y despues siguen (EnemyManager.ts). */
-	var midboss:Dynamic = null;
-	var midAt:Float = -1;
-	var mid:Bool = false;
 	/** Cerca de los copos gigantes y de las mariposas de hielo se va mas lento (Player.freeze de ToD). */
 	var frozenTime:Float = 0;
 	static inline final FREEZE_TIME:Float = 0.12;
@@ -594,6 +596,7 @@ class DanmakuState extends MusicBeatState
 	override function create()
 	{
 		persistentUpdate = true;
+		#if debug if (DmTour.on) DmTour.begin(); #end
 		// el campo llega a la esquina de arriba: el contador de FPS taparia el tiempo (vuelve en destroy)
 		if (Main.fpsVar != null) Main.fpsVar.visible = false;
 		data = DanmakuData.load(levelId);
@@ -667,11 +670,10 @@ class DanmakuState extends MusicBeatState
 		player.power = DanmakuData.num(data, 'power', 1);
 		if (fromBoss >= 0)
 		{
-			// derecho a la jefa: sin oleadas, sin intermedia y sin volver a hablar
+			// derecho a la jefa: sin oleadas y sin volver a hablar
 			player.power = fromBoss;
 			spawns = [];
 			talkLines = [];
-			midAt = -1;
 			bossAt = 0.5;
 		}
 		lives = START_LIVES; // sin vidas extra al reintentar (decision del usuario, 22/12/2026): siempre las de serie
@@ -689,7 +691,6 @@ class DanmakuState extends MusicBeatState
 		if (debugTalk > -1)
 		{
 			spawns = [];
-			midAt = -1;
 			bossAt = 0.5;
 			talkIndex = Std.int(Math.min(debugTalk, talkLines.length - 1)) - 1;
 		}
@@ -702,6 +703,13 @@ class DanmakuState extends MusicBeatState
 			spawns = [];
 			talkLines = [];
 			bossAt = 0.5;
+		}
+		#end
+		#if debug
+		if (DmTour.on)
+		{
+			talkLines = [];
+			DmTour.open('camino');
 		}
 		#end
 		loadTalkers();
@@ -791,7 +799,7 @@ class DanmakuState extends MusicBeatState
 
 	function bossColor():FlxColor
 	{
-		var c:Null<FlxColor> = FlxColor.fromString(DanmakuData.str(mid ? midboss : data, 'color', DanmakuData.str(data, 'color', '#FF78C8')));
+		var c:Null<FlxColor> = FlxColor.fromString(DanmakuData.str(data, 'color', '#FF78C8'));
 		return c == null ? FlxColor.PINK : c;
 	}
 
@@ -813,10 +821,19 @@ class DanmakuState extends MusicBeatState
 
 	function buildField()
 	{
-		fieldBg = new FlxBackdrop(Paths.image('danmaku/fields/$levelId'), FlxAxes.Y);
-		fieldBg.velocity.y = 20;
-		fieldBg.antialiasing = true;
-		addToField(fieldBg);
+		if (DmStage.has(levelId))
+		{
+			stage3 = new DmStage(levelId, FIELD_W, FIELD_H);
+			stage3.cameras = [camField];
+			add(stage3);
+		}
+		else
+		{
+			fieldBg = new FlxBackdrop(Paths.image('danmaku/fields/$levelId'), FlxAxes.Y);
+			fieldBg.velocity.y = 20;
+			fieldBg.antialiasing = true;
+			addToField(fieldBg);
+		}
 		var wind:Dynamic = Reflect.field(data, 'wind');
 		if (wind != null)
 		{
@@ -835,8 +852,11 @@ class DanmakuState extends MusicBeatState
 
 		// cartas de hechizo: la imagen gira en dos capas en sentidos contrarios, con vineta
 		var size:Int = Math.ceil(Math.sqrt(FIELD_W * FIELD_W + FIELD_H * FIELD_H) * 1.15);
-		spellBg1 = spellLayer('danmaku/spells/$levelId', size);
-		spellBg2 = spellLayer('danmaku/spells/$levelId', size);
+		if (stage3 == null)
+		{
+			spellBg1 = spellLayer('danmaku/spells/$levelId', size);
+			spellBg2 = spellLayer('danmaku/spells/$levelId', size);
+		}
 		spellVignette = new FlxSprite().loadGraphic(Paths.image('danmaku/spell_vignette'));
 		spellVignette.antialiasing = true;
 		spellVignette.visible = false;
@@ -900,14 +920,6 @@ class DanmakuState extends MusicBeatState
 		boss = new DmTarget(atlas);
 		boss.animation.addByPrefix('idle', 'boss_${id}_', 8, true);
 		boss.animation.addByPrefix('move', 'bossmove_${id}_', 8, true);
-		midboss = Reflect.field(data, 'midboss');
-		if (midboss != null)
-		{
-			var midId:String = DanmakuData.str(midboss, 'boss', id);
-			boss.animation.addByPrefix('mid_idle', 'boss_${midId}_', 8, true);
-			boss.animation.addByPrefix('mid_move', 'bossmove_${midId}_', 8, true);
-			midAt = DanmakuData.num(midboss, 'at', -1);
-		}
 		// el desfile: cada fase puede traer otro jefe (sus animaciones, cargadas ya)
 		for (ph in DanmakuData.list(data, 'phases'))
 		{
@@ -916,9 +928,8 @@ class DanmakuState extends MusicBeatState
 			boss.animation.addByPrefix('idle_' + look, 'boss_${look}_', 8, true);
 			boss.animation.addByPrefix('move_' + look, 'bossmove_${look}_', 8, true);
 		}
-		for (source in (midboss == null ? [data] : [data, midboss]))
-			for (ph in DanmakuData.list(source, 'phases'))
-				if (DanmakuData.str(ph, 'name', '') != '') DmCutIn.preload(DanmakuData.str(ph, 'boss', DanmakuData.str(source, 'boss', levelId)));
+		for (ph in DanmakuData.list(data, 'phases'))
+			if (DanmakuData.str(ph, 'name', '') != '') DmCutIn.preload(DanmakuData.str(ph, 'boss', id));
 		boss.animation.play('idle');
 		boss.updateHitbox();
 		boss.cx = FIELD_W / 2;
@@ -1844,6 +1855,7 @@ class DanmakuState extends MusicBeatState
 		bossCut.tick(dt);
 		playerCut.tick(dt);
 		updateBullets(dt);
+		#if debug if (DmTour.on && (phase == 'waves' || (phase == 'attack' && declaring <= 0))) DmTour.step(dt, bulletCount); #end
 		updateLasers(dt);
 		updateVeil(dt);
 		updateFlakes(dt);
@@ -2180,7 +2192,7 @@ class DanmakuState extends MusicBeatState
 	static inline final END_RING_TIME:Float = 0.4;
 	static inline final END_RING_RADIUS:Int = 26;
 
-	/** Medio lado de la caja de disparos: las jefas, 19; las intermedias pequenas y las piezas, 15 (lo que median sus dibujos de antes). */
+	/** Medio lado de la caja de disparos: las jefas, 19; las pequenas y las piezas, 15 (lo que median sus dibujos de antes). */
 	static function halfOf(who:String):Float
 		return ['rumia', 'rumiadark', 'rumialantern', 'daiyousei', 'mystia', 'alicedoll'].contains(who) ? 15 : 19;
 
@@ -2191,7 +2203,7 @@ class DanmakuState extends MusicBeatState
 	{
 		targetList.resize(0);
 		for (e in enemies.members) if (e != null && e.exists && e.open) targetList.push(e);
-		boss.half = halfOf(mid ? DanmakuData.str(midboss, 'boss', '') : DanmakuData.str(data, 'boss', ''));
+		boss.half = halfOf(DanmakuData.str(data, 'boss', ''));
 		if (boss.open) targetList.push(boss);
 		for (pt in partners) if (pt.sprite.open && boss.open) targetList.push(pt.sprite);
 		if (bubbleCount > 0)
@@ -2228,6 +2240,7 @@ class DanmakuState extends MusicBeatState
 	{
 		bombs--;
 		bombsUsed++;
+		#if debug DmTour.bomb(); #end
 		bombTime = 0;
 		captured = false;
 		clearBullets(false);
@@ -2530,6 +2543,7 @@ class DanmakuState extends MusicBeatState
 		{
 			captured = false;
 			invuln = 2;
+			#if debug DmTour.hit(); #end
 			sfx.play('death', player.x);
 			burst(player.x, player.y, player.style.color, 14);
 			camField.shake(0.01, 0.3);
@@ -2539,6 +2553,7 @@ class DanmakuState extends MusicBeatState
 			return;
 		}
 		dying = DEATHBOMB_TIME;
+		#if debug DmTour.hit(); #end
 		sfx.play('death', player.x);
 	}
 
@@ -2546,6 +2561,12 @@ class DanmakuState extends MusicBeatState
 	{
 		#if debug
 		if (bot) trace('bot: muerte, vidas $lives');
+		DmTour.death(lives <= 0);
+		if (DmTour.on && lives <= 0) // el recorrido mide el nivel entero: otras tres y sigue
+		{
+			lives = START_LIVES + 1;
+			bombs = START_BOMBS;
+		}
 		#end
 		deaths++;
 		captured = false;
@@ -2675,19 +2696,14 @@ class DanmakuState extends MusicBeatState
 					var s:DmSpawn = spawns.shift();
 					enemies.recycle(DmEnemy, function() return new DmEnemy(atlas)).start(s.wave, s.x, s.y);
 				}
-				if (midAt >= 0 && stageTime >= midAt)
-				{
-					midAt = -1;
-					bossEnter(true);
-				}
-				else if (stageTime >= bossAt && (enemiesLeft() == 0 || stageTime >= bossAt + 8)) bossEnter();
+				if (stageTime >= bossAt && (enemiesLeft() == 0 || stageTime >= bossAt + 8)) bossEnter();
 
 			case 'enter':
 				moveBoss(dt);
 				phaseTimer -= dt;
 				if (phaseTimer <= 0)
 				{
-					if (talkLines.length > 0 && !mid) startTalk();
+					if (talkLines.length > 0) startTalk();
 					else startFight();
 				}
 
@@ -2724,20 +2740,6 @@ class DanmakuState extends MusicBeatState
 				moveBoss(dt);
 				phaseTimer -= dt;
 				if (phaseTimer <= 0) startAttack(attackIndex + 1);
-
-			case 'leave':
-				// el minijefe se va por arriba y siguen las oleadas desde donde se pararon
-				moveBoss(dt);
-				phaseTimer -= dt;
-				if (phaseTimer <= 0)
-				{
-					boss.visible = false;
-					mid = false;
-					attacks = DanmakuData.list(data, 'phases');
-					bossName.text = DanmakuData.str(data, 'name', levelId);
-					stageTime = midStartTime;
-					phase = 'waves';
-				}
 
 			case 'dying':
 				// Touhou 11: a la deriva, soltando hojas y aros; luego el estallido, con su sonido, el fogonazo y la pantalla temblando
@@ -2776,8 +2778,8 @@ class DanmakuState extends MusicBeatState
 		bossLastX = boss.cx;
 		var swayed:Bool = bossMoveLength <= 0 && Math.abs(step) > 0.4 * dt * 60;
 		var moving:Bool = swayed || (bossMoveLength > 0 && Math.abs(bossToX - bossFromX) > 4);
-		var anim:String = (mid ? 'mid_' : '') + (moving ? 'move' : 'idle');
-		if (!mid && bossLook != '') anim = (moving ? 'move_' : 'idle_') + bossLook;
+		var anim:String = moving ? 'move' : 'idle';
+		if (bossLook != '') anim = (moving ? 'move_' : 'idle_') + bossLook;
 		if (boss.animation.curAnim.name != anim) boss.animation.play(anim);
 		boss.flipX = moving && (swayed ? step < 0 : bossToX < bossFromX);
 		boss.place();
@@ -2842,8 +2844,6 @@ class DanmakuState extends MusicBeatState
 		for (e in enemies.members) if (e != null && e.exists) n++;
 		return n;
 	}
-
-	var midStartTime:Float = 0;
 
 	/**
 	 * Como se mueve el jefe en el ataque (`move` de la fase): `drift` (por defecto si hay `drift`: a un lado o al centro cada `every` s,
@@ -3055,20 +3055,12 @@ class DanmakuState extends MusicBeatState
 		}
 	}
 
-	function bossEnter(isMid:Bool = false)
+	function bossEnter()
 	{
 		phase = 'enter';
-		mid = isMid;
-		if (mid)
-		{
-			midStartTime = stageTime;
-			attacks = DanmakuData.list(midboss, 'phases');
-			bossName.text = DanmakuData.str(midboss, 'name', '');
-		}
-		else
-		{
-			bossPower = player.power;
-		}
+		#if debug DmTour.close(''); #end
+		bossPower = player.power;
+		if (stage3 != null) stage3.bossTime();
 		for (e in enemies.members) if (e != null && e.exists) killEnemy(e, false);
 		clearBullets(true);
 		for (it in items.members) if (it != null && it.exists) it.attract = true;
@@ -3080,7 +3072,7 @@ class DanmakuState extends MusicBeatState
 	}
 
 	/**
-	 * El tema de la jefa (no la intermedia): el del nivel baja en 1 s mientras el suyo sube. Entra a mitad de la charla, con su segunda frase (el usuario,
+	 * El tema de la jefa: el del nivel baja en 1 s mientras el suyo sube. Entra a mitad de la charla, con su segunda frase (el usuario,
 	 * 27/12/2026), con su rotulo, como en la fase 4 de Touhou 11. Sin charla, o si se salta, al empezar el combate.
 	 */
 	function startBossMusic()
@@ -3107,7 +3099,7 @@ class DanmakuState extends MusicBeatState
 
 	function startFight()
 	{
-		if (!mid) startBossMusic();
+		startBossMusic();
 		startAttack(#if debug startAttackIndex > -1 ? Std.int(Math.min(startAttackIndex, attacks.length - 1)) : #end (survival && !unarmed ? 1 : 0));
 	}
 
@@ -3149,12 +3141,14 @@ class DanmakuState extends MusicBeatState
 
 	function startAttack(index:Int)
 	{
+		if (stage3 != null && index > 0 && barOf(index) != barOf(index - 1)) stage3.act(barOf(index));
 		attackIndex = index;
 		attack = attacks[index];
 		#if debug
 		if (bot) trace('bot: ataque $index, poder ${Math.round(player.power * 100) / 100}, segundo ${Math.round(stageTime)}, golpes $botHits, canales de sonido ${@:privateAccess openfl.media.SoundMixer.__soundChannels.length}, vidas $lives, bombas $bombs');
 		#end
 		phase = 'attack';
+		#if debug DmTour.open(DanmakuData.str(attack, 'name', 'normal $index')); #end
 		attackTime = 0;
 		declaring = 0;
 		if (unarmed && index == 0 && storyClock == 0) notice(DanmakuData.str(data, 'notice', ''), FlxColor.WHITE);
@@ -3170,7 +3164,7 @@ class DanmakuState extends MusicBeatState
 		cycleTimer = 0;
 		if (cycleSets.length > 0) engines = enginesFor(cycleSets[0]);
 		// el desfile: otro jefe y otro nombre en esta fase
-		var look:String = mid ? '' : DanmakuData.str(attack, 'boss', '');
+		var look:String = DanmakuData.str(attack, 'boss', '');
 		if (look != bossLook)
 		{
 			burst(boss.cx, boss.cy, FlxColor.WHITE, 16);
@@ -3219,7 +3213,7 @@ class DanmakuState extends MusicBeatState
 			sfx.play('spell');
 			declareSpell(name);
 			declaring = ATTACK_TIME;
-			bossCut.play(bossLook != '' ? bossLook : DanmakuData.str(mid ? midboss : data, 'boss', levelId));
+			bossCut.play(bossLook != '' ? bossLook : DanmakuData.str(data, 'boss', levelId));
 			spellBonus = baseBonus();
 			if (!story || replay) DanmakuData.recordCardTry(levelId, name);
 			var history:Array<Int> = DanmakuData.cardHistory(levelId, name);
@@ -3229,6 +3223,7 @@ class DanmakuState extends MusicBeatState
 
 	function endAttack(killed:Bool)
 	{
+		#if debug DmTour.close(killed ? 'golpes' : 'tiempo'); #end
 		boss.open = false;
 		tricks.end();
 		veil = null;
@@ -3269,14 +3264,6 @@ class DanmakuState extends MusicBeatState
 		}
 		engines = [];
 
-		if (attackIndex >= attacks.length - 1 && mid)
-		{
-			phase = 'leave';
-			phaseTimer = 1.4;
-			showBossBar(false);
-			moveBossTo(boss.cx, -50, 1.3);
-			return;
-		}
 		// sin campo de fuerza la imposible no se acaba: vuelve a empezar
 		if (doomed && unarmed)
 		{
@@ -3366,7 +3353,14 @@ class DanmakuState extends MusicBeatState
 		sfx.play('kill', e.cx);
 		var names:Array<String> = DmEnemy.DROPS.get(e.kind);
 		if (names != null) for (name in names) dropItem(e.cx, e.cy, ITEM_NAMES.indexOf(name), 10);
+		// `gift`: el primero de su oleada que cae suelta ademas eso (la unica bomba del camino)
+		var gift:Int = ITEM_NAMES.indexOf(DanmakuData.str(e.wave, 'gift', ''));
+		if (gift < 0 || gifts.contains(e.wave)) return;
+		gifts.push(e.wave);
+		dropItem(e.cx, e.cy, gift, 10);
 	}
+
+	var gifts:Array<Dynamic> = []; // las oleadas que ya han dado lo suyo
 
 	// ------------------------------------------------------------------------------------------- balas
 	/** Un paso de 1/60 de los patrones de (x, y). `late`: lo que hace que toco ese paso, para que las balas salgan ya en su sitio. */
@@ -4072,6 +4066,7 @@ class DanmakuState extends MusicBeatState
 		spellOut = -1;
 		spellLit = 1;
 		spellBgFade = 1;
+		if (stage3 != null && spellBgAlpha <= 0) stage3.openSpell();
 	}
 
 	function updateSpellBg(dt:Float)
@@ -4096,7 +4091,14 @@ class DanmakuState extends MusicBeatState
 			if (spellBgAlpha <= 0 || spellBgAlpha >= 1) spellBgFade = 0;
 		}
 		var on:Bool = spellBgAlpha > 0;
-		spellBg1.visible = spellBg2.visible = spellVignette.visible = on;
+		spellVignette.visible = on;
+		if (stage3 != null)
+		{
+			stage3.spell = spellBgAlpha;
+			spellVignette.alpha = spellBgAlpha * 0.6;
+			return;
+		}
+		spellBg1.visible = spellBg2.visible = on;
 		if (!on) return;
 		spellBg1.angle += SPELL_ROT_1 * dt * 180 / Math.PI;
 		spellBg2.angle += SPELL_ROT_2 * dt * 180 / Math.PI;
@@ -4604,7 +4606,7 @@ class DanmakuState extends MusicBeatState
 		{
 			case 'attack' | 'dying': name + dot + 'Attack ' + (attackIndex + 1) + ' of ' + attacks.length + dot + time;
 			case 'talk': name + dot + 'Dialogue' + dot + time;
-			case 'enter' | 'break' | 'leave': name + dot + time;
+			case 'enter' | 'break': name + dot + time;
 			default: DanmakuData.str(data, 'place', '') + dot + 'Stage' + dot + time;
 		}
 	}
@@ -4774,7 +4776,7 @@ class DanmakuState extends MusicBeatState
 	{
 		FlxTimer.globalManager.active = !pause;
 		FlxTween.globalManager.active = !pause;
-		fieldBg.active = !pause;
+		(stage3 != null ? stage3 : fieldBg).active = !pause;
 		for (c in [boss, player.body, chargeFx, hurtFx]) c.active = !pause;
 		effects.active = booms.active = !pause;
 		if (sparkSound != null) pause ? sparkSound.pause() : sparkSound.resume();
@@ -4952,6 +4954,14 @@ class DanmakuState extends MusicBeatState
 	 */
 	function win()
 	{
+		#if debug
+		if (DmTour.on)
+		{
+			leaving = true;
+			DmTour.finish(this, playTime, bombsUsed, player.power);
+			return;
+		}
+		#end
 		clearStageScore = score;
 		clearBonus = clearBonusFor();
 		score += clearBonus;

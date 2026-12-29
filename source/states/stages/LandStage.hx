@@ -147,9 +147,6 @@ class LandStage extends MarioStage
 
 		for (note in unspawnNotes)
 		{
-			// el mod: 0.023 de vida por acierto y 0.0475 por fallo
-			note.hitHealth = 0.023;
-			note.missHealth = 0.0475;
 			// en un escenario pixel Psych quita el suavizado a los chispazos; los del mod lo tenían
 			note.noteSplashData.antialiasing = ClientPrefs.data.antialiasing;
 		}

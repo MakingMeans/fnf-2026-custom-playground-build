@@ -8,13 +8,13 @@ dibujados). Las visiones son capturas del propio juego a 1280x720 (en SHOTS, loc
 se usa), recortadas en un circulo de 400 px que cabe justo dentro del anillo del menu. Lo que cambia se copia a las builds que existan.
 """
 import os
-import random
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -36,7 +36,7 @@ VISIONS = {
     'platform1': (640, 400, 560), 'platform2': (640, 420, 560), 'platform3': (620, 420, 560),  # w1, chaos y uprising (tools/build_platform_previews.py)
     'achievements': (640, 216, 330), 'options': (385, 340, 500),
     'credits1': (760, 420, 560), 'credits2': (640, 474, 640), 'credits3': (440, 300, 480),  # los largos, los de Raymond y su carta
-    'exit1': (640, 360, 560), 'exit2': (640, 360, 560),  # no son capturas: las pinta way_out
+    'exit1': (237, 237, 474), 'exit2': (237, 237, 474),  # no son capturas: las pinta way_out
 }
 
 
@@ -80,28 +80,69 @@ def vision(path, circle):
     return out
 
 
-def way_out(hers):
-    """La salida: una puerta abierta en un vacio de estrellas y, cuando Raymond ya se ha presentado (`hers`), ella en medio."""
-    rnd = random.Random(12)
-    im = Image.new('RGB', (1280, 720), (5, 3, 12))
-    draw = ImageDraw.Draw(im)
-    for _ in range(260):
-        x, y, r, light = rnd.randrange(1280), rnd.randrange(720), rnd.choice((1, 1, 1, 2)), rnd.randrange(60, 210)
-        draw.rectangle((x, y, x + r, y + r), fill=(light, light, min(255, light + 30)))
+def frames(name):
+    """Los dibujos sueltos de un atlas de images/ (platform/things...), por su nombre."""
+    base = os.path.join(ROOT, 'assets', 'shared', 'images', *name.split('/'))
+    im = Image.open(base + '.png').convert('RGBA')
+    out = {}
+    for t in ET.parse(base + '.xml').getroot().iter('SubTexture'):
+        x, y, w, h = (int(t.get(k)) for k in ('x', 'y', 'width', 'height'))
+        out[t.get('name')] = im.crop((x, y, x + w, y + h))
+    return out
+
+
+def pick(atlas, start):
+    return next(im for name, im in atlas.items() if name.startswith(start))
+
+
+def shine(im, box, color, blur, much):
+    """Un resplandor en esa caja, sobre lo que ya hay."""
     glow = Image.new('RGB', im.size)
-    lit = ImageDraw.Draw(glow)
-    lit.rectangle((556, 176, 724, 520), fill=(255, 206, 150))
-    lit.polygon(((556, 520), (724, 520), (860, 640), (420, 640)), fill=(110, 78, 60))
-    im = ImageChops.screen(ImageChops.screen(im, glow.filter(ImageFilter.GaussianBlur(46))), glow.filter(ImageFilter.GaussianBlur(3)))
+    ImageDraw.Draw(glow).ellipse(box, fill=tuple(int(c * much) for c in color))
+    return ImageChops.screen(im.convert('RGB'), glow.filter(ImageFilter.GaussianBlur(blur))).convert('RGBA')
+
+
+def way_out(hers):
+    """La salida: BF llega de noche a la puerta del final de un nivel de plataformas y, cuando Raymond ya se ha presentado (`hers`), ella espera dentro.
+    Es la maqueta A del 29/12/2026, elegida por el usuario. Todo son dibujos del juego (images/platform), a su tamano y ampliados al triple."""
+    size, ground = 158, 116
+    platform = os.path.join(ROOT, 'assets', 'shared', 'images', 'platform')
+    im = Image.new('RGBA', (size, size))
+    im.alpha_composite(Image.open(os.path.join(platform, 'backs', 'w1_sky.png')).convert('RGBA').crop((120, 40, 120 + size, 40 + size)))
+    im.alpha_composite(Image.open(os.path.join(platform, 'backs', 'w1.png')).convert('RGBA').crop((60, 0, 60 + size, 147)), (0, ground - 88))
+    things, plants = frames('platform/things'), frames('platform/plants')
+    bush = pick(plants, 'w1_mid')
+    dark = Image.blend(bush, Image.new('RGBA', bush.size, (8, 30, 60, 255)), 0.35)
+    dark.putalpha(bush.getchannel('A'))
+    im.alpha_composite(dark.crop((34, 0) + dark.size), (0, ground - 56))
+    tiles = Image.open(os.path.join(platform, 'w1.png')).convert('RGBA')
+    for x in range(-4, size, 16):
+        for y in range(ground, size, 16):
+            row = 0 if y == ground else 16
+            im.alpha_composite(tiles.crop((16 + max(0, -x), row, 32, row + 16)), (max(0, x), y))
+    # la puerta, abierta: la luz sale por ella y por el suelo
+    door = pick(things, 'door_cataclysm')
+    dx, dy = 84, ground - door.height
+    im = shine(im, (dx - 26, dy - 18, dx + door.width + 26, ground + 12), (255, 196, 110), 13, 0.75)
+    im.alpha_composite(door, (dx, dy))
     draw = ImageDraw.Draw(im)
-    draw.rectangle((546, 166, 734, 176), fill=(58, 40, 52))
-    for x in (546, 724): draw.rectangle((x, 166, x + 10, 520), fill=(58, 40, 52))
-    draw.polygon(((734, 166), (806, 126), (806, 566), (734, 520)), fill=(40, 26, 38), outline=(70, 48, 60))
-    draw.ellipse((745, 338, 755, 350), fill=(214, 176, 96))
+    draw.rectangle((dx + 9, dy + 5, dx + 22, ground - 1), fill=(255, 244, 206))
+    draw.rectangle((dx + 11, dy + 3, dx + 20, dy + 5), fill=(255, 244, 206))
+    for x in (dx + 8, dx + 23): draw.rectangle((x, dy + 5, x, ground - 1), fill=(96, 0, 0))
+    light = Image.new('RGBA', im.size)
+    ImageDraw.Draw(light).polygon(((dx + 9, ground), (dx + 22, ground), (dx + 40, ground + 13), (dx - 10, ground + 13)), fill=(255, 226, 150, 96))
+    im.alpha_composite(light)
+    for i, x in enumerate((dx - 15, dx + door.width + 1)):
+        torch = pick(things, 'torch000%d' % i)
+        im = shine(im, (x - 6, dy + 2, x + torch.width + 6, dy + 26), (255, 110, 30), 7, 0.7)
+        im.alpha_composite(torch, (x, dy + 6))
+    im.alpha_composite(pick(plants, 'w1_small'), (6, ground - 15))
     if hers:
-        her = Image.open(os.path.join(ROOT, 'assets', 'shared', 'images', 'raymond', 'shadow.png')).convert('RGBA').resize((340, 340), Image.LANCZOS)
-        im.paste(her, (470, 206), her)
-    return im
+        her = pick(frames('platform/raymond'), 'front')
+        im.alpha_composite(her, (dx + 8, ground - her.height))
+    bf = pick(frames('platform/bf'), 'MarioRight')
+    im.alpha_composite(bf, (48, ground - bf.height))
+    return im.resize((size * 3, size * 3), Image.NEAREST)
 
 
 def save(im, name):

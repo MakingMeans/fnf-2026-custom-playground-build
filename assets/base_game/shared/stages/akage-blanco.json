@@ -5,16 +5,16 @@
 	"stageUI": "normal",
 	"hide_girlfriend": false,
 	"boyfriend": [
-		260,
-		150
+		0,
+		0
 	],
 	"opponent": [
-		-205,
-		85
+		0,
+		0
 	],
 	"girlfriend": [
-		0,
-		400
+		60,
+		418
 	],
 	"camera_boyfriend": [
 		0,
@@ -28,7 +28,7 @@
 		0,
 		0
 	],
-	"camera_speed": 1,
+	"camera_speed": 2.4,
 	"vslice": {
 		"props": [],
 		"overlays": [],
@@ -123,12 +123,14 @@
 				"BfHappy": {
 					"w": 4093,
 					"h": 2894,
-					"f": 0.21525362819626814
+					"f": 0.2575,
+					"scale": 0.25
 				},
 				"TetoHappy": {
 					"w": 4093,
 					"h": 2894,
-					"f": 0.21525362819626814
+					"f": 0.2575,
+					"scale": 0.25
 				}
 			}
 		}

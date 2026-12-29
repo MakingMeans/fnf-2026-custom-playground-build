@@ -422,7 +422,11 @@ class BrokenRealityStage extends DustinStage
 
 	function restoreCameras()
 	{
-		for (cam in hiddenCams) cam.visible = true;
+		for (cam in hiddenCams)
+		{
+			if (cam == camGame && videoPlaying) camWasVisible = true; // la escena vuelve cuando acabe el video que hay puesto
+			else cam.visible = true;
+		}
 		hiddenCams = [];
 	}
 
@@ -635,7 +639,7 @@ class BrokenRealityStage extends DustinStage
 			case 976 | 1320 | 4834 | 5186:
 				if (papsGhost != null)
 				{
-					spawnTrail(papsGhost, 0.2);
+					spawnTrail(papsGhost); // el mod le pasa 0.2, pero su spawnPapsTrail no lo usa: siempre 0.3
 					FlxTween.tween(papsGhost, {alpha: 0.56}, 2, {ease: FlxEase.quadInOut});
 				}
 				FlxTween.tween(redGradient, {alpha: 0.27}, 2, {ease: FlxEase.quadOut});
@@ -692,6 +696,8 @@ class BrokenRealityStage extends DustinStage
 		if (bfClone != null) bfClone.visible = false;
 		hud.setBarColor(0, FlxColor.TRANSPARENT);
 		hud.iconP1Shift = hud.iconP1.width / 2;
+		if (barTween != null) barTween.cancel(); // si el ultimo ataque acaba justo aqui, que la barra no le devuelva el icono al rival
+		for (spr in [hud.healthBG, hud.healthFills[0], hud.healthFills[1], hud.iconP1]) spr.alpha = 1;
 		hud.iconP2.alpha = 0;
 		setVal('dust', 0);
 		for (spr in sprites) spr.visible = false;
@@ -818,7 +824,7 @@ class BrokenRealityStage extends DustinStage
 
 	function doAttack()
 	{
-		if (inAttack) return;
+		if (inAttack || play.startedMid && Conductor.songPosition - callTime > 2000) return; // empezando a mitad, los ataques que ya habian pasado no salen (el mod, igual en su editor)
 		inAttack = true;
 		manualAttack = false;
 		attackerSpeed = FlxG.random.float(0.98, 1.25);
@@ -1121,7 +1127,8 @@ class BrokenRealityStage extends DustinStage
 		while (ghostNext < ghostNotes.length && ghostNotes[ghostNext].time <= Conductor.songPosition)
 		{
 			var note:ExtraSingerNote = ghostNotes[ghostNext++];
-			drainTimer += 0.12 * (1 + Math.floor(note.length / Math.max(1, Conductor.stepCrochet)));
+			if (Conductor.songPosition - note.time > 1000) continue; // empezando a mitad: las que ya habian pasado no drenan
+			drainTimer += 0.12 * (1 + DustinStage.modPieces(note.length));
 		}
 		if (drainEnabled && drainTimer > 0)
 		{
@@ -1183,14 +1190,17 @@ class BrokenRealityStage extends DustinStage
 		var first:Float = stepTime(2.25);
 		var second:Float = stepTime(1.75);
 		var goal:Float = desiredMultY;
+		// en el mod la segunda mitad se crea a la vez que la primera, asi que sale del valor de antes y no del 0.35: las flechas dan un respingo
+		var before:Float = negMultY;
+		var beforeShift:Float = strumShift;
 		negTween = FlxTween.num(negMultY, goal * 0.35, first, {ease: FlxEase.sineIn, onComplete: function(_)
 		{
-			negTween = FlxTween.num(negMultY, goal, second, {ease: FlxEase.circOut}, function(v:Float) negMultY = v);
+			negTween = FlxTween.num(before, goal, second, {ease: FlxEase.circOut}, function(v:Float) negMultY = v);
 		}}, function(v:Float) negMultY = v);
 		var shiftGoal:Float = strumTarget;
 		shiftTween = FlxTween.num(strumShift, shiftGoal * 0.35, first, {ease: FlxEase.sineIn, onComplete: function(_)
 		{
-			shiftTween = FlxTween.num(strumShift, shiftGoal, second, {ease: FlxEase.circOut, onComplete: function(_) shakeNotes()},
+			shiftTween = FlxTween.num(beforeShift, shiftGoal, second, {ease: FlxEase.circOut, onComplete: function(_) shakeNotes()},
 				function(v:Float) strumShift = v);
 		}}, function(v:Float) strumShift = v);
 	}
@@ -1294,6 +1304,7 @@ class BrokenRealityStage extends DustinStage
 	function createSkipPrompt()
 	{
 		skipper = new HoldToSkip(skipVideo, videoCam);
+		skipper.fades = true;
 		skipper.visible = skipper.active = false;
 		add(skipper);
 	}
@@ -1502,7 +1513,7 @@ class BrokenRealityStage extends DustinStage
 	override function opponentNoteHit(note:Note)
 	{
 		super.opponentNoteHit(note);
-		drainTimer += 0.12; // HealthDrain.hx onDadHit
+		drainTimer += 0.12 * (note.isSustainNote ? DustinStage.pieceShare(note.parent) : 1); // HealthDrain.hx onDadHit: por nota y por trozo
 		if (papsBody != null && papsBody.visible && !note.noAnimation)
 			papsBody.playAnim(['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'][note.noteData % 4], true);
 	}

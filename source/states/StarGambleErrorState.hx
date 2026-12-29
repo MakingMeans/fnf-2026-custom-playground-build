@@ -117,8 +117,8 @@ class StarGambleErrorState extends MusicBeatState
 			}
 		icon.dirty = true;
 		window.add(icon);
-		words = UndertaleUI.text(X + 124, Y + 60, 550, 'buggy.exe has stopped working.\nToo much star power for something that small.', FlxColor.BLACK);
-		detail = UndertaleUI.text(X + 34, Y + 168, WIDTH - 60, 'The game will reload what it was holding.', DARK);
+		words = UndertaleUI.text(X + 124, Y + 60, 550, backend.GameLines.at('buggy_error'), FlxColor.BLACK);
+		detail = UndertaleUI.text(X + 34, Y + 168, WIDTH - 60, backend.GameLines.at('buggy_error', 1), DARK);
 		window.add(words);
 		window.add(detail);
 		new FlxTimer().start(2.4, _ -> reload());
@@ -138,7 +138,7 @@ class StarGambleErrorState extends MusicBeatState
 		// las estrellas vuelven; los fragmentos, no
 		var fails:Bool = shards > 0;
 		var full:Int = fails ? BLOCKS - 4 : BLOCKS;
-		FlxTween.num(0, 1, 3, {onComplete: _ -> new FlxTimer().start(0.6, function(_) fails ? lose(full) : done('Star power restored: $stars.'))}, function(k:Float)
+		FlxTween.num(0, 1, 3, {onComplete: _ -> new FlxTimer().start(0.6, function(_) fails ? lose(full) : done(backend.GameLines.at('buggy_error', 3, ['N' => '$stars'])))}, function(k:Float)
 		{
 			var now:Int = Std.int(k * full);
 			for (i in 0...now) if (!blocks[i].visible)
@@ -146,7 +146,7 @@ class StarGambleErrorState extends MusicBeatState
 				blocks[i].visible = true;
 				if (i % 3 == 0) FlxG.sound.play(Paths.sound('raymond/snd_squeak'), 0.25);
 			}
-			detail.text = 'Reloading star power...  ${Std.int(stars * k)} / $stars';
+			detail.text = backend.GameLines.at('buggy_error', 2, ['N' => '${Std.int(stars * k)}', 'ALL' => '$stars']);
 		});
 	}
 
@@ -159,8 +159,8 @@ class StarGambleErrorState extends MusicBeatState
 			blocks[i].visible = true;
 		}
 		detail.color = BAD;
-		detail.text = 'Error: $shards star shard${shards == 1 ? '' : 's'} could not be recovered.';
-		new FlxTimer().start(2.6, _ -> done('Star power restored: $stars. Star shards: 0.'));
+		detail.text = backend.GameLines.at('buggy_error', shards == 1 ? 4 : 5, ['N' => '$shards']);
+		new FlxTimer().start(2.6, _ -> done(backend.GameLines.at('buggy_error', 6, ['N' => '$stars'])));
 	}
 
 	function done(text:String)
@@ -168,7 +168,7 @@ class StarGambleErrorState extends MusicBeatState
 		detail.color = FlxColor.BLACK;
 		detail.text = text;
 		var x:Int = X + WIDTH - 162;
-		buttonParts = [panel(x, Y + 268, 130, 44), UndertaleUI.text(x, Y + 271, 128, 'OK', FlxColor.BLACK, CENTER)];
+		buttonParts = [panel(x, Y + 268, 130, 44), UndertaleUI.text(x, Y + 271, 128, backend.GameLines.at('buggy_error', 7), FlxColor.BLACK, CENTER)];
 		for (part in buttonParts) window.add(part);
 		ready = true;
 		#if debug

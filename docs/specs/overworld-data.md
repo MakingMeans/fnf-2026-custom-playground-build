@@ -24,12 +24,12 @@ de mundos mal montados. La lógica vive en `source/backend/OverworldData.hx`.
 - **Nodo**: `id`, `x`/`y` (centro, en píxeles del mapa), `type` (`level|world|empty|exit|warp|shop|door`), `image`,
   `anim`, `animDone`, `fps`, `name`, `song`, `week`, `difficulty` (no se usa: todo es Hard), `world`, `unlocked`,
   `unlocks`, `needLevels`, `secretUnlocks`, `secretMode` (`fc|accuracy|song`), `secretMisses`, `secretAccuracy`,
-  `key`, `shop`, `danmaku` (el nivel que se juega antes de su canción hasta ganarlo desde el mapa; con la misión `danmaku`, da una estrella), `remix` (la otra versión de su canción), `nextSong` (27/12/2026: otra canción que va detrás de la suya sin pasar por el mapa; las estrellas, la EXP y el menú previo cuentan las dos; el editor no lo enseña, pero lo conserva; con él van `together`, la dificultad del conjunto cuando ya se sabe que son dos, y `before` en una misión, lo que se lee hasta entonces: `backend/SecondSong`, 28/12/2026), `missions`
+  `key`, `shop`, `danmaku` (el nivel que se juega antes de su canción hasta ganarlo desde el mapa; con la misión `danmaku`, da una estrella), `remix` (la otra versión de su canción), `mechanics` (29/12/2026: las que su canción solo lleva en el mapa; las suma el menú previo), `nextSong` (27/12/2026: otra canción que va detrás de la suya sin pasar por el mapa; las estrellas, la EXP y el menú previo cuentan las dos; el editor no lo enseña, pero lo conserva; con él van `together`, la dificultad del conjunto cuando ya se sabe que son dos, y `before` en una misión, lo que se lee hasta entonces: `backend/SecondSong`, 28/12/2026), `missions`
   (`[{type, value, key, id, text}]`: sus estrellas además de la de superarlo; `id` opcional para dos del mismo tipo; `text` opcional, en inglés, si el de su tipo no vale; `pre-song-menu.md`), `item` (lo que da con todas; `items.md`), `keyItem`
   (23/12/2026: el id de un key item que da con todas, en vez de `item`; `items.md`. El editor no lo enseña, pero lo conserva), `needStars`
   (20/12/2026: además de lo que lo abra, cerrado hasta tener ese star power; en el editor, «Star power»), `pair` (en un `warp` o un `exit`: el `id` de su pareja en el mundo `world`; solo hace falta si
   entre los dos mundos hay más de una puerta, o si la pareja es del otro tipo: una tubería que sale por un camino).
-- **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy` (un nodo, o `*`: cualquiera de las dos puntas), `secret`, `road`, `move`
+- **Camino**: `a`, `b`, `points` (curvas), `dots`/`dotAnim`/`dotSpacing`, `unlockedBy` (un nodo, o `*`: cualquiera de las dos puntas), `secret`, `secretFrom` (29/12/2026; con `*`: desde esa punta hace falta su salida secreta y desde la otra basta con superarla), `road`, `move`
   (`walk|swim|climb`), `style` (`''|rainbow`).
 - **Decorado**: `image`, `anim`, `fps`, `x`, `y`, `flipX/Y`, `scale`, `alpha`, `front`, `depth` (`''|ground|ysort`),
   `piece` (id de pieza: varios decorados que se mueven juntos en el editor), `opensWith` (id de un nodo: el decorado no está hasta que
@@ -125,6 +125,8 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
 ## Invariantes (no romper)
 
 - Cachés: `loadCached`/`clearWorldCache()` (al entrar a un mapa, abrir el editor y guardar), `clearWarpCache()`.
+- **Mudanzas de partida** (`Main`, al abrir): `migrateStars` y, desde el 29/12/2026, `migrateSwaps`: una vez (`songsMoved`), lo ganado en Hellbent y en Fate - Gotta Go va con la canción a su nodo nuevo, y Choma hay que ganarla en el de Crossed Out;
+  los caminos que ya estaban abiertos no se cierran (el nodo queda como saltado, `#skip`, y su secreto, sacado). Siempre: un nivel con secreto y con todas sus estrellas lo tiene sacado.
 - La simulación no cruza `exit` sin destino y da por conseguidas las llaves.
 - Renombrar un nodo mueve su progreso (`renameProgress`); borrarlo lo borra; un nodo nuevo no hereda el de uno borrado.
 - Los JSON se generan con Python, nunca con PowerShell 5.1 (BOM y listas anidadas rotas).

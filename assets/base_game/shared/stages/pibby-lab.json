@@ -4,16 +4,16 @@
 	"isPixelStage": false,
 	"stageUI": "normal",
 	"boyfriend": [
-		2505,
-		750
+		1870,
+		650
 	],
 	"girlfriend": [
-		2300,
-		730
+		1790,
+		595
 	],
 	"opponent": [
-		1150,
-		850
+		890,
+		755
 	],
 	"hide_girlfriend": false,
 	"camera_boyfriend": [

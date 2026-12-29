@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="crowd.png">
+	<SubTexture name="seats0000" x="0" y="0" width="462" height="15"/>
+	<SubTexture name="toad_r_00000" x="464" y="0" width="20" height="32"/>
+	<SubTexture name="toad_r_10000" x="486" y="0" width="20" height="32"/>
+	<SubTexture name="toad_g_00000" x="508" y="0" width="20" height="32"/>
+	<SubTexture name="toad_g_10000" x="530" y="0" width="20" height="32"/>
+	<SubTexture name="toad_b_00000" x="552" y="0" width="20" height="32"/>
+	<SubTexture name="toad_b_10000" x="574" y="0" width="20" height="32"/>
+	<SubTexture name="toad_y_00000" x="596" y="0" width="20" height="32"/>
+	<SubTexture name="toad_y_10000" x="618" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_r_00000" x="640" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_r_10000" x="662" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_g_00000" x="684" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_g_10000" x="706" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_y_00000" x="728" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_y_10000" x="750" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_b_00000" x="772" y="0" width="20" height="32"/>
+	<SubTexture name="koopa_b_10000" x="794" y="0" width="20" height="32"/>
+</TextureAtlas>

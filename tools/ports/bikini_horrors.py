@@ -139,7 +139,38 @@ def fix_shader(text):
     return text
 
 
+def port_splash():
+    """La chispa por defecto del motor (Codename 1.1: assets/data/splashes/default.xml, que esta en el motor y no en el mod) -> images/bikini/splashes/
+    default y su .json de Psych, con los offsets como en gorefield.py: port_splash (29/12/2026)."""
+    engine = os.path.join(os.path.dirname(os.path.dirname(SRC)), 'assets')
+    root = ET.parse(os.path.join(engine, 'data', 'splashes', 'default.xml')).getroot()
+    base = os.path.join(engine, 'images', *root.get('sprite').split('/'))
+    rel = 'images/bikini/splashes/default'
+    copy(base + '.png', rel + '.png')
+    cn.copy_xml(base + '.xml', dst(rel + '.xml'), 'default.png')
+    copied.append(dst(rel + '.xml'))
+    subs = tf.read_sparrow(base + '.xml')
+    strums = tf.read_sparrow(src('images', 'game', 'notes', 'default.xml'))
+    animations = {}
+    for strum in root.findall('strum'):
+        data = int(strum.get('id'))
+        arrow = next(s for s in strums if s['name'].startswith(('arrowLEFT', 'arrowDOWN', 'arrowUP', 'arrowRIGHT')[data]))
+        sw, sh = (v * 0.7 for v in tf._frame_size(arrow))
+        for k, anim in enumerate(strum.findall('anim')):
+            fw, fh = tf._frame_size(next(s for s in subs if s['name'].startswith(anim.get('anim'))))
+            name = ('purple', 'blue', 'green', 'red')[data] + ('' if k == 0 else str(k + 1))
+            fps = int(float(anim.get('fps', 24)))
+            animations[name] = {
+                'noteData': data + 4 * k, 'prefix': anim.get('anim'), 'name': name, 'indices': [], 'fps': [fps, fps],
+                'offsets': [round((fw - sw) / 2 + float(anim.get('x', 0)) - 0.95 * 112 - 10, 2),
+                            round((fh - sh) / 2 + float(anim.get('y', 0)) - 112 - 10, 2)],
+            }
+    write_json(rel + '.json', {'animations': animations, 'allowRGB': False, 'allowPixel': False, 'scale': 1,
+                               'modAlpha': float(root.get('alpha', 1))})
+
+
 def port_common():
+    port_splash()
     for skin in COMMON_NOTE_SKINS:
         copy(src('images', 'game', 'notes', skin + '.png'), 'images/bikini/notes/%s.png' % skin)
         out = dst('images/bikini/notes/%s.xml' % skin)
@@ -267,7 +298,11 @@ def port_chart(song):
     singers = cn.write_extra_singers(dst('data/%s/extra-singers.json' % name), extras, rename)
     if singers:
         copied.append(dst('data/%s/extra-singers.json' % name))
-    used = list(dict.fromkeys(e['name'] for e in events))  # por orden de aparicion (el de sus shaders en el mod)
+    used = list(dict.fromkeys(e['name'] for e in events))
+    # los filtros de los efectos van por orden de aparicion en el chart tal cual, tambien con reverse_ties (Pop-a-Corn salia oscura: 29/12/2026)
+    raw = list(dict.fromkeys(e['name'] for e in chart.get('events') or [] if e['name'].endswith(' Effect')))
+    fx = iter([n for n in raw if n in used] + [n for n in used if n.endswith(' Effect') and n not in raw])
+    used = [next(fx) if n.endswith(' Effect') else n for n in used]
     stats['singers'] = {k: len(v) for k, v in (singers or {}).items()}
     return stats, used, meta, length, chart
 
@@ -578,6 +613,18 @@ def reencode_if_big(source, out, max_bitrate=2500000):
     copied.append(out)
 
 
+#: El fuego del mod mide con su caja, una imagen de 5520x1700; la nuestra es de 1x1 estirada y salia ruido pardo (29/12/2026)
+FLAME_BOX = [
+    ('    vec2 uv = gl_FragCoord.xy / openfl_TextureSize.xy;\n',
+     '    // La caja del mod es una imagen de 5520x1700 y el shader mide con ella; la nuestra es de 1x1 estirada, y salia ruido (29/12/2026).\n'
+     '    // Siempre como en una ventana de 1080p (la del video con el que se compara): zoom * 1.5 = 1920 / ancho de la ventana.\n'
+     '    const vec2 BOX = vec2(5520.0, 1700.0);\n'
+     '    vec2 uv = gl_FragCoord.xy * zoom * 1.5 / BOX;\n'),
+    ('openfl_TextureSize.x / openfl_TextureSize.y', 'BOX.x / BOX.y'),
+    ('uv * vec2(aspect, 1.0) * zoom * dist', 'uv * vec2(aspect, 1.0) / 1.5 * dist'),
+]
+
+
 def stage_barnacles(song, textures):
     """Barnacles, escenario "a" del mod (data/stages/a.xml: carpeta stages/gacha). La habitacion gacha (zoom 1 hasta el
     paso 445, a escala 1.4: sin reducir, es pequena) y despues el fondo de la biblioteca: tres capas de 6236x4060 a 1.2
@@ -589,6 +636,10 @@ def stage_barnacles(song, textures):
     for name in ('bg_barnacles1', 'bg_barnacles2', 'fg_barnacles'):
         fit_loose(img(name + '.png'), base + name, 1.2, 0.65, textures)
     text = fix_shader(open(src('shaders', 'roaring_flame_cut.frag'), encoding='utf-8-sig').read())
+    for old, new in FLAME_BOX:
+        if old not in text:
+            raise SystemExit('roaring_flame_cut: no esta "%s"' % old)
+        text = text.replace(old, new)
     path = dst('shaders/bikini-roaringFlame.frag')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
@@ -816,7 +867,7 @@ SONGS = [
         # Bubbleman (strumline 1) contra Fleetway Bob (0); la GF de Codename (2) es invisible (alpha 0 en el escenario)
         # pero es punto de camara ("Camera Movement" 2) y el script la mueve
         'name': 'powerscaling', 'title': 'Powerscaling', 'folder': 'powerscaling', 'stage': 'bikini-bob-cave',
-        'stage_xml': 'bob_cave', 'stage_func': stage_bob_cave, 'hide_gf': False,
+        'stage_xml': 'bob_cave', 'stage_func': stage_bob_cave, 'hide_gf': False, 'reverse_ties': True,
         'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
         'player1': 'powerscaling-bubbleman', 'player2': 'powerscaling-bob', 'gf': 'powerscaling-gf',
         'voices': {'Voices.ogg': 'Voices.ogg'},
@@ -846,7 +897,7 @@ SONGS = [
         # Character" sin precarga (lazy_chars). Intro en video (24,5 s con el HUD oculto), llamas del final (shader) y,
         # en el paso 3820, uno de los 14 videos del final al azar (BarnaclesStage).
         'name': 'barnacles', 'title': 'Barnacles', 'folder': 'barnacles', 'stage': 'bikini-gacha',
-        'stage_xml': 'a', 'stage_func': stage_barnacles, 'hide_gf': False, 'lazy_chars': True, 'reencode_videos': True,
+        'stage_xml': 'a', 'stage_func': stage_barnacles, 'hide_gf': False, 'reverse_ties': True, 'lazy_chars': True, 'reencode_videos': True,
         'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
         'player1': 'barnacles-rd-gacha', 'player2': 'barnacles-gacha', 'gf': 'barnacles-sans-gacha',
         'voices': {'Voices.ogg': 'Voices.ogg'},
@@ -889,7 +940,7 @@ SONGS = [
         # solo punto de camara). Game over: el video de creditos (meta.json "customGameOver": "credits").
         'name': 'paracetamol', 'title': 'Paracetamol', 'folder': 'paracetamol', 'stage': 'bikini-paracetamol',
         # lazy_chars: Ketchup, What's Wrong, Perlita (y disfrazada) y la abuela Jorgi (515 MB) no a la vez
-        'stage_xml': 'paracetamol', 'stage_func': stage_paracetamol, 'hide_gf': False, 'lazy_chars': True,
+        'stage_xml': 'paracetamol', 'stage_func': stage_paracetamol, 'hide_gf': False, 'reverse_ties': True, 'lazy_chars': True,
         'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 3: 'gf'},
         'player1': 'paracetamol-krabity', 'player2': 'paracetamol-ketchup-eyes', 'gf': 'paracetamol-tmk',
         'voices': {'Voices.ogg': 'Voices.ogg'},
@@ -949,7 +1000,7 @@ SONGS = [
         # la 2 es un microfono invisible (punto de camara). 13 personajes: "Change Character" sin precarga
         # (lazy_chars, LazyCharacters). Semaforo, GhostNote/HorrorNote, ojos, contador... en TrickOrTroubleStage.
         'name': 'trick-or-trouble', 'title': 'Trick or Trouble', 'folder': 'trick-or-trouble', 'stage': 'bikini-tot',
-        'stage_xml': 'tot', 'stage_func': stage_tot, 'hide_gf': False, 'lazy_chars': True,
+        'stage_xml': 'tot', 'stage_func': stage_tot, 'hide_gf': False, 'reverse_ties': True, 'lazy_chars': True,
         'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
         'player1': 'tot-warlord', 'player2': 'tot-slendybob', 'gf': 'tot-mic',
         'voices': {'Voices.ogg': 'Voices.ogg'},
@@ -1139,7 +1190,7 @@ SONGS = [
         # El duelo de Spongephanes (24/12/2026; docs/specs/shops.md). Spongewarrior (1) contra Spongephanes, Jellyfield, Jose Juan y Plankton (0); 2 es
         # Satanpants, en el hueco de la GF. Cuatro fases y 19 personajes: sin precarga (lazy_chars). Fondos, tramos y pasos, en PoolPartiStage.
         'name': 'pool-parti', 'title': 'Pool-Parti', 'folder': 'pool-parti', 'stage': 'bikini-pool-parti',
-        'stage_xml': 'pool_parti', 'stage_func': stage_pool_parti, 'hide_gf': False, 'lazy_chars': True,
+        'stage_xml': 'pool_parti', 'stage_func': stage_pool_parti, 'hide_gf': False, 'reverse_ties': True, 'lazy_chars': True,
         'player': 1, 'opponent': 0, 'lines': {1: 'bf', 0: 'dad', 2: 'gf'},
         'player1': 'pp-warrior1', 'player2': 'pp-phanes1', 'gf': 'pp-satanpants',
         'voices': {'Voices.ogg': 'Voices.ogg'},

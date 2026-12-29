@@ -845,7 +845,12 @@ class YouCantRunGameOver extends GameOverCustom
 	var countdown:FlxTimer;
 	var countdownText:FlxText;
 	var pixelParts:Array<FlxSprite> = [];
-	var endSound:String;
+
+	public function new()
+	{
+		super();
+		lateEnd = wholeLastFrame = true; // la musica sigue hasta que acaba la animacion de confirmar
+	}
 
 	override function create()
 	{
@@ -857,9 +862,6 @@ class YouCantRunGameOver extends GameOverCustom
 		FlxG.camera.scroll.set();
 		FlxG.camera.targetOffset.set();
 		FlxG.camera.zoom = 0.7;
-		// gameOverEnd suena al acabar la animacion de confirmar, no al pulsar
-		endSound = GameOverSubstate.endSoundName;
-		GameOverSubstate.endSoundName = '';
 	}
 
 	override function update(elapsed:Float)
@@ -871,12 +873,12 @@ class YouCantRunGameOver extends GameOverCustom
 			looping = true;
 			if (pixel) addPixelStuff();
 		}
-		if (confirmed && !flashed && anim == 'deathConfirm' && bf.isAnimationFinished())
+		if (confirmed && !flashed && anim == 'deathConfirm' && sub.animationOver())
 		{
 			flashed = true;
 			FlxG.camera.flash(0xFFFF0000, 1, null, true);
 			bf.visible = false;
-			if (endSound != null && endSound.length > 0) FlxG.sound.play(Paths.music(endSound));
+			sub.playEnd();
 			clearPixelStuff();
 		}
 	}

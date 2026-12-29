@@ -49,6 +49,7 @@ class PibbyNoHeroStage extends PibbyStage
 
 	override function create()
 	{
+		substates.GameOverSubstate.custom = new states.stages.objects.PibbyGameOver.PibbyHeadlessGameOver();
 		initState();
 		cineState = 0;
 		replaySteps = true;
@@ -132,6 +133,7 @@ class PibbyNoHeroStage extends PibbyStage
 		add(countSprite);
 
 		setupHud();
+		makeLogo(); // la base lo apaga con "falsefinn", pero en el video del mod se ve toda la cancion
 		setupNotes();
 		setupShaders();
 
@@ -175,7 +177,6 @@ class PibbyNoHeroStage extends PibbyStage
 		play.scoreTxt.color = iconColor(boyfriend);
 		play.botplayTxt.color = iconColor(dad);
 		play.timeBar.leftBar.color = play.healthBar.leftBar.color;
-		// el logo de la esquina no se pone: con Finn falso (falsefinn) la base lo dejaba a 0
 	}
 
 	override function setupShaders()

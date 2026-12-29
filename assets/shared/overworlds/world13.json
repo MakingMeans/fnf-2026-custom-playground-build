@@ -432,8 +432,8 @@
 			"anim": "idle",
 			"animDone": "dead",
 			"fps": 0,
-			"name": "Hellbent",
-			"song": "hellbent",
+			"name": "Fate - Gotta Go",
+			"song": "fate",
 			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
@@ -448,17 +448,22 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
+			"nextSong": "gotta-go",
+			"together": 8,
 			"missions": [
 				{
-					"type": "health",
-					"value": 50
+					"type": "dodge",
+					"value": 0,
+					"text": "Dodge every slash in Fate",
+					"before": "Dodge every slash"
 				},
 				{
 					"type": "misses",
-					"value": 17
+					"value": 11,
+					"text": "Finish both songs with 10 misses or fewer",
+					"before": "???"
 				}
-			],
-			"keyItem": "shutdown_note"
+			]
 		},
 		{
 			"id": "castillo-bowser",

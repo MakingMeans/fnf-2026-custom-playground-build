@@ -67,7 +67,6 @@ class FleetwayStage extends SonicStage
 	var resolvedNotes:Array<Note>;
 	var spawnedNotes:Array<Note>;
 	var collectedEmeralds:Int;
-	var missedEmeralds:Int;
 	var canTransform:Bool;
 	var muteOpponentVocals:Bool;
 	var scaleMult:Float;
@@ -104,16 +103,23 @@ class FleetwayStage extends SonicStage
 	static inline final WAVE_FREQUENCY:Float = 3;
 	static inline final WAVE_PHASE:Float = 0.6;
 
+	static final SNAP_STEPS:Array<Int> = [
+		192, 198, 204, 536, 544, 552, 560, 568, 576, 592, 600, 608, 616, 624, 632,
+		1624, 1632, 1640, 1648, 1656, 1664, 1680, 1688, 1696, 1704, 1712, 1720
+	];
+
 	override function create()
 	{
 		super.create();
 		hudFrame = 'chaos/hud/hud_chaos';
 		replaySteps = true;
+		// FleetwayStage.onStepHit del exe: salta con cada golpe de los dos dialogos; el resto de "cameraSpeed" del chart no llega a valer
+		stepSpeed = function(step:Int):Float return SNAP_STEPS.contains(step) ? 10000 : 1;
 		hudFrameOffset.set(-190, -75);
 		GameOverSubstate.custom = new ChaosGameOver();
 		canTransform = false;
 		muteOpponentVocals = false;
-		collectedEmeralds = missedEmeralds = 0;
+		collectedEmeralds = 0;
 		scaleMult = 1;
 		velocityMult = 0.5;
 		radiusMult = 1;
@@ -543,7 +549,7 @@ class FleetwayStage extends SonicStage
 		hud.color = COLORS_HEX[index];
 		FlxTween.tween(hud, {"scale.x": 0.22, "scale.y": 0.22}, 0.25, {ease: FlxEase.cubeOut});
 		FlxTween.tween(hud, {"scale.x": 0.18, "scale.y": 0.18}, 0.3, {ease: FlxEase.cubeIn, startDelay: 0.3});
-		if (index == 6 && missedEmeralds == 0) FlxTween.tween(hudEmeralds, {alpha: 0}, 2);
+		// su script la apaga al coger la septima, pero en el mod no pasa: en su video la fila sigue puesta hasta el final (29/12/2026)
 
 		FlxTween.cancelTweensOf(gradient);
 		gradient.alpha = 1;
@@ -559,7 +565,6 @@ class FleetwayStage extends SonicStage
 
 	function missEmerald()
 	{
-		missedEmeralds++;
 		FlxTween.cancelTweensOf(gradient);
 		FlxTween.tween(gradient, {alpha: 0}, 0.25);
 	}

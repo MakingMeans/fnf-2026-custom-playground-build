@@ -18,15 +18,12 @@
 		{"at": 8, "enemy": "fairycannon", "path": "cannon", "x": [50, 128, 206], "y": -20, "count": 3, "gap": 0, "patterns": ["SH13_CANNON"]},
 		{"at": 13, "enemy": "spinning_blue", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["SH13_SPIN"]},
 		{"at": 17, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["SH13_LOTUS"]},
-		{"at": 21, "enemy": "spirit_red", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH13_COIL"]},
+		{"at": 21, "enemy": "spirit_red", "gift": "bomb", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH13_COIL"]},
 		{"at": 25, "enemy": "bubblefairy", "path": "descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.5, "hp": 32, "patterns": ["SH13_SPLASH"]},
 		{"at": 29, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH13_RING"]},
 		{"at": 31, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH13_RING"]},
 		{"at": 34, "enemy": "spirit_blue", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH13_COIL"]}
 	],
-	"midboss": {"at": 20.3, "boss": "meiling", "name": "Hong Meiling", "color": "#5CE070", "phases": [
-		{"bar": 0, "name": "Color Sign \"Overtime in Seven Shades\"", "hp": 380, "time": 32, "drift": 60, "every": 4.2, "moveAt": 2.0, "keep": true, "drops": {"point": 4}, "patterns": ["SH13_COLORS", "SH13_KICK"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "confident", "text": "Caution! Caution! Step behind the yellow line!"},
@@ -52,11 +49,12 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 390, "time": 30, "drift": 50, "every": 2.78, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH13_SPARKS", "SH13_FIREBALL"]},
+		{"bar": 0, "hp": 390, "time": 30, "drift": 50, "every": 2.78, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH13_SPARKS", "SH13_FIREBALL"]},
 		{"bar": 0, "name": "Fusion Sign \"Somebody Fed the Sun\"", "hp": 450, "time": 38, "drift": 36, "every": 7.2, "moveAt": 3.0, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH13_SUNLETS", "SH13_FEEDING"]},
-		{"bar": 1, "hp": 410, "time": 30, "drift": 50, "every": 4.2, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH13_ERUPTION", "SH13_ASH"]},
-		{"bar": 1, "name": "Reactor Sign \"Please Do Not Lean on the Rods\"", "hp": 480, "time": 42, "at": [128, 56], "drops": {"point": 3, "bomb": 1}, "patterns": ["SH13_RODS", "SH13_HEAT", "SH13_STEAM"]},
+		{"bar": 1, "hp": 410, "time": 30, "drift": 50, "every": 4.2, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH13_ERUPTION", "SH13_ASH"]},
+		{"bar": 1, "name": "Reactor Sign \"Please Do Not Lean on the Rods\"", "hp": 480, "time": 42, "at": [128, 56], "drops": {"point": 3}, "patterns": ["SH13_RODS", "SH13_HEAT", "SH13_STEAM"]},
 		{"bar": 2, "name": "Furnace Sign \"Every Road Ends at the Chimney\"", "hp": 500, "time": 42, "at": [128, 64], "drops": {"point": 3, "life": 1}, "patterns": ["SH13_INTAKE", "SH13_EXHAUST"]},
-		{"bar": 3, "name": "Sun Sign \"The Day Nobody Turned Off\"", "hp": 540, "time": 50, "drift": 40, "every": 5.68, "moveAt": 1.9, "pull": {"force": 34}, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH13_LOOSE_SUNS", "SH13_FLARES", "SH13_NOON"]}
+		{"bar": 3, "name": "Atomic Sign \"Warm-Up Laps for a Small Star\"", "hp": 440, "time": 34, "drift": 46, "every": 3.2, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH13_LAPS", "SH13_STRIDE", "SH13_STEAMING"]},
+		{"bar": 4, "name": "Sun Sign \"The Day Nobody Turned Off\"", "hp": 540, "time": 50, "drift": 40, "every": 5.68, "moveAt": 1.9, "pull": {"force": 34}, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH13_LOOSE_SUNS", "SH13_FLARES", "SH13_NOON"]}
 	]
 }

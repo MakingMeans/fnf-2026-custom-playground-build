@@ -174,7 +174,6 @@
 			"unlocked": true,
 			"unlocks": [
 				"castillo-final",
-				"w8-5",
 				"w8-2"
 			],
 			"needLevels": 0,
@@ -991,6 +990,7 @@
 			"dotSpacing": 16,
 			"unlockedBy": "*",
 			"secret": false,
+			"secretFrom": "w8-3",
 			"road": true,
 			"move": "swim"
 		}

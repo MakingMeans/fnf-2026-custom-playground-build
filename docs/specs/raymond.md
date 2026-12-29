@@ -114,7 +114,7 @@ Su risa solo suena cuando su dibujo no está en pantalla, y el pitido de sus fra
 
 ## Las charlas de los castillos
 
-Desde la cuarta, cada charla deja una maldición, y la séptima es la del susto y la carta bajo llave: `curses.md`. **Lo de Raymond está programado, y el usuario lo va a revisar** (24/12/2026).
+Desde la cuarta, cada charla deja una maldición, siempre (29/12/2026: ya no depende de qué tiendas estén abiertas), y la séptima es la del susto y la carta bajo llave: `curses.md`. **Lo de Raymond está programado, y el usuario lo va a revisar** (24/12/2026).
 
 Con la primera sesión acabada, al superar **por primera vez el castillo final de un mundo** (el del danmaku, W1 a W14) sale ella antes de volver al mapa (`RaymondCastles.beaten`, desde `OverworldState.completeCurrentNode`), comenta cómo va
 el jugador y deja un txt en `VERY_IMPORTANT_STUFF`. Los textos, en `script.json`: `castle_world<n>` (la charla) y `note_world<n>` (el nombre del txt y sus líneas). **`<n>` es la charla número n, no el mundo** (24/12/2026): cuenta cuántos castillos
@@ -154,7 +154,7 @@ El logro oculto **Shady Download** (`raymond_met`) se da al llegar al menú prin
 
 ## Entre Fate y Gotta Go (27/12/2026, idea suya)
 
-- En el nodo 5 del Star Road (`ws-5`), Fate acaba con su falso pantallazo azul y detrás va Gotta Go, sin volver al mapa. Encima del azul sale **solo el cuadro de texto** de Raymond, sin ella (`FateStage.raymondStops`, frase
+- En el castillo de la isla de W13 (`castillo-isla`; hasta el 29/12/2026, el nodo 5 del Star Road), Fate acaba con su falso pantallazo azul y detrás va Gotta Go, sin volver al mapa. Encima del azul sale **solo el cuadro de texto** de Raymond, sin ella (`FateStage.raymondStops`, frase
   `fate_troll` de `script.json`); al cerrarlo suena la vida extra de Touhou, la cuenta del pantallazo empieza a subir y ya no se corta: la pantalla de carga es ese mismo azul (`LoadingState.blue`) y Gotta Go sigue contando hasta el 100 %.
   La cuenta sube a saltos y no se pasa a Gotta Go antes del 55 %: preparar la canción la deja quieta un momento. Para verlo sin recorrer el mapa: `eventos.bat fate`.
 - **Se acuerda** (28/12/2026; `backend/SecondSong.scene`): la primera vez, `fate_troll` y `fate_first`; después, según cómo acabó la última: `fate_closed` (se cerró el juego con el cuadro delante), `fate_lost` (se quedó en Gotta Go) o `fate_won`.
@@ -181,7 +181,7 @@ lo que dejó cada una, en `codes.md`; quiénes eran, en `docs/HISTORIA.md`, secc
 ## El final (24/12/2026)
 
 ```
-Hellbent (W13) con todas sus estrellas -> key item «Shutdown Note», con el código de 32 letras y números
+Hellbent (Star Road, `ws-5`; hasta el 29/12/2026, W13) con todas sus estrellas -> key item «Shutdown Note», con el código de 32 letras y números
 Broken Reality (castillo de Bowser, W13), ganada desde el mapa -> batalla `raymond1`: no se dispara, se aguanta
   menos de 200 de star power -> imposible -> BAD ENDING 1 -> créditos
   200 o más -> al sobrevivir, estrella «Survive Raymond», que es la que abre el Lost World
@@ -212,7 +212,7 @@ escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo q
 - **Como ya cumplía, no repite la canción** (lo puse yo): la escena espera en el nodo, con la opción RAYMOND del menú previo (`raymondParked`), y al volver tiene frases propias (`survive_back`, `code_back`,
   `talk_back`). En los finales malos de siempre sigue habiendo que ganar otra vez la canción.
 - No se puede tener los cuatro key items sin haber pasado por el final 1: el Yin-Yang Orb está en el Lost World, que se abre al sobrevivir.
-- **Dos finales malos secretos** (él, 25/12/2026), que no cuentan para lo anterior: `ending4`, rendirse en Star Gamble (`star-gamble.md`), y `ending5`, llegar a Broken Reality con una maldición (`curses.md`).
+- **Dos finales malos secretos** (él, 25/12/2026), que no cuentan para lo anterior: `ending4`, rendirse en Star Gamble (`star-gamble.md`) o quedarse sin estrellas en el teatro de MariSAD (`drawing-show.md`), y `ending5`, llegar a Broken Reality con una maldición (`curses.md`).
 - **END TASK borra a las cinco**: la lista de tareas las cierra una a una (Alabaster, Infemme, Tetoling, Spongephanes), y la de Raymond se queda en «ONE SONG LEFT» hasta Daisuki.
 
 
@@ -221,10 +221,11 @@ escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo q
 **Decisión suya: como la intro de Undertale**, con una paleta limitada y dibujos sencillos o siluetas; y donde ella se queda con el alma, **las otras seis de fondo**. Desde el 26/12, los dibujos son **los que hizo él con
 Gemini** (24 viñetas nuevas y las dos suyas que ya valían: la campana, `ending1_b`, y la correa, `ending5_b`), en `images/raymond/vignettes/`. La última, `good_silent` (los dos mirándose, en pantalla partida), la mandó él el 26/12 por la tarde; traía siete corazones y se quedó en **seis, uno por alma** (decisión suya). Las 18 de antes (`tools/build_raymond_endings.py`) siguen en `images/raymond/endings/`, sin usar.
 
-- Fondo negro, la viñeta arriba (encajada en 768x432, en x 256, y 24) y lo que dice Raymond debajo, a la izquierda (`RaymondDialogue.corner`). **Cada frase cambia la viñeta** con un fundido; con la última se queda, y debajo sale el rótulo.
+- Fondo negro, la viñeta arriba (encajada en 768x432, en x 256, y 24) y lo que dice Raymond debajo, a la izquierda (`RaymondDialogue.corner`). La viñeta cambia con un fundido cuando la frase trae otra; con la última se queda, y debajo sale el rótulo.
   Si dos seguidas pasan en el mismo sitio (`SAME_PLACE`), una se funde con la otra sin pasar por negro.
-- Qué viñetas van con cada frase: `RaymondFinaleState.PICTURES`, **una lista por frase**: habla con la última de la lista y las de antes pasan solas, sin texto (2,6 s, o ENTER). `LATER`, las mudas que van tras la última frase.
-  Si se añaden frases, se queda la última viñeta; si se quita una, hay que quitar su lista.
+- **Una viñeta puede llevar los textos que hagan falta** (él, 28/12/2026). Cada frase dice su viñeta en su cuarto dato de `script.json`: `art:nombre`, o `art:una,otra` si alguna pasa antes sola, sin texto (2,6 s, o ENTER). Si es la que ya está puesta, solo cambia el texto.
+  Se maneja en `dialogos.bat`, en «Los finales»: el **+** añade otro texto a la misma imagen y pulsando la imagen se elige otra. `LATER`, en el código, son las mudas que van tras la última frase.
+  Las segundas frases de cada viñeta son **de ejemplo** (mías): las ajusta él.
 
 | Final | Viñetas, en orden |
 |---|---|
@@ -257,7 +258,7 @@ Gemini** (24 viñetas nuevas y las dos suyas que ya valían: la campana, `ending
 - **You Are y Daisuki** salen cerradas en Freeplay («? ? ?») en todas las partidas: You Are se abre al jugarla contra Raymond y Daisuki, con el final bueno. Daisuki con ella no se puede perder.
 - **Después del final bueno** (`raymondGood`), la partida queda como justo antes de él, como en los RPG antiguos (decisión del usuario, 25/12/2026): siguen Raymond (visitas, charlas de castillo, la caída de W12), las cuatro tiendas y las almas. Se queda lo que abre (Daisuki en Freeplay, los créditos y el logro) y lo ganado en Unbeatable: estrellas, EXP y récord (decisión suya).
   El tramo final se puede repetir: el menú previo de Unbeatable lleva **RAYMOND** detrás de NORMAL y empieza por el código, como la primera vez. Ganar Unbeatable otra vez ya no lo lanza solo (`RaymondFinale.waiting`, `beaten`).
-- **Logros ocultos**: `raymond_bad1`, `raymond_bad2`, `raymond_bad3` y `raymond_good`. Durante You Are y Daisuki con ella no salta ningún otro, y la puntuación sí se guarda.
+- **Logros ocultos**: `raymond_bad1` a `raymond_bad5` y `raymond_good`. **Su aviso sale al empezar los créditos**, después de las imágenes (él, 28/12/2026); se guarda ya al empezar el final, por si se cierra el juego (`Achievements.unlockQuiet` y `showHeld`). Durante You Are y Daisuki con ella no salta ningún otro, y la puntuación sí se guarda.
 - **Una partida de antes de que existiera Raymond** (fase 0) también tiene final: se presenta con `stranger` antes de la primera batalla.
 
 Las frases, en `script.json`: `stranger`, `survive*`, `survived`, `code*`, `battle_again`, `song`, `drain`, `game_over_youare`, `talk*`, `ending1` a `ending5` (y sus `_cheat` y `_keys`) y las `*_card` (título, nombre y pista de cada final).

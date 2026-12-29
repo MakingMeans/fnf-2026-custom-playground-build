@@ -518,7 +518,8 @@ class Raymond
 			'CHECK' => hash('check', cardText()),
 			'SHUTDOWN' => hash('off', code()),
 			'BUBBLE' => onPage('page_bubble', later),
-			'TICKER' => onPage('page_ticker', later)
+			'TICKER' => onPage('page_ticker', later),
+			'ITEMS' => ItemGuide.json() // la guia de objetos: solo lo que el jugador ha visto
 		];
 		for (key => value in values) html = html.replace('{{$key}}', value);
 		return html;

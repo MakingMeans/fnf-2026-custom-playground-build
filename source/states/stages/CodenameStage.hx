@@ -181,6 +181,26 @@ class CodenameStage extends BaseStage
 		}
 	}
 
+	/** Lo que se ve de una nota larga, en Psych y en Codename, hasta que un evento le cambia la opacidad. */
+	static inline final HOLD_ALPHA:Float = 0.6;
+
+	/**
+	 * "Change HUD Alpha" del mod da a todas las notas, largas incluidas, la opacidad que pide: desde el primero, las colas
+	 * se quedan opacas para lo que queda de cancion. Las de Psych van a la de su flecha por `multAlpha`, que es lo que
+	 * se sube aqui: al momento si no se ven, a la vez que el fundido si se ven, y al acabar si se van.
+	 */
+	function solidHolds(target:Float, time:Float = 0, ?ease:EaseFunction)
+	{
+		var holds:Array<Note> = [];
+		for (list in [play.notes.members, play.unspawnNotes])
+			for (note in list) if (note != null && note.isSustainNote && note.multAlpha == HOLD_ALPHA) holds.push(note);
+		if (holds.length < 1) return;
+		function paint(alpha:Float) for (note in holds) note.multAlpha = alpha;
+		if (time <= 0 || play.playerStrums.members[0].alpha <= 0) paint(1);
+		else FlxTween.num(0, 1, time, {ease: ease, onComplete: function(_) paint(1)},
+			function(v:Float) if (target > 0) paint(FlxMath.lerp(HOLD_ALPHA, 1, v)));
+	}
+
 	// ------------------------------------------------------------------ shaders
 	/** Shader de shaders/<nombre>.frag con valores iniciales (null si los shaders estan desactivados). */
 	function makeShader(name:String, ?floats:Map<String, Float>):ErrorHandledRuntimeShader

@@ -63,7 +63,7 @@
 			"missions": [
 				{
 					"type": "sloppy",
-					"value": 15
+					"value": 40
 				}
 			]
 		},
@@ -143,7 +143,6 @@
 			"unlocked": false,
 			"unlocks": [
 				"w6-4",
-				"w6-5",
 				"w6-2"
 			],
 			"needLevels": 0,
@@ -160,8 +159,7 @@
 					"text": "Don't touch a single burnt cupcake"
 				},
 				{
-					"type": "misses",
-					"value": 12
+					"type": "fc"
 				}
 			],
 			"item": "tsundere_cupcake"
@@ -1386,6 +1384,7 @@
 			"dotSpacing": 16,
 			"unlockedBy": "*",
 			"secret": false,
+			"secretFrom": "w6-3",
 			"road": true,
 			"move": "walk"
 		},

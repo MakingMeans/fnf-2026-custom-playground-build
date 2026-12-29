@@ -100,6 +100,10 @@ class SoulPhase
 	public var counts:Bool = true;
 	/** Como de rapido van los ataques. */
 	public var speed:Float = 1;
+	/** Lo que tarda en salir el primer patron, lo que se deja al final sin ninguno y el ritmo de cada modo si la cancion no quiere el de siempre (Choma: huecos de 5 s). */
+	public var lead:Float = 1.2;
+	public var tail:Float = 1.8;
+	public var paces:Map<String, Float> = [];
 	/** El modo de cada hueco, en orden (si hay mas huecos que modos, se repiten), y los patrones de cada modo. */
 	public var modes:Array<String> = ['red'];
 	public var patterns:Map<String, Array<String>> = [
@@ -188,7 +192,7 @@ class SoulPhase
 		play.add(shade);
 		box = new HeatwaveBattleBox(50, 50, BORDER);
 		soul = new FlxSprite().loadGraphic(Paths.image(ART + 'hearts'), true, 16, 16);
-		for (i => mode in ['red', 'blue', 'green', 'yellow', 'purple']) soul.animation.add(mode, [i]);
+		for (i => mode in ['red', 'blue', 'green', 'yellow', 'purple', 'cyan', 'orange']) soul.animation.add(mode, [i]);
 		soul.scale.set(SOUL_SIZE / soul.frameWidth, SOUL_SIZE / soul.frameHeight);
 		soul.updateHitbox();
 		soul.antialiasing = false;
@@ -285,7 +289,7 @@ class SoulPhase
 	}
 
 	/** Con las teclas (o los botones del mando) que tenga puestas para el alma. */
-	static function helpText(mode:String):String
+	function helpText(mode:String):String
 		return HELP[mode].replace('{move}', backend.DanmakuKeys.move('soul')).replace('{shoot}', backend.InputFormatter.actionName('soul_shoot').toUpperCase());
 
 	function open(start:Float)
@@ -301,7 +305,7 @@ class SoulPhase
 		boxH = mode == 'green' ? GREEN_BOX : BOX_H;
 		innerRect.set((FlxG.width - boxW) / 2 + BORDER, (FlxG.height - boxH) / 2 + BORDER, boxW - BORDER * 2, boxH - BORDER * 2);
 		patternIndex = 0;
-		nextPattern = start + 1.2;
+		nextPattern = start + lead;
 		invis = reload = rise = botHold = 0;
 		ground = DOWN;
 		facing = UP;
@@ -393,7 +397,7 @@ class SoulPhase
 	function pace():Float
 	{
 		var beat:Float = Conductor.crochet / 1000;
-		var least:Float = PACE[mode];
+		var least:Float = paces.exists(mode) ? paces[mode] : PACE[mode];
 		for (name in patterns[mode] ?? [])
 			if (name.startsWith('blast') || name == 'beam') least = Math.max(least, 1.4);
 			else if (name == 'birds') least = 2.6;
@@ -443,9 +447,7 @@ class SoulPhase
 			case 'green': turnShield(c, bot);
 			case 'purple': movePurple(elapsed, dx, c, bot);
 			default:
-				var k:Float = dx != 0 && dy != 0 ? 0.7071 : 1;
-				soul.x = FlxMath.bound(soul.x + dx * k * SOUL_SPEED * SX * elapsed, innerRect.x, innerRect.right - SOUL_SIZE);
-				soul.y = FlxMath.bound(soul.y + dy * k * SOUL_SPEED * SY * elapsed, innerRect.y, innerRect.bottom - SOUL_SIZE);
+				if (!moveOwn(elapsed, dx, dy)) moveFree(elapsed, dx, dy);
 		}
 		moving = Math.abs(soul.x - oldX) + Math.abs(soul.y - oldY) > 0.01;
 		if (mode == 'yellow') shoot(elapsed, bot || c.pressed('soul_shoot'));
@@ -457,7 +459,7 @@ class SoulPhase
 			patternIndex++;
 			nextSpear += pace();
 		}
-		else while (t >= nextPattern && nextPattern < w[1] - 1.8)
+		else while (t >= nextPattern && nextPattern < w[1] - tail)
 		{
 			var list:Array<String> = patterns[mode];
 			spawn(list[patternIndex % list.length]);
@@ -495,6 +497,18 @@ class SoulPhase
 		// parpadeo mientras dura la invulnerabilidad
 		soul.alpha = invis > 0 ? (Std.int(invis * 16) % 2 == 0 ? 0.35 : 1) : 1;
 	}
+
+	/** Libre por la caja (roja, amarilla). */
+	function moveFree(elapsed:Float, dx:Int, dy:Int)
+	{
+		var k:Float = dx != 0 && dy != 0 ? 0.7071 : 1;
+		soul.x = FlxMath.bound(soul.x + dx * k * SOUL_SPEED * SX * elapsed, innerRect.x, innerRect.right - SOUL_SIZE);
+		soul.y = FlxMath.bound(soul.y + dy * k * SOUL_SPEED * SY * elapsed, innerRect.y, innerRect.bottom - SOUL_SIZE);
+	}
+
+	/** Las almas propias de una cancion (la naranja de Choma, que no se para): true si ya se ha movido, o si el bot ya ha decidido. */
+	function moveOwn(elapsed:Float, dx:Int, dy:Int):Bool return false;
+	function thinkOwn():Bool return false;
 
 	/** Fuera: ha pasado la caja en el sentido en que va. Los que aun no han llegado (el segundo muro y el segundo hueso bajo salen mas
 		lejos) se quedan; antes se borraban nada mas salir. */
@@ -916,6 +930,7 @@ class SoulPhase
 					botY = line > string ? 1 : line < string ? -1 : 0;
 				}
 			default:
+				if (thinkOwn()) return;
 				if (mode == 'yellow')
 				{
 					goalY = innerRect.bottom - SOUL_SIZE - 40;
@@ -1129,65 +1144,63 @@ class SoulPhase
 		return add(new SoulAttack(sprite(x, y, 'fire', 16, 16, 2), vx, vy)).inset(9, 9);
 
 	/**
-	 * Un blaster fuera de la caja que carga y dispara: los blancos, una franja de `size` px a la altura del alma (con la azul, donde este); los de color
-	 * cogen la caja entera. `side` es de donde dispara.
+	 * Un Gaster Blaster fuera de la caja que apunta y dispara, animado como en Undertale (objects/SoulBlaster, 29/12/2026): los blancos, una franja de
+	 * `size` px a la altura del alma (con la azul, donde este); los de color, tres en fila que cogen la caja entera. `side` es de donde dispara.
 	 */
 	function blaster(side:Int, size:Float, kind:Int, slow:Bool = false)
 	{
 		var flat:Bool = side == LEFT || side == RIGHT;
 		var full:Float = flat ? innerRect.height : innerRect.width;
-		if (size <= 0) size = full;
+		var whole:Bool = size <= 0 || size >= full;
+		if (whole) size = full;
 		var charge:Float = slow ? 0.95 : 0.8;
 		var lane:Float = (flat ? soul.y - innerRect.y : soul.x - innerRect.x) + SOUL_SIZE / 2;
-		if (size >= full) lane = full / 2;
-		else lane = FlxMath.bound(lane, size / 2, full - size / 2);
+		lane = whole ? full / 2 : FlxMath.bound(lane, size / 2, full - size / 2);
 		var x:Float = flat ? innerRect.x : innerRect.x + lane - size / 2, y:Float = flat ? innerRect.y + lane - size / 2 : innerRect.y;
 		var w:Float = flat ? innerRect.width : size, h:Float = flat ? size : innerRect.height;
+		// el aviso, que en Undertale no lo hay: muy flojo
 		var warn:SoulAttack = plain(x, y, w, h, SoulAttack.COLORS[kind]);
 		warn.solid = false;
 		warn.life = charge;
-		warn.step = (a, _) -> a.spr.alpha = 0.1 + 0.12 * Math.abs(Math.sin(a.age * 14));
-		var beam:SoulAttack = plain(x, y, w, h, SoulAttack.COLORS[kind]);
+		warn.step = (a, _) -> a.spr.alpha = 0.05 + 0.08 * Math.abs(Math.sin(a.age * 14));
+		// lo que hace dano; el rayo lo dibuja la cabeza
+		var beam:SoulAttack = plain(x, y, w, h, FlxColor.WHITE);
 		beam.kind = kind;
-		beam.from = charge;
-		beam.until = charge + 0.32;
-		beam.life = charge + 0.5;
+		beam.from = charge + 0.034;
+		beam.until = beam.life = charge + 0.32;
 		beam.inset(flat ? 0 : 6, flat ? 6 : 0);
-		beam.spr.alpha = 0;
-		var fired:Bool = false;
-		beam.step = function(a, _)
+		beam.spr.visible = false;
+
+		var count:Int = whole ? Math.round(full / 101) : 1;
+		var dirX:Int = side == LEFT ? 1 : side == RIGHT ? -1 : 0, dirY:Int = side == UP ? 1 : side == DOWN ? -1 : 0;
+		var far:Bool = FlxG.random.bool();
+		for (i in 0...count)
 		{
-			if (a.age < charge) return;
-			if (!fired)
+			var at:Float = whole ? full * (i + 0.5) / count : lane;
+			var away:Float = 84 + (count > 1 && i % 2 == 1 ? 60 : 0); // la de en medio, mas atras
+			var aimX:Float = flat ? (side == LEFT ? innerRect.x - away : innerRect.right + away) : innerRect.x + at;
+			var aimY:Float = flat ? innerRect.y + at : (side == UP ? innerRect.y - away - 8 : innerRect.bottom + away + 8);
+			var fromX:Float = flat ? (side == LEFT ? -90 : FlxG.width + 90) : aimX + (far ? 300 : -300);
+			var fromY:Float = flat ? (far ? -60 : FlxG.height + 60) : (side == UP ? -130 : FlxG.height + 130);
+			var head:SoulBlaster = new SoulBlaster(aimX, aimY, fromX, fromY, dirX, dirY, size >= 90 ? 2 : 1.5, charge, whole);
+			head.color = SoulAttack.COLORS[kind];
+			var skull:SoulAttack = add(new SoulAttack(head));
+			skull.clips = skull.solid = false;
+			skull.life = charge + SoulBlaster.SHOT;
+			skull.step = (a, _) -> head.advance(a.age);
+			if (i > 0) continue;
+			head.onFire = function()
 			{
-				fired = true;
 				FlxG.sound.play(Paths.sound('dustin/undertale/mus_sfx_rainbowbeam_1'), 0.45);
-				if (ClientPrefs.data.flashing) cam.shake(0.003, 0.2);
-			}
-			a.spr.alpha = Math.min(1, (a.life - a.age) / 0.18);
-		};
-		var scale:Float = size >= full ? 3 : 2;
-		var head:FlxSprite = sprite(0, 0, 'blaster', 43, 57, scale);
-		head.animation.add('wait', [0]);
-		head.animation.add('fire', [1, 2, 3, 4, 5], 24, false);
-		head.animation.play('wait');
-		head.angle = side == LEFT ? -90 : side == RIGHT ? 90 : side == DOWN ? 180 : 0;
-		head.color = SoulAttack.COLORS[kind];
-		var hx:Float = flat ? (side == LEFT ? innerRect.x - 26 * scale - BORDER : innerRect.right + 26 * scale + BORDER) : innerRect.x + lane;
-		var hy:Float = flat ? innerRect.y + lane : (side == UP ? innerRect.y - 26 * scale - BORDER : innerRect.bottom + 26 * scale + BORDER);
-		var fx:Float = side == LEFT ? -1 : side == RIGHT ? 1 : 0, fy:Float = side == UP ? -1 : side == DOWN ? 1 : 0;
-		var skull:SoulAttack = add(new SoulAttack(head));
-		skull.clips = skull.solid = false;
-		skull.life = charge + 0.6;
-		skull.step = function(a, _)
-		{
-			var away:Float = 150 * Math.pow(1 - Math.min(1, a.age / 0.35), 2) + (a.age > charge ? (a.age - charge) * 260 : 0); // entra y, al disparar, retrocede
-			head.x = hx + fx * away - head.width / 2;
-			head.y = hy + fy * away - head.height / 2;
-			head.alpha = Math.min(a.age / 0.2, Math.min(1, (a.life - a.age) / 0.2));
-			if (a.age > charge - 0.12 && head.animation.name == 'wait') head.animation.play('fire');
-		};
-		skull.step(skull, 0);
+				if (ClientPrefs.data.flashing) cam.shake(0.004, 0.17);
+			};
+			if (!whole) beam.step = function(a, _) // crece y se afina con el
+				if (a.age >= charge)
+				{
+					var gone:Float = Math.max(6, (size - head.beam) / 2);
+					beam.inset(flat ? 0 : gone, flat ? gone : 0);
+				};
+		}
 		FlxG.sound.play(Paths.sound('dustin/undertale/mus_sfx_segapower'), 0.3);
 	}
 

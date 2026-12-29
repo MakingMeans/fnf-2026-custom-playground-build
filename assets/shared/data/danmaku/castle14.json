@@ -18,7 +18,7 @@
 		{"at": 8, "enemy": "spirit_purple", "path": "stop-descend", "x": [70, 186], "y": -16, "count": 2, "gap": 0.4, "patterns": ["SH14_COIL"]},
 		{"at": 12, "enemy": "fairycannon", "path": "cannon", "x": [128], "y": -20, "patterns": ["SH14_CANNON"]},
 		{"at": 15, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 150, "patterns": ["SH14_WINGS"]},
-		{"at": 24, "enemy": "spinning_red", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["SH14_SPIN"]},
+		{"at": 24, "enemy": "spinning_red", "gift": "bomb", "path": "spin", "x": [40, 216], "y": -16, "count": 4, "gap": 0.3, "stop": [0, 70], "patterns": ["SH14_SPIN"]},
 		{"at": 28, "enemy": "mandragora", "path": "mandragora", "x": [50, 128, 206], "y": -10, "count": 3, "gap": 0, "hp": 40, "patterns": ["SH14_BLOOM"]},
 		{"at": 31, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH14_RING"]},
 		{"at": 33, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 12, "patterns": ["SH14_RING"]}
@@ -49,10 +49,10 @@
 	},
 	"phases": [
 		{"bar": 0, "name": "Fairy Sign \"First on the Guest List\"", "hp": 390, "time": 30, "move": "warp", "every": 2.59, "boss": "daiyousei", "who": "Daiyousei", "drops": {"point": 2, "powermini": 2}, "patterns": ["SH14_SPRIGS", "SH14_CURTSY"]},
-		{"bar": 1, "name": "Dark Sign \"Arriving With the Lights Off\"", "hp": 400, "time": 32, "drift": 44, "every": 2.52, "moveAt": 1.6, "veil": {"lanterns": 0, "rise": 0, "light": 62, "bossLight": 58, "grow": 170}, "boss": "rumia", "who": "Rumia", "keep": true, "drops": {"point": 2, "bomb": 1}, "patterns": ["SH14_CRESCENT", "SH14_DARK_ORBS"]},
+		{"bar": 1, "name": "Dark Sign \"Arriving With the Lights Off\"", "hp": 400, "time": 32, "drift": 44, "every": 2.52, "moveAt": 1.6, "veil": {"lanterns": 0, "rise": 0, "light": 62, "bossLight": 58, "grow": 170}, "boss": "rumia", "who": "Rumia", "keep": true, "drops": {"point": 2}, "patterns": ["SH14_CRESCENT", "SH14_DARK_ORBS"]},
 		{"bar": 2, "name": "Freeze Sign \"Fashionably Cold\"", "hp": 430, "time": 36, "drift": 50, "every": 4.1, "moveAt": 2.9, "frost": {"every": 4.1, "at": 1.75, "time": 0.9, "to": 60}, "boss": "cirno", "who": "Cirno", "keep": true, "drops": {"point": 2, "life": 1}, "patterns": ["SH14_SNOWGLOBE", "SH14_SNOWGLOBE_2", "SH14_COLD_SHOULDER"]},
-		{"bar": 3, "name": "Song Sign \"House Band at Midnight\"", "hp": 450, "time": 38, "drift": 56, "every": 3.72, "moveAt": 1.4, "veil": {"lanterns": 0, "rise": 0, "light": 74, "grow": 150}, "boss": "mystia", "who": "Mystia Lorelei", "keep": true, "drops": {"point": 2, "bomb": 1}, "patterns": ["SH14_BASSLINE", "SH14_CHORUS"]},
-		{"bar": 4, "name": "Color Sign \"The Gatekeeper's Night Off\"", "hp": 470, "time": 40, "drift": 40, "every": 3.9, "moveAt": 1.9, "boss": "meiling", "who": "Hong Meiling", "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH14_WALL", "SH14_PALM"]},
+		{"bar": 3, "name": "Song Sign \"House Band at Midnight\"", "hp": 450, "time": 38, "drift": 56, "every": 3.72, "moveAt": 1.4, "veil": {"lanterns": 0, "rise": 0, "light": 74, "grow": 150}, "boss": "mystia", "who": "Mystia Lorelei", "keep": true, "drops": {"point": 2}, "patterns": ["SH14_BASSLINE", "SH14_CHORUS"]},
+		{"bar": 4, "name": "Color Sign \"The Gatekeeper's Night Off\"", "hp": 470, "time": 40, "drift": 40, "every": 3.9, "moveAt": 1.9, "boss": "meiling", "who": "Hong Meiling", "keep": true, "drops": {"point": 3}, "patterns": ["SH14_WALL", "SH14_PALM"]},
 		{"bar": 5, "hp": 430, "time": 34, "drift": 56, "every": 2.62, "moveAt": 1.8, "boss": "remilia", "who": "Remilia Scarlet", "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH14_BATS", "SH14_DROPS", "SH14_RUBIES"]},
 		{"bar": 5, "name": "Blood Sign \"A Toast to Whoever Is Left\"", "hp": 480, "time": 42, "drift": 44, "every": 5.2, "moveAt": 2.3, "boss": "remilia", "keep": true, "drops": {"point": 3, "powermini": 2, "bomb": 1}, "patterns": ["SH14_GLASSES", "SH14_TOAST"]},
 		{"bar": 6, "name": "Scarlet Sign \"The Hostess Bows Last\"", "hp": 600, "time": 60, "at": [128, 60], "cycle": [["SH14_CURTAIN", "SH14_LANCES"], ["SH14_ENCORE", "SH14_FOOTLIGHTS"], ["SH14_CURTAIN", "SH14_BOUQUET"]], "cycleTime": [6.0, 6.0, 6.0], "boss": "remilia", "drops": {"point": 6}, "patterns": ["SH14_CURTAIN", "SH14_LANCES", "SH14_FOOTLIGHTS", "SH14_ENCORE", "SH14_BOUQUET"]}

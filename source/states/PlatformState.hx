@@ -993,6 +993,12 @@ class PlatformState extends MusicBeatState
 				}
 			}
 			else if (!locked && demo == null && controls.justPressed('ow_back')) openMenu();
+			if (chooser != null && talk != null && talk.finished && sceneLines.length == 0) sayNext(); // la pregunta, en cuanto esta escrita
+			if (asked != null && (chooser == null || !chooser.asking))
+			{
+				remove(asked, true).destroy();
+				asked = null;
+			}
 		}
 
 		if (menu == null)
@@ -2393,6 +2399,8 @@ class PlatformState extends MusicBeatState
 
 	// ------------------------------------------------------------------ el traje de MariSAD
 	var chooser:PlatformSuit;
+	/** «That one?», que sigue debajo mientras se contesta YES o NO, como en su maqueta A. */
+	var asked:RaymondDialogue;
 
 	/**
 	 * MariSAD aun no tiene vestido: Raymond deja que lo elija el jugador (el, 28/12/2026) y con lo elegido se sigue en `then`. Si Raymond no esta, sale de golpe detras de BF y
@@ -2567,7 +2575,8 @@ class PlatformState extends MusicBeatState
 		if (line == null)
 		{
 			sadFace(false);
-			remove(talk, true).destroy();
+			if (chooser == null) remove(talk, true).destroy();
+			else (asked = talk).arrow = false;
 			talk = null;
 			walk = null;
 			next();

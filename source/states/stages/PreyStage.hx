@@ -14,6 +14,7 @@ import states.stages.objects.PreyHUD;
 import states.stages.objects.PreyLights;
 import states.stages.objects.PreySkyParade;
 import states.stages.objects.PreySplashes;
+import states.stages.objects.SonicRatings;
 import substates.GameOverCustom;
 import substates.GameOverSubstate;
 
@@ -101,6 +102,7 @@ class PreyStage extends BaseStage
 	var hazards:PreyHazards;
 	var hud:PreyHUD;
 	var splashes:PreySplashes;
+	var ratings:SonicRatings;
 
 	// eventos y camara
 	var tweens:Map<String, FlxTween>;
@@ -520,6 +522,7 @@ class PreyStage extends BaseStage
 		forceGhost(true);
 
 		splashes = new PreySplashes(play);
+		ratings = new SonicRatings(play);
 
 		placeHitbox();
 		updateFloorY();
@@ -878,6 +881,7 @@ class PreyStage extends BaseStage
 	override function goodNoteHit(note:Note)
 	{
 		if (splashes != null) splashes.noteHit(note);
+		if (ratings != null) ratings.hit(note);
 	}
 
 	override function noteMiss(note:Note)

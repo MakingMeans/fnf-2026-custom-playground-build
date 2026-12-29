@@ -50,6 +50,8 @@ class VSliceStage extends BaseStage
 	var stageZoom:Float;
 	/** currentCameraZoom de V-Slice: el zoom sin el golpe. */
 	var currentZoom:Float;
+	/** Adonde va solo `currentZoom` con la curva "classicLerp" de ANIMANIA! (leida en su exe); null = a ningun sitio. */
+	var lerpZoom:Null<Float>;
 	/** cameraBopMultiplier de V-Slice: vuelve a 1 solo. */
 	var bopMult:Float;
 	var bopIntensity:Float;
@@ -95,6 +97,7 @@ class VSliceStage extends BaseStage
 		vsData = file != null ? Reflect.field(file, 'vslice') : null;
 		stageZoom = play.defaultCamZoom;
 		currentZoom = stageZoom;
+		lerpZoom = null;
 		overlayShaders = [];
 		overlayData = [];
 		if (vsData == null) return;
@@ -161,6 +164,7 @@ class VSliceStage extends BaseStage
 			spr.scale.set(scale[0], scale[1]);
 			spr.updateHitbox();
 		}
+		if (p.tint != null) spr.color = FlxColor.fromString(p.tint);
 		var scroll:Array<Float> = p.scroll;
 		if (scroll != null) spr.scrollFactor.set(scroll[0], scroll[1]);
 		spr.alpha = p.alpha == null ? 1 : p.alpha;
@@ -243,7 +247,9 @@ class VSliceStage extends BaseStage
 	{
 		if (!play.paused)
 		{
-			bopMult = FlxMath.lerp(1, bopMult, Math.exp(-elapsed * 3.125 * play.playbackRate));
+			var keep:Float = Math.exp(-elapsed * 3.125 * play.playbackRate);
+			bopMult = FlxMath.lerp(1, bopMult, keep);
+			if (lerpZoom != null) currentZoom = FlxMath.lerp(lerpZoom, currentZoom, keep);
 			camGame.zoom = currentZoom * bopMult;
 			play.defaultCamZoom = currentZoom;
 		}
@@ -501,6 +507,8 @@ class VSliceStage extends BaseStage
 		var ease:String = v.ease == null ? 'linear' : v.ease;
 		if (zoomTween != null) zoomTween.cancel();
 		zoomTween = null;
+		lerpZoom = ease == 'classicLerp' ? target : null; // la de ANIMANIA! va sola hasta el zoom nuevo, sin duracion
+		if (lerpZoom != null) return;
 		if (ease == 'INSTANT')
 		{
 			currentZoom = target;

@@ -11,7 +11,10 @@ Los tipos `shot` y `moves` los explica source/objects/danmaku/DmPattern.hx (DmVo
 Velocidades en pixeles de ToD por segundo (campo de 256 x 280), tiempos en segundos y angulos en radianes desde abajo (o desde ella con `aim`).
 
   python tools/danmaku_shots.py            comprueba y dice que cambiaria
-  python tools/danmaku_shots.py --poner    lo escribe en patterns.json y en las `phases` y las `waves` de su castillo (nada mas: ni dialogos ni textos)
+  python tools/danmaku_shots.py --poner    ya no escribe nada (29/12/2026): los castillos se cambian en su JSON
+
+**Esto es historia desde el 29/12/2026**: las cartas nuevas, la dificultad (entre Easy y Normal), las bombas y los nombres que ha cambiado el estan solo en
+assets/shared/data/danmaku. Los disenos de aqui son los de partida, en Normal, y todavia traen las jefas intermedias, que ya no existen.
 """
 import json
 import math
@@ -119,7 +122,9 @@ def swap(rule, wave):
 
 
 def main():
-    write = '--poner' in sys.argv
+    if '--poner' in sys.argv:
+        sys.exit('no: pisaria la dificultad, las cartas y los nombres de ahora. Los castillos se cambian en assets/shared/data/danmaku/castleN.json')
+    write = False
     known_path = os.path.join(DATA, 'patterns.json')
     known = json.load(open(known_path, encoding='utf-8'))
     known.update({n: p for n, p in PATTERNS.items()})
@@ -134,8 +139,6 @@ def main():
             continue
         if 'stage' in plan:
             restage(plan['stage'], level['waves'])
-        if 'midboss' in plan:
-            level['midboss']['phases'] = plan['midboss']
         for wave in level['waves']:
             wave['patterns'] = [swap(plan['waves'][n], wave) if n in plan.get('waves', {}) else n for n in wave.get('patterns', [])]
         if 'phases' in plan:

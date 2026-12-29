@@ -1,5 +1,6 @@
 package states.stages;
 
+import states.stages.objects.CodenameFeel;
 import flixel.FlxCamera;
 import flixel.input.keyboard.FlxKey;
 import flixel.math.FlxRect;
@@ -156,6 +157,7 @@ class TrickOrTroubleStage extends BikiniStage
 		}
 		dadBaseX = dad.x;
 		dadBaseY = dad.y;
+		zooming = true; // camZooming = true en su postCreate (tot.hx): los golpes de zoom, desde el principio y no desde la primera nota
 
 		setupHud();
 		setupSemaforo();
@@ -217,7 +219,7 @@ class TrickOrTroubleStage extends BikiniStage
 		for (spr in barParts.concat([fire, barUlti])) spr.alpha = 0;
 		ultiFill.clipRect = new FlxRect(0, 0, 0, ultiFill.frameHeight);
 
-		// los textos, abajo a la izquierda con la fuente Unutterable (en el mod, x 80 sin updateHitbox y ancho 1000)
+		// los textos, abajo a la izquierda con la fuente Unutterable (comparado con un video de la V4 el 29/12/2026: iban 400 px a la derecha)
 		var texts:Array<FlxText> = [hud.missesTxt, hud.scoreTxt, hud.accuracyTxt];
 		var ys:Array<Float> = [600, 630, 660];
 		for (i in 0...texts.length)
@@ -228,8 +230,8 @@ class TrickOrTroubleStage extends BikiniStage
 			txt.borderStyle = NONE;
 			txt.fieldWidth = 1000;
 			txt.updateHitbox();
-			txt.x = 80 + txt.frameWidth * (1 - txt.scale.x) / 2;
-			txt.y = y + txt.frameHeight * (1 - txt.scale.y) / 2;
+			txt.x = 80;
+			txt.y = y;
 			txt.cameras = hudCams;
 			txt.alpha = 0;
 		}
@@ -560,6 +562,12 @@ class TrickOrTroubleStage extends BikiniStage
 			dad.x = dadBaseX + Math.cos(dadSineTime / 2) * 1.5 * 60;
 			dad.angle = Math.cos(dadSineTime / 2) * 60 / 50;
 		}
+	}
+
+	override function updatePost(elapsed:Float)
+	{
+		super.updatePost(elapsed);
+		if (!CodenameFeel.old) hideRival(); // la fila de sus rivales no se ve en el mod: quedaba detras de la barra de vida
 	}
 
 	// ------------------------------------------------------------------ pasos (tot.hx y los scripts de la cancion)

@@ -236,7 +236,8 @@ class KinemortoStage extends DustinStage
 		burst.animation.finishCallback = function(name:String)
 		{
 			burst.visible = false;
-			screenCoverer([false, 0xFF000000, 1, 4, 'linear', 'In', 'camHUD', 'back']);
+			// empezando a mitad (practica), la explosion se ve tarde y el suceso que quita este negro (paso 872) ya ha pasado
+			if (curStep < 872) screenCoverer([false, 0xFF000000, 1, 4, 'linear', 'In', 'camHUD', 'back']);
 		};
 		add(burst);
 
@@ -374,8 +375,8 @@ class KinemortoStage extends DustinStage
 		if (on('impact', -1)) chars.push(impact);
 		if (on('glitch', 0)) chars.push(glitching);
 		if (val('bnBright') > 0 && val('bnSize') > 0) chars.push(bloomNew);
-		if (bloomOn) chars.push(bloom);
-		if (satOn) chars.push(saturation);
+		// sin bloom ni saturacion: snowdin_river.hx los pone en create(), antes de que existan (los personajes siguen en color
+		// cuando el fondo se queda gris; visto en el video, 28/12)
 		chars.push(snow2);
 		if (grayOn) chars.push(blackwhite);
 		if (staticOn) chars.push(oldstatic);
@@ -601,9 +602,9 @@ class KinemortoStage extends DustinStage
 		});
 	}
 
+	/** Se suman: con un tiron caben dos impactos en un fotograma y el segundo perdia la lista (HUD y personajes ocultos). */
 	function hideAllCameras()
 	{
-		hiddenCams = [];
 		for (cam in FlxG.cameras.list)
 			if (cam.visible)
 			{

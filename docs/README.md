@@ -36,6 +36,8 @@ pendientes. Leer solo lo que pida la tarea.
 | La noche de pruebas que ha pedido (sin empezar) | `PLAN_NOCHE.md` |
 | El Star Road: el mundo con forma de estrella que dibujó él, por qué está así y qué falta (27/12/2026) | `PLAN_STAR_WORLD.md` |
 | Lo que apuntó el 28/12/2026 para hacerlo de una vez, de noche (Star Road, Flowering Night, W5, Overhead, W13...) | `PLAN_NOCHE_2026-12-28.md` |
+| **Todo lo que él va pidiendo, con casillas** (se tacha al hacerlo y verlo) | `LISTA_DE_PEDIDOS.md` |
+| **El plan de la noche del 29/12/2026**: sus palabras, las tareas, quién lleva cada una y las reglas | `PLAN_NOCHE_2026-12-29.md` |
 | MariSAD: las dos carreras y el jefe del Black Switch (27/12/2026) | `specs/platforming.md`; la idea y de dónde sale, en `PLAN_MARISAD.md` |
 | Las maldiciones de Raymond, los rezos de la tienda, su séptimo encuentro y el hueco de carta que se compra | `specs/curses.md` |
 | Las secciones propias dentro de una canción: almas, hojas de dibujo y 6 teclas | `specs/song-sections.md` |
@@ -55,6 +57,7 @@ pendientes. Leer solo lo que pida la tarea.
 | **El super plan** (danmaku, Raymond, las cuatro tiendas, música, 6 teclas, créditos), programado la noche del 24 al 25/12 | `PLAN_SUPER.md` |
 | Combinaciones de cartas, objetos y maldiciones, y problemas de interfaz: decididos por él el 25/12 y programados | `AUDITORIA_SINERGIAS.md`, `AUDITORIA_UX.md` |
 | El mapa (tecla M), sus rutas, sus nubes o las pistas de los tenderos | `specs/world-map.md` |
+| El teatro de MariSAD de W14: los 38 dibujos seguidos | `specs/drawing-show.md` |
 | Los eventos cortos del mapa (uno por mundo, una sola vez) | `specs/map-events.md` (diseño, en `PLAN_MAPA_Y_EVENTOS.md`) |
 | Portar o arreglar una canción | `specs/songs.md` → `SONG_PORTS.md` (sección de la canción) |
 | Saber qué mod hay en cada carpeta de `D:/fnf-mods`, su motor, sus canciones y si su código es público | `MODS_ORIGEN.md` |

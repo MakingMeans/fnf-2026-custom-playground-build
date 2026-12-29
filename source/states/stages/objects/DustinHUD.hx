@@ -926,6 +926,8 @@ class DustinLyrics
 	public var size:Int = 32;
 	public var borderSize:Float = 2;
 	public var showHistory:Bool = true;
+	/** Las letras van justo debajo de esto (null: encima de todo). Bikini Horrors: la vineta o la barra de vida. */
+	public var under:flixel.FlxBasic = null;
 
 	public function new(cam:FlxCamera)
 	{
@@ -1000,7 +1002,9 @@ class DustinLyrics
 		txt.y += yOffset;
 		txt.scrollFactor.set();
 		txt.cameras = [cam];
-		FlxG.state.add(txt);
+		var at:Int = under != null ? FlxG.state.members.indexOf(under) : -1;
+		if (at >= 0) FlxG.state.insert(at, txt);
+		else FlxG.state.add(txt);
 		texts.push(txt);
 	}
 

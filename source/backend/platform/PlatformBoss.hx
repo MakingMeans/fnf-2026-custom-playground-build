@@ -37,8 +37,10 @@ typedef BossState =
 	/** Por que objeto empieza a tirar. */
 	var deck:Int;
 	var seed:Int;
-	/** La seta ya ha caido: sale una vez por pelea. */
+	/** La seta ya ha caido: una por mitad. */
 	var fed:Bool;
+	/** Las veces que se ha intentado: cambia los dos sitios de ORDER que tienen dos ataques. */
+	var mix:Int;
 	var shots:Array<BossShot>;
 }
 
@@ -49,8 +51,10 @@ typedef BossState =
  *  - Se la puede pisar siempre, menos con algo encima de la cabeza, volando o corriendo a su sitio. Su cuerpo solo hace dano cayendo en picado.
  *  - Cada pisoton trae su ataque (ORDER). Lo prestado: las cosas, la flor de fuego, la capa y las estrellas. Lo suyo, de Touhou (el, 28/12/2026): Blazing Star (embiste en la
  *    escoba: la primera pasada por el suelo, se salta; la segunda por alto, se queda uno abajo), Stardust Reverie (desde arriba le llueven estrellas), Earthlight Ray (columnas
- *    de luz donde avisa) y el Master Spark, que le explota en la cara y cierra cada mitad.
- *  - Con las estrellas cae una seta justo encima de ella (una por vuelta): si le llega, recupera un pisoton; BF puede cogerla antes, y le cura a el.
+ *    de luz donde avisa), Asteroid Belt (estrellas en fila, a dos alturas) y Orreries Sun (cuatro orbes que le dan vueltas y luego salen a por el).
+ *  - **Los Master Spark** (el, 28/12/2026: «que los primeros sean de verdad y que solo el ultimo se le estropee»): el primero, de lado a lado (hay que ponerse detras de ella);
+ *    el segundo, desde el aire hacia abajo, y le persigue; el ultimo se apaga nada mas salir, no le hace caso y le explota en la cara.
+ *  - Raymond, desde su nube, le tira una seta en cada mitad: si le llega, recupera un pisoton; BF puede cogerla antes, y le cura a el.
  */
 class PlatformBoss
 {
@@ -74,8 +78,16 @@ class PlatformBoss
 	public static inline final BLAZE:Int = 5;
 	public static inline final DUST:Int = 6;
 	public static inline final RAY:Int = 7;
-	/** Lo que hace en cada pisoton. */
-	static final ORDER:Array<Int> = [BORROW, FIRE, BLAZE, STARS, SPARK, CAPE, DUST, STARS, RAY, SPARK];
+	/** El Master Spark desde el aire, las estrellas en fila, los orbes y el Master Spark que falla. */
+	public static inline final METEOR:Int = 8;
+	public static inline final BELT:Int = 9;
+	public static inline final ORBS:Int = 10;
+	public static inline final FINAL:Int = 11;
+	public static inline final ATTACKS:Int = 12;
+	/** Lo que hace en cada pisoton; con dos, uno en cada intento. */
+	static final ORDER:Array<Array<Int>> = [[BORROW], [FIRE], [BLAZE], [SPARK], [STARS], [CAPE], [BELT, RAY], [METEOR], [ORBS, DUST], [FINAL]];
+	/** De donde sale el siguiente cuando no se la consigue pisar. */
+	static final OTHERS:Array<Int> = [BORROW, FIRE, BLAZE, DUST, RAY, BELT, ORBS];
 
 	public static inline final EGG:Int = 0;
 	public static inline final PUMPKIN:Int = 1;
@@ -87,6 +99,9 @@ class PlatformBoss
 	/** Una estrella que cae recta, y una columna de luz (`x`, su centro; `t`, desde que aviso). */
 	public static inline final DROP:Int = 7;
 	public static inline final PILLAR:Int = 8;
+	/** Una estrella de Asteroid Belt, que va recta, y un orbe ya lanzado. En estos dos y en DROP, que no botan, `hops` es su color. */
+	public static inline final STREAK:Int = 9;
+	public static inline final ORB:Int = 10;
 
 	static inline final ONE:Int = PlatformWorld.ONE;
 	static inline final TILE:Int = PlatformWorld.TILE;
@@ -100,7 +115,7 @@ class PlatformBoss
 	/** Lo que dura el aviso, y estar bajo el sombrero. */
 	public static inline final WARNING:Int = 48;
 	public static inline final HIDING:Int = 46;
-	static final RESTS:Array<Int> = [120, 120, 150, 160, 260, 170, 140, 140];
+	static final RESTS:Array<Int> = [120, 120, 150, 160, 170, 170, 140, 140, 170, 120, 130, 260];
 	/** En un sitio mas ancho que el de siempre (13 casillas), BF tarda mas en alcanzarla: por cada casilla de mas, descansa esto de mas. */
 	static inline final REACH:Int = 14;
 	/** Lo que corre, y a que distancia de la pared se planta. */
@@ -132,10 +147,42 @@ class PlatformBoss
 	public static inline final BURST:Int = 30;
 	static inline final STARS_END:Int = 56;
 	public static inline final STAR_LIFE:Int = 150;
-	/** Master Spark: lo que carga, las estrellas que le dan vueltas y lo que anda mientras. */
+	/** Master Spark: lo que apunta (ya sin girarse), lo que dura el rayo, lo que tarda en abrirse y en cerrarse, y su alto. */
+	public static inline final AIM:Int = 132;
+	public static inline final BEAM_ON:Int = 66;
+	static inline final OPENS:Int = 5;
+	static inline final SHUTS:Int = 8;
+	public static inline final BEAM_TALL:Int = 46 * ONE;
+	/** El de arriba (Dragon Meteor): lo alto que va, hasta cuando sigue a BF, cuando dispara, lo que dura, lo que corre barriendo y su media anchura. */
+	static inline final ALOFT:Int = 112 * ONE;
+	public static inline final HOVER:Int = 96;
+	public static inline final DOWN:Int = 142;
+	public static inline final DOWN_ON:Int = 98;
+	static inline final SWEEP:Int = 256;
+	public static inline final DOWN_HALF:Int = 25 * ONE;
+	/** El que falla: lo que carga, las estrellas que le dan vueltas y lo que anda mientras; cuando se apaga, cuando lo intenta otra vez y cuando le explota. */
 	public static inline final CHARGE:Int = 176;
 	public static inline final RING:Int = 6;
 	static inline final CREEP:Int = 120;
+	public static inline final CUT:Int = 200;
+	public static final BUZZES:Array<Int> = [262, 340];
+	public static inline final BOOM:Int = 400;
+	/** Asteroid Belt: cuando sale la primera fila, cada cuanto y las filas (0, a los pies; 1, por encima; 2, de las que piden el salto entero). */
+	static inline final BELT_FROM:Int = 16;
+	static inline final BELT_EACH:Int = 50;
+	static final BELTS:Array<Array<Int>> = [[0, 1, 2, 0], [0, 2, 1, 2]];
+	static final ROWS:Array<Array<Int>> = [[8], [38, 54], [8, 24]];
+	static inline final STREAM:Int = 500;
+	/** Orreries Sun: los orbes, cuando sale el primero y cada cuanto los demas. */
+	public static inline final PLANETS:Int = 4;
+	public static inline final ORB_GO:Int = 118;
+	public static inline final ORB_EACH:Int = 26;
+	static inline final ORB_SPEED:Int = 600;
+	static inline final ORBS_END:Int = 224;
+	/** La nube de Raymond, desde la esquina de la sala, y lo que tarda la seta en llegar encima de MariSAD. */
+	public static inline final NEST_X:Int = 30;
+	public static inline final NEST_Y:Int = 128;
+	static inline final FEED:Int = 100;
 	/** Blazing Star: cuando arranca cada pasada, lo que corre, lo alto de la segunda y cuando aterriza. */
 	public static inline final DASH_LOW:Int = 16;
 	public static inline final DASH_HIGH:Int = 124;
@@ -146,7 +193,7 @@ class PlatformBoss
 	static inline final RAIN_FROM:Int = 34;
 	static inline final RAIN_EACH:Int = 22;
 	static inline final RAIN_TO:Int = 184;
-	static inline final RAIN_END:Int = 228;
+	public static inline final RAIN_END:Int = 228;
 	/** Earthlight Ray: cuando avisa cada tanda, cuanto tarda en salir la luz y cuanto dura; media anchura. */
 	public static final RAYS:Array<Int> = [8, 92];
 	public static inline final RAY_WAIT:Int = 46;
@@ -190,11 +237,11 @@ class PlatformBoss
 
 	/** Esperando, antes de que llegue BF; o como si acabara de llegar, si se repite. `luck`: cuantas veces ya; cambia el orden de lo que hace. */
 	public function fresh(luck:Int, ?act:Int):BossState
-		return {act: act == null || act == AWAY ? AWAY : act == GONE ? GONE : MET, t: 0, x: spot, y: floor, right: false, side: true, life: LIFE, hearts: HEARTS, safe: 0, attack: BORROW, round: 0, deck: 0, seed: 7 + luck * 31, fed: false, shots: []};
+		return {act: act == null || act == AWAY ? AWAY : act == GONE ? GONE : MET, t: 0, x: spot, y: floor, right: false, side: true, life: LIFE, hearts: HEARTS, safe: 0, attack: BORROW, round: 0, deck: 0, seed: 7 + luck * 31, fed: false, mix: luck, shots: []};
 
 	public static function copy(from:BossState):BossState
 		return from == null ? null : {act: from.act, t: from.t, x: from.x, y: from.y, right: from.right, side: from.side, life: from.life, hearts: from.hearts, safe: from.safe, attack: from.attack,
-			round: from.round, deck: from.deck, seed: from.seed, fed: from.fed, shots: [for (one in from.shots) {kind: one.kind, x: one.x, y: one.y, vx: one.vx, vy: one.vy, t: one.t, hops: one.hops}]};
+			round: from.round, deck: from.deck, seed: from.seed, fed: from.fed, mix: from.mix, shots: [for (one in from.shots) {kind: one.kind, x: one.x, y: one.y, vx: one.vx, vy: one.vy, t: one.t, hops: one.hops}]};
 
 	/** Las paredes estan puestas: de cuando llega BF a cuando ella se va. */
 	public static inline function closed(f:BossState):Bool
@@ -217,7 +264,7 @@ class PlatformBoss
 				switch (f.attack)
 				{
 					case BORROW: lifting(f) > -1;
-					case CAPE | SPARK: true;
+					case CAPE | SPARK | METEOR | FINAL: true;
 					case BLAZE: f.t < DASH_END;
 					case DUST: f.t < RAIN_END - RISE;
 					default: false;
@@ -239,14 +286,29 @@ class PlatformBoss
 	static inline function item(f:BossState, k:Int):Int
 		return (f.deck + k * (f.deck > 3 ? 3 : 1)) % 4;
 
-	/** Lo lejos que van de ella las estrellas del Master Spark. */
+	/** El rayo esta abierto y quema: el de lado o el de arriba. */
+	public static inline function burning(f:BossState):Bool
+		return f.act == ATTACK && (f.attack == SPARK ? f.t >= AIM + OPENS && f.t < AIM + BEAM_ON - SHUTS : f.attack == METEOR && f.t >= DOWN + OPENS && f.t < DOWN + DOWN_ON - SHUTS);
+
+	/** Asteroid Belt: los pasos desde que tiro la ultima fila. */
+	public static function launched(f:BossState):Int
+		return f.t < BELT_FROM ? 999 : (f.t - BELT_FROM) % BELT_EACH;
+
+	/** Lo que lleva alrededor: cuantos y desde cual (los orbes se van yendo). */
+	public static function circling(f:BossState):Int
+		return f.act != ATTACK ? 0 : f.attack == FINAL ? (f.t < CUT ? RING : 0) : f.attack == ORBS ? (f.t < ORB_GO + (PLANETS - 1) * ORB_EACH ? PLANETS : 0) : 0;
+
+	public static inline function thrown(f:BossState):Int
+		return f.attack != ORBS || f.t < ORB_GO ? 0 : Std.int((f.t - ORB_GO) / ORB_EACH) + 1;
+
+	/** Lo lejos que van de ella las estrellas del Master Spark que falla, y los orbes. */
 	public static function ringWide(t:Int):Float
 		return t < 60 ? 14 + 40 * t / 60 : 54 - 6 * Math.sin((t - 60) / 11);
 
-	/** La estrella `k` del Master Spark: su centro. */
+	/** La estrella o el orbe `k`: su centro. */
 	public static function ringAt(f:BossState, k:Int):Array<Int>
 	{
-		var turn:Float = f.t * 0.045 + k * Math.PI * 2 / RING, wide:Float = ringWide(f.t);
+		var turn:Float = f.t * 0.045 + k * Math.PI * 2 / (f.attack == ORBS ? PLANETS : RING), wide:Float = ringWide(f.t);
 		return [f.x + Math.round(Math.cos(turn) * wide) * ONE, f.y - 16 * ONE + Math.round(Math.sin(turn) * wide) * ONE];
 	}
 
@@ -381,12 +443,12 @@ class PlatformBoss
 		else flee(f, him);
 	}
 
-	/** Cada pisoton, su ataque: los cinco, dos vueltas. El de las estrellas, a veces cambiado por uno de los de antes. */
+	/** Cada pisoton, su ataque. */
 	function choose(f:BossState)
 	{
 		// si no consigue pisarla, el mismo pisoton le trae otro de los suyos: que no sea siempre lo mismo
-		var at:Int = (LIFE - f.life) % ORDER.length;
-		f.attack = f.round % 2 == 0 || ORDER[at] == SPARK ? ORDER[at] : [BORROW, FIRE, BLAZE, DUST, RAY][dice(f, 5)];
+		var mine:Array<Int> = ORDER[(LIFE - f.life) % ORDER.length];
+		f.attack = f.round % 2 == 0 || mine[0] == FINAL ? mine[f.mix % mine.length] : OTHERS[dice(f, OTHERS.length)];
 		f.round++;
 		f.deck = dice(f, 8);
 		go(f, WARN);
@@ -396,9 +458,10 @@ class PlatformBoss
 	function rest(f:BossState)
 	{
 		go(f, REST);
-		if (f.attack != STARS || f.fed) return;
-		f.fed = true; // le cae encima (el, 28/12/2026: que la coja mas a menudo): para que no, BF tiene que quitarsela saltando
-		f.shots.push({kind: MUSHROOM, x: f.x, y: floor - 128 * ONE, vx: 0, vy: 0, t: 0, hops: 0});
+		if (f.attack != STARS && f.attack != METEOR || f.fed) return;
+		f.fed = true; // le cae encima (el, 28/12/2026: que la coja mas a menudo): para que no, BF tiene que quitarsela saltando. Se la tira Raymond
+		var from:Int = left + NEST_X * ONE;
+		f.shots.push({kind: MUSHROOM, x: from, y: floor - (NEST_Y + 10) * ONE, vx: Std.int((f.x - from) / FEED), vy: -160, t: 0, hops: 0});
 		world.heard.push('mushroom');
 	}
 
@@ -492,6 +555,7 @@ class PlatformBoss
 					var k:Int = Std.int((f.t - RAIN_FROM) / RAIN_EACH);
 					var at:Int = k % 2 == 0 ? him : left + TILE * ONE + dice(f, world.file.boss.w - 2) * TILE * ONE;
 					shoot(f, DROP, Std.int(Math.max(left + 8 * ONE, Math.min(right - 8 * ONE, at))), floor - 176 * ONE, 0, 240);
+					f.shots[f.shots.length - 1].hops = k; // su color
 				}
 				if (f.t >= RAIN_END) rest(f);
 			case RAY:
@@ -505,15 +569,87 @@ class PlatformBoss
 					world.heard.push('aim');
 				}
 				if (f.t >= RAY_END) rest(f);
-			default:
-				f.x += him > f.x ? CREEP : -CREEP;
+			case SPARK:
+				// apunta andando y ya no se gira: detras de ella no llega
+				if (f.t == 1) world.heard.push('aimed');
+				if (f.t < AIM && Math.abs(f.x - (f.right ? right : left)) > (right - left) >> 1) f.x += way * CREEP;
+				if (f.t == AIM) world.heard.push('beam');
+				if (f.t >= AIM + BEAM_ON) spent(f);
+			case METEOR:
+				if (f.t <= RISE) f.y = floor - Std.int(ALOFT * f.t / RISE);
+				else if (f.t <= HOVER)
+				{
+					var off:Int = him - f.x;
+					f.right = off > 0;
+					f.x += Std.int(Math.max(-DRIFT, Math.min(DRIFT, off)));
+				}
+				else if (f.t == HOVER + 1) world.heard.push('aimed');
+				else if (f.t == DOWN)
+				{
+					// barre hacia el, si por ahi le queda sitio para correr; si se ha metido en el rincon, hacia el otro lado
+					var room:Int = him > f.x ? right - f.x : f.x - left;
+					f.side = (him > f.x) == (room > SWEEP * DOWN_ON + DOWN_HALF + 20 * ONE);
+					world.heard.push('beam');
+				}
+				else if (f.t > DOWN && f.t < DOWN + DOWN_ON) f.x += f.side ? SWEEP : -SWEEP;
+				else if (f.t >= DOWN + DOWN_ON)
+				{
+					if (f.t == DOWN + DOWN_ON) world.heard.push('spent');
+					f.y = floor - Std.int(ALOFT * Math.max(0, DOWN + DOWN_ON + RISE - f.t) / RISE);
+					if (f.t >= DOWN + DOWN_ON + RISE) rest(f);
+				}
+				f.x = Std.int(Math.max(left + HALF, Math.min(right - HALF, f.x)));
+			case BELT:
 				f.right = him > f.x;
-				if (f.t >= CHARGE)
+				way = f.right ? 1 : -1;
+				if (f.t >= BELT_FROM && (f.t - BELT_FROM) % BELT_EACH == 0)
+				{
+					var list:Array<Int> = BELTS[f.deck % BELTS.length], k:Int = Std.int((f.t - BELT_FROM) / BELT_EACH);
+					if (k < list.length)
+					{
+						for (high in ROWS[list[k]])
+						{
+							shoot(f, STREAK, f.x + way * 10 * ONE, floor - high * ONE, way * STREAM, 0);
+							f.shots[f.shots.length - 1].hops = k + (high >> 3);
+						}
+						world.heard.push('belt');
+					}
+					else rest(f);
+				}
+			case ORBS:
+				f.right = him > f.x;
+				if (f.t < ORB_GO) f.x += him > f.x ? CREEP : -CREEP;
+				else if ((f.t - ORB_GO) % ORB_EACH == 0 && f.t < ORB_GO + PLANETS * ORB_EACH)
+				{
+					var k:Int = Std.int((f.t - ORB_GO) / ORB_EACH), at:Array<Int> = ringAt(f, k);
+					var dx:Float = him - at[0], dy:Float = s.y + (PlatformWorld.HEIGHT * ONE >> 1) - at[1], far:Float = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+					shoot(f, ORB, at[0], at[1], Std.int(dx / far * ORB_SPEED), Std.int(dy / far * ORB_SPEED));
+					f.shots[f.shots.length - 1].hops = k;
+					world.heard.push('orb');
+				}
+				if (f.t >= ORBS_END) rest(f);
+			default: // el que falla
+				if (f.t < CHARGE)
+				{
+					f.x += him > f.x ? CREEP : -CREEP;
+					f.right = him > f.x;
+				}
+				if (f.t == CHARGE) world.heard.push('beam');
+				if (f.t == CUT) world.heard.push('cut');
+				if (BUZZES.indexOf(f.t) > -1) world.heard.push('buzz');
+				if (f.t >= BOOM)
 				{
 					world.heard.push('backfire');
 					rest(f);
 				}
 		}
+	}
+
+	/** Se acaba el rayo. */
+	inline function spent(f:BossState)
+	{
+		world.heard.push('spent');
+		rest(f);
 	}
 
 	/** Lo que ha soltado: cae, bota y rebota en las paredes. */
@@ -535,19 +671,20 @@ class PlatformBoss
 			}
 			one.x += one.vx;
 			one.y += one.vy;
-			var pull:Int = switch (one.kind) { case FLAME: 40; case STAR: 32; case MUSHROOM: 6; case DROP: 12; default: 48; };
+			if (one.kind == MUSHROOM && one.t == FEED) one.vx = 0;
+			var pull:Int = switch (one.kind) { case FLAME: 40; case STAR: 32; case MUSHROOM: 6; case DROP: 12; case STREAK | ORB: 0; default: 48; };
 			one.vy = Std.int(Math.min(one.kind == MUSHROOM ? 260 : 1100, one.vy + pull));
 			var half:Int = one.kind == FLAME ? 4 * ONE : 8 * ONE;
 			if (one.x < left + half || one.x > right - half)
 			{
 				one.x = one.x < left + half ? left + half : right - half;
 				one.vx = -one.vx;
-				if (one.kind == FLAME || one.kind == BALL) gone = true;
+				if (one.kind == FLAME || one.kind == BALL || one.kind == STREAK || one.kind == ORB) gone = true;
 			}
 			if (one.y > floor - half && one.vy > 0)
 			{
 				one.y = floor - half;
-				one.hops++;
+				if (one.kind != ORB) one.hops++;
 				switch (one.kind)
 				{
 					case EGG:
@@ -562,7 +699,7 @@ class PlatformBoss
 						gone = one.hops > 2;
 					case FLAME: one.vy = -520;
 					case STAR: one.vy = -760;
-					case DROP: gone = true;
+					case DROP | ORB: gone = true;
 					default: one.vy = 0;
 				}
 				if (one.kind < BALL || one.kind == BALL && one.hops == 1) world.heard.push('clack');
@@ -597,8 +734,14 @@ class PlatformBoss
 	/** Ella y BF. */
 	function meet(s:PlatformState, f:BossState, him:Int, jump:Bool)
 	{
-		if (f.act == ATTACK && f.attack == SPARK && f.safe == 0)
-			for (k in 0...RING)
+		if (burning(f) && f.safe == 0 && (f.attack == SPARK ? (him - f.x) * (f.right ? 1 : -1) > 6 * ONE && s.y + PlatformWorld.HEIGHT * ONE > floor - BEAM_TALL
+			: Math.abs(him - f.x) < DOWN_HALF && s.y > f.y - TALL))
+		{
+			wound(s, f, f.x);
+			return;
+		}
+		if (f.safe == 0)
+			for (k in thrown(f)...circling(f))
 			{
 				var at:Array<Int> = ringAt(f, k);
 				if (Math.abs(at[0] - him) >= SIZE + (PlatformWorld.WIDTH * ONE >> 1) || Math.abs(at[1] - s.y - (PlatformWorld.HEIGHT * ONE >> 1)) >= SIZE + (PlatformWorld.HEIGHT * ONE >> 1)) continue;

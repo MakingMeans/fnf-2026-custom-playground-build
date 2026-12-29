@@ -173,6 +173,40 @@ def _mx_to_m3d(node):
             _mx_to_m3d(v)
 
 
+def _mark_blends(node, lighten):
+    """Las mezclas de los simbolos ("B", BTA 1.3), que nuestro flxanimate no lee. 0 (sumar): marca en `IN` que entiende `PsychFlxAnimate`. 8 (aclarar):
+    en el mod no se ve (medido en el video de la muerte de Winter Horrorland: la olla sale con su color), asi que se queda transparente."""
+    found = False
+    if isinstance(node, dict):
+        if 'SN' in node and node.get('B') == 0:
+            node['IN'] = 'mz-add'
+            found = True
+        if 'SN' in node and node.get('B') == 8 and lighten:
+            node['C'] = {'M': 'CA', 'AM': 0}
+        for v in node.values():
+            found = _mark_blends(v, lighten) or found
+    elif isinstance(node, list):
+        for v in node:
+            found = _mark_blends(v, lighten) or found
+    return found
+
+
+# atlas con mezcla «aclarar» comprobada en video y con una mascara cuyo dibujo es ya lo que se ve (el borde de la olla): (atlas) -> simbolos con la mascara
+LIGHTEN_OFF = ('bf-xmas-wh-death',)
+MASK_PICTURE = {'bf-xmas-wh-death': ('котёл - копия',)}
+
+
+def _mask_to_picture(data, symbols):
+    """Nuestro flxanimate no recorta bien con mascaras (la olla de Winter Horrorland salia tapada por una mancha negra). En estos simbolos la capa que hace
+    de mascara es el mismo dibujo ya recortado: se queda ella, como capa normal, y las recortadas se van."""
+    for sym in data['SD']['S']:
+        if sym['SN'] in symbols:
+            layers = [layer for layer in sym['TL']['L'] if not layer.get('Clpb')]
+            for layer in layers:
+                layer.pop('LT', None)
+            sym['TL']['L'] = layers
+
+
 def copy_animate(src, dst):
     """Copia un atlas de Animate (Animation.json y spritemaps) si ha cambiado; Animation.json, con las matrices en M3D."""
     os.makedirs(dst, exist_ok=True)
@@ -180,6 +214,10 @@ def copy_animate(src, dst):
         if name == 'Animation.json':
             data = read_json(os.path.join(src, name))
             _mx_to_m3d(data)
+            atlas = os.path.basename(os.path.normpath(dst))
+            if _mark_blends(data, atlas in LIGHTEN_OFF):
+                data['mzAdd'] = True
+            _mask_to_picture(data, MASK_PICTURE.get(atlas, ()))
             text = json.dumps(data, separators=(',', ':'), ensure_ascii=False)
             out = os.path.join(dst, name)
             old = open(out, encoding='utf-8').read() if os.path.exists(out) else None
@@ -393,6 +431,8 @@ def convert_stage(mod, stage_id, out_name, image_dir, *, factors=None, skip=None
                 'flipX': p.get('flipX', False), 'flipY': p.get('flipY', False), 'angle': p.get('angle', 0),
                 'blend': p.get('blend', ''), 'danceEvery': p.get('danceEvery', 0),
                 'antialias': not p.get('isPixel', False), 'scale': list(scale)}
+        if p.get('color'):
+            prop['tint'] = p['color']
         if asset.startswith('#'):
             prop['color'] = asset
         else:

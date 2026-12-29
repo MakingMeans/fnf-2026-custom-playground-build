@@ -21,7 +21,7 @@
 		{"at": 14, "enemy": "icebutterfly", "path": "butterfly", "x": [186], "y": 310, "hp": 150, "patterns": ["SH11_WINGS"]},
 		{"at": 23, "enemy": "spirit_blue", "path": "pass-left", "x": [280], "y": [40], "patterns": ["SH11_WISP"]},
 		{"at": 24.5, "enemy": "spirit_blue", "path": "pass-right", "x": [-24], "y": [60], "patterns": ["SH11_WISP"]},
-		{"at": 28, "enemy": "fairy_green", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH11_RING"]},
+		{"at": 28, "enemy": "fairy_green", "gift": "bomb", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH11_RING"]},
 		{"at": 30, "enemy": "fairy_blue", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 6, "gap": 0.35, "hp": 11, "patterns": ["SH11_RING"]},
 		{"at": 33, "enemy": "nenuphar", "path": "nenuphar", "x": [40, 128, 216], "y": -16, "count": 3, "gap": 0.3, "patterns": ["SH11_LOTUS"]},
 		{"at": 36, "enemy": "fairycannon", "path": "cannon", "x": [60, 196], "y": -20, "count": 2, "gap": 0, "patterns": ["SH11_CANNON"]},
@@ -31,9 +31,6 @@
 		{"at": 50, "enemy": "fairy_green", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["SH11_PAIR"]},
 		{"at": 50, "enemy": "fairy_red", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 11, "patterns": ["SH11_PAIR"]}
 	],
-	"midboss": {"at": 22, "boss": "cirno", "name": "Cirno", "color": "#80E0FF", "phases": [
-		{"bar": 0, "name": "Ice Sign \"Still Not a Snowman\"", "hp": 330, "time": 28, "drift": 50, "every": 4.32, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "powermini": 6, "bomb": 1}, "patterns": ["SH11_FLURRY", "SH11_CUBES"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "happy", "text": "Welcome, welcome. Mind the last step. It isn't there."},
@@ -59,10 +56,11 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 390, "time": 32, "drift": 50, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH11_BUTTERFLIES", "SH11_SOULS", "SH11_INCENSE"]},
-		{"bar": 0, "name": "Soul Sign \"An Evening Walk, One Way\"", "hp": 430, "time": 40, "drift": 40, "every": 5.6, "moveAt": 2.4, "keep": true, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["SH11_STROLL", "SH11_ESCORT"]},
+		{"bar": 0, "hp": 390, "time": 32, "drift": 50, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH11_BUTTERFLIES", "SH11_SOULS", "SH11_INCENSE"]},
+		{"bar": 0, "name": "Soul Sign \"An Evening Walk, One Way\"", "hp": 430, "time": 40, "drift": 40, "every": 5.6, "moveAt": 2.4, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH11_STROLL", "SH11_ESCORT"]},
 		{"bar": 1, "hp": 400, "time": 32, "drift": 46, "every": 2.72, "moveAt": 1.8, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH11_WALTZ", "SH11_SLEEVE"]},
 		{"bar": 1, "name": "Blossom Sign \"The Tree That Blooms for Nobody\"", "hp": 540, "time": 48, "drift": 36, "every": 5.58, "moveAt": 1.7, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH11_CHERRY", "SH11_FALLING", "SH11_LAST_GUESTS"]},
-		{"bar": 2, "name": "Farewell Sign \"Stay Until the Last Petal\"", "hp": 100, "time": 34, "at": [128, 76], "survive": true, "cycle": [["SH11_STAY"], ["SH11_STAY", "SH11_REMEMBER"], ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]], "cycleTime": [9.0, 12.0, 14.0], "drops": {"point": 8}, "patterns": ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]}
+		{"bar": 2, "name": "Butterfly Sign \"Paper Lanterns Downstream\"", "hp": 410, "time": 34, "drift": 40, "every": 3.6, "moveAt": 2.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH11_LANTERNS", "SH11_MOTHS"]},
+		{"bar": 3, "name": "Farewell Sign \"Stay Until the Last Petal\"", "hp": 100, "time": 34, "at": [128, 76], "survive": true, "cycle": [["SH11_STAY"], ["SH11_STAY", "SH11_REMEMBER"], ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]], "cycleTime": [9.0, 12.0, 14.0], "drops": {"point": 8}, "patterns": ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]}
 	]
 }

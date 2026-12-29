@@ -23,6 +23,10 @@
 			"Well, I've only been alive for three days.",
 			"",
 			"front"
+		],
+		[
+			"",
+			"Raymond built me since she was runnin' low on friends."
 		]
 	],
 	"meet_hakurei": [
@@ -46,7 +50,7 @@
 		],
 		[
 			"",
-			"Raymond built me. She was runnin' low on friends.",
+			"Raymond built me since she was runnin' low on friends.",
 			"",
 			"front"
 		]
@@ -82,9 +86,13 @@
 	"engine_go": [
 		[
 			"",
-			"First one through the door wins. No cryin', ze!",
-			"",
+			"Well, so here we are...",
+			"creepy",
 			"point"
+		],
+		[
+			"",
+			"First one through the door wins. No cryin', ze!"
 		]
 	],
 	"race_challenge": [
@@ -130,6 +138,10 @@
 	"boss_take": [
 		[
 			"",
+			"Hello there, nice to see ya!"
+		],
+		[
+			"",
 			"Oh, this switch? I'm borrowin' it.",
 			"",
 			"lift"
@@ -144,7 +156,7 @@
 		],
 		[
 			"",
-			"I ain't mad! I just wrote it down. Twice. In red.",
+			"I ain't mad! I just wrote it down... and mentilized.",
 			"",
 			"front"
 		],
@@ -192,7 +204,7 @@
 	"boss_start_score": [
 		[
 			"",
-			"{N} races, and I won {M}. I counted.",
+			"{N} races, and I won {M}. I'm very proud of it!",
 			"",
 			"front"
 		],
@@ -207,16 +219,16 @@
 		"Back already? I didn't even finish my mushroom.",
 		"That's {N} for me. Want me to go easy? ...Too bad!",
 		"Again? I ain't even warmed up!",
-		"Ya came back. I like that. Still gonna win."
+		"Ya came back. I like that, but still gonna win."
 	],
 	"boss_got": [
 		"Gotcha!",
 		"Too slow!",
-		"That one's goin' in my notebook.",
-		"Borrowed your heart, ze!"
+		"That one's goin' in my records.",
+		"Borrowed your HP, ze!"
 	],
 	"boss_eat": [
-		"Mmm. Borrowed health!",
+		"Mmm. Borrowed HP!",
 		"Finders keepers!"
 	],
 	"boss_half": [

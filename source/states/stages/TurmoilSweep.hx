@@ -73,8 +73,6 @@ class TurmoilSweep extends MarioStage
 
 	override function createPost()
 	{
-		// el rival quita vida por cada trozo de sus notas largas: las tuyas curan igual, como en el motor del mod
-		play.sustainsHeal = true;
 		play.attackHits = 0; // esta cancion tiene ataques
 		for (event in play.eventNotes) if (event.event == 'Turmoil Attack') earsTimes.push(event.strumTime);
 
@@ -89,12 +87,6 @@ class TurmoilSweep extends MarioStage
 
 		camHUD.alpha = 0; // el evento "Ocultar HUD" lo saca en el paso 128
 
-		// el mod: 0.023 de vida por acierto y 0.0475 por fallo
-		for (note in unspawnNotes)
-		{
-			note.hitHealth = 0.023;
-			note.missHealth = 0.0475;
-		}
 		super.createPost();
 	}
 
@@ -132,7 +124,8 @@ class TurmoilSweep extends MarioStage
 	override function opponentNoteHit(note:Note)
 	{
 		super.opponentNoteHit(note);
-		if (play.health >= 0.4) play.drainHealth(0.015);
+		// tambien por cada trozo de sus largas, contados como los partia el mod
+		if (play.health >= 0.4) play.drainHealth(0.015 * (note.isSustainNote ? MarioStage.pieceShare(note.parent) : 1));
 	}
 
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
@@ -265,8 +258,7 @@ class TurmoilGameOver extends MarioGameOver
 	{
 		super(1); // el mod ponía 50 BPM: deathLoop cada floor(1 + 50/60) = 1 s
 		autoLoop = false;
-		endFadeDelay = 0.7; // endFadeTime 2 del mod: 35 % de espera y 65 % de fundido
-		endFadeTime = 1.3;
+		followFrame = 0; // con el goomba, la cámara va hacia él desde el principio
 	}
 
 	override function update(elapsed:Float)

@@ -1,6 +1,6 @@
 # Las cuatro tiendas, llaves y EXP
 
-> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 25/12/2026
+> Estado: hecho, pendiente de la prueba del usuario · Última revisión: 29/12/2026
 > Detalle largo: `docs/OVERWORLD.md`, secciones "Puertas con llave y tiendas" y "EXP" · Maldiciones: `curses.md` · Objetos: `items.md`
 
 Las canciones dan **llaves** que abren caminos del mapa, y superar niveles da **EXP**, la moneda de las tiendas. Hay cuatro tiendas, y desde el 24/12/2026 cada una es
@@ -14,14 +14,14 @@ de alguien (decisión del usuario; antes las cuatro eran de Gaster). Los nodos d
 | W6 (`gaster_w6`) | **Tetoling**, «Tetoling's Closet» (99 trajes) | `w6-4` | `shops/tetoling` | Beggar, Deaf | 8 canciones de Vocaloid ganadas y su **quiz** |
 | W8 (`gaster_w8`) | **Spongephanes**, «Spongephanes' Stand» (Bikini Horrors) | `w8-5` | `shops/spongephanes` | Wicked | Ganarle **Pool-Parti** |
 
-Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4` siguen en su carpeta, sin usar.
+Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4`, que no usaba nadie, se quitaron el 29/12/2026 (los marcó él en `dialogos.bat`); copia en `art/gaster_shop/quitadas/`.
 
 ## Los dueños (`source/backend/Shops.hx`)
 
 - **Precios**: a cada uno le gustan unas cosas (un 15 % menos, con el precio de antes tachado) y le disgustan otras (un 20 % más). Al comprarte, paga un 50 % más por lo
   que quiere y la mitad por lo que no. Las listas, en `Shops.OWNERS` (`cheap`, `dear`, `wants`, `dislikes`).
 - **Si se borra su archivo** (`character-files.md`), Infemme, Tetoling y Spongephanes suben sus precios un 25 % hasta que se supera una canción.
-- **Qué vende cada uno**: `items.json` (`shop`). El objeto glitcheado (6767) lo tiene Gaster, en W3. El hueco de carta (600), todos hasta que se compra.
+- **Qué vende cada uno**: `items.json` (`shop`), en «Qué vende cada tienda», abajo.
 - **Rezar** (`PRAY`): sale en todas las tiendas tras la **primera maldición**. Cuesta 400 EXP. Cada uno quita solo las suyas; las demás salen en gris («not mine») y dicen
   quién puede. Rezar a alguien cuya ayuda no te has ganado lleva a su reto. Raymond solo reparte maldiciones de quien ya puedas pagar (`Shops.healers`), para que nadie se
   quede atrapado.
@@ -61,10 +61,79 @@ Los diálogos de `gaster_w1`, `gaster_w2` y `gaster_w4` siguen en su carpeta, si
 
 Prueba: `-gaster-shop gaster_w5 -shop-pose <nombre>` la deja en esa (con `-shop-won`, las de después).
 
-- **Trajes de Reimu y Marisa**: en las tiendas se ven siempre con nuestro pixel art (`danmaku/sprites`), aunque en el combate salgan los de Touhou (él, 25/12/2026; `ShopSkin.pictureOf`).
+- **Trajes de Reimu y Marisa**: en las tiendas se ven con los dibujos de píxel de GPT, en un atlas solo para esto (`shops/outfits`, sacado de `art/danmaku_original/sprites` con `tools/build_shops.py trajes`), aunque en el combate
+  y al elegir traje salgan los de Touhou (él, 25 y 29/12/2026; `ShopSkin.pictureOf`). Del 26 al 29/12 salían los de Touhou también aquí.
 
-Los dibujos, letras y sonidos salen de sus mods con `tools/build_shops.py [femme|tetoling|tetos|phanes|quiz|letras|sonidos]` (se puede repetir). El traje 9_8 de Tetoling
+Los dibujos, letras y sonidos salen de sus mods con `tools/build_shops.py [femme|tetoling|tetos|phanes|quiz|letras|sonidos|trajes]` (se puede repetir). El traje 9_8 de Tetoling
 queda fuera. Los textos y el reparto, con `.claude/lineas/s8_tiendas.py` (local; reescribe los JSON a partir de los de antes).
+
+## Qué vende cada tienda (29/12/2026)
+
+**En las cuatro** (él eligió «Seis fijos»), sin `shop` en `items.json`:
+
+| Objeto | Precio | Star power |
+|---|---|---|
+| Hueco de carta (hasta que se compra) | 600 | — |
+| Super Mushroom | 400 | — |
+| 1-Up | 450 | 30 |
+| P-Balloon | 300 | — |
+| Starman | 500 | 25 |
+| Skip Ticket | 1500 | 70 |
+| Star Shard | 2000 | 90 |
+
+**Y lo suyo**: lo que sirve en las canciones que se tienen cerca, medido con sus datos (`python -B tools/shop_use.py`: `--medidas`, lo que mira de cada canción; `--reparto`, cuánto sirve cada objeto cerca de cada tienda; `--tabla`, las de abajo). Cada
+objeto está en una sola tienda. Las canciones, de la más cercana a la más lejana; precios de `items.json`, sin los gustos de cada dueño.
+
+#### Gaster (W3 y W0)
+
+| Objeto | Precio | Star power | Para qué canciones de alrededor |
+|---|---|---|---|
+| G#1TCH3D 1T#M | 6767 | — | No es para una canción |
+| Green Tea | 300 | — | Avulsion (W3), Su Vecindad (W1X), Vamp (W2), Violent (W2), Vivacious (W2), Worship (W6) y 8 más |
+| Red Berry | 120 | — | Avulsion (W3), Bad Apple (W6), Promenade (W2), Su Vecindad (W1X), Vamp (W2), Violent (W2) y 26 más |
+| Plaster | 300 | — | Avulsion (W3), Retry Now (W1X), The Uprising (W1X), Barnacles (W8), Baumkuchen End Credits (W11), Golden Land (W10) y 3 más |
+| Eraser | 400 | 55 | Avulsion (W3), Birdbrain (W3), Butcher Vanity (W3), Cat Patella (W3), Cutie Mew Mew Magic (W3), Space Girl (W3) y 38 más |
+| Skull | 300 | — | Vamp (W2), Your Reality (W2), Atrocity (W4), Dismantle (W7), Lo-Fight (W1), Parish (W1) y 4 más |
+| Steam Sale | 500 | — | No es para una canción |
+| SPELL BOOKMARK | 1200 | — | No es para una canción |
+
+#### Infemme (W5)
+
+| Objeto | Precio | Star power | Para qué canciones de alrededor |
+|---|---|---|---|
+| Hot Tea | 600 | 45 | Cornered (W5), Bite (W4), Cataclysm (W2X), Gospel (W4), Akage Reimagined (W14), Dad Battle (Star Road) y 10 más |
+| Iron Plate | 600 | 20 | Cornered (W5), Found You (W5), Bite (W4), Heatwave (W4), Akage Reimagined (W14), Broken Reality (W13) y 6 más |
+| P-Switch | 250 | — | Split Dance (W5), Flowering Night (W2X), Ballistic (W14), Demise (W14), Epiphany (Lyrics) (W14), Lunadial (W12) y 5 más |
+| Gray P-Switch | 500 | 75 | Mario Sing and Game Rythm 9 (W5), Choma (W2X), Flowering Night (W2X), Gospel (W4), Ievan Polkka (W2X), Too Slow (W2X) y 12 más |
+| Old Twitter | 250 | — | Found You (W5), Cataclysm (W2X), Choma (W2X), Flowering Night (W2X), Blackened (W13), Broken Reality (W13) y 10 más |
+| Plan C | 400 | — | Fight or Flight (W5), Found You (W5), Split Dance (W5), Cataclysm (W2X), Flowering Night (W2X), Ievan Polkka (W2X) y 25 más |
+| R Key | 600 | — | Cornered (W5), Found You (W5), Launch Sequence (W5), Prey (W5), Split Dance (W5), Atrocity (W4) y 43 más |
+
+#### Tetoling (W6)
+
+| Objeto | Precio | Star power | Para qué canciones de alrededor |
+|---|---|---|---|
+| Green Berry | 150 | — | Bake no Hana (W6), Beathoven (Natsuki Mix) (W6), Casanova (W6), Worship (W6), High School Conflict (W1), Lo-Fight (W1) y 10 más |
+| Pink Berry | 120 | — | Bad Apple (W6), Midnight (W7), Silly Billy (W7), Baumkuchen End Credits (W11), Dictator (W10), Future Sound (W3X) y 3 más |
+| Two-Faced Coin | 300 | — | Bad Apple (W6), Machine Love (W3), Weathergirl (W1), World Is Mine (W1), Barnacles (W8), Future Sound (W3X) y 6 más |
+| Yoshi Egg | 300 | — | Bad Apple (W6), Chocolate Milk (W1), High School Conflict (W1), I'm Talking to You (W7), Lo-Fight (W1), Machine Love (W3) y 17 más |
+| ? Block | 200 | 35 | No es para una canción |
+| Diplopia | 800 | — | No es para una canción |
+
+#### Spongephanes (W8)
+
+| Objeto | Precio | Star power | Para qué canciones de alrededor |
+|---|---|---|---|
+| Energy Drink | 350 | — | Barnacles (W8), I'm Talking to You (W7), Retry Now (W1X), Rolling Girl (W7), Silly Billy (W7), Sorry Missclick (W9) y 16 más |
+| Fire Flower | 350 | 60 | Rempalago (W8), Endless US (W7), Last Course (W7), Silly Billy (W7), Su Vecindad (W1X), Bite (W4) y 7 más |
+| Cape Feather | 300 | — | Barnacles (W8), Larping the Rooms (W8), Pop-a-Corn (W8), Rempalago (W8), Static (W8), Endless US (W7) y 44 más |
+| Note Block | 250 | 50 | Konton Boogie (W9), Midnight (W7), Silly Billy (W7), Sorry Missclick (W9), Atrocity (W4), Bad Apple (W6) y 6 más |
+| Lucky Penny | 250 | — | Barnacles (W8), Pop-a-Corn (W8), Rempalago (W8), Static (W8), Endless US (W7), Silly Billy (W7) y 17 más |
+| Gold Coin | 500 | — | Barnacles (W8), Rempalago (W8), Silly Billy (W7), Bonetravaganza (W11), Broken Reality (W13), Golden Land (W10) y 5 más |
+| Pocket Watch | 100 | — | Barnacles (W8), Midnight (W7), Silly Billy (W7), Paranoia (W4) |
+
+**Trajes** (750 cada uno): Reimu negra (Gaster), Marisa morada (Infemme), Reimu azul, Marisa azul y Marisa verde (Tetoling) y Reimu verde (Spongephanes). Reimu azul, Marisa azul, Hot Tea, Gray P-Switch y Fire Flower
+piden además haberse ganado la ayuda de su dueño (`help`).
 
 ## Archivos
 
@@ -112,14 +181,13 @@ queda fuera. Los textos y el reparto, con `.claude/lineas/s8_tiendas.py` (local;
   (20/12/2026, petición del usuario): «THE X. / FOR N EXP. / ARE YOU SURE?», con YES y NO al acabar de escribirlo y el corazón en NO; izquierda y
   derecha cambian, YES compra (resta la EXP), NO o BACK vuelven al menú (`askBuy`, `pay`).
 - **De uno en uno y con explicación** (25/12/2026, petición del usuario; antes se elegía cuántos): al elegir algo se pregunta directamente YES/NO por una unidad, y el dueño cuenta **qué hace** a su
-  manera. Las frases, en `items` del JSON de cada tienda (`"<id>": {"text": …}`), una por cada cosa que vende esa tienda (75 entre las cuatro); el nombre y el precio van al lado. `python tools/dialogos.py --comprobar`
+  manera. Las frases, en `items` del JSON de cada tienda (`"<id>": {"text": …}`), una por cada cosa que vende esa tienda (88 entre las cuatro; se quedan las de lo que ya no venden); el nombre y el precio van al lado. `python tools/dialogos.py --comprobar`
   avisa si falta alguna, y se cambian en `dialogos.bat`. En SELL, la ayuda dice también qué hace cada objeto.
 - **Bolsa llena** (21/12/2026): con la EXP justa pero sin huecos, Gaster se niega («YOUR POCKETS ARE FULL, KID. SELL OR DROP SOMETHING.», `items.json: full`) y ofrece
   `SELL` (lleva a la lista de vender) o `BACK` (`askFull`). Sin EXP sigue diciendo «THAT IS NOT ENOUGH».
 - **Star power** (20/12/2026): a la izquierda de la EXP, una estrella con el star power de la partida. Lo que pide más del que se tiene (`stars` en su
   ficha de `items.json`) sale como «? ? ?», con el precio en estrellas vacías, «NEEDS N STAR POWER.» y una «?» de dibujo; elegirlo, Gaster dice
-  «NOT YET. COME BACK WITH N STAR POWER.». Qué pide cada tienda y qué hay en cada una: `.claude/plan-w4/items.py` y la sección 16 de `docs/PLAN_W4_EN_ADELANTE.md` (diecisiete cosas por
-  tienda). (`-shop-need <n>` pone ese requisito a lo de 1500 EXP o más.)
+  «NOT YET. COME BACK WITH N STAR POWER.». Qué pide cada cosa: «Qué vende cada tienda». (`-shop-need <n>` pone ese requisito a lo de 1500 EXP o más.)
 - **TALK** (23/12/2026): cuatro temas por tienda (THIS PLACE, THE CARDS, STAR POWER, YOU) y BACK. Cada tema es `talk` en el JSON de la tienda:
   `name` y `variants` (`lines` y, si pide progreso, `beaten` `"mundo::nodo"`, `stars`, `cards`, `won` (ganada su ayuda), `cursed` (ya ha caído una maldición) o `fell` (ya se ha caído del
   puente de W12)); sale la última variante que se cumple, y el tema no sale si no se cumple ninguna: «The bridge», con Gaster y con Infemme.
@@ -129,8 +197,8 @@ queda fuera. Los textos y el reparto, con `.claude/lineas/s8_tiendas.py` (local;
 - **Su key item** (25/12/2026): cada dueño tiene uno (`ShopOwner.keepsake`). Al entrar llevándolo lo reconoce, con sus frases de `lines.keepsake` y el objeto a la vista (`ShopSkin.keepsakeSpot`), en vez del saludo; en la
   primera visita, después de presentarse. Una sola vez (`shopKeepsake`), y se apunta al acabar: si se cierra a medias, lo repite. No se lo queda.
 - **Pistas** (25/12/2026): la primera fila de TALK, después del reto. Gratis, una cada vez, y quedan marcadas en el mapa (`MapHints`, `world-map.md`).
-- Entre las cuatro venden los doce genéricos (`items.md`): Green Tea, Hot Tea, Plaster, Iron Plate, Lucky Penny, Gold Coin, Pocket Watch, Eraser, Energy Drink,
-  Two-Faced Coin, Skip Ticket y la Star Shard, que da 1 de star power y no va al inventario.
+- Entre las cuatro venden todos los objetos corrientes (`items.md`) y la Star Shard, que da 1 de star power y no va al inventario.
+- **Steam Sale** (29/12/2026): con ella en marcha, BUY enseña cada precio a la mitad con el normal tachado, y el dueño lo comenta con una frase común (`steam_sale`, en `game_lines.json`). Se acaba con la primera compra (`Items.saleOn`, `endSale`). No rebaja los rezos.
 - SELL enseña el inventario, con lo que paga por cada objeto. Gaster pide ENTER dos veces; los demás preguntan sí o no. No hay vuelta atrás. Volver (ESC o BACK) deja en el menú principal.
 - Mientras habla, ESC se salta lo que dice y va a lo que tocara después (el menú, los temas o la lista). Solo durante el saludo de entrada ESC es irse de la tienda (23/12/2026; antes se iba siempre).
 - Caben cinco filas; con más, la lista se desplaza.
@@ -157,6 +225,7 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 
 | Fecha | Cambio |
 |---|---|
+| 29/12/2026 | Reparto nuevo: seis objetos y el hueco de carta en las cuatro, y en cada una los que sirven en sus alrededores. Los cinco objetos nuevos y la Steam Sale. Trajes con los dibujos de GPT |
 | 25/12/2026 | Se compra de uno en uno, sin elegir cantidad, y cada dueño explica el objeto al confirmar (`items` en su JSON). En la de Tetoling, lo elegido lleva cerco rojo, es más grande y sube; lo demás, apagado |
 | 25/12/2026 | La primera visita se apunta al acabar la presentación: si se cierra el juego antes, el tendero se presenta otra vez. Al volver de cerrar el juego dentro, o de huir de su duelo, lo dice (`player-acts.md`) |
 | 25/12/2026 | Tienda provisional de Gaster en W0, la de W3 desierta y el rencor si se borra un archivo |

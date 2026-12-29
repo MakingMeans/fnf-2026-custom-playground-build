@@ -39,7 +39,7 @@ class MonitoringExtra extends SongExtra
 		for (sound in ['w12/open', 'w12/hide', 'w12/caught']) Paths.sound(sound);
 		cues = new SpaceCues(play, SongExtras.times(songName, 'eyes'), 'TO HIDE!', Y + 216);
 		cues.window = 1.35;
-		cues.damage = 0.45;
+		cues.damage = 1; // la mitad de la barra (el usuario, 29/12/2026)
 		cues.onShow = function(_)
 		{
 			open = 0;

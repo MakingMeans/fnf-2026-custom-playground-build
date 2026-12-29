@@ -13,11 +13,12 @@ Reducciones de textura (nunca por debajo de lo que se ve con el zoom maximo de c
 """
 import json
 import os
+import random
 import re
 import shutil
 import sys
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageFilter, ImageMath
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, para mods_root
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # tools/ports
@@ -333,7 +334,7 @@ def characters():
     data.pop('extra_atlases', None)
     # el punto de camara de la muerte, medido en el juego (BF cae en la olla del monstruo y tiene que verse entero): los
     # numeros del mod (death.cameraOffsets y modules/BfWHGameOver.hx) van con el punto medio de V-Slice, que aqui es otro
-    data['camera_position'] = [560, 180]
+    data['camera_position'] = [655, 330]
     cn.write_json(os.path.join(vs.SHARED, 'characters', 'amtake-bf-xmas-dead.json'), data)
     shrink_animate(image, 0.55)   # solo se ve con el zoom de la muerte (0.4 x 1.1 x 1.15)
     vs.convert_character(MOD, 'monster-plant', MONSTER, CHAR_IMG, icon='amtake-monster',
@@ -347,9 +348,9 @@ def characters():
 ALLEY = 'stages/serviceEnterance/'
 MALL = 'stages/xMassCityMallNasty/'
 # nombre de la imagen -> reduccion (los degradados borrosos, a 1/4)
-ALLEY_IMAGES = {'skybox': 0.7, 'bg_mist': 0.5, 'bg': 0.8, 'holygrad': 0.25, 'vending_machine_lights': 1.0,
+ALLEY_IMAGES = {'skybox': 0.7, 'bg_mist': 0.5, 'bg': 0.8, 'vending_machine_lights': 1.0,
                 'fg_mist': 0.5, 'bottom_overlay': 0.5, 'red_stuff': 0.25, 'mistMid': 0.5, 'mistBack': 0.5}
-ALLEY_ATLASES = {'city far': 0.75, 'pillar': 0.8, 'fg boxes': 0.9, 'rain spritemap': 0.75}
+ALLEY_ATLASES = {'pillar': 0.8, 'fg boxes': 0.9, 'rain spritemap': 0.75}
 MALL_IMAGES = {'ha': 0.75, 'fog1': 0.25, 'horrorlight': 0.25, 'darklight': 0.25}
 MALL_ATLASES = {'ceiling': 0.75, 'TV': 0.75, 'bg creeps': 0.75, 'intro-cutscene': 1.0}
 
@@ -376,18 +377,164 @@ def stage_images():
         else:
             cn.copy_file(src(folder + name + '.png'), dst_img(f'{IMG}/mall/{name}.png'))
             cn.copy_xml(src(folder + name + '.xml'), dst_img(f'{IMG}/mall/{name}.xml'), name)
+    alley_fix()
+    tv_noise()
+
+
+def tv_noise():
+    """La nieve de las dos teles del centro comercial. En el atlas, el cristal morado mezcla en "overlay" sobre la nieve y FlxAnimate no sabe
+    hacerlo: lo pintaba opaco y la tapaba. Aqui se deja ya mezclado en los cuatro dibujos de la nieve. Repetirlo no hace nada."""
+    folder = dst_img(f'{IMG}/mall/TV')
+    data = cn.read_json(os.path.join(folder, 'Animation.json'))
+    layers = data['AN']['TL']['L']
+
+    def cel(lay, i):
+        frame = next(f for f in lay['FR'] if f['I'] <= i < f['I'] + f['DU'])
+        return frame['E'][0]['SI'] if frame['E'] else None
+
+    glass = next(l for l in layers if (cel(l, 0) or {}).get('B') == 11 or (cel(l, 4) or {}).get('SN') == 'Pediki/tv glow')
+    if cel(glass, 0) is None:
+        return
+    noise = next(l for l in layers if (cel(l, 0) or {}).get('SN') == 'Pediki/noise')
+    over = next(l for l in layers if (cel(l, 0) or {}).get('SN') == '_bta_asi_6')
+    symbols = {x['SN']: x['TL']['L'][0]['FR'] for x in data['SD']['S']}
+    sheet_path = os.path.join(folder, 'spritemap1.png')
+    sheet = Image.open(sheet_path).convert('RGBA')
+    boxes = {x['SPRITE']['name']: (x['SPRITE']['x'], x['SPRITE']['y'], x['SPRITE']['x'] + x['SPRITE']['w'], x['SPRITE']['y'] + x['SPRITE']['h'])
+             for x in cn.read_json(os.path.join(folder, 'spritemap1.json'))['ATLAS']['SPRITES']}
+
+    def piece(si, frame, base, size, unit):
+        """El dibujo de un simbolo, colocado en el lienzo de la nieve."""
+        asi = symbols[si['SN']][frame]['E'][0]['ASI']
+        x, y = si['M3D'][12] + asi['M3D'][12] - base[0], si['M3D'][13] + asi['M3D'][13] - base[1]
+        out = Image.new('RGBA', size)
+        out.paste(sheet.crop(boxes[asi['N']]), (round(x / unit), round(y / unit)))
+        return out
+
+    glow = cel(glass, 0)
+    for i in range(4):
+        si = cel(noise, i)
+        asi = symbols['Pediki/noise'][i]['E'][0]['ASI']
+        base, unit = si['M3D'][12:14], asi['M3D'][0]
+        img = sheet.crop(boxes[asi['N']])
+        alpha = img.getchannel('A')
+        top = piece(cel(over, i), 0, base, img.size, unit)
+        mask = top.getchannel('A').point(lambda v, a=cel(over, i)['C']['AM']: round(v * a))
+        rgb = Image.composite(top.convert('RGB'), img.convert('RGB'), mask)
+        tint = piece(glow, 0, base, img.size, unit)
+        rgb = Image.composite(ImageChops.overlay(rgb, tint.convert('RGB')), rgb, tint.getchannel('A'))
+        sheet.paste(Image.merge('RGBA', (*rgb.split(), alpha)), boxes[asi['N']][:2])
+    sheet.save(sheet_path, optimize=True)
+    for lay in (glass, over):
+        lay['FR'] = [{'I': 0, 'DU': 4, 'E': []}] + [f for f in lay['FR'] if f['I'] >= 4]
+    write_compact(os.path.join(folder, 'Animation.json'), data)
+    print('  teles: nieve horneada')
+
+
+def animate_blur(img, size, passes):
+    """El desenfoque de Animate: una caja de `size` pixeles, `passes` veces. `img`: RGB o RGBA ya multiplicado por su alfa."""
+    for _ in range(passes):
+        img = img.filter(ImageFilter.BoxBlur(max(0, (size - 1) / 2)))
+    return img
+
+
+CITY_SCALE = 0.5                          # va muy desenfocada: con la mitad sobra
+CITY_CORNER = (-1160, -460)               # la esquina del dibujo, en coordenadas de su simbolo
+CITY_SIZE = (4860, 2280)
+GLOW_CORNER, GLOW_SIZE = (900, -320), (900, 760)
+
+
+def city_far():
+    """La ciudad del callejon, a dos imagenes: su atlas son dibujos con filtros de desenfoque, que FlxAnimate no pinta.
+    city_far.png (lo normal) y city_glow.png (el resplandor de las letras NG, que suma luz). AnimaniaDadStage las coloca."""
+    folder = src(f'shared/images/{ALLEY}city far')
+    data = vs.read_json(os.path.join(folder, 'Animation.json'))
+    sheet = Image.open(os.path.join(folder, 'spritemap1.png')).convert('RGBA')
+    pieces = {}
+    for s in vs.read_json(os.path.join(folder, 'spritemap1.json'))['ATLAS']['SPRITES']:
+        s = s['SPRITE']
+        img = sheet.crop((s['x'], s['y'], s['x'] + s['w'], s['y'] + s['h']))
+        pieces[s['name']] = img.transpose(Image.ROTATE_90) if s.get('rotated') else img
+    symbols = {}
+    for s in data['SD']['S']:
+        asi = s['TL']['L'][0]['FR'][0]['E'][0]['ASI']
+        symbols[s['SN']] = (pieces[asi['N']], asi['MX'])
+
+    def layer(si, corner, size):
+        """Una pieza colocada en el lienzo y desenfocada, con el color ya multiplicado por el alfa."""
+        img, inner = symbols[si['SN']]
+        m = si['MX']
+        k = m[0] * inner[0] * CITY_SCALE
+        img = img.resize((max(1, round(img.width * k)), max(1, round(img.height * k))), Image.LANCZOS)
+        x = (m[4] + m[0] * inner[4] - corner[0]) * CITY_SCALE
+        y = (m[5] + m[0] * inner[5] - corner[1]) * CITY_SCALE
+        alpha = img.getchannel('A')
+        flat = Image.composite(img.convert('RGB'), Image.new('RGB', img.size), alpha)
+        canvas = Image.new('RGBA', (round(size[0] * CITY_SCALE), round(size[1] * CITY_SCALE)), (0, 0, 0, 0))
+        canvas.paste(Image.merge('RGBA', (*flat.split(), alpha)), (round(x), round(y)))
+        for f in si.get('F', []):
+            canvas = animate_blur(canvas, f['BLX'] * CITY_SCALE, f['Q'])
+        a = si.get('C', {}).get('AM', 1)
+        return canvas if a == 1 else canvas.point(lambda v: round(v * a))
+
+    normal = Image.new('RGBA', (round(CITY_SIZE[0] * CITY_SCALE), round(CITY_SIZE[1] * CITY_SCALE)), (0, 0, 0, 0))
+    glow = Image.new('RGB', (round(GLOW_SIZE[0] * CITY_SCALE), round(GLOW_SIZE[1] * CITY_SCALE)))
+    for lay in reversed(data['AN']['TL']['L']):          # la primera capa de la lista es la de delante
+        for e in lay['FR'][0]['E']:
+            si = e['SI']
+            if si.get('B') == 0:                          # sumar
+                glow = ImageChops.add(glow, layer(si, GLOW_CORNER, GLOW_SIZE).convert('RGB'))
+                continue
+            img = layer(si, CITY_CORNER, CITY_SIZE)
+            keep = ImageChops.invert(img.getchannel('A'))
+            normal = ImageChops.add(img, ImageChops.multiply(normal, Image.merge('RGBA', (keep,) * 4)))
+    # de color multiplicado por el alfa al normal, sin perder los bordes
+    r, g, b, a = normal.split()
+    out = Image.merge('RGBA', [ImageMath.lambda_eval(lambda v: v['convert'](v['min'](v['c'] * 255 / v['max'](v['a'], 1), 255), 'L'), c=c, a=a)
+                               for c in (r, g, b)] + [a])
+    out.save(dst_img(f'{IMG}/alley/city_far.png'), optimize=True)
+    glow.save(dst_img(f'{IMG}/alley/city_glow.png'), optimize=True)
+    print('  city_far', out.size, 'city_glow', glow.size)
+
+
+def write_compact(path, data):
+    """En una linea, como salen de Animate (con sangrias, un atlas son miles de lineas)."""
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+
+
+def alley_fix():
+    """Lo que el callejon del mod no pinta tal como esta en sus atlas (visto en su video, 28/12/2026)."""
+    city_far()
+    # las dos luces de la farola mezclan en "overlay" sobre un fondo casi negro: en el mod no se ven
+    path = dst_img(f'{IMG}/alley/pillar/Animation.json')
+    data = cn.read_json(path)
+    layers = data['AN']['TL']['L']
+    data['AN']['TL']['L'] = [l for l in layers if l['FR'][0]['E'][0].get('SI', {}).get('SN') not in ('pillar light', 'light circle')]
+    write_compact(path, data)
+    # las salpicaduras, cada una por su cuadro (su script pone firstFrame al azar en las capas de "rain particle")
+    dice = random.Random(6)
+    for name in ('rain spritemap', 'fg boxes'):
+        path = dst_img(f'{IMG}/alley/{name}/Animation.json')
+        data = cn.read_json(path)
+        for lay in data['AN']['TL']['L']:
+            for fr in lay['FR']:
+                for e in fr['E']:
+                    if e.get('SI', {}).get('SN') == 'rain particle':
+                        e['SI']['FF'] = dice.randint(0, 8)
+        write_compact(path, data)
 
 
 def stages():
     # las props de atlas de Animate, las de zoomFactor y las que mueven los scripts las pone el escenario en Haxe
     data = vs.read_json(src('data/stages/serviceEnterance.json'))
-    cam = {k: data['characters'][k]['stageCamera'] for k in ('bf', 'dad')}
+    cam = {k: c['stageCamera'] for k, c in data['characters'].items() if 'stageCamera' in c}  # GF tambien: hay eventos que la miran
     vs.convert_stage(MOD, 'serviceEnterance', 'animania-alley', f'{IMG}/alley', hide_gf=True,
                      skip=['skybox', 'skyboxCity', 'bulbb', 'holygrad', 'fgBoxes', 'rain', 'fgOverlay'],
                      factors={'bgMist1': 0.5, 'stageBG': 0.8, 'fgMist': 0.5, 'fgRedOverlay': 0.25},
-                     extra={'camera': cam})
+                     extra={'camera': cam, 'cameraPoints': data['cameraPoints']})
     data = vs.read_json(src('data/stages/xMasCityMallNastyAmTake.json'))
-    cam = {k: data['characters'][k]['stageCamera'] for k in ('bf', 'dad')}
+    cam = {k: c['stageCamera'] for k, c in data['characters'].items() if 'stageCamera' in c}  # GF tambien: hay eventos que la miran
     factors = {p['name']: 0.75 for p in data['props']}
     factors.update({'blend1': 0.25, 'blend2': 0.25, 'horrorlight': 0.25, 'darkLight': 0.25, 'snowfgrad': 0.25,
                     'snowman': 1.0})
@@ -432,6 +579,25 @@ def srt_time(t):
     h, m, rest = t.split(':')
     s, ms = rest.split(',')
     return int(h) * 3600000 + int(m) * 60000 + int(s) * 1000 + int(ms)
+
+
+def subtitle_font():
+    """La letra de los subtitulos (Ruthless Sketch), que el mod lleva dentro de su exe: se busca por su nombre y se copia (el exe no se abre)."""
+    exe = open(src('../Animania.exe'), 'rb').read()
+    start = exe.find(b'\x00\x01\x00\x00')
+    while start >= 0:
+        count = int.from_bytes(exe[start + 4:start + 6], 'big')
+        rows = [exe[start + 12 + 16 * i:start + 28 + 16 * i] for i in range(count)] if 8 <= count <= 30 else []
+        tables = {r[:4]: (int.from_bytes(r[8:12], 'big'), int.from_bytes(r[12:16], 'big')) for r in rows}
+        if b'name' in tables and b'cmap' in tables:
+            at, size = tables[b'name']
+            if 'Ruthless Sketch'.encode('utf-16-be') in exe[start + at:start + at + size]:
+                data = exe[start:start + max(a + b for a, b in tables.values())]
+                with open(os.path.join(os.path.dirname(os.path.dirname(vs.SHARED)), 'fonts', 'ruthless.ttf'), 'wb') as f:
+                    f.write(data)
+                return len(data)
+        start = exe.find(b'\x00\x01\x00\x00', start + 4)
+    raise SystemExit('No esta la letra de los subtitulos en el exe del mod')
 
 
 def lyrics():
@@ -495,7 +661,7 @@ def main():
         stage_images()
         stages()
         sounds()
-        print('letra:', lyrics(), 'lineas')
+        print('letra:', lyrics(), 'lineas;', subtitle_font(), 'bytes de fuente')
     for k in SONGS:
         song(k)
     vs.write_week(WEEK, 'Animania!', [('Dad Battle', 'amtake-dad', [175, 102, 206]),

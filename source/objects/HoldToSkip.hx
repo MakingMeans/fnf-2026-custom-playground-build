@@ -24,11 +24,14 @@ class HoldToSkip extends FlxSpriteGroup
 	public var done(default, null):Bool = false;
 	/** Las acciones que cuentan como "mantener" ('dodge' y, con alsoAccept, 'accept'). */
 	public var actions:Array<String>;
+	/** Friday Night Dustin' (28/12/2026): sin tocarlo, el aviso se va al segundo y vuelve al mantener, como en el mod. Lo pide cada cancion. */
+	public var fades:Bool = false;
 
 	var ring:FlxPieDial;
 	var dial:FlxPieDial;
 	var label:FlxText;
 	var shownTime:Float = 0;
+	var idleTime:Float = 0;
 
 	/**
 	 * `dialX` y `dialY` (opcionales, 22/12/2026): la esquina de arriba a la izquierda del circulo, para ponerlo en otro sitio que la esquina de la ventana
@@ -80,6 +83,7 @@ class HoldToSkip extends FlxSpriteGroup
 		var holding:Bool = false;
 		// las primeras décimas no cuentan: la tecla con la que se entró a la canción no salta nada
 		if (shownTime > 0.1) for (action in actions) if (Controls.instance.pressed(action)) holding = true;
+		idleTime = holding ? 0 : idleTime + elapsed;
 		if (holding)
 			holdTime = Math.min(HOLD_TIME, holdTime + elapsed);
 		else if (holdTime > 0)
@@ -102,6 +106,11 @@ class HoldToSkip extends FlxSpriteGroup
 		// el aviso se ve siempre algo apagado y se enciende al mantener
 		label.alpha = ring.alpha = FlxMath.lerp(0.55, 1, amount);
 		ring.alpha *= 0.45;
+		if (!fades) return;
+		var left:Float = FlxMath.bound(1 - (idleTime - 1) / 0.5, 0, 1);
+		label.alpha *= left;
+		ring.alpha *= left;
+		dial.alpha = left;
 	}
 
 	/** La cinemática ya acabó (o se saltó): deja de escuchar y se esconde. */

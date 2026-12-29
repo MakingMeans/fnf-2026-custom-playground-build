@@ -100,6 +100,7 @@ class FateStage extends SonicStage
 	var sceneBurst:Float;
 	var sceneTime:Float;
 	var spikeTimer:Float;
+	var screamStart:Float;
 	var otherBurst:Float;
 
 	override function create()
@@ -134,7 +135,7 @@ class FateStage extends SonicStage
 			[1094.85, 805.55, 0.5], [2150, 889.85, 0.5]];
 		for (i => spot in spots) frames6.push(piece('cuadro${i + 1}', 'cover${i + 1}', spot[0], spot[1], spot[2], spot[2]));
 		piece('cuadrosArriba', 'upCovers', -400, -600);
-		piece('ground', 'ground-dark', -400, 950);
+		piece('ground', 'ground-dark', -400, 950, 1.2563, 1.2563); // el mod lo guarda encogido (el septimo dato de su image_trims.json)
 		piece('land', 'land', 1350, 1250);
 		// parte 4
 		animated('niebliaFinal', 'niebla2', 80, 20, 1.8, 1, 'Símbolo 34');
@@ -659,6 +660,7 @@ class FateStage extends SonicStage
 				dad.y -= 840;
 				screaming = true;
 				screamFrame = -1;
+				screamStart = strumTimeNow();
 		}
 	}
 
@@ -1061,6 +1063,9 @@ class FateStage extends SonicStage
 	{
 		if (screaming && dad.getAnimationName() == 'jarona')
 		{
+			// el grito y sus golpes de imagen van con la musica: si el juego ha dado un tiron, la animacion se pone al dia
+			var due:Int = Std.int((Conductor.songPosition - screamStart) / 1000 * 24);
+			if (dad.isAnimateAtlas && due - dad.atlas.anim.curFrame > 1 && due < dad.atlas.anim.length) dad.atlas.anim.curFrame = due;
 			var frame:Int = SonicStage.animFrame(dad);
 			while (screamFrame < frame) screamAt(++screamFrame);
 			// la subida de 92 a 117 y la meseta de 161 a 185
@@ -1210,6 +1215,10 @@ class FateGameOver extends GameOverCustom
 		{text: '', time: 0}
 	];
 
+	/** La cabeza va en (480, 50) en el mod, que coloca cada animacion por la esquina de su recuadro. La nuestra, por el origen del simbolo: un sitio para cada una. */
+	static final HEAD_IN:Array<Float> = [126.2, -626.4];
+	static final HEAD_LOOP:Array<Float> = [160.2, -166.2];
+
 	var head:FlxAnimate;
 	var wait:Float;
 	var spoken:Bool;
@@ -1224,6 +1233,7 @@ class FateGameOver extends GameOverCustom
 	{
 		super();
 		autoLoop = false;
+		lateEnd = wholeLastFrame = true;
 	}
 
 	override function create()
@@ -1237,16 +1247,17 @@ class FateGameOver extends GameOverCustom
 		cam.zoom = 0.7;
 		var bf:Character = sub.boyfriend;
 		bf.scrollFactor.set();
-		// El mod pone el personaje en (480, 350) y la cabeza en (480, 50), pero escala sus atlas desde el centro del dibujo y aqui se
-		// escalan desde su origen. Cada pieza lleva corregida esa diferencia, medida fotograma a fotograma contra su video.
-		bf.setPosition(-200, 353);
+		// En el mod, en (480, 350) y reflejado. flxanimate refleja segun el ancho del fotograma anterior y las manos saltaban de sitio al caer y al
+		// reintentar: se refleja con la escala, y los offsets del personaje ya cuentan con ello (convert_atlas_offsets, mirrored).
+		bf.setPosition(479, 353);
+		bf.flipX = false;
+		bf.scale.x = -bf.scale.x;
 		bf.visible = false;
 
-		head = new FlxAnimate(443, 257);
+		head = new FlxAnimate(HEAD_IN[0], HEAD_IN[1]);
 		Paths.loadAnimateAtlas(head, 'fate/gameover/head');
-		// La libreria deja de origen un punto prestado (FlxPoint.weak) que otro objeto pisa despues: con escala 1,7 la cabeza
-		// salia cada vez en un sitio (bien en Fate, abajo a la derecha en Hellbent). Se le da uno propio, el que trae el atlas.
-		@:privateAccess head.origin = flixel.math.FlxPoint.get(404, 604.6);
+		// La libreria deja de origen un punto prestado (FlxPoint.weak) que otro objeto pisa despues: se le da uno propio
+		@:privateAccess head.origin = flixel.math.FlxPoint.get();
 		head.anim.addBySymbol('deahrt', 'deahrt', 24, false);
 		head.anim.addBySymbol('loop', 'loop', 24, true);
 		head.scale.set(1.7, 1.7);
@@ -1269,27 +1280,29 @@ class FateGameOver extends GameOverCustom
 		}
 		if (confirmed)
 		{
-			if (flashed || !sub.boyfriend.isAnimationFinished()) return;
+			if (flashed || !sub.animationOver()) return;
 			flashed = true;
 			if (ClientPrefs.data.flashing) FlxG.camera.flash(0xFFFF0000, 1, null, true);
 			sub.boyfriend.visible = head.visible = false;
+			sub.playEnd();
 			return;
 		}
-		if (!spoken && sub.boyfriend.getAnimationName() == 'firstDeath' && sub.boyfriend.isAnimationFinished())
+		if (!spoken && sub.boyfriend.getAnimationName() == 'firstDeath' && sub.animationOver())
 		{
 			spoken = true;
 			sub.startDeathLoop();
 			head.anim.play('loop', true);
+			head.setPosition(HEAD_LOOP[0], HEAD_LOOP[1]);
 			speak();
 		}
-		// la frase va en bucle (voiceline.load(..., true)): el subtitulo vuelve con cada repeticion
+		// la frase se dice una vez: el mod la carga en bucle, pero en su video no se repite
 		if (subtitle != null) subtitle.visible = box.visible = voice.playing && voice.time / 1000 < LINES[line].time;
 	}
 
 	function speak()
 	{
 		line = FlxG.random.int(0, LINES.length - 1);
-		voice = FlxG.sound.play(Paths.sound('fate/voice${line + 1}'), 1, true);
+		voice = FlxG.sound.play(Paths.sound('fate/voice${line + 1}'), 1);
 		if (LINES[line].text.length == 0) return;
 		subtitle = new FlxText(0, Std.int(FlxG.height * 0.85), Std.int(FlxG.width * 0.75), LINES[line].text, 25);
 		subtitle.setFormat(Paths.font('vcr.ttf'), 25, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);

@@ -22,7 +22,7 @@
 		{"at": 19, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 120, "patterns": ["SH3_WINGS"]},
 		{"at": 27, "enemy": "fairy_red", "path": "turn-right", "x": [30, 90], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH3_ARCH"]},
 		{"at": 27, "enemy": "fairy_blue", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.5, "hp": 9, "patterns": ["SH3_ARCH"]},
-		{"at": 30.5, "enemy": "mandragora", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH3_BLOOM"]},
+		{"at": 30.5, "enemy": "mandragora", "gift": "bomb", "path": "mandragora", "x": [60, 196], "y": -10, "count": 2, "gap": 0, "hp": 34, "patterns": ["SH3_BLOOM"]},
 		{"at": 32, "enemy": "fairy_green", "path": "straight", "x": [128], "y": -16, "hp": 14, "patterns": ["SH3_FAN"]},
 		{"at": 34, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH3_FAN"]},
 		{"at": 36, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [15, 35], "count": 6, "gap": 0.35, "hp": 9, "patterns": ["SH3_RING"]},
@@ -56,8 +56,8 @@
 	},
 	"phases": [
 		{"bar": 0, "hp": 340, "time": 30, "drift": 46, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SH3_SPRAY", "SH3_HAIL"]},
-		{"bar": 0, "name": "Ice Sign \"Nobody Leaves Without an Icicle\"", "hp": 360, "time": 36, "drift": 44, "every": 2.86, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "bomb": 1}, "patterns": ["SH3_ICICLES", "SH3_SNOWFALL", "SH3_FLAKES"]},
-		{"bar": 1, "hp": 360, "time": 32, "drift": 40, "every": 3.8, "moveAt": 2.0, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH3_CUBES", "SH3_RINGS"]},
-		{"bar": 1, "name": "Frost Sign \"Window With a Terrible View\"", "hp": 420, "time": 42, "drift": 40, "every": 6.38, "moveAt": 4.6, "frost": {"every": 6.38, "at": 3.9, "time": 1.0, "to": 54}, "keep": true, "drops": {"point": 5, "bomb": 1}, "patterns": ["SH3_WINDOW", "SH3_STARFLAKE"]}
+		{"bar": 0, "name": "Ice Sign \"Nobody Leaves Without an Icicle\"", "hp": 360, "time": 36, "drift": 44, "every": 2.86, "moveAt": 1.6, "keep": true, "drops": {"point": 3}, "patterns": ["SH3_ICICLES", "SH3_SNOWFALL", "SH3_FLAKES"]},
+		{"bar": 1, "hp": 360, "time": 32, "drift": 40, "every": 3.8, "moveAt": 2.0, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH3_CUBES", "SH3_RINGS"]},
+		{"bar": 1, "name": "Frost Sign \"Window With a Terrible View\"", "hp": 420, "time": 42, "drift": 40, "every": 6.38, "moveAt": 4.6, "frost": {"every": 6.38, "at": 3.9, "time": 1.0, "to": 54}, "keep": true, "drops": {"point": 5}, "patterns": ["SH3_WINDOW", "SH3_STARFLAKE"]}
 	]
 }

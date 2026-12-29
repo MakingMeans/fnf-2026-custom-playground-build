@@ -3,7 +3,10 @@ package states.stages;
 import flixel.FlxBasic;
 import objects.Character;
 import objects.Note;
+import states.stages.extras.ChomaMechanics;
 import states.stages.extras.IndieHud;
+import states.stages.objects.IndieGameOvers;
+import substates.GameOverSubstate;
 import states.stages.objects.BackgroundImageLoader;
 
 /**
@@ -19,6 +22,7 @@ import states.stages.objects.BackgroundImageLoader;
  *  - Los BF y rival de Psych (los del chart) estan escondidos, como en el fork: los de las cajas son del escenario.
  *  - Los personajes de cada fase se cargan en otro hilo (BackgroundImageLoader) antes de hacer falta y los que ya no
  *    salen se sueltan.
+ *  - En el mapa lleva mecanicas nuestras hechas con cosas del mismo mod (ChomaMechanics, 29/12/2026); en Freeplay, como en el mod.
  * Fuera (ver la spec): el modo "Stage based" (chomaStageType 1), la version Nightmare y el aura (doTheAura).
  */
 @:access(states.PlayState)
@@ -70,6 +74,8 @@ class ChomaStage extends BaseStage
 	var bfG:Character;
 
 	var loader:BackgroundImageLoader;
+	/** Huesos, tinta y almas: solo en el mapa. */
+	var mechanics:ChomaMechanics;
 	var stepMs:Float = 0;
 	var lastStep:Int = 0;
 	var bumpRate:Int = 8;
@@ -84,6 +90,7 @@ class ChomaStage extends BaseStage
 	{
 		stepMs = 60000 / PlayState.SONG.bpm / 4;
 		replaySteps = true;
+		GameOverSubstate.custom = new CupheadGameOver(); // en el mod, la carta de Cuphead sale aqui toda la cancion
 		loader = new BackgroundImageLoader();
 
 		// camaras del fork en Choma: camGame, camChoma (las cajas), camHUD, camOther
@@ -143,6 +150,7 @@ class ChomaStage extends BaseStage
 		}
 		noteTimes.sort(function(a, b) return a < b ? -1 : (a > b ? 1 : 0));
 		buildHud();
+		if (ChomaMechanics.wanted()) mechanics = new ChomaMechanics(play, loader);
 
 		// el golpe de camara es el de bumprates.json (setBumpRate), no el de cada seccion de Psych
 		play.camZoomingMult = 0;
@@ -214,6 +222,7 @@ class ChomaStage extends BaseStage
 		while (nextPlan < charPlan.length && charPlan[nextPlan].step * stepMs <= pos)
 			loader.request(charPlan[nextPlan++].names.map(charImage));
 		if (quiet(pos) || urgent(pos)) loader.update();
+		if (mechanics != null) mechanics.update(elapsed);
 
 		// BF vuelve al idle como el de Psych (playerDance): sin teclas pulsadas o con el bot
 		if (play.generatedMusic && (play.cpuControlled || !keyHeld()))
@@ -419,6 +428,7 @@ class ChomaStage extends BaseStage
 	{
 		missAnim(bf, note.noteData);
 		missAnim(bfG, note.noteData);
+		if (mechanics != null) mechanics.noteMiss(note);
 	}
 
 	override function noteMissPress(direction:Int)
@@ -466,8 +476,12 @@ class ChomaStage extends BaseStage
 		if (flValue2 != null && !Math.isNaN(flValue2)) bumpForce = flValue2;
 	}
 
+	override function openSubState(state:flixel.FlxSubState) if (mechanics != null) mechanics.openSubState(state);
+	override function closeSubState() if (mechanics != null) mechanics.closeSubState();
+
 	override function destroy()
 	{
+		if (mechanics != null) mechanics.destroy();
 		if (loader != null) loader.destroy();
 		super.destroy();
 	}

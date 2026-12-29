@@ -10,7 +10,7 @@ en docs/CREDITS.md). La entrega es local (.claude/prompt-gpt-personajes/entrega-
   portraits/<id>/<cara>_r.png   solo si va a la derecha (Koishi y Nitori): es el que se voltea
   cutins/<id>.png               el arte de carta: cruza el campo flotando, asi que se funde por donde venga cortado. Sale ya **al tamano al que se ve**
                                 (el juego no lo escala): el que tapa SPELL_COVER del campo, sea de medio cuerpo o de cuerpo entero
-  portraits/<quien>_<traje>/, cutins/<quien>_<traje>.png   lo mismo de los trajes de color de Reimu y Marisa (Kourindou y PC-98 usan lo de siempre)
+  portraits/<quien>_<traje>/, cutins/<quien>_<traje>.png   lo mismo de los trajes de color de Reimu y Marisa
 """
 import os
 import sys

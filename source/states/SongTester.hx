@@ -202,6 +202,7 @@ class SongTester extends FlxBasic
 		times = [];
 		readTimes(args, '-deathconfirm', times);
 		if (times.length > 0) tester.confirmAt = times[0] / 1000;
+		DeathFilm.start(args, Math.isNaN(tester.dieAt) ? 0 : tester.dieAt / 1000);
 		var hitIndex:Int = args.indexOf('-hit');
 		if (hitIndex > -1 && hitIndex + 1 < args.length)
 			tester.hitTypes = [for (type in args[hitIndex + 1].split(',')) type.trim()];
@@ -941,6 +942,69 @@ class SongTester extends FlxBasic
 		File.saveContent('song_test.txt', log.join('\n') + '\n');
 		trace('SONGTEST FIN');
 		Sys.exit(0);
+	}
+}
+
+/**
+ * `-deathfilm <carpeta> <antes> <despues>` (28/12/2026, con `-die`): graba la muerte desde dentro, de `antes` segundos antes a `despues` segundos
+ * despues, para ponerla al lado de un video del mod. Deja los fotogramas sin comprimir y boca abajo en `todo.raw` (RGBA, a 30 por segundo) y, en
+ * `horas.txt`, la hora de cada uno y los segundos desde que se abrio el game over (negativo = todavia en la cancion; `-1000`, si aun no se sabe).
+ * Lo pasa a laminas .claude/lineas/muerte.py; los sonidos, con `-recsound`. Las horas son las mismas en los dos archivos.
+ */
+class DeathFilm
+{
+	static var folder:String;
+	static var times:sys.io.FileOutput;
+	static var raw:sys.io.FileOutput;
+	static var pixels:lime.utils.UInt8Array;
+	static var from:Float;
+	static var after:Float;
+	static var died:Float = -1;
+	static var last:Float = 0;
+
+	public static function start(args:Array<String>, dieAt:Float)
+	{
+		var at:Int = args.indexOf('-deathfilm');
+		if (at < 0 || at + 3 >= args.length || folder != null) return;
+		folder = args[at + 1];
+		from = dieAt - Std.parseFloat(args[at + 2]);
+		after = Std.parseFloat(args[at + 3]);
+		FileSystem.createDirectory(folder);
+		times = File.write('$folder/horas.txt', false);
+		raw = File.write('$folder/todo.raw', true);
+		FlxG.fixedTimestep = false; // guardar fotogramas baja los FPS: que el juego vaya a su hora, no a camara lenta
+		lime.app.Application.current.window.onRender.add(_ -> look(), false, -1000);
+	}
+
+	static function look()
+	{
+		if (raw == null) return;
+		var now:Float = Sys.time();
+		var dead:Bool = FlxG.state != null && Std.isOfType(FlxG.state.subState, GameOverSubstate);
+		if (died < 0 && dead) died = now;
+		var play:PlayState = Std.downcast(FlxG.state, PlayState);
+		if (died < 0 && (play == null || play.startingSong || Conductor.songPosition / 1000 < from)) return;
+		if (now - last < 1 / 31) return;
+		last = now;
+		if (died >= 0 && now - died > after)
+		{
+			raw.close();
+			times.close();
+			raw = null;
+			return;
+		}
+		var window:lime.ui.Window = lime.app.Application.current.window;
+		var wide:Int = Std.int(window.width * window.scale), high:Int = Std.int(window.height * window.scale);
+		if (pixels == null)
+		{
+			pixels = new lime.utils.UInt8Array(wide * high * 4);
+			File.saveContent('$folder/medidas.txt', '$wide $high');
+		}
+		if (pixels.length != wide * high * 4) return;
+		lime.graphics.opengl.GL.readPixels(0, 0, wide, high, lime.graphics.opengl.GL.RGBA, lime.graphics.opengl.GL.UNSIGNED_BYTE, pixels);
+		raw.writeFullBytes(pixels.buffer, 0, pixels.length);
+		times.writeString('${Math.fround(now * 1000)} ${died < 0 ? -1000 : FlxMath.roundDecimal(now - died, 3)} ${Math.fround(Conductor.songPosition)}\n');
+		times.flush();
 	}
 }
 #end

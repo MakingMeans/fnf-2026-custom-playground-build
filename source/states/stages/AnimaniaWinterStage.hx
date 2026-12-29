@@ -83,6 +83,9 @@ class AnimaniaWinterStage extends AnimaniaStage
 	var poopTween:FlxTween;
 	var doorHint:FlxText;
 	var subtitle:FlxText;
+	var subtitleBox:FlxSprite;
+	/** Donde acaba la caja de los subtitulos, contando desde el borde de su lado (medido en el video del mod). */
+	static inline final SUBTITLE_EDGE:Float = 136;
 	var lines:Array<Dynamic>;
 	var shownLine:Int;
 
@@ -147,6 +150,7 @@ class AnimaniaWinterStage extends AnimaniaStage
 		warnTimes = [];
 		ghosts = [];
 
+		GameOverSubstate.custom = new WinterGameOver(this);
 		GameOverSubstate.deathSoundName = SND + 'loss-xmas-wh';
 		GameOverSubstate.loopSoundName = SND + 'gameOver-xmas-wh';
 		GameOverSubstate.endSoundName = SND + 'gameOverEnd-xmas-wh';
@@ -229,7 +233,7 @@ class AnimaniaWinterStage extends AnimaniaStage
 	{
 		if (!low)
 		{
-			place(atlas('ceiling', 'ceiling', -1815, -2080, 0.75), 5);
+			place(AnimaniaStage.fromCorner(atlas('ceiling', 'ceiling', -1815, -2080, 0.75), 56.1, 283.2), 5);
 			place(tv(-2000, -915, true), 75);
 			place(tv(625, -915, false), 76);
 		}
@@ -328,7 +332,7 @@ class AnimaniaWinterStage extends AnimaniaStage
 		startDue = true;
 	}
 
-	function adjustColor():ErrorHandledRuntimeShader
+	public function adjustColor():ErrorHandledRuntimeShader
 	{
 		if (!ClientPrefs.data.shaders) return null;
 		var shader = play.createRuntimeShader('woc-adjustColor');
@@ -448,10 +452,16 @@ class AnimaniaWinterStage extends AnimaniaStage
 		doorHint.scrollFactor.set();
 		add(doorHint);
 
-		subtitle = new FlxText(0, down ? FlxG.height * 0.2 : FlxG.height * 0.77, FlxG.width, '', 26);
-		subtitle.setFormat(Paths.font('doki.ttf'), 26, FlxColor.WHITE, CENTER, OUTLINE, FlxColor.BLACK);
-		subtitle.borderSize = 2;
-		subtitle.alpha = 0.8;
+		subtitleBox = new FlxSprite();
+		subtitleBox.alpha = 0.5;
+		subtitleBox.cameras = [camOther];
+		subtitleBox.scrollFactor.set();
+		subtitleBox.visible = false;
+		add(subtitleBox);
+		subtitle = new FlxText(0, 0, 0, '', 26);
+		subtitle.setFormat(Paths.font('ruthless.ttf'), 26, FlxColor.WHITE, CENTER);
+		subtitle.antialiasing = ClientPrefs.data.antialiasing;
+		subtitle.alpha = 0.9;
 		subtitle.cameras = [camOther];
 		subtitle.scrollFactor.set();
 		subtitle.visible = false;
@@ -502,6 +512,7 @@ class AnimaniaWinterStage extends AnimaniaStage
 	{
 		if (zoomTween != null) zoomTween.cancel();
 		zoomTween = null;
+		lerpZoom = null;
 		if (time <= 0)
 		{
 			currentZoom = mult * stageZoom;
@@ -1318,7 +1329,7 @@ class AnimaniaWinterStage extends AnimaniaStage
 			}
 		if (found == shownLine) return;
 		shownLine = found;
-		subtitle.visible = found >= 0;
+		subtitle.visible = subtitleBox.visible = found >= 0;
 		if (found < 0) return;
 		var parts:Array<Dynamic> = lines[found].parts;
 		var text:String = '';
@@ -1327,12 +1338,31 @@ class AnimaniaWinterStage extends AnimaniaStage
 		{
 			var piece:String = part[0];
 			var color:String = part[1];
-			if (color != '') ranges.push([text.length, text.length + piece.length, FlxColor.fromString(color)]);
+			var size:Int = part[2] == null ? 0 : part[2];
+			if (color != '' || size > 0) ranges.push([text.length, text.length + piece.length, color == '' ? FlxColor.WHITE : FlxColor.fromString(color), size]);
 			text += piece;
 		}
 		subtitle.clearFormats();
 		subtitle.text = text;
-		for (range in ranges) subtitle.addFormat(new flixel.text.FlxText.FlxTextFormat(range[2]), range[0], range[1]);
+		for (range in ranges)
+		{
+			var format = new flixel.text.FlxText.FlxTextFormat(range[2]);
+			if (range[3] > 0) @:privateAccess format.format.size = range[3];
+			subtitle.addFormat(format, range[0], range[1]);
+		}
+		// FlxText mide el ancho antes de aplicar los tamanos por palabra: se pinta dos veces, o la frase sale cortada
+		@:privateAccess
+		{
+			subtitle.regenGraphic();
+			subtitle._regen = true;
+		}
+		// la caja oscura del mod, del tamano del texto y apoyada siempre en el mismo sitio
+		var boxWidth:Int = Math.ceil(subtitle.width) + 6, boxHeight:Int = Math.ceil(subtitle.height);
+		subtitleBox.makeGraphic(boxWidth, boxHeight, FlxColor.TRANSPARENT, true);
+		flixel.util.FlxSpriteUtil.drawRoundRect(subtitleBox, 0, 0, boxWidth, boxHeight, 12, 12, FlxColor.BLACK);
+		subtitleBox.x = (FlxG.width - boxWidth) / 2;
+		subtitleBox.y = ClientPrefs.data.downScroll ? SUBTITLE_EDGE : FlxG.height - SUBTITLE_EDGE - boxHeight;
+		subtitle.setPosition((FlxG.width - subtitle.width) / 2, subtitleBox.y);
 	}
 
 	override function update(elapsed:Float)
@@ -1399,7 +1429,7 @@ class AnimaniaWinterStage extends AnimaniaStage
 		{
 			camGame.filters = null;
 			camGame.zoom = 0.44; // el zoom de la muerte del mod (0,4 x 1,1); el punto, en camera_position del personaje
-			for (spr in [doorHint, subtitle]) if (spr != null) spr.visible = false;
+			for (spr in [(doorHint : FlxSprite), subtitle, subtitleBox]) if (spr != null) spr.visible = false;
 		}
 	}
 
@@ -1447,5 +1477,25 @@ class AnimaniaGhost extends flixel.FlxBasic
 		char.setColorTransform(1, 1, 1, alpha, 0, 0, 0, 0);
 		char.x = x;
 		char.shader = shader;
+	}
+}
+
+/** La muerte del mod, medida en video (28/12/2026): BF conserva el filtro de color del escenario, y al reintentar el fundido espera dos segundos. */
+class WinterGameOver extends substates.GameOverCustom
+{
+	var stage:AnimaniaWinterStage;
+
+	public function new(stage:AnimaniaWinterStage)
+	{
+		super();
+		this.stage = stage;
+		endFadeDelay = 2;
+	}
+
+	override function create()
+	{
+		var shade = stage.adjustColor();
+		if (shade != null) sub.boyfriend.shader = shade;
+		FlxG.camera.followLerp = 0.02; // la mitad de la suya, como en V-Slice: el doble de rapida que la de Psych
 	}
 }

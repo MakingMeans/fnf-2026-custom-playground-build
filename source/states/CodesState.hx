@@ -107,7 +107,7 @@ class CodesState extends MusicBeatState
 	static inline final MAX_LENGTH:Int = 28;
 	static inline final PLACEHOLDER:String = 'TYPE CODE HERE!!!';
 	/** Se escribe el codigo de una nota que aun no se ha encontrado. */
-	static inline final NO_NOTE:String = "You, as a player, shouldn't\nknow about that...";
+	static inline final NO_NOTE:String = 'code_unknown'; // en data/game_lines.json
 
 	/** Escala del panel (el mod lo deja a 551 px de alto) y su x cerrado / abierto. */
 	static inline final PANEL_HEIGHT:Float = 551;
@@ -949,7 +949,7 @@ class CodesState extends MusicBeatState
 
 		if (entry.note && !notes().contains(entry.code))
 		{
-			showMessage(NO_NOTE);
+			showMessage(backend.GameLines.at(NO_NOTE));
 			return;
 		}
 		var list:Array<String> = FlxG.save.data.gottenCodes;

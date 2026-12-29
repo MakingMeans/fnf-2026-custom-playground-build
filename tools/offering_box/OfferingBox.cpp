@@ -4,19 +4,23 @@
 // Las dos paginas (shop.html y locks.html) las escribe ahi el juego. No usa la red: la resolucion de nombres va cortada, solo se puede navegar a esas dos
 // paginas y ellas llevan `default-src 'none'`. No lee, ni toca, ningun otro archivo ni programa.
 //
-// `OfferingBox.exe undo` (lo llama UNDO_EVERYTHING.bat) vuelve a poner el fondo de pantalla que habia antes del de Raymond, y nada mas (backend/Mischief).
+// `OfferingBox.exe undo` (lo llama UNDO_EVERYTHING.bat) vuelve a poner el fondo de pantalla que habia antes del de Raymond y, si ella paro Wallpaper Engine para
+// que se viera el suyo, le manda seguir con su propia orden (`-control play`). Nada mas (backend/Mischief).
 //
 // Uso: OfferingBox.exe [carpeta] [pid del juego] [pagina]. Con doble clic: la carpeta es la suya. Se compila con tools/offering_box/build.bat.
 //
 // Solo existe mientras el juego lo necesita (el usuario, 26/12/2026): el juego tiene el mutex WANTED mientras puede estar abierto y HELD mientras espera
 // algo de el. Sin WANTED no se abre (a mano, con un error) y, abierto, se cierra. Con HELD no se deja cerrar: ni la X, ni Alt+F4, ni el boton de la pagina.
 // El Administrador de tareas y apagar el PC siguen igual, y al cerrarse o caerse el juego Windows suelta los dos.
+// Con GUIDE (29/12/2026: el juego abierto y la primera sesion con Raymond acabada) se puede abrir a mano, por la guia de objetos de la tienda, y se queda hasta
+// que lo cierre el jugador o se cierre el juego. El que lanza el juego no mira GUIDE.
 // Con /DPRUEBA (pruebas en un escritorio oculto): sin abrir el navegador si falla WebView2 y sin el sonido del error.
 #include <windows.h>
 #include <windowsx.h>
 #include <shellapi.h>
 #include <shlwapi.h>
 #include <dwmapi.h>
+#include <tlhelp32.h>
 #include <wrl.h>
 #include <string>
 #include <vector>
@@ -30,7 +34,7 @@ using std::wstring;
 using std::string;
 
 static const wchar_t *CLASS_NAME = L"OfferingBoxWindow", *MUTEX_NAME = L"FNF2026_OfferingBox", *HOST = L"https://offering-box.example/";
-static const wchar_t *WANTED = L"FNF2026_OfferingBox_Wanted", *HELD = L"FNF2026_OfferingBox_Held"; // los pone el juego (backend/OfferingBox)
+static const wchar_t *WANTED = L"FNF2026_OfferingBox_Wanted", *HELD = L"FNF2026_OfferingBox_Held", *GUIDE = L"FNF2026_OfferingBox_Guide"; // los pone el juego (backend/OfferingBox)
 static const int FLEES = 3;           // veces que la ventana se escapa de la X
 static const UINT_PTR POLL = 1, RUN = 2, WATCH = 3;
 
@@ -41,6 +45,7 @@ static wstring folder, firstPage = L"shop";
 static DWORD game = 0;
 static LONGLONG readAt = 0;           // por donde va in.txt
 static bool ready = false;            // la pagina ya escucha
+static bool byHand = false;           // abierto con doble clic, no por el juego
 static std::vector<wstring> waiting;  // lo que llego antes
 static int fled = 0;
 static RECT from, to;
@@ -59,6 +64,11 @@ static bool there(const wchar_t *name) {
     if (!mutex) return false;
     CloseHandle(mutex);
     return true;
+}
+
+/** Puede estar abierto: lo necesita el juego o, abierto a mano, por la guia de objetos. */
+static bool welcome() {
+    return there(WANTED) || (byHand && there(GUIDE));
 }
 
 // ------------------------------------------------------------------ los mensajes
@@ -196,13 +206,13 @@ static void flee() {
 static LRESULT CALLBACK proc(HWND w, UINT message, WPARAM wp, LPARAM lp) {
     switch (message) {
     case WM_NCLBUTTONDOWN:
-        // solo la X con el raton: Alt+F4, el menu de la ventana y la barra de tareas la cierran siempre
-        if (wp == HTCLOSE && fled < FLEES && ready) { flee(); return 0; }
+        // solo la X con el raton: Alt+F4, el menu de la ventana y la barra de tareas la cierran siempre. Abierta a mano para leer la guia no se escapa
+        if (wp == HTCLOSE && fled < FLEES && ready && there(WANTED)) { flee(); return 0; }
         break;
     case WM_TIMER:
         if (wp == WATCH) { // el juego se ha cerrado o ya no lo necesita (aunque la pagina no haya llegado a cargar)
             if (gameProcess && WaitForSingleObject(gameProcess, 0) == WAIT_OBJECT_0) DestroyWindow(w);
-            else if (!there(WANTED)) { showGame(); DestroyWindow(w); }
+            else if (!welcome()) { showGame(); DestroyWindow(w); }
             return 0;
         }
         if (wp == POLL) {
@@ -306,7 +316,45 @@ static HRESULT setUp(ICoreWebView2Controller *made) {
     return S_OK;
 }
 
-/** (check: solo escribe en undo_check.txt que haria, para probarlo sin tocar el PC.) Repone el fondo apuntado en undo.txt: la copia guardada, el archivo de donde salia, WallpaperStyle y TileWallpaper. */
+/** Ese programa esta abierto, y desde ese mismo archivo. */
+static bool runningFrom(const wstring &path) {
+    HANDLE list = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (list == INVALID_HANDLE_VALUE) return false;
+    PROCESSENTRY32W entry = {sizeof(entry)};
+    bool found = false;
+    for (BOOL more = Process32FirstW(list, &entry); more && !found; more = Process32NextW(list, &entry)) {
+        if (_wcsicmp(entry.szExeFile, PathFindFileNameW(path.c_str()))) continue;
+        HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, entry.th32ProcessID);
+        if (!process) continue;
+        wchar_t own[1024];
+        DWORD size = 1024;
+        found = QueryFullProcessImageNameW(process, 0, own, &size) && !_wcsicmp(own, path.c_str());
+        CloseHandle(process);
+    }
+    CloseHandle(list);
+    return found;
+}
+
+/** Wallpaper Engine, si ella lo paro: que siga. Solo ese programa, solo esa orden y solo si sigue abierto (si no, no hay nada que reanudar). */
+static wstring resume(const wstring &engine, bool run) {
+    const wchar_t *name = PathFindFileNameW(engine.c_str());
+    if (engine.empty() || (_wcsicmp(name, L"wallpaper32.exe") && _wcsicmp(name, L"wallpaper64.exe")) || !runningFrom(engine)) return L"";
+    wstring order = L"\"" + engine + L"\" -control play";
+    if (!run) return order;
+    wstring line = order;
+    STARTUPINFOW info = {sizeof(info)};
+    PROCESS_INFORMATION process;
+    if (CreateProcessW(engine.c_str(), &line[0], 0, 0, FALSE, 0, 0, engine.substr(0, engine.size() - wcslen(name)).c_str(), &info, &process)) {
+        CloseHandle(process.hThread);
+        CloseHandle(process.hProcess);
+    }
+    return order;
+}
+
+/**
+ * Repone el fondo apuntado en undo.txt: la copia guardada, el archivo de donde salia, WallpaperStyle, TileWallpaper y el Wallpaper Engine que paro.
+ * check: solo escribe en undo_check.txt que haria, para probarlo sin tocar el PC (con /DPRUEBA, ademas, manda seguir al Wallpaper Engine apuntado: el de mentira).
+ */
 static int undo(bool check) {
     HANDLE file = CreateFileW((folder + L"\\undo.txt").c_str(), GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0);
     if (file == INVALID_HANDLE_VALUE) return 1;
@@ -325,7 +373,12 @@ static int undo(bool check) {
     wstring image = !own ? lines[1] : lines[0].empty() ? L"" : folder + L"\\" + lines[0];
     if (check) {
         HANDLE out = CreateFileW((folder + L"\\undo_check.txt").c_str(), GENERIC_WRITE, 0, 0, CREATE_ALWAYS, 0, 0);
-        wstring text = image + L"\n" + lines[2] + L"\n" + lines[3] + L"\n";
+#ifdef PRUEBA
+        const bool run = true;
+#else
+        const bool run = false;
+#endif
+        wstring text = image + L"\n" + lines[2] + L"\n" + lines[3] + L"\n" + resume(lines[4], run) + L"\n";
         DWORD wrote = 0;
         WriteFile(out, text.c_str(), (DWORD)text.size() * 2, &wrote, 0);
         CloseHandle(out);
@@ -334,7 +387,9 @@ static int undo(bool check) {
     const wchar_t *names[] = {L"WallpaperStyle", L"TileWallpaper"};
     for (int i = 0; i < 2; i++)
         if (!lines[2 + i].empty()) RegSetKeyValueW(HKEY_CURRENT_USER, L"Control Panel\\Desktop", names[i], REG_SZ, lines[2 + i].c_str(), (DWORD)(lines[2 + i].size() + 1) * 2);
-    return SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, (void *)image.c_str(), SPIF_UPDATEINIFILE | SPIF_SENDCHANGE) ? 0 : 1;
+    BOOL done = SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, (void *)image.c_str(), SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
+    resume(lines[4], true);
+    return done ? 0 : 1;
 }
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int) {
@@ -348,14 +403,16 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int) {
         return undo(count > 2 && !wcscmp(args[2], L"check"));
     }
 
-    // solo si el juego lo necesita. Abierto a mano cuando no, un error; si lo lanzo el juego y ya no hace falta, nada
-    if (!there(WANTED)) {
+    // solo si el juego lo necesita, o a mano por la guia. Abierto a mano cuando no, un error; si lo lanzo el juego y ya no hace falta, nada
+    byHand = count < 2;
+    if (byHand && !there(WANTED)) firstPage = L"shop#items";
+    if (!welcome()) {
 #ifdef PRUEBA
         const UINT icon = 0;
 #else
         const UINT icon = MB_ICONERROR;
 #endif
-        if (count < 2) MessageBoxW(0, L"Nobody is asking for an offering right now.\nThis box only opens when the game needs it.", L"OfferingBox.exe", MB_OK | icon);
+        if (count < 2) MessageBoxW(0, L"Nobody is asking for an offering right now.\nOpen the game first. It knows when to let you in.", L"OfferingBox.exe", MB_OK | icon);
         return 0;
     }
 

@@ -80,6 +80,9 @@ class BonetravaganzaStage extends DustinStage
 
 	// salto del video de entrada
 	var skipper:HoldToSkip;
+	// ui_strumoverlay.hx: franja negra detras de las flechas
+	var shades:Array<FlxSprite>;
+	var shadeAlpha:Float;
 	var skipDone:Bool;
 
 	override function create()
@@ -200,6 +203,7 @@ class BonetravaganzaStage extends DustinStage
 		// song_events.hx: pantalla en negro hasta el primer "Screen Coverer"; aviso para saltar el video de entrada
 		screenCoverer([false, 0xFF000000, 1, 4, 'linear', 'In', 'camHUD', 'front']);
 		skipper = new HoldToSkip(skipVideo, overlayCam);
+		skipper.fades = true;
 		add(skipper);
 		refreshFilters();
 		for (tag => spr in sprites) zoomWatch.set(tag, spr); // pruebas: escala en pantalla (dustin_perf.txt)
@@ -330,9 +334,8 @@ class BonetravaganzaStage extends DustinStage
 			var list:Array<ErrorHandledRuntimeShader> = [];
 			if (tvOn)
 			{
+				// sin saturacion ni contraste: stage_closeup.hx los pone en create(), antes de que existan
 				list = [bloomNew];
-				if (saturation != null && shaderActive(saturation)) list.push(saturation);
-				if (contrast != null && shaderActive(contrast)) list.push(contrast);
 				if (val('static') > 0) list.push(tvStatic);
 				list.push(tapeNoise);
 				list.push(tvVignette);
@@ -369,6 +372,7 @@ class BonetravaganzaStage extends DustinStage
 
 	override function updatePost(elapsed:Float)
 	{
+		updateShades();
 		super.updatePost(elapsed);
 		updateUndyneNotes();
 	}
@@ -527,6 +531,7 @@ class BonetravaganzaStage extends DustinStage
 					FlxTween.tween(strum, {alpha: 1}, 1, {ease: FlxEase.quadOut});
 				}
 			case 3112:
+				showShades();
 				sprites.get('guitar_background').visible = sprites.get('guitar_foreground').visible = true;
 				for (tag in ['room', 'tenna', 'lights', 'bg_char']) sprites.get(tag).visible = false;
 				dad.visible = false;
@@ -540,6 +545,44 @@ class BonetravaganzaStage extends DustinStage
 			case 3252:
 				camGame.shake(0.02, 0.2);
 				sprites.get('ghosts').visible = true;
+			case 3412:
+				FlxTween.num(shadeAlpha, 0, 0.6, {ease: FlxEase.quadOut}, function(v:Float) shadeAlpha = v);
+		}
+	}
+
+	/** En la guitarra el mod pone detras de las flechas una franja negra al 25 % (parche 1.2.3: "to be less confusing"). */
+	function showShades()
+	{
+		shadeAlpha = 0.25;
+		if (shades != null) return;
+		shades = [];
+		for (i in 0...2)
+		{
+			var shade:FlxSprite = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+			shade.cameras = [camHUD];
+			shade.origin.set(0, 0);
+			shade.active = shade.visible = false;
+			play.insert(play.members.indexOf(play.noteGroup), shade);
+			shades.push(shade);
+		}
+	}
+
+	function updateShades()
+	{
+		if (shades == null) return;
+		for (i => group in [play.opponentStrums, play.playerStrums])
+		{
+			var shade:FlxSprite = shades[i];
+			var top:Float = 0;
+			for (strum in group.members) if (strum.visible) top = Math.max(top, strum.alpha);
+			shade.alpha = shadeAlpha * top;
+			// con middlescroll las del rival van a los lados del jugador: solo la suya
+			shade.visible = shade.alpha > 0.001 && (i == 1 || !ClientPrefs.data.middleScroll);
+			if (!shade.visible) continue;
+			var first:StrumNote = group.members[0];
+			var last:StrumNote = group.members[group.members.length - 1];
+			shade.setPosition(first.x - 15, -FlxG.height);
+			shade.scale.set(last.x - first.x + first.width + 30, FlxG.height * 3);
 		}
 	}
 

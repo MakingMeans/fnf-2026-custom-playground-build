@@ -13,6 +13,27 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
+- **La noche del 29/12/2026** (`docs/PLAN_NOCHE_2026-12-29.md`), vista en capturas y vídeos. **A mano y con sonido:**
+  - **Choma en W2X**: si las ocho batallas de alma y las notas de colores se entienden y si la dificultad 7 es la suya. En Freeplay va sin mecánicas (6).
+  - **Mario's Madness, Gorefield y Bikini Horrors**: cómo se sienten al tocar; las largas ya no se pierden al soltarlas, y un fallo quita lo del mod. Paranoia, de 1:44 a 2:16.
+  - **Worship, Zavodila y Gospel**: si las barras y el gris entran donde quiere (`MFMStage`, mapa `CINEMA`). **Dismantle**: si el movimiento de las flechas es lo bastante ligero.
+  - **Los danmakus** más fáciles: si ya están entre Easy y Normal, y si tres bombas son las justas.
+  - **Las carreras contra MariSAD** (`plataformas.bat` 20 y 14) y su menú de trajes.
+  - **Los cinco objetos nuevos, las tiendas y la carta sin pegas** de Freeplay; las 13 frases nuevas de los tenderos son de ejemplo.
+  - **Las maldiciones**: que caiga una en cada castillo desde el cuarto, y el robo de la carta en el siguiente, porque el séptimo ya lo pasó sin robo.
+  - **Wallpaper Engine**: que se pare al cambiar Raymond el fondo y vuelva con `UNDO_EVERYTHING.bat`. No se ha probado en su PC.
+  - **La guía de objetos** de `OfferingBox.exe`; sus textos, de ejemplo, en `dialogos.bat`.
+- **El mapa de la noche del 29/12/2026** (`docs/specs/worlds.md`, `world-graph.md`). A mano: los siete nodos rojos nuevos y el camino secreto que abre cada uno con todas sus estrellas; Hellbent en el Star Road y Fate - Gotta Go en la isla de W13, con el diálogo de Raymond entre las dos y el fuego de la isla;
+  Choma en W2X; las notas de error de Override (25 %) y las de Monitoring (la mitad de la vida); las 6 teclas de Butcher Vanity desde los 130 s y Scarlet con cuatro. Al abrir su partida, lo ganado en Hellbent y en Fate se ha ido con su canción, y los caminos que ya tuviera abiertos siguen abiertos.
+- **Si él quiere**: pistas de los tenderos para los siete secretos nuevos; hoy no hay ninguna (`overworld_hints.json`).
+- **Las canciones repasadas con el mod delante** (29/12/2026). Morir y reintentar en Fate, Hellbent, Too Slow, Yourself (segunda mitad), Endless, Unbeatable y Suffering Siblings; Akage entera (la cámara es bastante distinta); los subtítulos y las teles de Winter Horrorland; el marcador de Dad Battle.
+- **Que decida, de esas canciones** (29/12/2026): Finn a bloques en Suffering Siblings desde 3:34, que es así en el mod.
+- **Friday Night Dustin'** (29/12/2026): Broken Reality entera; si se siente como la del mod, las otras nueve van igual. Lo que notará: un fallo suelto quita la mitad que antes, y soltar una larga a la mitad quita más. Las misiones de precisión de Perseverance (90 %), Kinemorto (82 %) y Bonetravaganza (85 %) cuestan algo más. Decide él, si quiere: el brillo del salón rojo de Broken Reality y los 17 vídeos de historia del mod, que no están.
+- **Los textos de los finales** (28/12/2026): las segundas frases de cada imagen son de ejemplo. Se cambian, se añaden y se quitan en `dialogos.bat`, «Los finales». De paso, mirar en los créditos los mundos sin ver y, en el mapa, el cuadro amarillo.
+- **El teatro de MariSAD, en W14** (28/12/2026; `docs/specs/drawing-show.md`; `raymond-escenas.bat`, `s1` a `s6`, o `eventos.bat teatro`). A mano, con ratón y con mando: si un 90 % es justo en los 38 dibujos (el bot los hizo por tramos) y si el tiempo de cada uno da. Lo elegí yo y se puede cambiar: ganar no da premio ni estrella, salir desde la pausa devuelve a Ballistic, sin cartas, objetos ni maldiciones, un 50 % más de tiempo con mando, y perder ahí también da el logro Last Drop. Los textos, de ejemplo. Falta el autor de *CACO_PHONY*, para los créditos.
+- **Las hojas de dibujo con el lápiz fino** (28/12/2026): si en las canciones cuesta demasiado o poco (`COVER` y `STRAY` en `SketchSheet.hx`).
+- **Si él quiere**: pasar a MariSAD, Marisa y Raymond de las plataformas a las hojas limpias que pasó (`art/platform_source/hartflip/`); las de hoy vienen de una imagen comprimida.
+- **La pelea contra MariSAD, nueva** (28/12/2026 por la tarde; `plataformas.bat` 21 y 8). A mano y con sonido: si con la cámara quieta se ve todo cómodo; si los dos Master Spark que funcionan avisan con tiempo; si el corte de la música y la avería del último quedan bien; si el retrato molesta. Y los textos nuevos de Raymond y MariSAD y los nombres de carta, de ejemplo, en `dialogos.bat`.
 - **Las llaves de las carreras contra MariSAD** (28/12/2026): si se entiende que hay que cogerla, si la espera ante la puerta (0,7 s) no corta la carrera, y si está bien que la puerta que abre ella te quede abierta. Y **el trueno de W14**, siempre el de Super Mario World.
 - **Cornered** (28/12/2026): si las flechas amarillas de Undyne avisan ya con tiempo (0,5 s antes de tocarlas; en el mod, 0,34 s).
 - **La noche del 28/12/2026** (`docs/PLAN_NOCHE_2026-12-28.md`), vista en capturas. **A mano y con sonido:**
@@ -109,7 +130,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 - **Plataformas, a mano (26/12 por la noche)**: cómo se siente la carrera, el resbalón y la caída; el ancho de las barras negras (`PlatformCamera.BAR`), el marcador y los fondos nuevos.
 - **La tarde del 26/12 (arreglos de los testers, segundo disparo, cartas y objetos)**, a mano: el **derrape** de BF; **las agujas de Reimu y los misiles de Marisa** con sus cartas (*Evil-Sealing Circle*, *Stardust Reverie*), si pegan lo justo
   (izquierda y derecha en Outfit Select); **la barra de las siete canciones de vídeo**, más arriba; la tercera muerte en Killbind; y las cartas y objetos donde antes no valían (Triple Trouble con la marrón, Fatality con la Super Mushroom,
-  Crossed Out con la naranja; la goma o el Old Ring con las naranjas de Gorefield que se escapan). Y **Buggy antes de Star Gamble**, con sonido: el vídeo la primera vez y, al repetirla, solo la risa.
+  la goma o el Old Ring con las naranjas de Gorefield que se escapan). Y **Buggy antes de Star Gamble**, con sonido: el vídeo la primera vez y, al repetirla, solo la risa.
 - **Sus decisiones pendientes, en una página** (26/12, `.claude/decisiones/decisiones.html`, local; se rehace con `hacer.py`): cartas y objetos, canciones muy duras, las 200 estrellas, créditos por final, tres frases de Raymond (`banned_femme`, `banned_teto`, `banned_sponge`),
   su dibujo del salto y los dibujos del danmaku. Marca, copia y pega el texto; lo que no toque se queda como está. **No tocar nada de eso antes.**
 - **Créditos largos, la primera vez enteros** (26/12): si se hacen largos (3:20) al no poder saltarlos.
@@ -213,7 +234,7 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   nueve apagones de Midnight, que tapan también el HUD; que las siluetas de Bad Apple se lean y que los pétalos de Bake no Hana no molesten de más; el volumen de los sonidos nuevos (trueno, apagón, cupcake, avisos de cura).
   Los números y los tramos los elegí yo (`docs/specs/songs.md`).
 - **Cartas que no hacían nada, Prey, Cat Ears, Akage y No Party (23/12/2026)**: hecho y probado con el bot. **A mano:** No Party con un **mando de verdad** (velocidad del stick, dibujar con LB o RB mientras se tocan notas, volver al
-  ratón); Prey con la azul, y con la azul y la amarilla; los avisos de las Cat Ears **con sonido**; Perseverance de 185 a 204 s, esquivando el Blaster (estaba en negro y ya se ve); la café en Crossed Out, la morada en Ghost
+  ratón); Prey con la azul, y con la azul y la amarilla; los avisos de las Cat Ears **con sonido**; Perseverance de 185 a 204 s, esquivando el Blaster (estaba en negro y ya se ve); la morada en Ghost
   Train y la verde en Kinemorto. **Por decidir él:** la naranja en Akage casi no se nota (la vida la baja el guion, con carta o sin ella).
 - **W8 y W9 enteros (23/12/2026)**: mecánicas, cartas, misiones, bloques «!», objetos y logros, probados con el bot y capturas; enteras, solo Power Hour y Fatality. **A mano:** la dificultad de **Power Hour** (si da tiempo a
   despertarse machacando ESPACIO sin perder notas, y si el audio que se apaga gusta); coger con el **clic** la llave de Sorry Missclick (en el suelo de los pasillos, de 2:52 a 3:00); los puñetazos de Powerscaling y los golpes
@@ -348,11 +369,8 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
   - El vídeo final de Flintstone, saltándolo con ESPACIO, y el game over de Pop-a-Corn (el mismo vídeo de créditos).
   - Flintstone, desde los 251 s: el borde derecho del fondo se ve negro al ondular (el shader del mod, sin cambios; debería pasar
     también allí).
-  - Las seis de Bikini Horrors de antes lanzan los eventos del mismo instante en el orden del chart; Codename, del último al
-    primero. Solo las cuatro nuevas lo imitan (`reverse_ties` en `bikini_horrors.py`): si algo de las viejas se ve distinto al mod,
-    empezar por ahí.
 - **Godspeed, Vanilla Milk y Chocolate Milk** (Vs Sonic.exe, 19/12/2026): probadas enteras con el bot y con capturas. Mirar a mano:
-  - Godspeed: si la vida sin cura se lleva bien, la inclinación de la cámara y el vídeo a los 249 s (también saltándolo).
+  - Godspeed: si la vida sin cura se lleva bien, la inclinación de la cámara y el vídeo a los 249 s (desde el 29/12 no se puede saltar).
   - Las dos de Sunky: cómo se ven en 4:3, los vídeos de la tele con sonido y el game over.
   - La miniatura de la pausa de Vanilla Milk cambia mientras Sunky da vueltas: es una suposición.
 - **Mario Sing and Game Rythm 9, Abandoned y Unbeatable** (Mario's Madness, 19/12/2026): probadas con el bot y con capturas. Mirar a mano:
@@ -460,25 +478,8 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
     acorta; las flechas que hacen daño y lo que quita KB al cantar), las pinzas y el HUD que tiembla (y con abajo), cómo se
     ven los "404" del pantallazo azul (entran a los 190,3 s y salen a los 224,9 s: comprobado con `-animlog`), la sierra
     del game over y su texto.
-- **Crossed Out y Choma** (Indie Cross: Crossed Out, 18/12/2026 de día), sacadas del exe del mod sin código publicado y
-  probadas con el bot, con abajo y muriendo (`SONG_PORTS.md`). Lo que más conviene comparar jugando el original:
-  - Crossed Out: los cambios de acto (dónde y cuándo); esquivar con ESPACIO y disparar a Cuphead con Mayús (tecla nueva
-    **Attack**, en Controles) cuando la carta está cargada; las notas azules, naranjas, Ink y Sin; los recortes de Bendy; el
-    KR de la barra de Sans; el final con los portales. Supuestos míos: el orden de colores de la guitarra, cómo se revelan
-    los círculos del final, el medidor de la carta (sale vacío) y el KR simplificado; game over de
-    Psych; sin el alma ni los huesos de la batalla, ni los eventos azul y naranja del final;
-    la banda de Bendy no se va al rugir. El 25/12 se comparó con un vídeo del mod y se arreglaron poses, cámara, cajas, HUD y final.
-  - Choma: los velos de cada caja y los textos, que se correspondan con el original; la risa de BF (1:13); el BF con
-    guitarra (3:17-3:41: supuse que se esconde al volver el normal); el paso a pesadilla (4:54) y los NM nuevos (5:20). Sin el aura ni la viñeta (no parecen salir en el modo de cajas); sin barra de vida, como en el mod.
-  - Variantes no portadas, por si las quiere: Choma "Stage based" (la de escenarios), la ruta genocida (atacar a Sans en
-    su parte: aquí no hace nada) y los carniceros de Bendy (Striker y Piper).
-- **Crossed Out Nightmare** (18/12/2026 por la tarde), sacada del exe como la normal y probada con el bot. Mirar a mano:
-  los láseres (1:08) y Cuphead pesadilla (1:11-1:35: esquivar el bumerán dos veces, el DeathBlast); el alma en las
-  batallas (1:58-2:06, 2:10-2:16, 2:34-2:40 y la guitarra, 3:10-3:21): que se mueva bien con las flechas, que los Gaster
-  Blasters y los huesos den donde se ven y que la caja se vea entera; los huesos azules y naranjas del pasillo pesadilla y
-  la cascada; Bendy pesadilla (3:57-4:44): que la flecha avise bien del lado y que correr con ESPACIO llegue a tiempo; el
-  final (4:44). Supuestos: dónde va la alarma de huesos del paso 512, el choque del alma por rectángulos y la cámara del
-  final (`SONG_PORTS.md`).
+- **Choma** (Indie Cross: Crossed Out), sola desde el 29/12/2026: Crossed Out y su Nightmare están fuera del juego (`art/crossed_out/`). Mirar a mano: los velos de cada caja y los textos, que se correspondan con el original; la risa de BF (1:13); el BF con
+  guitarra (3:17-3:41: supuse que se esconde al volver el normal); el paso a pesadilla (4:54) y los NM nuevos (5:20). En el mapa (W2X), además, los huesos azules y naranjas, la tinta, los sustos y las almas: si se entienden y si son justos. La variante «Stage based» no está portada.
 - **Revisión contra los mods originales** (18/12/2026 por la tarde, `SONG_PORTS.md` de cada uno). Mirar a mano:
   - Suffering Siblings (1:04-1:25 y 1:57-2:42): las franjas de cine, ahora detrás de flechas, iconos y puntuación.
   - Suffering Siblings V3: a los 2:22 vuelven primero las flechas del jugador y medio segundo después las del rival; de

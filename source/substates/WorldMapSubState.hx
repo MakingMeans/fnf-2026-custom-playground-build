@@ -351,12 +351,13 @@ class WorldMapSubState extends MusicBeatSubstate
 		refresh();
 	}
 
-	/** El recuadro de un mundo que va aparte. */
+	/** El recuadro de un mundo: entero si va aparte y, si comparte el mapa principal, el de su tierra (su dibujo pisa el de los vecinos). */
 	function frame(canvas:BitmapData, name:String, color:FlxColor, fill:Bool)
 	{
 		var picture:WorldPicture = pictures.get(name);
-		var at:Array<Float> = spot(name, 0, 0);
-		var area:Rectangle = new Rectangle(Math.round(at[0]) - 4, Math.round(at[1]) - 4, Std.int(picture.width * zoom) + 8, Std.int(picture.height * zoom) + 8);
+		var part:Rectangle = OverworldRegions.of(name) == null ? new Rectangle(0, 0, picture.width, picture.height) : picture.shore();
+		var at:Array<Float> = spot(name, part.x, part.y);
+		var area:Rectangle = new Rectangle(Math.round(at[0]) - 4, Math.round(at[1]) - 4, Std.int(part.width * zoom) + 8, Std.int(part.height * zoom) + 8);
 		if (fill) canvas.fillRect(area, 0xFF0A0C18);
 		for (side in [new Rectangle(area.x, area.y, area.width, 2), new Rectangle(area.x, area.bottom - 2, area.width, 2), new Rectangle(area.x, area.y, 2, area.height),
 			new Rectangle(area.right - 2, area.y, 2, area.height)]) canvas.fillRect(side, color);
@@ -446,7 +447,7 @@ class WorldMapSubState extends MusicBeatSubstate
 		if (!inside)
 		{
 			links(canvas, world);
-			if (OverworldRegions.of(world) == null) frame(canvas, world, UndertaleUI.YELLOW, false);
+			frame(canvas, world, UndertaleUI.YELLOW, false); // tambien los del mapa principal (el, 28/12/2026)
 			for (name in visited.concat(heard)) nameWorld(name);
 		}
 		for (name in (inside ? [world] : visited)) places(canvas, name);
@@ -790,7 +791,7 @@ class WorldMapSubState extends MusicBeatSubstate
 			write(done ? (card ? 'PRESSED' : (OverworldData.isSkipped(world, node.id) ? 'SKIPPED' : 'BEATEN')) : 'OPEN', 32, 8, done ? 0xFF78E68C : PALE);
 			var marked:Bool = Lambda.exists(MapHints.pins(), hint -> hint.world == world && hint.node == node.id);
 			if (!card && !marked && OverworldData.hasSecret(OverworldData.loadCached(world), node) && !OverworldData.isSecretCompleted(world, node.id))
-				write(OverworldData.secretOpenAlready(world, node) ? 'Its secret road is open: you came from the other side.' : 'All its stars open a secret road.', 24, 12);
+				write(OverworldData.secretOpenAlready(world, node) ? 'You have only used its secret road from the other side. All its stars open it here.' : 'All its stars open a secret road.', 24, 12);
 		}
 		for (hint in MapHints.pins())
 		{

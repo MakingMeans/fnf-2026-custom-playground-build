@@ -404,11 +404,12 @@
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"tienda",
-				"morada-ida"
+				"tienda"
 			],
 			"needLevels": 0,
-			"secretUnlocks": [],
+			"secretUnlocks": [
+				"morada-ida"
+			],
 			"secretMode": "fc",
 			"secretMisses": 0,
 			"secretAccuracy": 95,

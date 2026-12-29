@@ -1,14 +1,4 @@
 {
-	"engine": [
-		[
-			"",
-			"This level seems kinda easy, you know?"
-		],
-		[
-			"",
-			"Luckily for you, this old thing runs every trap in the castle. Let me turn it on for you."
-		]
-	],
 	"engine_race": [
 		[
 			"",
@@ -26,7 +16,7 @@
 		],
 		[
 			"",
-			"You two have already met. She wouldn't stop asking."
+			"You two have already met and she wouldn't stop asking for you."
 		]
 	],
 	"engine_order": [
@@ -66,13 +56,13 @@
 		],
 		[
 			"",
-			"She doesn't have a dress yet. You can pick one. See? I can be nice."
+			"She doesn't have a dress yet, so you can pick one for her. See? I can be nice."
 		]
 	],
 	"suit_sure": [
 		[
 			"",
-			"That one? You're stuck with it until the end. Sure?"
+			"That one? You're stuck with it until the end. No regrets."
 		]
 	],
 	"suit_hakurei": [
@@ -82,7 +72,7 @@
 		],
 		[
 			"",
-			"That's weird. I had it all planned. There was a castle. And an entrance!"
+			"That's weird, I had it all planned. There was a castle and an entrance!"
 		],
 		[
 			"",

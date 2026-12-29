@@ -21,7 +21,7 @@
 		{"at": 18, "enemy": "icebutterfly", "path": "butterfly", "x": [128], "y": 310, "hp": 130, "patterns": ["SH8_WINGS"]},
 		{"at": 26, "enemy": "fairy_blue", "path": "diagonal-left", "x": [272], "y": [20, 40], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH8_RING"]},
 		{"at": 28, "enemy": "fairy_red", "path": "diagonal-right", "x": [-16], "y": [20, 40], "count": 5, "gap": 0.45, "hp": 10, "patterns": ["SH8_PAIR"]},
-		{"at": 31, "enemy": "spirit_blue", "path": "pass-left", "x": [280], "y": [45], "patterns": ["SH8_WISP"]},
+		{"at": 31, "enemy": "spirit_blue", "gift": "bomb", "path": "pass-left", "x": [280], "y": [45], "patterns": ["SH8_WISP"]},
 		{"at": 32.5, "enemy": "spirit_blue", "path": "pass-right", "x": [-24], "y": [65], "patterns": ["SH8_WISP"]},
 		{"at": 36, "enemy": "spinning_red", "path": "spin", "x": [128], "y": -16, "stop": [128, 65], "patterns": ["SH8_SPIN"]},
 		{"at": 38, "enemy": "fairycannon", "path": "cannon", "x": [60, 196], "y": -20, "count": 2, "gap": 0, "patterns": ["SH8_CANNON"]},
@@ -30,9 +30,6 @@
 		{"at": 45, "enemy": "fairy_blue", "path": "turn-left", "x": [226, 166], "y": -16, "count": 4, "gap": 0.4, "hp": 10, "patterns": ["SH8_ARCH"]},
 		{"at": 49, "enemy": "spirit_white", "path": "stop-descend", "x": [128], "y": -16, "patterns": ["SH8_COIL"]}
 	],
-	"midboss": {"at": 25, "boss": "daiyousei", "name": "Daiyousei", "color": "#70E070", "phases": [
-		{"bar": 0, "name": "Fairy Sign \"Vines With Nowhere to Be\"", "hp": 350, "time": 30, "move": "warp", "every": 3.0, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH8_VINES", "SH8_NECTAR"]}
-	]},
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "surprised", "text": "Eep! A human! You didn't see any machines!"},
@@ -61,6 +58,7 @@
 		{"bar": 0, "hp": 360, "time": 32, "drift": 50, "every": 2.925, "moveAt": 2.3, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH8_HOSES", "SH8_BUBBLES"]},
 		{"bar": 0, "name": "Water Sign \"Do Not Turn This Valve\"", "hp": 400, "time": 38, "drift": 44, "every": 4.2, "moveAt": 1.4, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH8_VALVE", "SH8_LEAK"]},
 		{"bar": 1, "hp": 370, "time": 32, "drift": 40, "every": 2.98, "moveAt": 2.2, "cloak": {"every": 5.96, "at": 1.2, "time": 2.8}, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH8_GEYSERS", "SH8_SONAR"]},
-		{"bar": 1, "name": "Kappa Sign \"Warranty Void If Submerged\"", "hp": 460, "time": 44, "drift": 36, "every": 5.97, "moveAt": 2.0, "keep": true, "drops": {"point": 6, "bomb": 1}, "patterns": ["SH8_FLOOD", "SH8_FLOATS", "SH8_SPILL"]}
+		{"bar": 1, "name": "Water Sign \"Garden Sprinkler, Military Grade\"", "hp": 390, "time": 34, "drift": 44, "every": 2.8, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH8_SPRINKLER", "SH8_PUDDLES"]},
+		{"bar": 2, "name": "Kappa Sign \"Warranty Void If Submerged\"", "hp": 460, "time": 44, "drift": 36, "every": 5.97, "moveAt": 2.0, "keep": true, "drops": {"point": 6}, "patterns": ["SH8_FLOOD", "SH8_FLOATS", "SH8_SPILL"]}
 	]
 }
