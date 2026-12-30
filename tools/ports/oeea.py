@@ -71,7 +71,7 @@ def main():
     chart['player1'] = CHAR
     chart['player2'] = CHAR
     chart['gfVersion'] = CHAR
-    chart['gameOverChar'] = 'bf-dead'
+    chart['gameOverChar'] = 'bf-mm-dead'  # la calavera (él, 29/12/2026)
     chart['needsVoices'] = False
     cn.write_json(os.path.join(SHARED, 'data', PATH, PATH + '-hard.json'), chart)
     # data/OEEA/events.json trae los mismos 118 eventos que el chart y Psych carga los dos (events.json aparte y los del

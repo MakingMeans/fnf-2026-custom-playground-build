@@ -896,7 +896,7 @@ class BrokenRealityStage extends DustinStage
 	{
 		// el cursor esta a x * ancho de la barra del centro (la barra no recalcula su caja: su ancho sigue en 0)
 		var d:Float = Math.abs(target.frameWidth * targetX);
-		var w:Float = target.frameWidth * target.scale.x;
+		var w:Float = target.frameWidth * target.scale.x * play.spaceMargin();
 		if (d <= w * GREEN_FRAC) return 2;
 		if (d <= w * YELLOW_FRAC) return 1;
 		if (d <= w * RED_FRAC) return 0;

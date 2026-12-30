@@ -54,6 +54,19 @@
 			{"who": "boss", "face": "determined", "text": "You will regret that! Both of us say so!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "I have been defeated, and the lamprey must be cold by now"},
+			{"who": "player", "face": "neutral", "text": "It's grilled, they can just grill it again"},
+			{"who": "boss", "face": "surprised", "text": "They can do that TWICE?!"},
+			{"who": "player", "face": "worried", "text": "You really need to get out more"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "My ghost half wants you to know it had nothing to do with this"},
+			{"who": "player", "face": "happy", "text": "It was the better half, it nearly got me twice, ze"},
+			{"who": "boss", "face": "worried", "text": "Don't say that in front of it, now it wants its own sword"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 340, "time": 30, "drift": 56, "every": 2.74, "moveAt": 1.85, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH6_PETALS", "SH6_SLASH"]},
 		{"bar": 0, "name": "Sword Sign \"The Cut Arrives Before the Sword\"", "hp": 380, "time": 36, "drift": 40, "every": 5.2, "moveAt": 1.6, "slow": {"every": 5.2, "at": 3.95, "time": 0.9, "to": 0.35, "dash": 84, "cut": "SH6_PARTED"}, "keep": true, "drops": {"point": 4}, "patterns": ["SH6_CUT_LONG", "SH6_CUT_SHORT", "SH6_GHOSTS"]},

@@ -9,6 +9,12 @@
 			"lines": [
 				"THE BLUE HOUSE.\nYOU LEFT IT HALF DONE.",
 				"TAKE EVERY STAR.\nTHEN WALK WEST."
+			],
+			"clear": [
+				"YOU ASKED TWICE,\nHUMANS DO THAT.",
+				"LO-FIGHT, THE SONG IN\nTHE BLUE HOUSE. GET ALL\nOF ITS STARS.",
+				"A ROAD OPENS WEST, BEAT\nPARISH, THE YELLOW\nSWITCH IS BEHIND IT.",
+				"I PUT A MARK ON YOUR\nMAP, DO NOT FOLD IT."
 			]
 		},
 		{
@@ -20,6 +26,12 @@
 			"lines": [
 				"THE WATER UP NORTH.\nBAD DAY. ALL OF IT.",
 				"A SWIM OPENS. EAST."
+			],
+			"clear": [
+				"STILL ON DRY LAND?\nI SEE, TOO MUCH POETRY.",
+				"BAD DAY, THE SONG UP\nNORTH BY THE WATER.",
+				"GET ALL OF ITS STARS\nAND YOU CAN SWIM EAST,",
+				"TO HIGH SCHOOL CONFLICT.\nBRING A TOWEL, I DO NOT\nSELL TOWELS."
 			]
 		},
 		{
@@ -31,6 +43,12 @@
 			"lines": [
 				"GREEN. ON THE CLIFFS.\nRIGHT ABOVE VIVACIOUS.",
 				"IT WANTS EVERY STAR."
+			],
+			"clear": [
+				"NO RIDDLES, THEN.\nYOU ARE NO FUN, KID.",
+				"VIVACIOUS, ON THE RIPPED\nCLIFFS. EVERY STAR, NOT\nALMOST EVERY STAR.",
+				"A ROAD OPENS NORTH, AND\nTHE GREEN SWITCH IS AT\nTHE END OF IT.",
+				"IT IS A SHORT WALK.\nTHE FALL IS LONGER."
 			]
 		},
 		{
@@ -42,6 +60,12 @@
 			"lines": [
 				"Red! MY color!\nIt's in the hot place.",
 				"Do EVERYTHING in the\nfirst song there!"
+			],
+			"clear": [
+				"The whole PATTERN?\nFine! But only for you!",
+				"Atrocity, the first song\nin the hot place, and you\nneed EVERY star!",
+				"Then Your Demise, win it\nand the RED switch\nis yours!",
+				"I sewed a red button on\nyour map! CUTE!"
 			]
 		},
 		{
@@ -53,6 +77,12 @@
 			"lines": [
 				"Brown is SO in!\nThe swamp has one.",
 				"That left-behind song?\nDon't leave it half done!"
+			],
+			"clear": [
+				"Brown goes with\nEVERYTHING and you\nstill don't have it?!",
+				"Abandoned, that's the\nsong, in the swamp, and\nget ALL its stars!",
+				"Then you swim up, up,\nUP, and there's the\nbrown switch!",
+				"Don't wear white,\nit's a SWAMP! Don't\nask me how I know!"
 			]
 		},
 		{
@@ -64,6 +94,12 @@
 			"lines": [
 				"Ladies and gentlemen!\nAn ORANGE button!",
 				"Right on my island!\nAct one, every star!"
+			],
+			"clear": [
+				"Spoilers?! In MY show?!\n...Okay, lean in.",
+				"The song is Barnacles, the\nfirst one on my island!",
+				"Get EVERY star and the\nroad to the ORANGE switch\nopens! TA-DA!",
+				"I painted an arrow on your\nmap, it lights up!\n...It doesn't light up."
 			]
 		},
 		{
@@ -75,6 +111,12 @@
 			"lines": [
 				"Behind the waterfall\nshow, the second act!",
 				"Miss nothing.\nNot one star, SUSSY BAKA."
+			],
+			"clear": [
+				"You want the ending before\nthe intermission?\nShameless! I love it!",
+				"Sorry Missclick, second\nsong at the falls, and get\nALL of its stars!",
+				"A road opens up north, and\nthere's your PURPLE\nswitch!",
+				"If anybody asks, you found\nit all by yourself, I have\na reputation!"
 			]
 		},
 		{
@@ -86,6 +128,12 @@
 			"lines": [
 				"My own backyard, sugar.\nFight, or fly.",
 				"All of it. The blue one\nsits right below."
+			],
+			"clear": [
+				"Twice, sugar? Fine, I'm too\ntired to be mysterious.",
+				"The song is Fight or Flight,\nget every star it has.",
+				"A road opens right below it, and\nthe blue switch is at the end.",
+				"I drew a little glass on your\nmap, try not to spill it."
 			]
 		},
 		{
@@ -97,6 +145,12 @@
 			"lines": [
 				"Up among the moons,\nthe fastest song.",
 				"Give it everything and\na secret shows up."
+			],
+			"clear": [
+				"Still thinking about it, sugar?\nIt's only a song, a fast one.",
+				"Godspeed, up in the Circle of\nthe Moon, and you want every star.",
+				"Then a star shows up just below,\nand it takes you to the Star Road.",
+				"Don't look down on the way out,\nI never do."
 			]
 		},
 		{
@@ -109,6 +163,12 @@
 				"The lost place has a black\none. Win at the end of",
 				"the road. That's all.",
 				"However SHE surely protects it well."
+			],
+			"clear": [
+				"You're really asking about that\none? Come closer, then.",
+				"Hakurei II, the castle at the end\nof the Lost World. Just win it.",
+				"The road goes on south, and there\nit is, the Black Switch.",
+				"She put half of what she owns in\nfront of it, so eat something first."
 			]
 		},
 		{
@@ -120,6 +180,12 @@
 			"lines": [
 				"THE CAT BY THE RIVER.\nTHE WATER GOES FAR.",
 				"EVERY STAR.\nTHEN SWIM."
+			],
+			"clear": [
+				"THE CAT AGAIN? IT ASKED\nABOUT YOU TOO.",
+				"CAT PATELLA, IN IRON\nBLUE. TAKE ALL OF\nITS STARS.",
+				"THEN THE RIVER LETS YOU\nSWIM NORTH, ALL THE WAY\nTO THE MAD FOREST.",
+				"A FRIEND OF MINE SEWS\nTHERE. SHE TALKS A LOT,\nI WARNED YOU."
 			]
 		},
 		{
@@ -131,6 +197,12 @@
 			"lines": [
 				"THE ROCKS BY THE LAVA.\nTHEY HIDE A PIPE.",
 				"CRUCIFY. EVERY STAR.\nTHEN WALK WEST."
+			],
+			"clear": [
+				"YOU WALKED RIGHT PAST\nIT, EVERYBODY DOES.",
+				"CRUCIFY, IN THE PATHS OF\nRUIN. GET EVERY STAR\nIT HAS.",
+				"A ROAD OPENS WEST, TO AN\nORANGE PIPE BETWEEN\nTHE ROCKS.",
+				"IT COMES OUT IN TWILIGHT\nPASS. MIND YOUR HEAD,\nI DID NOT."
 			]
 		},
 		{
@@ -142,6 +214,12 @@
 			"lines": [
 				"There's a vine under that\nbridge! By the city!",
 				"Get every star up there!\nThen climb DOWN!"
+			],
+			"clear": [
+				"Okay, okay, no more\nmystery, I'm SO bad at\nmystery anyway!",
+				"Overhead, by the city, in\nTwilight Pass, and you\nneed all of its stars!",
+				"Then a vine shows up,\nyou climb DOWN, and\nthere's a real STAR!",
+				"It takes you to a road\nmade of stars! Wear\nsomething shiny!"
 			]
 		},
 		{
@@ -153,6 +231,12 @@
 			"lines": [
 				"Someone I know sings on\nthat island. BIG hole!",
 				"Do it all, no mistakes!\nThen jump in!"
+			],
+			"clear": [
+				"You're scared of the\nhole! It's okay, so was\nI, for like a second!",
+				"Retry Now, on the island\nin Twilight Pass, every\nsingle star!",
+				"The hole opens up north,\nyou jump and WHEEE,\nValley of Despair!",
+				"Bad name, GREAT fall!\nHold on to your cap!"
 			]
 		},
 		{
@@ -164,6 +248,12 @@
 			"lines": [
 				"The maid's garden hides a\nSTAR, folks!",
 				"Every star she has! Then\nkeep an eye on the sea!"
+			],
+			"clear": [
+				"I don't do encores...\nwho am I kidding, I\nLOVE encores!",
+				"Flowering Night, in\nBelmont Pass, bring home\nEVERY star!",
+				"Then swim east, there's a\nstar out there, and that's\nyour way out!",
+				"It goes to the Star Road!\nNot named after me.\n...I did ask."
 			]
 		},
 		{
@@ -175,6 +265,12 @@
 			"lines": [
 				"And for my next trick:\nANOTHER star! In red!",
 				"Same deal. The whole\nsong, and out it pops!"
+			],
+			"clear": [
+				"The other star! You didn't\nforget! What an audience!",
+				"Choma, in Belmont Pass,\nand you need all of\nits stars!",
+				"Mind the bones, folks,\nthey look like props\nand they're NOT!",
+				"Then swim west, and the\nstar comes out to take\na bow!"
 			]
 		},
 		{
@@ -186,6 +282,12 @@
 			"lines": [
 				"A long climb, sugar.\nAnd a cold pipe after it.",
 				"Take it all up there.\nBring a coat."
+			],
+			"clear": [
+				"The climb, sugar, yes, that one,\nand I'm sorry in advance.",
+				"The Uprising, in Twilight Pass,\nand I do mean every star.",
+				"Then swim west, there's a pipe\nwith frost on the rim.",
+				"It goes up to the Sky Sanctuary,\nthat's where I keep my ice."
 			]
 		},
 		{
@@ -197,6 +299,250 @@
 			"lines": [
 				"That road made of stars?\nIt has a peak, honey.",
 				"Leave nothing on the red\none. Then climb."
+			],
+			"clear": [
+				"You're stubborn, sugar,\nI like that in a customer.",
+				"The red one on the Star Road is\ncalled Hellbent. Every star.",
+				"A path opens up north, all the\nway to the Valley of Despair.",
+				"Cheerful name, I know. Have some\nwater before you go."
+			]
+		},
+		{
+			"id": "dark-emerald",
+			"owner": "gaster",
+			"world": "world7",
+			"node": "w7-6",
+			"item": "dark_emerald",
+			"after": "bad-day",
+			"lines": [
+				"THE GARDEN WITH EYES,\nTHE SONG IS CHAOS. IT\nDROPS A GREEN STONE.",
+				"BRING IT HERE, KID,\nI PAY WELL FOR STONES\nTHAT HUM."
+			],
+			"clear": [
+				"THE STONE, YES,\nI AM STILL WAITING.",
+				"CHAOS, IN THE LAMENT OF\nINNOCENCE, WHERE THE\nTREES STARE.",
+				"GET ALL OF ITS STARS AND\nIT DROPS A DARK EMERALD.",
+				"BRING IT TO ME, I PAY\nHALF MORE THAN ANYBODY.",
+				"IT HUMS AT NIGHT, KID,\nIT IS GOOD COMPANY."
+			]
+		},
+		{
+			"id": "task-manager",
+			"owner": "gaster",
+			"world": "world5",
+			"node": "w5-5",
+			"item": "task_manager",
+			"after": "green",
+			"lines": [
+				"SPLIT DANCE, IN THE\nFORTRESS. THERE IS A TOOL\nIN IT THAT ENDS THINGS.",
+				"I PAY WELL FOR IT,\nDO NOT ASK WHY."
+			],
+			"clear": [
+				"I SAID DO NOT ASK WHY,\nAND YOU ASKED TWICE.",
+				"SPLIT DANCE, IN METALLIC\nMADNESS. EVERY STAR, AND\nTHE TOOL IS YOURS.",
+				"IT IS CALLED THE TASK\nMANAGER, IT ENDS THINGS\nTHAT DO NOT ANSWER.",
+				"SELL IT TO ME OR USE IT,\nBUT DO NOT LEAVE IT\nWHERE SHE CAN SEE IT."
+			]
+		},
+		{
+			"id": "tsundere-cupcake",
+			"owner": "tetoling",
+			"world": "world6",
+			"node": "w6-3",
+			"item": "tsundere_cupcake",
+			"after": "red",
+			"lines": [
+				"Beathoven BAKES!\nRight here, in MY forest!",
+				"Get all her stars and you\nget a cupcake, I want it,\nI'll pay SO much!"
+			],
+			"clear": [
+				"My cupcake! I mean YOUR\ncupcake! I mean MINE!",
+				"Beathoven, right here in\nthe forest, and you need\nALL of its stars!",
+				"She'll say it's not for\nyou, that's how you know\nit's for you!",
+				"Then you sell it to me, I\npay half more than the\nothers! Deal? DEAL!"
+			]
+		},
+		{
+			"id": "glow-stick",
+			"owner": "tetoling",
+			"world": "world9",
+			"node": "w9-5",
+			"item": "glow_stick",
+			"after": "brown",
+			"lines": [
+				"Fantasy Girl 01 has\nglow sticks, by the\nwaterfalls, REAL ones!",
+				"I need one for an outfit,\nit's urgent, it's SO urgent,\nI'll pay you well!"
+			],
+			"clear": [
+				"The fabric is cut, I'm\nonly missing the GLOW!",
+				"Fantasy Girl 01, at the\ntop of the waterfalls,\nEVERY star!",
+				"Somebody throws you a\nglow stick at the end,\nand don't eat it!",
+				"I ate one, ONE! I was\ngreen for a week!",
+				"Bring it to me, I pay\nhalf more than anybody!"
+			]
+		},
+		{
+			"id": "ham-sandwich",
+			"owner": "phanes",
+			"world": "world1x",
+			"node": "x1-1",
+			"item": "ham_sandwich",
+			"after": "orange",
+			"lines": [
+				"Su Vecindad, folks!\nThey do the catering,\nand it's HAM!",
+				"Bring me that sandwich\nand I'll pay you like\nI pay my agent!"
+			],
+			"clear": [
+				"The sandwich! I haven't\nthought about anything\nelse since you left!",
+				"Su Vecindad, first song in\nTwilight Pass, EVERY star,\nno leftovers!",
+				"The sandwich is the prize,\nso don't eat it, I can\nsmell crumbs!",
+				"I pay half more than\nanybody, and I'll sign the\nwrapper for you!"
+			]
+		},
+		{
+			"id": "real-like",
+			"owner": "phanes",
+			"world": "world10",
+			"node": "castillo",
+			"item": "real_like",
+			"after": "purple",
+			"lines": [
+				"The castle in the swamp!\nAll of its stars and you\nget a like, a REAL one!",
+				"I'll buy it, I don't care\nhow much, do you know how\nlong it's been?"
+			],
+			"clear": [
+				"Somebody out there liked\nsomething, and I want it\nto be ME!",
+				"Miles de Likes, the castle\nhalfway through the swamp!\nEVERY star!",
+				"You get ONE like, a real\none! I already bought\nthe frame!",
+				"I pay half more than\nanybody, just don't tell\nme who it was from!"
+			]
+		},
+		{
+			"id": "stale-popcorn",
+			"owner": "femme",
+			"world": "world8",
+			"node": "w8-4",
+			"item": "stale_popcorn",
+			"after": "blue",
+			"lines": [
+				"Pop-a-Corn, by the lagoon,\nthey leave the popcorn behind.",
+				"Bring me some, sugar, it goes\nwith everything and I pay well."
+			],
+			"clear": [
+				"The popcorn, sugar. I'm not proud\nof it, but here we are.",
+				"Pop-a-Corn, by the lagoon. Get\nevery star, the leftovers are yours.",
+				"The staler the better, people\nget thirsty.",
+				"I'll give you half more than the\nothers would, just don't tell them."
+			]
+		},
+		{
+			"id": "cold-lasagna",
+			"owner": "femme",
+			"world": "world6",
+			"node": "castillo",
+			"item": "cold_lasagna",
+			"after": "twin-exit",
+			"lines": [
+				"The castle next to Tetoling's,\nsomebody left dinner there.",
+				"Cold lasagna, don't judge me,\nI pay more than it's worth."
+			],
+			"clear": [
+				"You're back, and no lasagna.",
+				"Mondaylovania, the castle in the\nMad Forest, and get every star.",
+				"It's sitting there, cold, and\nnobody's coming back for it.",
+				"Bring it, I pay half more than\nit's worth. I'll get the fork."
+			]
+		},
+		{
+			"id": "love-letter",
+			"owner": "femme",
+			"world": "world3x",
+			"node": "castillo",
+			"item": "love_letter",
+			"after": "black",
+			"lines": [
+				"World of Chaos, all its stars,\nand there's a letter for you.",
+				"Well, for me, it's a long story,\njust don't read it, sugar."
+			],
+			"clear": [
+				"That letter, yes. Lower\nyour voice, sugar.",
+				"World of Chaos, the castle in the\nRondo of Return, all of its stars.",
+				"It's sealed, and it has to\nstay that way.",
+				"Don't sell it to anybody, just\nbring it here and let me see it."
+			]
+		},
+		{
+			"id": "heart-locket",
+			"owner": "gaster",
+			"world": "world1x",
+			"node": "x1-4",
+			"item": "heart_locket",
+			"after": "orange-pipe",
+			"lines": [
+				"THE UPRISING. TAKE EVERY\nSTAR OF IT AND SOMETHING\nSMALL FALLS OUT.",
+				"IT WAS MINE, KID.\nI STILL COUNT IT\nAS MINE."
+			],
+			"clear": [
+				"I WAS HOPING YOU WOULD\nASK AGAIN.",
+				"THE UPRISING, THE LONG\nCLIMB IN TWILIGHT PASS.\nEVERY STAR OF IT.",
+				"A HEART LOCKET FALLS\nOUT, IT IS SMALLER\nTHAN IT SOUNDS.",
+				"DO NOT SELL IT, KID,\nBRING IT HERE AND\nSHOW IT TO ME.",
+				"...PLEASE."
+			]
+		},
+		{
+			"id": "cat-ears",
+			"owner": "tetoling",
+			"world": "world3x",
+			"node": "x3-2",
+			"item": "cat_ears",
+			"after": "star-overhead",
+			"lines": [
+				"Mew 4 Mew! Every star\nand you get EARS!",
+				"I was born to wear them,\nsell them to me? Please?\nI look so good in ears!"
+			],
+			"clear": [
+				"The ears! You\nremembered the EARS!",
+				"Mew 4 Mew, in the Rondo\nof Return, and get ALL\nof its stars!",
+				"They're warm, they're\nsoft, they twitch when\nsomebody lies!",
+				"Sell them to me? I pay\nhalf more! Look at this\nface! Look at it!"
+			]
+		},
+		{
+			"id": "yin-yang-orb",
+			"owner": "tetoling",
+			"world": "worldl",
+			"node": "castillo",
+			"item": "yin_yang_orb",
+			"after": "hole",
+			"lines": [
+				"The shrine in the lost\nplace, get all its stars,\nALL of them!",
+				"There's a round thing in\nthere, black and white, it's\nMINE! I mean... it was."
+			],
+			"clear": [
+				"It's MY ball! Well, it\nwas, it's a long story,\nask me later!",
+				"Hakurei II, the castle in\nthe Lost World, EVERY\nstar it has!",
+				"A friend of mine left it\nthere and never gave it\nback, SO rude!",
+				"Don't sell it, okay? Just\nbring it here and SHOW\nit to me!"
+			]
+		},
+		{
+			"id": "garfields-plush",
+			"owner": "phanes",
+			"world": "world2x",
+			"node": "castillo",
+			"item": "garfields_plush",
+			"after": "star-maid",
+			"lines": [
+				"Cataclysm, ladies and\ngentlemen! Every star,\nand out comes a PLUSH!",
+				"He used to sit in my\nfront row, he never\nclapped, I miss him."
+			],
+			"clear": [
+				"You came back for him.\nGood, good, he hates\nwaiting.",
+				"Cataclysm, the castle in\nBelmont Pass, and you need\nevery single star!",
+				"He's orange, he's grumpy,\nand his name is Pooky.",
+				"You don't have to sell him,\njust bring him here,\nlet me see him.",
+				"...One minute, that's all."
 			]
 		}
 	]

@@ -24,6 +24,8 @@ class GameOverCustom
 	 * Sonic.exe. La libreria de aqui la da por acabada nada mas llegar a el: en Too Slow no se veian las manos cerrarse antes del destello.
 	 */
 	public var wholeLastFrame:Bool = false;
+	/** true = si quien muere es la calavera de Mario's Madness, con su musica y su cuchillo, como en las canciones sin game over propio. */
+	public var skullSounds:Bool = false;
 
 	public function new() {}
 

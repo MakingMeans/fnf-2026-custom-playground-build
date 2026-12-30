@@ -47,6 +47,8 @@ class DmPattern
 	public var hasAccel:Bool;
 	/** Segundos en los que la bala no desaparece aunque salga del campo. */
 	public var noBoundsTime:Float;
+	/** Segundos que tarda en aparecer (`appear`): las que nacen lejos de la jefa, de la nada, se forman antes de hacer dano (el usuario, 29/12/2026). */
+	public var appear:Float;
 	/** orbit: radianes por segundo y pixeles de ToD por segundo hacia fuera. */
 	public var angularVel:Float;
 	public var radialVel:Float;
@@ -122,6 +124,7 @@ class DmPattern
 		initSpeed = DanmakuData.num(d, 'initSpeed', speed);
 		accelTime = DanmakuData.num(d, 'accelTime', 0);
 		noBoundsTime = DanmakuData.num(d, 'noBoundsTime', 0);
+		appear = DanmakuData.num(d, 'appear', 0);
 		angularVel = DanmakuData.num(d, 'angularVel', Math.PI);
 		radialVel = DanmakuData.num(d, 'radialVel', 40);
 		gravity = DanmakuData.num(d, 'gravity', 150);

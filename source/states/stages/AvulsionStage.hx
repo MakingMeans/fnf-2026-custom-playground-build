@@ -701,7 +701,7 @@ class AvulsionStage extends DustinStage
 			// W3 (21/12/2026), para que se pueda ganar con cualquier carta u objeto: la calavera no dobla el drenaje (su texto dice
 			// «los fallos»; con ella se moria hasta sin fallar) y la verde no parte la cura de ESPACIO (cobra «cada nota»)
 			play.health -= drainAmount * 0.96 * elapsed * play.healthLoss / backend.Items.skullDamage();
-			var gain:Float = GAIN * play.healthGain / (backend.Cards.on('green') && !backend.Items.freeCards() ? backend.Cards.GREEN_HEAL : 1);
+			var gain:Float = GAIN * play.healthGain / (backend.Cards.pays('green') ? backend.Cards.GREEN_HEAL : 1);
 			// el bot y la carta cafe (los ESPACIOS que se esquivan se pulsan solos), a 10 por segundo. Sin `play.autoDodge`: esto no es
 			// un ataque suelto, y preguntarlo en cada fotograma gastaba el Task Manager entero de golpe
 			if (play.autoMechanics || backend.Cards.on('brown'))

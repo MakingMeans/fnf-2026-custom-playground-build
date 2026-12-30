@@ -10,8 +10,11 @@
 		["raymond", "", "Twice. Then it blew up in your face.", "", "idle"],
 		["marisad", "", "...Do I still get dinner?", "", "front"],
 		["raymond", "", "You're an AI."],
-		["marisad", "", "...Is that a no?", "", "idle"],
-		["raymond", "", "Just leave and go train.", "", "front"]
+		["marisad", "", "I know! Ya told me not to tell the others, ze!", "", "idle"],
+		["raymond", "", "And you just yelled it.", "", "idle"],
+		["marisad", "", "...So is that a no?", "", "front"],
+		["raymond", "", "Just leave and go train.", "", "front"],
+		["raymond", "", "...There's soup, by the way. I made too much, that's all.", "", "back"]
 	],
 	"race_again": [
 		["marisad", "", "Watch this, landlady! I practiced the corners!", "", "point"],

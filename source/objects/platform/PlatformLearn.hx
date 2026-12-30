@@ -283,7 +283,7 @@ class PlatformLearn extends FlxSpriteGroup
 		}
 		add(line);
 		var keys:Array<String> = KEYS.get(one.kind);
-		if (keys != null) PlatformPrompts.line(this, caps, {keys: keys, text: words.length > 2 ? words[2] : ''}, LEFT_X + 134, y + 92, 32);
+		if (keys != null) PlatformPrompts.line(this, caps, {keys: keys, words: words.length > 2 ? words[2] : ''}, LEFT_X + 134, y + 92, 32);
 		for (member in members) member.cameras = [state.hud];
 		alpha = 0;
 	}

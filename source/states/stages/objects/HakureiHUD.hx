@@ -7,7 +7,7 @@ import backend.Song;
  * HUD de Hakurei II (postCreate/postUpdate de data/stages/Hakurei II.hx del mod): el marco "Touhou" que tapa
  * todo menos el hueco del campo de juego, las bandas negras de los lados y el panel de la derecha:
  *  - High Score / Score con ocho cifras, "Player" con 10 estrellas rojas (la vida: 2 de vida = 10 estrellas,
- *    se empieza con 7: HakureiStage.START_STARS; el mod, 5) y "Bomb" con 3 verdes (las bombas que quedan), Combo, Misses y Accuracy, en vcr.ttf.
+ *    se empieza con 5: HakureiStage.START_STARS) y "Bomb" con 3 verdes (las bombas que quedan; apagadas mientras no se puede tirar otra), Combo, Misses y Accuracy, en vcr.ttf.
  *  - El logo de Hakurei II, el nombre de la tarjeta de hechizo arriba a la derecha del hueco y la barra de
  *    tiempo de la fase 2 (se vacia hasta el final de la cancion).
  *  - El rotulo BOTPLAY de Psych pasa a ser el "SKILL ISSUE" del mod (songs/botplay.hx), sobre las flechas.
@@ -20,6 +20,8 @@ class HakureiHUD
 	static inline final PANEL_X:Float = 850;
 	static inline final FONT_SIZE:Int = 18;
 	static inline final STAR_SPACING:Float = 18;
+	static inline final CARD_NAME_X:Float = 440;
+	static inline final CARD_NAME_Y:Float = 40;
 	public static inline final MAX_STARS:Int = 10;
 	public static inline final MAX_BOMBS:Int = 3;
 
@@ -29,6 +31,8 @@ class HakureiHUD
 	var timerFill:FlxSprite;
 	var phase2Start:Float = 0;
 	var spellName:FlxText;
+	/** El de la bomba de Reimu: en el mismo sitio, o debajo si Flandre tiene el suyo puesto. */
+	var bombName:FlxText;
 	var highScoreTxt:FlxText;
 	var scoreTxt:FlxText;
 	var comboTxt:FlxText;
@@ -43,6 +47,8 @@ class HakureiHUD
 	public var bombs:Int = MAX_BOMBS;
 	/** La bomba esta protegiendo (los fallos no quitan vida): las estrellas de vida laten. */
 	public var bombActive:Bool = false;
+	/** Se puede tirar otra (hay una espera entre bomba y bomba). */
+	public var bombReady:Bool = true;
 	/** Acaba de perder una estrella (16/12/2026): parpadean deprisa, como el personaje en Touhou. */
 	public var invulnerable:Bool = false;
 
@@ -64,12 +70,8 @@ class HakureiHUD
 		add(new FlxSprite(0, 0).makeGraphic(160, FlxG.height, FlxColor.BLACK));
 		add(new FlxSprite(1120, 0).makeGraphic(FlxG.width - 1120, FlxG.height, FlxColor.BLACK));
 
-		spellName = text(540, 40, 20, 0xFFFFCC00, FlxTextAlign.RIGHT, 240);
-		spellName.borderStyle = FlxTextBorderStyle.OUTLINE;
-		spellName.borderColor = FlxColor.BLACK;
-		spellName.borderSize = 2;
-		spellName.visible = false;
-		spellName.alpha = 0;
+		spellName = cardName(0xFFFFCC00);
+		bombName = cardName(0xFFFF8FC0);
 
 		var logo:FlxSprite = new FlxSprite(860, 450).loadGraphic(Paths.image('hakurei-ii/ui/logo'));
 		logo.setGraphicSize(220, 220);
@@ -86,10 +88,6 @@ class HakureiHUD
 		y += 35;
 		text(PANEL_X, y, FONT_SIZE, FlxColor.WHITE).text = 'Bomb';
 		for (i in 0...MAX_BOMBS) bombStars.push(star('hakurei-ii/ui/star_green', PANEL_X + 85 + i * STAR_SPACING, y + 2));
-		// no es del mod (alli era la B): la tecla de la bomba, la de esquivar
-		var keys:Array<flixel.input.keyboard.FlxKey> = ClientPrefs.keyBinds.get('dodge');
-		if (keys != null && keys.length > 0)
-			text(PANEL_X + 85 + MAX_BOMBS * STAR_SPACING + 10, y + 3, 14, 0xFF9A9AB0).text = '[' + backend.InputFormatter.getKeyName(keys[0]) + ']';
 		y += 60;
 		comboTxt = text(PANEL_X, y, FONT_SIZE, 0xFFFF4466);
 		y += 30;
@@ -127,6 +125,18 @@ class HakureiHUD
 		var txt:FlxText = new FlxText(x, y, width, '', size);
 		txt.setFormat(Paths.font('vcr.ttf'), size, color, align);
 		add(txt);
+		return txt;
+	}
+
+	/** El nombre de una tarjeta de hechizo, arriba a la derecha del hueco. */
+	function cardName(color:FlxColor):FlxText
+	{
+		var txt:FlxText = text(CARD_NAME_X, CARD_NAME_Y, 20, color, FlxTextAlign.RIGHT, 340);
+		txt.borderStyle = FlxTextBorderStyle.OUTLINE;
+		txt.borderColor = FlxColor.BLACK;
+		txt.borderSize = 2;
+		txt.visible = false;
+		txt.alpha = 0;
 		return txt;
 	}
 
@@ -174,6 +184,18 @@ class HakureiHUD
 		FlxTween.tween(spellName, {alpha: 1}, 0.4);
 	}
 
+	/** El de la bomba de Reimu, mientras dura. */
+	public function showBombName(name:String, time:Float)
+	{
+		FlxTween.cancelTweensOf(bombName);
+		bombName.text = name;
+		bombName.y = spellName.visible ? CARD_NAME_Y + spellName.height + 4 : CARD_NAME_Y;
+		bombName.visible = true;
+		bombName.alpha = 0;
+		FlxTween.tween(bombName, {alpha: 1}, 0.4);
+		FlxTween.tween(bombName, {alpha: 0}, 0.5, {startDelay: time, onComplete: function(_) bombName.visible = false});
+	}
+
 	public function hideSpellName(time:Float = 0.5)
 	{
 		FlxTween.cancelTweensOf(spellName);
@@ -202,7 +224,11 @@ class HakureiHUD
 			spr.visible = i < lives;
 			spr.alpha = alpha;
 		}
-		for (i => spr in bombStars) spr.visible = i < bombs;
+		for (i => spr in bombStars)
+		{
+			spr.visible = i < bombs;
+			spr.alpha = bombReady ? 1 : 0.35;
+		}
 
 		comboTxt.text = 'Combo        ' + play.combo;
 		missesTxt.text = 'Misses       ' + play.songMisses;

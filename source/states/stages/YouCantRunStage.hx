@@ -24,7 +24,8 @@ import substates.GameOverSubstate;
  *    de variante: personajes pixel a x4, puntos de camara, zoom fijo a 1 en la parte pixel, PlayState.stageUI pixel y
  *    las flechas y notas recargadas con la skin pixel (pixelUI/sonic_exe/NOTE_assets).
  *  - "ycrEvents vignetteMode" (viñeta roja en camOther: slow, none, 1beat, 2beat), "ycrEvents tweenCamHUDAlpha" y
- *    "ycrEvents dadAnimSuffix" (el "Set Property dad.animSuffix" del mod: sufijo de las animaciones del rival).
+ *    "ycrEvents dadAnimSuffix" (el "Set Property dad.animSuffix" del mod: sufijo de las animaciones del rival, en sus notas y en
+ *    los eventos Play Animation: la risa de 2:19 es la enfadada).
  *  - shaders.hx: aberracion cromatica y glitch en la camara del juego (solo mientras no valen 0), con los eventos
  *    chromFlash y glitchFlash. FlashCamera: destello de color con su fundido.
  *  - Phantom Note: nota del rival en la fila del jugador (textura de Dani); el bot no la toca y no cuenta como fallo,
@@ -103,8 +104,10 @@ class YouCantRunStage extends SonicStage
 		hudFrameOffset.set(-190, -65);
 		play.songCard = false; // su pantalla de inicio (StartScreen)
 		firstPlay = !PlayState.seenCutscene;
+		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: al reintentar, ni titulo ni espera
 		endVideoDone = false;
 		pixel = crystal = canGFFloat = false;
+		cueAt(144, restZoom); // events.json suelta aqui (15,4 s) el "Tween Camera Zoom" a 1,2: vuelve al plano de 0,65
 		floatTimer = 0;
 		shakeIntensity = 0.005;
 		vignetteMode = 'none';
@@ -334,9 +337,12 @@ class YouCantRunStage extends SonicStage
 			if (note == null || !note.exists) continue;
 			if (!note.mustPress && !note.wasGoodHit)
 			{
-				// el sufijo del rival manda; sin el, el de la nota (Alt Animation o seccion alt)
+				// playAnim del mod anade dad.animSuffix a lo que le pidan. Las cuatro "Alt Animation" que caen con la ultima risa (2:19) piden
+				// "singDOWN-alt-alt", que no existe: no mueven al rival y se ve la risa (aqui la tapaban, 30/12/2026)
 				if (!note.extraData.exists('ycrSuffix')) note.extraData.set('ycrSuffix', note.animSuffix);
-				note.animSuffix = dadSuffix.length > 0 ? dadSuffix : note.extraData.get('ycrSuffix');
+				var own:String = note.extraData.get('ycrSuffix');
+				if (own.length > 0) note.noAnimation = dadSuffix.length > 0;
+				note.animSuffix = dadSuffix.length > 0 ? dadSuffix : own;
 			}
 			if (note.noteType != '') continue;
 			var noteUI:String = note.extraData.exists('ycrUI') ? note.extraData.get('ycrUI') : 'normal';
@@ -436,7 +442,7 @@ class YouCantRunStage extends SonicStage
 		super.goodNoteHit(note);
 		if (note.noteType == 'Phantom Note' && !note.isSustainNote)
 		{
-			FlxG.sound.play(Paths.sound('you-cant-run/phantom'), 0.6);
+			FlxG.sound.play(Paths.sound('you-cant-run/phantom'), 0.35);
 			if (!play.isDead) play.drainHealth(PHANTOM_HIT); // el golpe en el acto (no lo tenia el mod)
 			phantomDrop += 0.00025;
 			phantomTime = 10;
@@ -476,6 +482,14 @@ class YouCantRunStage extends SonicStage
 						else FlxTween.tween(camHUD, {alpha: alpha}, time / play.playbackRate);
 					case 'dadAnimSuffix':
 						dadSuffix = value2.trim();
+				}
+
+			case 'Play Animation':
+				// lo mismo con los eventos: la risa de 2:19 es la enfadada (laugh-alt)
+				if (dadSuffix.length > 0 && value2.trim().toLowerCase() == 'dad' && dad.hasAnimation(value1 + dadSuffix))
+				{
+					dad.playAnim(value1 + dadSuffix, true);
+					dad.specialAnim = true;
 				}
 
 			case 'Change Character':
@@ -639,6 +653,7 @@ class YouCantRunStage extends SonicStage
 		bfCam.set(1200, 590);
 		dadCam.set(650, 590);
 		middleCam.set(930, 530);
+		ogZoom = 0.7;
 		middleZoom = 0.65;
 		offsetBF = offsetDad = 25;
 		play.camZooming = true;

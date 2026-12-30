@@ -8,7 +8,9 @@ import backend.Items;
  * nada donde la vida es propia (`play.itemHealRate` a 0), como los de antes.
  *  - Old Ring: los anillos guardados, en fila encima de la barra de vida.
  *  - Cold Lasagna: la reserva, en naranja, en la punta de la barra que se pierde primero.
- *  - Pet Rock y Catnip: no hacen nada; se quedan a la izquierda, encima de la fila de carta y objetos, mirando y dando vueltas.
+ *  - Pet Rock, Catnip y Lemon: no hacen nada; se quedan a la izquierda, encima de la fila de carta y objetos, mirando, dando vueltas y esperando a que se
+ *    les toque con el raton (el limon suena).
+ * Los que hacen lo de una carta (Butcher's Knife, Ham Sandwich, Papyrus' Spaghetti, Ice Flower, Security Badge y Wind-up Key) no pasan por aqui: Items.LENDS.
  */
 @:access(states.PlayState)
 class SpecialItems extends FlxTypedGroup<FlxSprite>
@@ -20,24 +22,24 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 	var rings:Int = 0;
 	var ringNotes:Int = 0;
 	var ringIcons:Array<FlxSprite> = [];
-	/** Dark Emerald: los que ya han saltado y lo que le queda al que esta en marcha. */
+	/** Dark Emerald: los que ya han dado su precision. */
 	var emeralds:Int = 0;
-	var emeraldTime:Float = 0;
-	/** Security Badge: ya ha avisado de que empieza. */
-	var badgeOn:Bool = false;
-	/** Real Like, Cirno's 9 y Task Manager: lo gastado. */
+	/** Real Like: los golpes gordos y los ataques mortales que ha parado; Cirno's 9 y Task Manager: lo gastado. */
 	var likes:Int = 0;
+	var kills:Int = 0;
 	var badNotes:Int = 0;
 	var tasks:Int = 0;
-	/** Papyrus' Spaghetti: lo que falta para que el rival deje de cantar. */
-	var rivalTime:Float = 0;
 	var reserve:FlxSprite;
 	var rock:FlxSprite;
 	var rockY:Float;
 	var cat:FlxSprite;
+	var lemon:FlxSprite;
+	/** Hay un Lemon que tocar: el raton no se esconde (states/stages/objects/PadCursor). */
+	public static var needsMouse(default, null):Bool = false;
+	var squeeze:Float = 0;
 
-	static final IDS:Array<String> = [Items.SANDWICH, Items.OLD_RING, Items.TASK_MANAGER, Items.LASAGNA, Items.DARK_EMERALD, Items.BADGE,
-		Items.GLOW_STICK, Items.REAL_LIKE, Items.SPAGHETTI, Items.CIRNO_9, Items.PET_ROCK, Items.LEEK, Items.CATNIP];
+	static final IDS:Array<String> = [Items.OLD_RING, Items.TASK_MANAGER, Items.LASAGNA, Items.DARK_EMERALD, Items.GLOW_STICK, Items.REAL_LIKE, Items.CIRNO_9,
+		Items.PET_ROCK, Items.LEEK, Items.CATNIP, Items.LEMON];
 
 	/** Si hace falta uno en esta cancion. */
 	public static function needed():Bool
@@ -79,21 +81,39 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 			cat = UndertaleUI.picture(0, 0, 'items/catnip_cat', CORNER);
 			cat.setPosition(20, y - cat.height);
 			add(cat);
+			y -= cat.height + 10;
 		}
+		if (Items.count(Items.LEMON) > 0)
+		{
+			lemon = UndertaleUI.item(0, 0, Items.LEMON, CORNER);
+			lemon.setPosition(20, y - lemon.height);
+			add(lemon);
+			FlxG.mouse.visible = needsMouse = true; // para poder tocarlo
+		}
+	}
+
+	override function destroy()
+	{
+		needsMouse = false;
+		if (lemon != null) FlxG.mouse.visible = false;
+		super.destroy();
 	}
 
 	inline function onBar():Bool
 		return play.itemHealRate > 0;
 
 	// ------------------------------------------------------------------ lo que pregunta PlayState
-	/** Cuanto mas cura esta nota: Dark Emerald, Glow Stick y Leek. */
+	/** Cuanto mas cura esta nota: Glow Stick y Leek. */
 	public function healMultiplier(note:Note):Float
 	{
-		var mult:Float = emeraldTime > 0 ? 2 : 1;
-		mult *= 1 + Items.GLOW_GAIN * Items.count(Items.GLOW_STICK) * Math.min(1, play.combo / Items.GLOW_COMBO);
+		var mult:Float = 1 + Items.GLOW_GAIN * Items.count(Items.GLOW_STICK) * Math.min(1, play.combo / Items.GLOW_COMBO);
 		if (note.isSustainNote || note.sustainLength > 0) mult *= Math.pow(Items.LEEK_HEAL, Items.count(Items.LEEK));
 		return mult;
 	}
+
+	/** Lo que suman a la precision (0 a 1): las esmeraldas que han llegado a su combo y las notas malas que ha contado Cirno. */
+	public function accuracy():Float
+		return Items.EMERALD_ACCURACY * emeralds + Items.CIRNO_ACCURACY * badNotes;
 
 	/** Una nota (no un trozo de larga) bien tocada. */
 	public function noteHit(note:Note)
@@ -102,16 +122,16 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 		{
 			ringNotes = 0;
 			rings++;
-			FlxG.sound.play(Paths.sound('danmaku/item'), 0.6);
+			FlxG.sound.play(Paths.sound('mech/ring'), 0.6);
 			if (play.cardHud != null) play.cardHud.pingItem(Items.OLD_RING);
 		}
-		if (emeralds < Items.count(Items.DARK_EMERALD) && onBar() && play.combo >= Items.EMERALD_COMBO)
+		if (emeralds < Items.count(Items.DARK_EMERALD) && play.combo >= Items.EMERALD_COMBO)
 		{
 			emeralds++;
-			emeraldTime = Items.EMERALD_SECONDS;
 			FlxG.sound.play(Paths.sound('danmaku/spell'));
 			if (ClientPrefs.data.flashing) play.camOther.flash(0x605030A0, 0.5);
-			if (play.cardHud != null) play.cardHud.flickerItem(Items.DARK_EMERALD, Items.EMERALD_SECONDS);
+			if (play.cardHud != null) play.cardHud.useItem(Items.DARK_EMERALD);
+			play.RecalculateRating();
 		}
 		// la piedra mira hacia donde cantas
 		if (rock != null && (note.noteData == 0 || note.noteData == 3)) rock.flipX = note.noteData == 0;
@@ -127,23 +147,37 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 		return true;
 	}
 
-	/** La vida va a bajar de `from` a `to`: true si un objeto lo para (Dark Emerald, Security Badge, Real Like). */
+	/** La vida va a bajar de `from` a `to`: true si el Real Like lo para (el primer golpe de mas del 20 % y, aparte, el primero que mata de una vez). */
 	public function protects(from:Float, to:Float):Bool
 	{
 		if (!onBar() || to >= play.maxHealth) return false; // volver al tope de la barra no es perder vida
-		if (emeraldTime > 0) return true;
-		if (Items.count(Items.BADGE) > 0 && play.songLength > 0 && play.songLength - Conductor.songPosition <= Items.BADGE_SECONDS * 1000) return true;
-		if (likes < Items.count(Items.REAL_LIKE) && from - to > Items.LIKE_HIT)
-		{
-			likes++;
-			FlxG.sound.play(Paths.sound('touhou/extend'), 0.7);
-			if (play.cardHud != null) play.cardHud.useItem(Items.REAL_LIKE);
-			return true;
-		}
-		return false;
+		if ((play.killing || from - to >= 1.999) && stopsKill()) return true;
+		if (from - to <= Items.LIKE_HIT || likes >= Items.count(Items.REAL_LIKE)) return false;
+		likes++;
+		liked();
+		return true;
 	}
 
-	/** Cirno's 9: las primeras notas malas que se tocan no hacen nada. */
+	/** Real Like: el primer ataque que mata de un golpe no hace nada (el usuario, 29/12/2026). Va aparte del primer golpe gordo, y vale tambien sin barra. */
+	public function stopsKill():Bool
+	{
+		if (kills >= Items.count(Items.REAL_LIKE)) return false;
+		kills++;
+		liked();
+		return true;
+	}
+
+	function liked()
+	{
+		FlxG.sound.play(Paths.sound('touhou/extend'), 0.7);
+		play.hitStopped();
+		if (play.cardHud == null) return;
+		var all:Int = Items.count(Items.REAL_LIKE);
+		if (likes >= all && kills >= all) play.cardHud.useItem(Items.REAL_LIKE);
+		else play.cardHud.pingItem(Items.REAL_LIKE);
+	}
+
+	/** Cirno's 9: las primeras notas malas que se tocan no hacen nada, y cada una sube un poco la precision. */
 	public function badNote():Bool
 	{
 		var all:Int = Items.CIRNO_NOTES * Items.count(Items.CIRNO_9);
@@ -154,6 +188,7 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 			if (badNotes >= all) play.cardHud.useItem(Items.CIRNO_9);
 			else play.cardHud.pingItem(Items.CIRNO_9);
 		}
+		play.RecalculateRating();
 		return true;
 	}
 
@@ -172,35 +207,27 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 		return true;
 	}
 
-	/** Una nota del rival: canta mientras dura (Papyrus' Spaghetti). */
-	public function rivalNote(note:Note)
-		rivalTime = Math.max(rivalTime, 0.45 + (note.isSustainNote ? 0 : note.sustainLength / 1000));
 
 	// ------------------------------------------------------------------ cada fotograma
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
-		if (play.itemsWorking())
-		{
-			if (emeraldTime > 0) emeraldTime -= elapsed;
-			var heal:Float = 0;
-			if (play.health < 1) heal += Items.SANDWICH_HEAL * Items.count(Items.SANDWICH);
-			if (rivalTime > 0)
-			{
-				rivalTime -= elapsed;
-				heal += Items.SPAGHETTI_HEAL * Items.count(Items.SPAGHETTI);
-			}
-			heal *= play.itemHealRate / Items.CEREAL_HEAL; // donde el cereal cura menos (Godspeed), estos tambien
-			if (heal > 0 && onBar() && play.health < 2) play.health = Math.min(2, play.health + heal * elapsed);
-			if (!badgeOn && Items.count(Items.BADGE) > 0 && onBar() && play.songLength > 0
-				&& play.songLength - Conductor.songPosition <= Items.BADGE_SECONDS * 1000)
-			{
-				badgeOn = true;
-				FlxG.sound.play(Paths.sound('danmaku/spell'), 0.8);
-				if (play.cardHud != null) play.cardHud.flickerItem(Items.BADGE, Items.BADGE_SECONDS);
-			}
-		}
+		if (lemon != null) updateLemon(elapsed);
 		place();
+	}
+
+	/** Lemon: al tocarlo con el raton se aplasta y suena como la nariz de Freddy. */
+	function updateLemon(elapsed:Float)
+	{
+		var touched:Bool = FlxG.mouse.justPressed && FlxG.mouse.overlaps(lemon, camera);
+		#if debug if (Sys.args().contains('-lemon-boop') && FlxG.game.ticks % 1500 < elapsed * 1000) touched = true; #end // para las capturas
+		if (touched)
+		{
+			squeeze = 1;
+			FlxG.sound.play(Paths.sound('ourple/bBoop'));
+		}
+		squeeze = Math.max(0, squeeze - elapsed * 5);
+		lemon.scale.set(CORNER * (1 + squeeze * 0.3), CORNER * (1 - squeeze * 0.35));
 	}
 
 	/** Lo que se ve: la reserva y los anillos siguen a la barra; la piedra parpadea y el gato gira con el pulso. */

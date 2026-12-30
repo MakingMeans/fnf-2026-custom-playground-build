@@ -24,8 +24,12 @@ class MapEvents
 	/** Con esto en la lista, BF lleva los taladros de Tetoling: se quita al salir de W6. */
 	public static inline final WIG:String = 'w6-wig';
 
+	/** Lo de las almas, en la misma casa: con la carta negra (HouseLight). */
+	public static inline final HOUSE_SOULS:String = 'w1-souls';
+
 	public static final ALL:Array<MapEventEntry> = [
 		{id: 'w1', world: 'world1', from: 'salida-sur', to: 'w1-2', make: () -> new HouseLight()},
+		{id: HOUSE_SOULS, world: 'world1', from: 'salida-sur', to: 'w1-2', make: () -> new HouseLight(true)},
 		{id: 'w7', world: 'world7', from: 'w7-6', to: 'w7-7', make: () -> new ForestEyes()},
 		{id: 'w8', world: 'world8', from: 'w8-2', to: 'w8-3', make: () -> new CardboardSet()},
 		{id: 'lw', world: 'worldl', from: 'wl-4', to: 'castillo', make: () -> new GoodLuckStars()},
@@ -102,6 +106,7 @@ class MapEvents
 			// el incendio de W13: en su camino (o en cualquiera si BF ya lo habia pasado) tras la caida del puente, y siempre entre la estrella y Fate - Gotta Go
 			var isle:Bool = entry.id == WorldFire.ID && WorldFire.onIsle(from, to.id);
 			if (entry.id == WorldFire.ID && !isle && (!Main.isTestRun() || BetaTester.on) && !raymondDue()) continue;
+			if (entry.id == HOUSE_SOULS && !Cards.has('black')) continue;
 			var here:Bool = isle || entry.from == null || (entry.from == from && entry.to == to.id)
 				|| (entry.id == WorldFire.ID && OverworldData.isCompleted(world, entry.to));
 			if (!here) continue;

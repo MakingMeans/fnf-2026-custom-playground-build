@@ -323,24 +323,22 @@ class PlayState extends MusicBeatState
 		backend.TestKeys.startSong();
 		// las maldiciones de Raymond (docs/specs/curses.md): antes que las cartas y los objetos, que miran las suyas
 		Curses.startSong(states.OverworldState.fromOverworld);
-		// las cartas del inventario: las equipadas, si la cancion se ha abierto desde el mapa (docs/specs/cards.md)
+		// las cartas del inventario: las equipadas, si la cancion se ha abierto desde el mapa, o las de Freeplay (docs/specs/cards.md)
 		Cards.startSong(states.OverworldState.fromOverworld);
 		// y los objetos en uso (docs/specs/items.md): el aceite y los tes hacen que cada nota cure mas; la tirita y la placa, que
 		// los fallos quiten menos
 		Items.startSong(states.OverworldState.fromOverworld);
+		backend.FourKeys.startSong(Song.loadedSongName, states.OverworldState.fromOverworld); // el Heart Locket: en 4 teclas
 		gearStart = Cards.active.concat(Items.active); // un bloque morado mete su carta a media cancion: esa no cuenta
 		// las cartas reformadas (20/12/2026): la verde hace que cada nota cure la mitad; lo demas, donde actua (buscar `Cards.on(`).
-		// Con la Bible en uso, lo que cobran (la media cura, el tope, el reloj, el bloqueo...) no pasa
-		if (!Items.freeCards())
-		{
-			if (Cards.on('green')) healthGain *= Cards.GREEN_HEAL;
-			purpleCap = Cards.on('purple');
-			orangeClock = Cards.on('orange');
-			brownLock = Cards.on('brown');
-		}
+		// Lo que cobran (la media cura, el tope, el reloj, el bloqueo...), con `Cards.pays`: ni con la Bible, ni con NO NERF, ni si lo presta un objeto
+		if (Cards.pays('green')) healthGain *= Cards.GREEN_HEAL;
+		purpleCap = Cards.pays('purple');
+		orangeClock = Cards.pays('orange');
+		brownLock = Cards.pays('brown');
 		healthGain *= Items.healMultiplier();
-		if (Items.count(Items.MOON_DIAL) > 0) for (rating in ratingsData) rating.hitWindow *= Items.DIAL_WINDOW; // ventanas mas anchas
-		healthLoss *= Items.damageMultiplier(); // tambien la calavera, que dobla
+		if (Items.hitWindow() > 1) for (rating in ratingsData) rating.hitWindow *= Items.hitWindow(); // Moon Dial y Tarnished Oil: ventanas mas anchas
+		healthLoss *= Items.damageMultiplier(); // tambien la calavera
 		tapeOn = substates.RewindSubState.begin();
 		mushroomLeft = Items.MUSHROOM_SHIELD * Items.count(Items.SUPER_MUSHROOM);
 
@@ -524,6 +522,7 @@ class PlayState extends MusicBeatState
 			case 'hit-single-isaac': new UrsedStage(); //Ursed (Hit Single, V-Slice)
 			case 'vocaloid-miku': new VocaloidMikuStage(); //Laughing Fit e Ievan Polkka BF Mix (pack Vocaloid V10, Miku de Project Funkin)
 			case 'happy-ending': new HappyEndingStage(); //Happy Ending (mod vocaloid-cover: Teto y Miku)
+			case 'ochame-kinou': new OchameKinouStage(); //Ochame Kinou (pack de Teto, 30/12/2026)
 			case 'ddto-school' | 'ddto-school-evil' | 'ddto-festival' | 'ddto-glitcher' | 'ddto-epiphany': new DDTOStage(); //Doki Doki Takeover Plus (colegio pixel, festival y Epiphany)
 			case 'be-markov': new BadEndingStage(); //Doki Doki Takeover BAD ENDING (Markov)
 			case 'pibby-lab': new PibbyStage(); //Pibby: Apocalypse (Suffering Siblings)
@@ -1129,6 +1128,20 @@ class PlayState extends MusicBeatState
 	var startTimer:FlxTimer;
 	var finishTimer:FlxTimer = null;
 
+	/** Las mecanicas de esta cancion que toca explicar: la cuenta atras espera a que se lea su aviso (backend/MechanicsGuide, 30/12/2026). */
+	var notices:Array<backend.MechanicsGuide.Mechanic> = [];
+	/** El cuadro propio de una cancion para esos avisos (Hakurei II); sin el, el de siempre. */
+	public var noticeFactory:(Array<backend.MechanicsGuide.Mechanic>, String)->substates.MechanicsNotice;
+
+	function openNotices()
+	{
+		var list:Array<backend.MechanicsGuide.Mechanic> = notices;
+		notices = [];
+		persistentUpdate = false;
+		paused = true;
+		openSubState(noticeFactory != null ? noticeFactory(list, songName) : new substates.MechanicsNotice(list, songName));
+	}
+
 	// For being able to mess with the sprites on Lua
 	public var countdownReady:FlxSprite;
 	public var countdownSet:FlxSprite;
@@ -1169,8 +1182,8 @@ class PlayState extends MusicBeatState
 			}
 
 			startedCountdown = true;
-			// Energy Drink: la cancion empieza con la vida llena (no en las de vida propia: anillos, corazones...)
-			if (startOnTime <= 0 && Items.count(Items.ENERGY_DRINK) > 0 && itemHealRate > 0 && health < 2)
+			// Energy Drink y Love Letter: la cancion empieza con la vida llena (no en las de vida propia: anillos, corazones...)
+			if (startOnTime <= 0 && (Items.fullStart || Items.count(Items.ENERGY_DRINK) > 0) && itemHealRate > 0 && health < 2)
 			{
 				health = 2;
 				if (cardHud != null) cardHud.useItem(Items.ENERGY_DRINK);
@@ -1179,6 +1192,12 @@ class PlayState extends MusicBeatState
 			setOnScripts('startedCountdown', true);
 			callOnScripts('onCountdownStarted');
 			if (songCard && startOnTime <= 0) showSongCard();
+			if (!chartingMode && startOnTime <= 0)
+			{
+				notices = backend.MechanicsGuide.due(this);
+				paused = paused || notices.length > 0; // todo quieto desde ya, que por detras acaba el fundido de entrada
+				if (notices.length > 0) holdVideo(true);
+			}
 
 			var swagCounter:Int = 0;
 			if (startOnTime > 0) {
@@ -1595,6 +1614,9 @@ class PlayState extends MusicBeatState
 		// las flechas negras de W3X y de SOUL (backend/BlackNotes): una seccion mas, solo aqui; el chart no cambia
 		var black:Array<Dynamic> = backend.BlackNotes.forSong(Song.loadedSongName);
 		if (black.length > 0) sectionsData = sectionsData.concat([cast {sectionNotes: black, sectionBeats: 4, mustHitSection: true}]);
+		// en 4 teclas (backend/FourKeys), las notas de la tecla del medio son una flecha mas
+		var middle:Array<Dynamic> = backend.FourKeys.extras(Song.loadedSongName);
+		if (middle.length > 0) sectionsData = sectionsData.concat([cast {sectionNotes: middle, sectionBeats: 4, mustHitSection: true}]);
 		var ghostNotesCaught:Int = 0;
 		var daBpm:Float = Conductor.bpm;
 	
@@ -1605,7 +1627,8 @@ class PlayState extends MusicBeatState
 
 			for (i in 0...section.sectionNotes.length)
 			{
-				final songNotes: Array<Dynamic> = section.sectionNotes[i];
+				final songNotes: Array<Dynamic> = backend.FourKeys.swap(Song.loadedSongName, section.sectionNotes[i]);
+				if (songNotes == null) continue;
 				var spawnTime: Float = songNotes[0];
 				var noteColumn: Int = Std.int(songNotes[1] % totalColumns);
 				var holdLength: Float = songNotes[2];
@@ -1716,6 +1739,7 @@ class PlayState extends MusicBeatState
 				makeEvent(event, i);
 
 		unspawnNotes.sort(sortByTime);
+		backend.FourKeys.tag(unspawnNotes);
 		backend.AltPhrases.mark(songData.song, unspawnNotes);
 		generatedMusic = true;
 	}
@@ -1829,11 +1853,22 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	/** El video que va con la cancion (`startVideo`; la entrada de YARARARA), parado con ella: seguia corriendo detras del aviso o de la pausa. */
+	function holdVideo(on:Bool)
+	{
+		#if VIDEOS_ALLOWED
+		if (videoCutscene == null || !videoCutscene.exists) return;
+		if (on) videoCutscene.pause();
+		else videoCutscene.resume();
+		#end
+	}
+
 	override function openSubState(SubState:FlxSubState)
 	{
 		stagesFunc(function(stage:BaseStage) stage.openSubState(SubState));
 		if (paused)
 		{
+			holdVideo(true);
 			if (FlxG.sound.music != null)
 			{
 				FlxG.sound.music.pause();
@@ -1855,6 +1890,7 @@ class PlayState extends MusicBeatState
 		stagesFunc(function(stage:BaseStage) stage.closeSubState());
 		if (paused)
 		{
+			holdVideo(false);
 			if (FlxG.sound.music != null && !startingSong && canResync)
 			{
 				resyncVocals();
@@ -1946,11 +1982,42 @@ class PlayState extends MusicBeatState
 	public var cardHud:objects.CardHud;
 
 	/** Ataques del rival que han dado a BF en esta cancion (los cuenta su escenario). -1: la cancion no tiene. */
-	public var attackHits:Int = -1;
+	public var attackHits(default, set):Int = -1;
+	/** Cuando se conto el ultimo golpe y la ultima nota mala, y cuando paro uno el Real Like (ms): lo que para un objeto no cuenta para las estrellas. */
+	var hitAt:Float = Math.NEGATIVE_INFINITY;
+	var badAt:Float = Math.NEGATIVE_INFINITY;
+	var stoppedAt:Float = Math.NEGATIVE_INFINITY;
+
+	function set_attackHits(value:Int):Int
+	{
+		if (value > attackHits && attackHits >= 0)
+		{
+			if (stoppedAt == Conductor.songPosition) // el golpe que acaba de parar el Real Like
+			{
+				stoppedAt = Math.NEGATIVE_INFINITY;
+				return attackHits;
+			}
+			hitAt = Conductor.songPosition;
+		}
+		return attackHits = value;
+	}
+
+	/** El Real Like ha parado un golpe: ni ese ataque ni esa nota mala cuentan, los haya apuntado ya su escenario o los apunte ahora. */
+	public function hitStopped()
+	{
+		var now:Float = Conductor.songPosition;
+		if (badAt == now && badHits > 0) badHits--;
+		if (hitAt == now && attackHits > 0) attackHits--;
+		else stoppedAt = now;
+		badAt = hitAt = Math.NEGATIVE_INFINITY;
+	}
 	/** Lo que pasa entre esta cancion y la que va detras en su nodo del mapa (`nextSong`): lo pone el escenario y llama a lo que le dan para seguir. */
 	public var betweenSongs:(Void->Void)->Void = null;
 	/** Notas de ESPACIO falladas (VS VAMP; las cuenta VampStage), para la estrella 'space'. -1: la cancion no tiene. */
 	public var spaceMisses:Int = -1;
+	/** En 4 teclas (backend/FourKeys): lo que pasa en el escenario al tocar o fallar una de las notas que eran de la tecla del medio. */
+	public var centerHit:Void->Void = null;
+	public var centerMiss:Void->Void = null;
 	/** Corazones que le quedan a BF (Ursed, de 0,5 a 3; lo lleva UrsedStage), para la mision 'hearts'. -1: la cancion no tiene. */
 	public var heartsLeft:Float = -1;
 
@@ -2071,11 +2138,23 @@ class PlayState extends MusicBeatState
 		return Items.count(Items.ROSARY) > 0 && itemHealRate > 0 ? Math.max(to, Math.min(from, Items.ROSARY_FLOOR)) : to;
 
 	/**
-	 * Un ataque que mata de un golpe va a dar a BF. Lo salvaba la carta cafe de antes (la primera vez de la cancion); desde el
-	 * 20/12/2026 la cafe esquiva sola (cardDodges) y esto no salva nunca. Se queda para no tocar a los que lo llaman.
+	 * Un ataque que mata de un golpe va a dar a BF: true si algo lo para, y entonces no hace nada. Lo salvaba la carta cafe de antes; desde el 30/12/2026, el
+	 * Real Like (el primero de la cancion). Un escenario que mata con `health = 0` usa `killHit`.
 	 */
 	public function cardSavesLife():Bool
-		return false;
+		return !practiceMode && !replaying && !gaveUp && !isDead && !endingSong && special != null && special.stopsKill();
+
+	/** Lo que baja ahora la vida es un ataque mortal, quite lo que quite. */
+	public var killing:Bool = false;
+
+	/** Un ataque que mata de un golpe, sin mirar la vida que quede. Devuelve si ha dado: el Real Like para el primero. */
+	public function killHit():Bool
+	{
+		killing = true;
+		health = 0;
+		killing = false;
+		return health <= 0;
+	}
 
 	/**
 	 * Carta cafe (20/12/2026): un ataque que se esquiva con ESPACIO se esquiva solo. Lo llaman los escenarios al llegar el ataque:
@@ -2085,7 +2164,7 @@ class PlayState extends MusicBeatState
 	{
 		if (replaying) return true; // ya paso: ni gasta nada ni cuenta
 		if (practiceMode || isDead || endingSong) return false;
-		if (!Cards.on('brown')) return special != null && special.endTask(); // Task Manager: los tres primeros
+		if (!Cards.on('brown')) return special != null && special.endTask(); // Task Manager: los cinco primeros
 		if (cardHud != null) cardHud.use('brown');
 		return true;
 	}
@@ -2118,13 +2197,18 @@ class PlayState extends MusicBeatState
 		if (!Cards.on('red'))
 		{
 			var stopped:Bool = redBlocks > 0;
-			if (stopped) redBlocks--; // bloque rojo: las cinco siguientes
+			if (stopped) redBlocks--; // bloque rojo: las tres siguientes
 			else stopped = special != null && special.badNote();
 			if (stopped) note.extraData.set('badIgnored', true);
-			else badHits++;
+			else
+			{
+				badHits++;
+				badAt = Conductor.songPosition;
+			}
 			return stopped;
 		}
 		if (cardHud != null) cardHud.use('red');
+		if (special != null) special.badNote(); // Cirno las cuenta igual: su precision es aparte de lo que hace la roja
 		return true;
 	}
 
@@ -2143,6 +2227,10 @@ class PlayState extends MusicBeatState
 	public function warnAhead():Float
 		return Items.count(Items.CAT_EARS) > 0 ? Items.EARS_SECONDS : 0;
 
+	/** Cat Ears: por cuanto se multiplica el rato en que vale pulsar ESPACIO para esquivar o dar una de sus notas (el usuario, 29/12/2026). */
+	public function spaceMargin():Float
+		return Items.count(Items.CAT_EARS) > 0 ? Items.EARS_MARGIN : 1;
+
 	/** Cat Ears donde antes del ataque no suena nada (el aviso es la propia nota que baja): un aviso bajito y las orejas saltan a la
 		vista. Lo llaman los escenarios `warnAhead()` segundos antes; sin el objeto no hace nada (23/12/2026). */
 	public function earsCue()
@@ -2160,7 +2248,7 @@ class PlayState extends MusicBeatState
 
 	/** Carta azul: lo que cura cada nota baja un 10 % por cada cinco fallos; con 50, nada. */
 	inline function blueHeal():Float
-		return Cards.on('blue') && !Items.freeCards() ? Math.max(0, 1 - 0.1 * Math.floor(songMisses / 5)) : 1;
+		return Cards.pays('blue') ? Math.max(0, 1 - 0.1 * Math.floor(songMisses / 5)) : 1;
 
 	/**
 	 * Carta naranja (20/12/2026): en las canciones donde no se puede curar (las marca su escenario con `noHealing`), los fallos
@@ -2212,6 +2300,8 @@ class PlayState extends MusicBeatState
 	var lockLabel:FlxText;
 	/** Vibracion de los candados al pulsar (1 -> 0). */
 	var lockShake:Float = 0;
+	/** La camara de tus flechas si no es la del HUD (Rempalago, 30/12/2026): los candados van en ella. La pone el escenario. */
+	public var lockCams:Array<FlxCamera> = null;
 	/** ms de cancion en que empieza el bloqueo (al acabar la ultima nota del turno, con su nota larga); -1, ninguno. */
 	var lockAt:Float = -1;
 	/** En este fotograma el bloqueo se ha comido un ESPACIO: los escenarios donde ESPACIO es una nota (VS VAMP) no lo cuentan
@@ -2364,21 +2454,32 @@ class PlayState extends MusicBeatState
 			lockAte = true;
 			keyLock--;
 			lockShake = 1;
-			FlxG.sound.play(Paths.sound(keyLock > 0 ? 'cards/move' : 'cards/equip'), 0.6);
+			FlxG.sound.play(Paths.sound(keyLock > 0 ? 'mech/unlock_press' : 'mech/unlocked'), 0.6);
 		}
 		lockShake = Math.max(0, lockShake - elapsed * 5);
 		lockLayout();
 	}
 
+	/** Si esa flecha se ve: las dos de mas de Rempalago estan escondidas, encima de otras, hasta sus 6 teclas. */
+	function lockable(strum:StrumNote):Bool
+		return strum.ID < 4 || (strum.visible && strum.alpha > 0.1);
+
 	/** Coloca todo siguiendo a las flechas (que a veces se mueven): candados encima, cuadritos y rotulo al otro lado del reloj. */
 	function lockLayout()
 	{
 		var first:StrumNote = playerStrums.members[0];
-		var last:StrumNote = playerStrums.members[playerStrums.length - 1];
-		if (first == null || last == null) return;
+		if (first == null) return;
 		var down:Bool = ClientPrefs.data.downScroll;
-		var left:Float = Math.min(first.x, last.x);
-		var width:Float = Math.max(first.x, last.x) + last.width - left;
+		var left:Float = first.x;
+		var right:Float = first.x + first.width;
+		for (st in playerStrums.members)
+			if (st != null && lockable(st))
+			{
+				left = Math.min(left, st.x);
+				right = Math.max(right, st.x + st.width);
+			}
+		var width:Float = right - left;
+		if (lockCams != null) for (spr in [lockPanel, lockLabel].concat(lockSprites).concat(lockBoxes)) spr.cameras = lockCams;
 		var top:Float = first.y;
 		var h:Float = first.height;
 		lockPanel.setPosition(left, top);
@@ -2390,6 +2491,7 @@ class PlayState extends MusicBeatState
 			var st:StrumNote = playerStrums.members[i];
 			var lk:FlxSprite = lockSprites[i];
 			if (st == null) continue;
+			lk.visible = lockable(st);
 			lk.setGraphicSize(Std.int(Math.min(st.width, st.height) * 0.96)); // tapa la flecha entera, como una reja
 			lk.updateHitbox();
 			var sh:Float = lockShake * 5;
@@ -2543,7 +2645,7 @@ class PlayState extends MusicBeatState
 			case 'yellow':
 				if (blockCounter != null) blockCounter(1);
 			case 'red':
-				redBlocks += 5;
+				redBlocks += 3;
 			case 'brown':
 				brownBlocks += 1;
 			case 'black':
@@ -2724,20 +2826,25 @@ class PlayState extends MusicBeatState
 	public function itemsWorking():Bool
 		return !startingSong && !endingSong && !paused && !isDead && !inCutscene && health > 0;
 
-	/** Butcher's Knife (21/12/2026): los fallos que lleva la cancion; cada Items.KNIFE_MISSES, la vida sube hasta la mitad de la barra. */
-	var knifeMisses:Int = 0;
-	/** Las veces que ha salvado ya (como mucho, Items.KNIFE_SAVES). */
-	var knifeSaves:Int = 0;
+	/** Lo que suman los objetos a la precision (0 a 1), que ya se ve asi durante la cancion y cuenta para las estrellas: Pink Berry, Dark Emerald y Cirno's 9. */
+	public function itemAccuracy():Float
+		return Items.PINK_BERRY_ACCURACY * Items.count(Items.PINK_BERRY) + (special != null ? special.accuracy() : 0);
 
-	function itemsKnife()
+	/** Green Berry: los BAD y los SHIT que ya ha convertido en SICK!. */
+	var berrySicks:Int = 0;
+
+	/** Green Berry: true si este BAD o SHIT pasa a SICK! (los primeros de la cancion, de punta a punta: puntos, cura y precision). */
+	function berryTurns():Bool
 	{
-		if (Items.count(Items.KNIFE) < 1 || knifeSaves >= Items.KNIFE_SAVES || endingSong || isDead) return;
-		if (++knifeMisses % Items.KNIFE_MISSES != 0 || health >= Items.KNIFE_HEALTH) return;
-		health = Math.max(health, Items.KNIFE_HEALTH);
-		FlxG.sound.play(Paths.sound('touhou/extend'), 0.6);
-		if (ClientPrefs.data.flashing) camOther.flash(0x60C83030, 0.3);
-		if (++knifeSaves >= Items.KNIFE_SAVES && cardHud != null) cardHud.useItem(Items.KNIFE);
-		else if (cardHud != null) cardHud.pingItem(Items.KNIFE);
+		var all:Int = Items.GREEN_BERRY_NOTES * Items.count(Items.GREEN_BERRY);
+		if (berrySicks >= all) return false;
+		berrySicks++;
+		if (cardHud != null)
+		{
+			if (berrySicks >= all) cardHud.useItem(Items.GREEN_BERRY);
+			else cardHud.pingItem(Items.GREEN_BERRY);
+		}
+		return true;
 	}
 
 	/** Super Mushroom: la vida que aun para (0 a 2) y su barra gris. Solo donde la vida es la barra (`itemHealRate` > 0). */
@@ -2766,7 +2873,7 @@ class PlayState extends MusicBeatState
 			if (mushroomLeft <= 0.00001)
 			{
 				mushroomLeft = 0;
-				FlxG.sound.play(Paths.sound('danmaku/damage'), 0.7);
+				FlxG.sound.play(Paths.sound('mech/mushroom_gone'), 0.7);
 				if (cardHud != null) cardHud.useItem(Items.SUPER_MUSHROOM);
 			}
 		}
@@ -2845,13 +2952,13 @@ class PlayState extends MusicBeatState
 		if (mushroomLeft < amount - 0.001)
 		{
 			mushroomLeft = 0;
-			FlxG.sound.play(Paths.sound('danmaku/damage'), 0.7);
+			FlxG.sound.play(Paths.sound('mech/mushroom_gone'), 0.7);
 			if (cardHud != null) cardHud.useItem(Items.SUPER_MUSHROOM);
 		}
 		return true;
 	}
 
-	/** Lo que multiplican los objetos lo que cura una nota (Fire Flower, Glow Stick, Leek, Dark Emerald). */
+	/** Lo que multiplican los objetos lo que cura una nota (Fire Flower, Glow Stick, Leek). */
 	public function noteHeal(note:Note):Float
 		return flowerHeal(note) * (special != null ? special.healMultiplier(note) : 1)
 			* (ratingHeal != null && note.extraData.get('judged') == true && ratingHeal.exists(note.rating) ? ratingHeal.get(note.rating) : 1);
@@ -2869,7 +2976,6 @@ class PlayState extends MusicBeatState
 	/** Una nota (no un trozo de larga) bien tocada: lo que hacen con ella los objetos de SMW. `note.rating` ya esta puesto. */
 	function itemsNoteHit(note:Note)
 	{
-		if (combo > Items.bestCombo) Items.bestCombo = combo;
 		var berries:Int = Items.count(Items.RED_BERRY);
 		if (berries > 0 && combo % Items.RED_BERRY_COMBO == 0 && itemHealRate > 0 && health < 2)
 		{
@@ -2955,7 +3061,7 @@ class PlayState extends MusicBeatState
 		if (switchStarted || Items.count(Items.P_SWITCH) < 1) return;
 		switchStarted = true;
 		switchTime = Items.P_SWITCH_SECONDS;
-		FlxG.sound.play(Paths.sound('danmaku/power'));
+		FlxG.sound.play(Paths.sound('mech/p_switch'));
 		if (cardHud != null) cardHud.flickerItem(Items.P_SWITCH, Items.P_SWITCH_SECONDS);
 	}
 
@@ -3065,6 +3171,7 @@ class PlayState extends MusicBeatState
 	override public function update(elapsed:Float)
 	{
 		lockAte = false;
+		if (notices.length > 0 && subState == null) openNotices();
 		if (!paused) backend.TestKeys.update(this);
 		if (Items.active.length > 0) updateItems(elapsed);
 		else if (itemShield > 0) itemShield -= elapsed; // el respiro del tajo, sin objetos
@@ -3111,7 +3218,7 @@ class PlayState extends MusicBeatState
 			botplayTxt.alpha = 1 - Math.sin((Math.PI * botplaySine) / 180);
 		}
 
-		if (controls.PAUSE && startedCountdown && canPause)
+		if (controls.PAUSE && startedCountdown && canPause && !paused) // `paused`: se acaba de pedir el aviso de las mecanicas, y la pausa se lo comia
 		{
 			var ret:Dynamic = callOnScripts('onPause', null, true);
 			if(ret != LuaUtils.Function_Stop) {
@@ -3949,7 +4056,7 @@ class PlayState extends MusicBeatState
 		if(ret != LuaUtils.Function_Stop && !transitioning)
 		{
 			// las llaves recogidas en la cancion (la de Bad Day) se guardan al acabarla (no con el editor de charts)
-			if (!chartingMode)
+			if (!chartingMode && counts()) // ni en practice ni con el bot
 				for (key in states.OverworldState.songKeys) backend.OverworldData.giveKey(key);
 			states.OverworldState.songKeys = [];
 			if (!chartingMode && counts()) backend.CharacterFiles.songWon();
@@ -4023,7 +4130,7 @@ class PlayState extends MusicBeatState
 					Items.endHealth = health; // Stale Popcorn: antes de preguntar cuanto se gana
 					var multiplier:Float = Items.expMultiplier();
 					if (Items.coinFlips.length > 0) FlxG.sound.play(Paths.sound(multiplier > 0 ? 'touhou/extend' : 'overworld/wrong')); // la moneda, como en el mapa
-					xp = backend.OverworldData.awardLevelXP(songName, multiplier, Items.bonusXP());
+					xp = backend.OverworldData.awardLevelXP(songName, multiplier, Items.bonusXP(songName));
 					Items.songWon();
 				}
 				if (fair) Curses.songWon();
@@ -4183,9 +4290,12 @@ class PlayState extends MusicBeatState
 		var forcedRating:Dynamic = note.extraData.get('overrideRating');
 		#if debug if (forcedRating == null && rateBad) forcedRating = 'bad'; #end // -ratebad: todos los aciertos, BAD (pruebas)
 		if (forcedRating != null) for (r in ratingsData) if (r.name == forcedRating) daRating = r;
-		// Tsundere Cupcake (las Safety Goggles de antes): los BAD y los SHIT cuentan como GOOD
-		if (Items.count(Items.CUPCAKE) > 0 && (daRating.name == 'bad' || daRating.name == 'shit'))
-			for (r in ratingsData) if (r.name == 'good') daRating = r;
+		// Green Berry: los primeros, SICK!. Tsundere Cupcake (las Safety Goggles de antes): los BAD y los SHIT cuentan como GOOD
+		if (daRating.name == 'bad' || daRating.name == 'shit')
+		{
+			var better:String = berryTurns() ? 'sick' : Items.count(Items.CUPCAKE) > 0 ? 'good' : daRating.name;
+			for (r in ratingsData) if (r.name == better) daRating = r;
+		}
 
 		totalNotesHit += daRating.ratingMod;
 		note.ratingMod = daRating.ratingMod;
@@ -4540,6 +4650,7 @@ class PlayState extends MusicBeatState
 		});
 
 		noteMissCommon(daNote.noteData, daNote);
+		if (centerMiss != null && !missSpared && daNote.extraData.get('center') == true) centerMiss();
 		stagesFunc(function(stage:BaseStage) stage.noteMiss(daNote));
 		var result:Dynamic = callOnLuas('noteMiss', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('noteMiss', [daNote]);
@@ -4560,7 +4671,7 @@ class PlayState extends MusicBeatState
 
 	/**
 	 * Un fallo que lleva el escenario y no es de una nota normal (las de ESPACIO: SpaceNotes, VampStage), con los mismos objetos que los
-	 * demas: P-Switch, Eraser, Note Block, Old Ring y Butcher's Knife. `damage`: la vida que quita, ya con healthLoss.
+	 * demas: P-Switch, Eraser, Note Block y Old Ring. `damage`: la vida que quita, ya con healthLoss.
 	 */
 	public function stageMiss(damage:Float, score:Int = 10)
 	{
@@ -4585,7 +4696,6 @@ class PlayState extends MusicBeatState
 		else if (curses != null && !endingSong) curses.missed();
 		health -= damage;
 		songScore -= score;
-		itemsKnife();
 		totalPlayed++;
 		RecalculateRating(true);
 	}
@@ -4600,7 +4710,6 @@ class PlayState extends MusicBeatState
 		if (erasedMisses >= Items.erasable() || instakillOnMiss) return false;
 		erasedMisses++;
 		if (erasedMisses == 1 && cardHud != null) cardHud.useItem(Items.ERASER);
-		itemsKnife();
 		RecalculateRating(true);
 		return true;
 	}
@@ -4660,7 +4769,7 @@ class PlayState extends MusicBeatState
 		if (note != null && Cards.on('red') && note.noteType != Note.BLACK_NOTE)
 		{
 			if (note.isSustainNote && !guitarHeroSustains) subtract = 0; // los trozos ya no quitan: lo hace la cabeza
-			else subtract = note.missHealth * (Items.freeCards() ? 1 : 3);
+			else subtract = note.missHealth * (Cards.pays('red') ? 3 : 1);
 		}
 		// carta naranja: donde no se puede curar, los fallos quitan la mitad
 		if ((noHealing || scarceHealing) && Cards.on('orange')) subtract *= 0.5;
@@ -4707,7 +4816,6 @@ class PlayState extends MusicBeatState
 
 		health -= subtract * healthLoss;
 		songScore -= 10;
-		itemsKnife();
 		totalPlayed++;
 		RecalculateRating(true);
 
@@ -4752,6 +4860,7 @@ class PlayState extends MusicBeatState
 
 			var animToPlay:String = singAnimations[Std.int(Math.abs(Math.min(singAnimations.length-1, direction)))] + 'miss' + postfix;
 			char.playAnim(animToPlay, true);
+			if(char.holdMiss) char.holdTimer = 0;
 
 			if(char != gf && lastCombo > 5 && gf != null && gf.hasAnimation('sad'))
 			{
@@ -4803,7 +4912,7 @@ class PlayState extends MusicBeatState
 		strumPlayAnim(true, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000 / playbackRate);
 		note.hitByOpponent = true;
 		
-		if (special != null) special.rivalNote(note);
+
 		stagesFunc(function(stage:BaseStage) stage.opponentNoteHit(note));
 		var result:Dynamic = callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('opponentNoteHit', [note]);
@@ -4903,9 +5012,10 @@ class PlayState extends MusicBeatState
 			if (gainHealth && !healsOff) health += note.hitHealth < 0 ? note.hitHealth : note.hitHealth * healthGain * blueHeal() * noteHeal(note);
 			if (!note.isSustainNote && Items.active.length > 0) itemsNoteHit(note);
 			if (!note.isSustainNote && special != null) special.noteHit(note);
+			if (centerHit != null && note.extraData.get('center') == true) centerHit();
 			if (noHealing && blockOn('orange') && !note.isSustainNote) health += 0.023; // bloque naranja: aqui si se cura
-			else if (noHealing && itemHealRate > 0 && !note.isSustainNote && Items.count(Items.ICE_FLOWER) > 0) // Ice Flower: la mitad de lo normal
-				health += 0.023 * Items.healMultiplier() * Items.ICE_HEAL * Items.count(Items.ICE_FLOWER);
+			else if (noHealing && itemHealRate > 0 && !note.isSustainNote && Items.coldHeal() > 0) // Ice Flower y Leek: una parte de lo normal
+				health += 0.023 * Items.healMultiplier() * Items.coldHeal();
 
 		}
 		else //Notes that count as a miss if you hit them (Hurt notes for example)
@@ -4958,6 +5068,16 @@ class PlayState extends MusicBeatState
 	public var curses:objects.CurseEffects;
 	/** Lo del HUD que no cambia de lado con Curse of the Wicked: va por piezas y a un lado, y se desmontaria (RageBar). */
 	public var stays:Array<FlxBasic> = [];
+	/** Lo que les da la vuelta a las flechas el escenario (los pisotones de Demise), de 0 a 1. */
+	public var stageTurn:Float = 0;
+	/** Lo vueltas que estan de verdad: con Curse of the Wicked a la vez, una cosa deshace la otra. */
+	public var arrowTurn(get, never):Float;
+	function get_arrowTurn():Float
+	{
+		var cursed:Float = curses == null ? 0 : curses.turnShare;
+		return cursed * (1 - stageTurn) + stageTurn * (1 - cursed);
+	}
+	var turner:objects.ArrowTurn;
 	/** Y lo que se mueve igual que las flechas aunque no sea de su grupo: las notas de ESPACIO. */
 	public var mirrored:Array<FlxBasic> = [];
 	/** La vida de esta cancion es un contador propio (anillos, corazones, estrellas): el veneno y el tajo no la tocan. */
@@ -4973,14 +5093,16 @@ class PlayState extends MusicBeatState
 
 	override function draw()
 	{
-		if (curses == null || curses.turnShare <= 0)
+		var share:Float = arrowTurn;
+		if (share <= 0)
 		{
 			super.draw();
 			return;
 		}
-		curses.turn(); // maldicion del malvado: las flechas, del otro lado (solo donde se dibujan)
+		if (turner == null) turner = new objects.ArrowTurn(this);
+		turner.turn(share); // las flechas, del otro lado (solo donde se dibujan)
 		super.draw();
-		curses.turnBack();
+		turner.back();
 	}
 
 	override function destroy() {
@@ -5096,7 +5218,7 @@ class PlayState extends MusicBeatState
 	public function playerDance():Void
 	{
 		var anim:String = boyfriend.getAnimationName();
-		if(boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 #if FLX_PITCH / FlxG.sound.music.pitch #end) * boyfriend.singDuration && anim.startsWith('sing') && !anim.endsWith('miss'))
+		if(boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 #if FLX_PITCH / FlxG.sound.music.pitch #end) * boyfriend.singDuration && anim.startsWith('sing') && (boyfriend.holdMiss || !anim.endsWith('miss')))
 			boyfriend.dance();
 	}
 
@@ -5348,7 +5470,7 @@ class PlayState extends MusicBeatState
 			if(totalPlayed != 0) //Prevent divide by 0
 			{
 				// Rating Percent
-				ratingPercent = Math.min(1, Math.max(0, totalNotesHit / totalPlayed));
+				ratingPercent = Math.min(1, Math.max(0, totalNotesHit / totalPlayed) + itemAccuracy());
 				//trace((totalNotesHit / totalPlayed) + ', Total: ' + totalPlayed + ', notes hit: ' + totalNotesHit);
 
 				// Rating Name

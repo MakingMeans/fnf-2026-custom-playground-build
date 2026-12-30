@@ -48,6 +48,8 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
 
 ## Comportamiento
 
+- **Broken Reality con una maldición encima** (él, 30/12/2026): en el sitio de las estrellas, un aviso con la maldición, que aconseja quitársela «a menos que se quiera ver un final distinto». Cada vez que se abre, mientras se lleve (`PreSongSubState.buildCursed`, `RaymondFinale.cursedAt`; textos, `cursed_castle` en `game_lines.json`). Las estrellas no se ven entonces: con una maldición no se llega a su batalla. Al confirmar empieza su escena (`OverworldState.meetCursed`), no la canción.
+
 - **Arriba y abajo** cambian entre NORMAL y REMIX, en el mismo hueco, con las flechas encima y debajo. **Izquierda y derecha** pasan a BACK. ESC sale siempre.
 - El remix está en gris con candado hasta superar la normal, pero se ven su portada y sus datos.
 - Las misiones que no son el remix valen jugando **cualquiera de las dos** (21/12/2026; antes, solo la normal). Se pueden sacar en intentos
@@ -58,7 +60,7 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
 - Con todas las estrellas, el nodo abre su camino secreto o da su objeto o su key item (`keyItem`, `items.md`; 23/12/2026). Un nodo sin misiones sigue con la salida secreta de antes (`secretMode`).
 - **Si da las dos cosas, se ven las dos**, una encima de la otra (él, 27/12/2026; antes solo el camino): *The Uprising* (Heart Locket) y *Crucify* (Bible), con «ALL STARS» arriba; *Scarlet*, la nota con «BEAT IT» y el camino con «ALL STARS» (`buildBothPrizes`).
 - **Que ya se llegue desde el otro lado no quita el secreto** (él, 29/12/2026: el menú decía «Road already open!» en Godspeed sin haberla jugado, porque su estrella se había abierto desde el Star Road): el menú y la lista de niveles dicen siempre «Opens a secret path», y el mapa explica que solo se ha usado desde el otro lado (`OverworldData.secretOpenAlready`).
-- **Lo que una canción solo lleva en el mapa** va en su nodo (29/12/2026, Choma): `mechanics`, que el menú suma a las de `freeplay.json`, y `together`, su dificultad ahí.
+- **Lo que una canción solo lleva en el mapa** va en su nodo (29/12/2026; lo usaba Choma, que desde el 30/12 lo lleva también en Freeplay: hoy, ninguna): `mechanics`, que el menú suma a las de `freeplay.json`, y `together`, su dificultad ahí.
 - La dificultad son cuadritos de un solo color según el nivel, de verde (1) a rojo (10).
 - **La segunda, escondida en todas partes** hasta descubrirla (`SecondSong.known`): también en Freeplay (sale como cerrada) y en los créditos largos (solo el nombre de la primera), desde el 29/12/2026.
 - **Un nodo con dos canciones** (`nextSong`; Fate y Gotta Go, 27/12/2026, en W13 desde el 29/12): el menú suma la duración y la EXP, enseña la dificultad del conjunto (`together`; si no, la mayor), las mecánicas de las dos y la precisión de cada una. Las misiones miran las dos juntas. **Hasta que se llega a la segunda, no se dice** (28/12/2026; `backend/SecondSong`, partida `secondSongs`): el menú es el de la primera, y las misiones enseñan su texto `before` («???» la que hablaría de las dos).
@@ -72,6 +74,10 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
   sin PLAY: solo BACK (con el corazón puesto), con el récord y la precisión de la fila «Best». Sin remix, BACK ocupa el sitio de PLAY; con remix, arriba y abajo siguen
   cambiando entre NORMAL y REMIX (en blanco, sin poder jugarlo). No escribe nada en la partida.
 
+- **SONG y DANMAKU** (30/12/2026): en un castillo cuyo danmaku se pagó a Raymond, y mientras falte su estrella, el selector dice SONG y tiene la vuelta DANMAKU, con la jefa en vez de la portada, su lugar, la mejor puntuación, las cartas capturadas y las veces jugado
+  (`choosing` y `danmaku` en `PreSongSubState`; `danmaku.md`, «Pagar por saltárselo»). SOUL, si lo hay, va detrás.
+- **4 KEYS** (30/12/2026, él): con el Heart Locket ya reconocido por Gaster (`FourKeys.offered`), las canciones de 5 y 6 teclas tienen una vuelta más, «4 KEYS», y su remix, «4K REMIX»: el mismo nodo y las mismas estrellas, en 4 teclas (`song-sections.md`). Hasta tener el medallón no sale.
+  La estrella de la tecla del medio (`space`) no se puede sacar así: sale en gris con «Not in 4 keys». `versions()` da la lista de vueltas del nodo.
 - **RAYMOND** (24/12/2026): si se salió de una de sus batallas a medias, el nodo de Broken Reality o de Unbeatable tiene una opción más en el hueco de NORMAL/REMIX, y PLAY vuelve a la batalla sin jugar la canción (`RaymondFinale.waiting`).
 
 ## Invariantes (no romper)
@@ -82,12 +88,13 @@ y PLAY o BACK. Cada nodo tiene una o más estrellas: la primera es siempre super
 ## Cómo se prueba
 
 `-overworld world1 -shot -presong` abre el del nodo donde está BF; con `-press "ow_down@3"`, el remix. `-node <id>` lo pone en otro nodo, `-stars world1::w1-2,...` da estrellas
-y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. Con `-check-worlds` se avisa de misiones mal puestas.
+y `-record lo-fight=<puntos>:<%>:<fallos>`, un récord. `-presong 4k` o `4kremix`, con `-key-on heart_locket`, en esa vuelta. Con `-check-worlds` se avisa de misiones mal puestas.
 
 ## Historial
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | La vuelta 4 KEYS, con el Heart Locket. Un objeto que presta una carta sale en gris donde esa carta no hace nada («No effect here») |
 | 28/12/2026 | El secreto de los nodos con dos canciones (`before` y `together` en el nodo) y ocho misiones en los nodos 1 a 4 del Star Road: 437 estrellas |
 | 25/12/2026 | `SOUL`, detrás de NORMAL, en los seis nodos de las almas (`souls.md`) |
 | 25/12/2026 | Doce misiones `with` de carta: 420 estrellas en total (`worlds.md`) |

@@ -39,7 +39,13 @@ class Covers
 		if (play.distractionsHidden() || play.isDead || play.endingSong) return null;
 		if (opt == null) opt = {};
 		var spr:FlxSprite = free.length > 0 ? free.pop() : new FlxSprite();
-		spr.loadGraphic(Paths.image(image));
+		if (opt.anim != null) // un atlas: se ve una vez, y se queda en el ultimo fotograma
+		{
+			spr.frames = Paths.getSparrowAtlas(image);
+			spr.animation.addByPrefix('loop', opt.anim, opt.fps != null ? opt.fps : 24, false);
+			spr.animation.play('loop', true);
+		}
+		else spr.loadGraphic(Paths.image(image));
 		if (opt.frames != null && opt.frames > 1)
 		{
 			spr.loadGraphic(Paths.image(image), true, Std.int(spr.graphic.width / opt.frames), spr.graphic.height);
@@ -120,6 +126,8 @@ typedef CoverOptions =
 	?flip:Bool,
 	?frames:Int,
 	?fps:Int,
+	/** El prefijo de su animacion, si `image` es un atlas. */
+	?anim:String,
 	?color:FlxColor
 }
 

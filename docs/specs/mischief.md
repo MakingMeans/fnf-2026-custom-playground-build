@@ -21,7 +21,7 @@ Los finales malos no tocan nada (decisión suya).
 | `source/backend/Native.hx` | Fondo, Steam, registro (lo del usuario, `HKCU`) y desde qué archivo está abierto un programa (`programPath`) |
 | `source/substates/RaymondInterrupt.hx` | Ella, asomando por la derecha en cualquier pantalla |
 | `assets/shared/data/raymond/mischief.json` | Los txt y lo que dice (**textos de ejemplo**) |
-| `assets/shared/images/raymond/wallpaper.jpg` | El fondo (`tools/build_raymond_wallpaper.py`) |
+| `assets/shared/images/raymond/wallpaper.jpg` | El fondo: **su foto, entera y centrada sobre ella misma ampliada y desenfocada**, a 1920×1080 (él, 30/12/2026). Para cambiarla basta con cambiar la foto y ejecutar `python tools/build_raymond_wallpaper.py`; no hay que tocar nada más |
 
 ## Datos
 
@@ -52,6 +52,7 @@ Wallpaper Engine, **nunca contra el de verdad**: en las pruebas no existe salvo 
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | El fondo es la foto que eligió él |
 | 29/12/2026 | Para Wallpaper Engine mientras está su fondo y lo reanuda al deshacer; el aviso del principio lo dice |
 | 25/12/2026 | `UNDO_EVERYTHING.bat` deja `offering_box/undone.txt`: Raymond sabe que se ha usado. También nota si se quitan sus notas o su fondo, o si vuelve Steam (`player-acts.md`) |
 | 25/12/2026 | Primera versión |

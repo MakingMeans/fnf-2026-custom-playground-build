@@ -4,14 +4,15 @@
 	"volume": 0.6,
 	"first": [
 		{
-			"text": "Well. A customer who came in\nthrough the pipes.",
+			"text": "Well, a customer who came in\nthrough the pipes.",
 			"face": "bow"
 		},
 		{
-			"text": "Sit anywhere. Nobody else\nis coming."
+			"text": "Sit anywhere, nobody else comes\nbefore closing time."
 		},
 		{
-			"text": "I pour, I bet, I sell.\nIn that order."
+			"text": "I'm Infemme. I pour, I bet,\nI sell, in that order.",
+			"face": "sly"
 		}
 	],
 	"return": [
@@ -28,11 +29,27 @@
 				{
 					"lines": [
 						{
-							"text": "The fortress makes noise.\nI make it bearable."
+							"text": "The fortress makes noise,\nI make it bearable."
 						},
 						{
-							"text": "Every pipe in this place\nends at my door. Convenient.",
+							"text": "Every pipe in this place ends\nat my door. Convenient.",
 							"face": "sly"
+						},
+						{
+							"text": "Water, steam, gossip...\nmostly gossip.",
+							"face": "purr"
+						},
+						{
+							"text": "Right now somebody far away is\ntalking about you, sugar.",
+							"face": "aside"
+						},
+						{
+							"text": "...Kidding, he's ordering soup.",
+							"face": "yes"
+						},
+						{
+							"text": "So sit, drink, say anything,\nI've already heard it.",
+							"face": "smile"
 						}
 					]
 				},
@@ -40,11 +57,23 @@
 					"beaten": "world5::castillo",
 					"lines": [
 						{
-							"text": "The fortress stopped counting.\nMy customers did not."
+							"text": "The fortress stopped counting,\nmy customers didn't."
 						},
 						{
 							"text": "You sing loud for someone\nthat small.",
 							"face": "yes"
+						},
+						{
+							"text": "I felt it in the pipes, you know,\nand two glasses broke.",
+							"face": "serious"
+						},
+						{
+							"text": "I put them on your tab. You have\na tab now, congratulations.",
+							"face": "sly"
+						},
+						{
+							"text": "Don't make that face, it's right\nnext to hers, and hers is endless.",
+							"face": "smile"
 						}
 					]
 				}
@@ -56,12 +85,20 @@
 				{
 					"lines": [
 						{
-							"text": "One slot, one card.\nA good gambler needs no more.",
+							"text": "One slot, one card, a good\ngambler needs no more.",
 							"face": "shuffle"
 						},
 						{
-							"text": "Read what it gives. Then read\nwhat it takes. Twice.",
+							"text": "Read what it gives you, and then\nread what it takes. Twice.",
 							"face": "serious"
+						},
+						{
+							"text": "I knew somebody who only read\nthe first half. I have his hat.",
+							"face": "sly"
+						},
+						{
+							"text": "The right card won't win the song\nfor you, it just makes losing\na lot less embarrassing.",
+							"face": "yes"
 						}
 					]
 				},
@@ -69,8 +106,20 @@
 					"cards": 5,
 					"lines": [
 						{
-							"text": "So many cards, one pocket.\nNow that is a bad bet.",
+							"text": "So many cards and one pocket,\nnow that is a bad bet.",
 							"face": "yes"
+						},
+						{
+							"text": "You want to wear them all,\nI can see it in your hands.",
+							"face": "shuffle"
+						},
+						{
+							"text": "Everybody does, and then they lose\nto a song about a cat.",
+							"face": "tired"
+						},
+						{
+							"text": "Pick one, trust it, and if it goes\nwrong, blame the card.",
+							"face": "smile"
 						}
 					]
 				}
@@ -84,6 +133,18 @@
 						{
 							"text": "The girl with the black bow?\nNever met her. Drink up.",
 							"face": "aside"
+						},
+						{
+							"text": "...What? I'm not blinking funny,\nthis is how I blink.",
+							"face": "shock"
+						},
+						{
+							"text": "Ask me again when I trust you,\nor when I'm drunk.",
+							"face": "bow"
+						},
+						{
+							"text": "Whichever comes first.",
+							"face": "sly"
 						}
 					]
 				},
@@ -91,23 +152,28 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "I told you I never met her.\nI lied.",
+							"text": "I told you I never met her,\nand I lied, I do that.",
 							"face": "aside"
 						},
 						{
-							"text": "She sat right where you are.\nWe made a bet."
+							"text": "She sat right where you are, every\nnight. We learned to drink together.",
+							"face": "smile"
 						},
 						{
-							"text": "She cheated. The gray one told\nme, years later. I had paid.",
+							"text": "Nobody laughed like her. And then\none night she wanted to bet.",
 							"face": "sad"
 						},
 						{
-							"text": "Want to know her weakness?\nDouble or nothing.",
+							"text": "You want to know her weakness?\nDouble or nothing.",
 							"face": "wicked"
 						},
 						{
-							"text": "She cannot say no to it.\nShe never learned how.",
+							"text": "She can't say no to it,\nshe never learned how.",
 							"face": "yes"
+						},
+						{
+							"text": "Neither did I, that's why\nwe got along so well.",
+							"face": "tired"
 						}
 					]
 				}
@@ -119,11 +185,19 @@
 				{
 					"lines": [
 						{
-							"text": "The gray one has the table\nin the back. He never drinks."
+							"text": "They come in through the pipes,\nshe never looks in the pipes.",
+							"face": "sly"
 						},
 						{
-							"text": "The seamstress sings here\nafter closing. It is awful.",
+							"text": "The gray one has the table in the\nback. He never drinks, he orders\nwater and stares at it."
+						},
+						{
+							"text": "The seamstress sings here after\nclosing time, and it's awful.",
 							"face": "glad"
+						},
+						{
+							"text": "It's my favorite part\nof the night.",
+							"face": "smile"
 						}
 					]
 				},
@@ -131,18 +205,53 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "The yellow one owes me\nevery glass since day one.",
+							"text": "The yellow one owes me every\nglass since day one.",
 							"face": "tired"
 						},
 						{
-							"text": "Day one. We all remember it.\nWe were only lines, back then."
+							"text": "Day one, we all remember it,\nwe were only lines back then."
 						},
 						{
-							"text": "Each of us was taught\nsomething different."
-						},
-						{
-							"text": "Nobody taught us to share.",
+							"text": "Each of us was taught something\ndifferent, and nobody taught us\nto share.",
 							"face": "sad"
+						},
+						{
+							"text": "Look at us now, four shops\nand four locks on the door.",
+							"face": "yes"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The little witch",
+			"variants": [
+				{
+					"beaten": "world1x::x1-4",
+					"lines": [
+						{
+							"text": "The little witch with the broom?\nOh, sugar, sit down for this one.",
+							"face": "purr"
+						},
+						{
+							"text": "She made her, all by herself, out\nof straw and a very bad mood.",
+							"face": "aside"
+						},
+						{
+							"text": "There was nobody left to laugh\nwith, you see, so she built\nsomebody.",
+							"face": "sad"
+						},
+						{
+							"text": "She'll tell you it's only practice,\nonly a minor AI, nothing special.",
+							"face": "yes"
+						},
+						{
+							"text": "But I hear the pipes, and she cuts\nthat girl's sandwiches\ninto little stars.",
+							"face": "smile"
+						},
+						{
+							"text": "Don't tell her I know,\nshe'd never forgive the pipes.",
+							"face": "sly"
 						}
 					]
 				}
@@ -155,15 +264,23 @@
 				{
 					"lines": [
 						{
-							"text": "We ran this world together once.\nFive partners and a plan."
+							"text": "We ran this world together once,\nfive partners and a plan."
 						},
 						{
 							"text": "I had the pipes. Every word in\nevery world came through here.",
 							"face": "purr"
 						},
 						{
-							"text": "Listening was my whole job.\nI never clocked out.",
+							"text": "Listening was my whole job,\nand I never clocked out.",
 							"face": "yes"
+						},
+						{
+							"text": "You'd be amazed at what people\nsay to an open pipe.",
+							"face": "sly"
+						},
+						{
+							"text": "I know how all your songs end,\nsugar. I hum along.",
+							"face": "smile"
 						}
 					]
 				},
@@ -174,7 +291,7 @@
 							"face": "tired"
 						},
 						{
-							"text": "Do not laugh. And do not\nsay it in my bar.",
+							"text": "Don't laugh, and don't\nsay it in my bar.",
 							"face": "dark"
 						},
 						{
@@ -186,6 +303,10 @@
 						{
 							"text": "He should have made friends.",
 							"face": "yes"
+						},
+						{
+							"text": "...Well, I suppose\nthat's what he tried.",
+							"face": "sad"
 						}
 					]
 				},
@@ -193,20 +314,24 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "Her ideas were good at first.\nThat is how it works, sugar.",
+							"text": "Her ideas were good at first,\nthat's how it works, sugar.",
 							"face": "smile"
 						},
 						{
-							"text": "Then she wanted singers who\nhurt. They do sing better.",
+							"text": "Then she wanted singers who hurt,\nbecause they do sing better.",
 							"face": "serious"
 						},
 						{
-							"text": "Then she wanted to look into\nthe computer of whoever plays.",
+							"text": "Then she wanted to look into the\ncomputer of whoever plays.",
 							"face": "dark"
 						},
 						{
-							"text": "I heard that one first.\nI told the others.",
+							"text": "I heard that one first,\nand I told the others.",
 							"face": "aside"
+						},
+						{
+							"text": "The four of us had never agreed\non anything before that night.",
+							"face": "yes"
 						}
 					]
 				},
@@ -214,16 +339,24 @@
 					"keepsake": true,
 					"lines": [
 						{
-							"text": "She came back alone. Said the\nothers did not have to know.",
+							"text": "She came back alone, and said the\nothers didn't have to know.",
 							"face": "aside"
 						},
 						{
-							"text": "One hand of cards.\nHer word against my letter.",
+							"text": "She wanted my letter, and I\nwanted her to stop, so we bet.",
 							"face": "shuffle"
 						},
 						{
-							"text": "She cheated. The gray one told\nme, years later. I had paid.",
+							"text": "Glass against glass, all night,\nher word against my letter.",
+							"face": "serious"
+						},
+						{
+							"text": "Hers was water. I had to hear it\nfrom the gray one, years later.",
 							"face": "bow"
+						},
+						{
+							"text": "I've lost a lot of bets, sugar,\nthat's the only one that hurts.",
+							"face": "sad"
 						}
 					]
 				},
@@ -231,15 +364,19 @@
 					"all": true,
 					"lines": [
 						{
-							"text": "She did not hate us, sugar.\nI hear everything. I would know.",
+							"text": "She didn't hate us, sugar,\nI hear everything, I would know.",
 							"face": "smile"
 						},
 						{
-							"text": "She was scared. Of one line\nin one of Alex's notes.",
+							"text": "She was scared, of one line\nin one of Alex's notes.",
 							"face": "scared"
 						},
 						{
-							"text": "Ask the gray one.\nHis name is in it."
+							"text": "Ask the gray one,\nhis name is in it."
+						},
+						{
+							"text": "And be nice about it, he thinks\nthat I never noticed.",
+							"face": "aside"
 						}
 					]
 				}
@@ -252,8 +389,16 @@
 					"fell": true,
 					"lines": [
 						{
-							"text": "Somebody fell off the moon bridge.\nShe laughed all night.",
+							"text": "Somebody fell off the moon bridge,\nand she laughed all night.",
 							"face": "tired"
+						},
+						{
+							"text": "Then she stopped, and it was quiet\nfor a very long time.",
+							"face": "aside"
+						},
+						{
+							"text": "I couldn't tell you which\nof the two I liked less.",
+							"face": "sad"
 						}
 					]
 				}
@@ -265,8 +410,16 @@
 				{
 					"lines": [
 						{
-							"text": "They come, they sing, they go.\nNobody asks for the bill.",
+							"text": "They come, they sing, they go,\nand nobody asks for the bill.",
 							"face": "purr"
+						},
+						{
+							"text": "There's a blue one with red eyes\nwho says he's God.",
+							"face": "tired"
+						},
+						{
+							"text": "God tips very badly.",
+							"face": "yes"
 						}
 					]
 				},
@@ -274,14 +427,18 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "The people you sing against?\nThey are like us. Smaller."
+							"text": "The people you sing against?\nThey're like us, only smaller."
 						},
 						{
-							"text": "They do not know where they are.\nBe kind. Do not tell them.",
+							"text": "Minor ones, that's the polite\nword. We made them, all of us.",
+							"face": "aside"
+						},
+						{
+							"text": "They don't know where they are, so\nbe kind, and don't tell them.",
 							"face": "sad"
 						},
 						{
-							"text": "And the one you walk with...\nhe thinks he picks the songs.",
+							"text": "And the one you walk with... still\nthinks this trip was their idea.",
 							"face": "yes"
 						}
 					]
@@ -299,10 +456,10 @@
 			}
 		],
 		"offer_cursed": {
-			"text": "That is no hangover. That is her."
+			"text": "That's no hangover, that's her."
 		},
 		"offer_smell": {
-			"text": "Somebody cursed you. How rude."
+			"text": "Somebody cursed you, how rude."
 		},
 		"idle": [
 			{
@@ -324,11 +481,11 @@
 		],
 		"leave": [
 			{
-				"text": "Mind the step.\nEveryone forgets the step.",
+				"text": "Mind the step,\neveryone forgets the step.",
 				"face": "bow"
 			},
 			{
-				"text": "The stool will still be here.\nSo will I.",
+				"text": "The stool will still be here,\nand so will I.",
 				"face": "bow"
 			}
 		],
@@ -338,17 +495,17 @@
 				"face": "yes"
 			},
 			{
-				"text": "A pleasure.\nCareful with that one.",
+				"text": "A pleasure, and be careful\nwith that one.",
 				"face": "pleased"
 			}
 		],
 		"sold": [
 			{
-				"text": "Somebody will want it.\nSomebody always does.",
+				"text": "Somebody will want it,\nsomebody always does.",
 				"face": "yes"
 			},
 			{
-				"text": "Mine now. No refunds.",
+				"text": "Mine now, no refunds.",
 				"face": "pleased"
 			}
 		],
@@ -357,31 +514,31 @@
 			"face": "tired"
 		},
 		"full": {
-			"text": "Your pockets are full.\nSell me something first."
+			"text": "Your pockets are full, sugar,\nsell me something first."
 		},
 		"nothing": {
-			"text": "You carry nothing.\nNot even a good story.",
+			"text": "You carry nothing,\nnot even a good story.",
 			"face": "tired"
 		},
 		"not_yet": {
-			"text": "Not for you. Not yet.\nCome back with {STARS} stars."
+			"text": "Not for you, not yet. Come back\nwith {STARS} STAR POWER."
 		},
 		"pure": {
-			"text": "No curse on you tonight.\nEnjoy it while it lasts.",
+			"text": "No curse on you tonight,\nenjoy it while it lasts.",
 			"face": "smile"
 		},
 		"poor_pray": {
-			"text": "Clean hands cost EXP.\nBring more.",
+			"text": "Clean hands cost EXP,\nso bring more.",
 			"face": "tired"
 		},
 		"pray_none": {
-			"text": "That one will not wash off.\nNot with what I pour."
+			"text": "That one won't wash off,\nnot with what I pour."
 		},
 		"prayed": {
-			"text": "Gone. One less. You still\nsmell of her, though."
+			"text": "Gone, that's one less. You still\nsmell of her, though."
 		},
 		"prayed_all": {
-			"text": "All gone. She will be furious.\nGood.",
+			"text": "All gone! She'll be furious...\ngood.",
 			"face": "party",
 			"voice": "b"
 		},
@@ -393,12 +550,12 @@
 		},
 		"challenge": [
 			{
-				"text": "You keep coming back.\nI like that in a loser.",
+				"text": "You keep coming back,\nI like that in a loser.",
 				"face": "win",
 				"voice": "b"
 			},
 			{
-				"text": "Let us make this interesting.",
+				"text": "Let's make this interesting.",
 				"face": "win",
 				"voice": "b"
 			}
@@ -408,32 +565,32 @@
 			"voice": "b"
 		},
 		"refused": {
-			"text": "Scared? Fine.\nThe glass stays on the bar.",
+			"text": "Scared? Fine, the glass\nstays on the bar.",
 			"face": "aside"
 		},
 		"pray_first": {
-			"text": "That mark? I could wash it off.\nBut not for a stranger."
+			"text": "That mark? I could wash it off,\nbut not for a stranger."
 		},
 		"won": [
 			{
-				"text": "You are still standing.\nI cannot feel my ears.",
+				"text": "You're still standing, and I\ncan't feel my ears.",
 				"face": "dance",
 				"voice": "c"
 			},
 			{
-				"text": "Fine. A bet is a bet.\nI keep my word. Unlike some.",
-				"voice": "c",
-				"face": "melted"
+				"text": "Fine, a bet is a bet, and I keep\nmy word, unlike some.",
+				"face": "melted",
+				"voice": "c"
 			},
 			{
-				"text": "I keep the good bottles hidden.\nLook at the shelf again.",
+				"text": "I keep the good bottles hidden,\nso look at the shelf again.",
 				"face": "suggest",
 				"voice": "c"
 			},
 			{
-				"text": "And if she leaves a mark on you,\ncome here. I wash most of them off.",
-				"voice": "c",
-				"face": "dizzy"
+				"text": "And if she leaves a mark on you,\ncome here, I can wash off most\nof them.",
+				"face": "dizzy",
+				"voice": "c"
 			}
 		],
 		"lost": [
@@ -443,110 +600,80 @@
 				"voice": "b"
 			},
 			{
-				"text": "No shame, no charge.\nTry again whenever you like.",
+				"text": "No shame, no charge, try again\nwhenever you like.",
 				"face": "smile"
 			}
 		],
 		"hints_none": [
 			{
-				"text": "Dry, sugar.\nYou drank it all.",
+				"text": "Dry, sugar, you drank\nthe whole bottle.",
 				"face": "shut"
 			}
 		],
 		"hints_further": [
 			{
-				"text": "Come back better travelled,\nsugar.",
+				"text": "Come back better travelled, sugar,\nthen we'll talk.",
 				"face": "sly"
 			}
 		],
 		"keepsake": [
 			{
-				"text": "Put that down, sugar. ...No.\nKeep it. It is safer with you.",
+				"text": "Put that down, sugar... no, keep\nit, it's safer with you.",
 				"face": "shock"
 			},
 			{
-				"text": "I bet it on one hand.\nShe asked so nicely.",
+				"text": "I bet it on one drink,\nshe asked so nicely.",
 				"face": "tears"
 			},
 			{
-				"text": "No, I will not say\nwho it was for.",
+				"text": "And no, I won't say\nwho it was for.",
 				"face": "bow"
 			},
 			{
-				"text": "Four of us lost something.\nYou will want all of it.",
+				"text": "Four of us lost something,\nand you'll want all of it.",
 				"face": "serious"
 			}
 		]
 	},
 	"items": {
 		"card_pocket": {
-			"text": "A little pocket, just for one card.\nYou wear it in songs, sugar."
+			"text": "A little pocket, just for one card,\nyou wear it in songs, sugar."
 		},
 		"one_up": {
 			"text": "You fall, you get up with half your\nhealth. Once. Then you stay down."
 		},
-		"green_tea": {
-			"text": "Yes, tea. In a bar. Singing heals\nyou 10% more. Go on, laugh."
-		},
 		"hot_tea": {
-			"text": "Careful, it burns.\nSinging heals you 25% more."
-		},
-		"lucky_penny": {
-			"text": "Somebody left it as a tip.\n10% more EXP from the song."
-		},
-		"energy_drink": {
-			"text": "Not my best bottle. You start\nthe song with full health."
-		},
-		"two_faced_coin": {
-			"text": "Win, and it flips: double EXP,\nor nothing. I love this one."
+			"text": "Careful, it burns. Singing\nheals you 25% more."
 		},
 		"super_mushroom": {
-			"text": "Chew slowly. It takes the first\n25% of health you would lose."
-		},
-		"fire_flower": {
-			"text": "It warms the throat. Your SICK!\nhits heal you twice as much."
+			"text": "Chew slowly, it takes the first\n25% of health you would lose."
 		},
 		"starman": {
 			"text": "At 15% health, nothing touches\nyou for 8 seconds. Once."
-		},
-		"yoshi_egg": {
-			"text": "Win 3 songs with it in use and\na 1-Up hatches. Not in my bar."
-		},
-		"question_block": {
-			"text": "I never looked inside. Open it\non the map, and do not blame me."
-		},
-		"skull": {
-			"text": "Misses hurt twice as much, for\ndouble EXP. My kind of evening."
 		},
 		"p_balloon": {
 			"text": "On the map, it flies you to any\nopen level. Cheaper than a cab."
 		},
 		"skip_ticket": {
-			"text": "It opens the road of a level.\nNo EXP, no stars, no shame."
+			"text": "It opens the road of a level,\nno EXP, no stars, no shame."
 		},
 		"star_shard": {
-			"text": "One more star power, sugar.\nDo not ask whose it was."
+			"text": "One more STAR POWER, sugar,\nno use to me, I have tried."
 		},
 		"outfit_marisa_purple": {
-			"text": "Purple, for Marisa, in the castles.\nShe is not stronger. Just prettier."
+			"text": "Purple, for Marisa, in the castles.\nShe isn't stronger, just prettier."
 		},
 		"iron_plate": {
-			"text": "Under the dress, sugar, not over it.\nMisses hurt you 25% less."
+			"text": "Under the dress, sugar, not over\nit. Misses hurt you 25% less."
 		},
 		"p_switch": {
-			"text": "Miss once, and every note pays you\n3 EXP for 10 seconds. Happy hour."
+			"text": "Miss once, and every note pays you\n10 EXP for 15 seconds. Happy hour."
 		},
 		"gray_p_switch": {
-			"text": "Last call! Win, and every SICK! of\nthe final 30 seconds pays 5 EXP."
+			"text": "Last call! Win, and every SICK! of\nthe final 30 seconds pays 10 EXP."
 		},
 		"twitter_old": {
-			"text": "A little blue bird. When you win,\n20 EXP for every 140 notes."
-		},
-		"plan_c": {
-			"text": "When you would lose: 30 seconds\nsafe. After that, one miss kills."
-		},
-		"r_key": {
-			"text": "Win, and what you used goes back\nto your bag. Not this one, sugar."
+			"text": "A little blue bird. When you win,\n20 EXP for every 100 notes."
 		}
 	},
 	"words": {

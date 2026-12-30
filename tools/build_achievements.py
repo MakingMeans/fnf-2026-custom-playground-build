@@ -248,6 +248,21 @@ def atlas_corazon():
     return recorte(imagen('cards/heart.png'))
 
 
+def cartas():
+    """Tres cartas de hechizo en abanico, la de delante con su estrella (30/12/2026: capturarlas todas)."""
+    im = Image.new('RGBA', (19, 17))
+    d = ImageDraw.Draw(im)
+    for x, borde, dentro in ((0, (74, 116, 226), (196, 214, 255)), (8, (158, 82, 214), (230, 206, 255)), (4, (214, 52, 60), (250, 246, 232))):
+        y = 0 if x == 4 else 2
+        d.rectangle((x, y, x + 10, y + 14), fill=NEGRO)
+        d.rectangle((x + 1, y + 1, x + 9, y + 13), fill=borde)
+        d.rectangle((x + 2, y + 2, x + 8, y + 12), fill=dentro)
+    for y, fila in enumerate(('...Y...', '...Y...', 'YYYYYYY', '.YYYYY.', '..YYY..', '.YY.YY.', '.Y...Y.')):
+        for x, c in enumerate(fila):
+            if c == 'Y': im.putpixel((6 + x, 4 + y), (232, 146, 12, 255))
+    return im
+
+
 # los logros nuevos, por su id de backend/Achievements.hx
 def logros():
     bf = bf_muerto()
@@ -257,9 +272,9 @@ def logros():
         mundos['world%s_complete' % n] = logro('mapa', atlas('items/stars', 'menu_full'), 80, -10, mundo=n, abajo='100%')
         if isinstance(n, str): continue  # los de X y el Lost World no tienen danmaku
         mundos['world%d_nohit' % n] = logro('danmaku', atlas('danmaku/sprites', 'reimu_default_'), 100, mundo=n)
-        mundos['world%d_nobomb' % n] = logro('danmaku', atlas('danmaku/sprites', 'item_bomb'), 80, mundo=n, tachado=True)
+        mundos['world%d_spells' % n] = logro('danmaku', cartas(), 90, 2, mundo=n)
     # star power (21/12/2026): la estrella llena del menu previo y el numero; escalones = Achievements.STAR_POWER_STEPS
-    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 437)}
+    poder = {'star_power_%d' % n: logro('starpower', atlas('items/stars', 'menu_full'), 80, -10, abajo=str(n)) for n in (1, 8, 30, 50, 67, 70, 120, 200, 350, 432)}
     return {**mundos, **poder, **logros_otros(bf)}
 
 

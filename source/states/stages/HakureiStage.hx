@@ -44,7 +44,10 @@ typedef HakureiCloneMotion = {vx:Float, vy:Float, phase:Float, change:Float};
  *    no cuenta. power_NOTE: +0.2 al tocarla; dejarla pasar no cuenta. El bot no toca ninguna de las dos.
  *  - Bomba: tecla de esquivar (accion `dodge`, ESPACIO), 3 por partida. Hace lo del mod (tarjeta de Reimu, ola
  *    blanca, borra las balas y no salen nuevas durante 3 s) y, mientras dura, los fallos no quitan vida (las
- *    estrellas de vida laten). En el mod era la tecla B y no protegia.
+ *    estrellas de vida laten). En el mod era la tecla B y no protegia. Desde el 30/12/2026 (el usuario): con su nombre,
+ *    como las de Flandre; BOMB_WAIT s entre una y otra; y deathbomb: tirarla en los DEATHBOMB s de despues de un golpe
+ *    devuelve la estrella (tambien la ultima: por eso la muerte espera ese momento si queda bomba).
+ *  - Antes de empezar, el cartel «BEFORE YOU START» con todo esto (substates/HakureiNotice).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
@@ -67,13 +70,19 @@ class HakureiStage extends CodenameStage
 	static inline final POWER_HEAL:Float = 0.2;
 	static inline final DANMAKU_WINDOW:Float = 45;
 	static inline final DANMAKU_HIT_MULT:Float = 0.3;
-	// mas suave que el mod (revision del usuario, 16/12/2026): 7 estrellas al empezar (el mod, 5) y, tras perder una,
+	// 5 estrellas al empezar, como el mod (el usuario, 29/12/2026; del 16/12 a entonces, 7). Mas suave que el (16/12): tras perder una,
 	// INVULN_TIME s en que nada quita otra (las estrellas parpadean); al perderla suena el golpe de Touhou.
 	// INVULN_TIME: 1,5 s al principio; 2 s desde su respuesta del 16/12/2026 ("mas invulnerabilidad")
-	public static inline final START_STARS:Int = 7;
+	public static inline final START_STARS:Int = 5;
 	static inline final INVULN_TIME:Float = 2;
 	// bomba
 	static inline final BOMB_TIME:Float = 3;
+	/** Lo que hay que esperar desde que se acaba una para tirar otra. */
+	static inline final BOMB_WAIT:Float = 5;
+	/** Tirarla en este tiempo despues de un golpe devuelve la estrella. */
+	static inline final DEATHBOMB:Float = 0.3;
+	/** Sin estrellas, esperando al deathbomb: la vida que queda (se ven cero). */
+	static inline final DYING:Float = 0.001;
 	// sprites del mod
 	static inline final REIMU_X:Float = 260;
 	static inline final REIMU_Y:Float = 500;
@@ -165,6 +174,12 @@ class HakureiStage extends CodenameStage
 	// bomba, camara del mod
 	var bombs:Int;
 	var bombTimer:Float;
+	/** Lo que falta para poder tirar otra. */
+	var bombWait:Float;
+	/** Lo que queda para el deathbomb y lo que quito el golpe. */
+	var hitTimer:Float;
+	var hitLoss:Float;
+	var bombCutinText:FlxText;
 	var invulnTimer:Float;
 	/** Las cartas con las estrellas: la azul para las balas (danmaku_NOTE) y la cafe para la que dejaria sin ninguna. */
 	var cardLife:backend.CardLife;
@@ -201,7 +216,7 @@ class HakureiStage extends CodenameStage
 		shaderTime = 0;
 		lastStep = -1;
 		bombs = HakureiHUD.MAX_BOMBS;
-		bombTimer = 0;
+		bombTimer = bombWait = hitTimer = hitLoss = 0;
 		invulnTimer = 0;
 		cardLife = new backend.CardLife();
 		play.ownLife = true;
@@ -286,6 +301,7 @@ class HakureiStage extends CodenameStage
 		dad.visible = boyfriend.visible = false; // la fase 1 es de las minis
 		GameOverSubstate.characterName = boyfriend.curCharacter; // sin personaje muerto: reusa a Reimu (oculta)
 		play.pauseMenuFactory = function() return new HakureiPauseSubState();
+		play.noticeFactory = (list, song) -> new substates.HakureiNotice(list, song);
 		play.pressMissDamage = 0; // los fallos los cobra esta clase (noteMissPress)
 		play.health = START_STARS * 2 / HakureiHUD.MAX_STARS; // 2 de vida = 10 estrellas
 		// objetos (docs/specs/items.md): una estrella cada 69 s o cada 535 aciertos, sin tocar las notas de poder; el 1-Up vuelve con 5
@@ -361,13 +377,10 @@ class HakureiStage extends CodenameStage
 		}
 		bombWave = hudSprite(FRAME_X, FRAME_Y + FRAME_H).makeGraphic(FRAME_W, 200, 0xAAFFFFFF);
 		bombWave.visible = false;
-		bombCutin = hudImage('hakurei-ii/dialogue/reimu_card', FRAME_X + 350, FRAME_Y + 250, 0.3);
+		bombCutin = hudImage('hakurei-ii/dialogue/reimu_card', BOMB_X, BOMB_Y, 0.4);
 		spellCutin = hudImage('hakurei-ii/dialogue/flandre_card', FRAME_X + 220, FRAME_Y + 200, 0.45);
-		spellCutinText = new FlxText(0, 0, 320, '', 22);
-		spellCutinText.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xFF000088);
-		spellCutinText.borderSize = 3;
-		spellCutinText.visible = false;
-		addHud(spellCutinText);
+		spellCutinText = cutinText(0xFF000088);
+		bombCutinText = cutinText(0xFF8A0030);
 
 		hud = new HakureiHUD(play); // el marco y el panel, encima de todo lo anterior
 		createVideo(); // y el video encima del marco
@@ -719,12 +732,35 @@ class HakureiStage extends CodenameStage
 	}
 
 	// ------------------------------------------------------------------ tarjetas de hechizo y bomba
+	static inline final BOMB_X:Float = FRAME_X + 40;
+	static inline final BOMB_Y:Float = FRAME_Y + 200;
+
 	function spellcard(name:String)
 	{
 		FlxG.sound.play(Paths.sound('hakurei-ii/spellcard'));
 		hud.showSpellName(name);
 		spellCutinText.text = name;
 		cutin(spellCutin, FRAME_X + 220, FRAME_Y + 200);
+	}
+
+	/** El nombre de una tarjeta, sobre los pies de su dibujo. */
+	function cutinText(border:FlxColor):FlxText
+	{
+		var txt:FlxText = new FlxText(0, 0, 320, '', 22);
+		txt.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, border);
+		txt.borderSize = 3;
+		txt.visible = false;
+		addHud(txt);
+		return txt;
+	}
+
+	/** El nombre sigue a su tarjeta y se va con ella. */
+	function placeCutinText(txt:FlxText, card:FlxSprite, x:Float)
+	{
+		txt.visible = card.visible;
+		if (!card.visible) return;
+		txt.setPosition(card.x + x, card.y + card.height - 35);
+		txt.alpha = card.alpha;
 	}
 
 	/** Entra en 0.35 s, se queda 0.4 y se va en 0.5 (las dos tarjetas del mod). */
@@ -741,15 +777,26 @@ class HakureiStage extends CodenameStage
 	}
 
 	function canBomb():Bool
-		return bombs > 0 && play.startedCountdown && !play.paused && !play.endingSong && !play.isDead && !play.inCutscene;
+		return bombs > 0 && bombWait <= 0 && play.startedCountdown && !play.paused && !play.endingSong && !play.isDead && !play.inCutscene;
 
 	function triggerBomb()
 	{
 		bombs--;
 		play.trackGauge(HakureiHUD.MAX_BOMBS - bombs);
 		hud.bombs = bombs;
+		// con su nombre y su entrada, como las de Flandre (el usuario, 29/12/2026); a la izquierda, su lado en el dialogo: la de Flandre va a la derecha
+		var name:String = backend.GameLines.at('hakurei_bomb', 0);
 		FlxG.sound.play(Paths.sound('hakurei-ii/spellcard'));
-		cutin(bombCutin, FRAME_X + 350, FRAME_Y + 250);
+		hud.showBombName(name, BOMB_TIME);
+		bombCutinText.text = name.replace(' "', '\n"'); // el nombre entre comillas, entero en su linea
+		cutin(bombCutin, BOMB_X, BOMB_Y);
+		if (hitTimer > 0) // deathbomb
+		{
+			hitTimer = 0;
+			play.health = Math.min(2, play.health + hitLoss);
+			FlxG.sound.play(Paths.sound('hakurei-ii/power_up'));
+			trace('HAKUREI: deathbomb, ${Math.round(play.health / 2 * HakureiHUD.MAX_STARS)} estrellas');
+		}
 		bombWave.visible = true;
 		bombWave.y = FRAME_Y + FRAME_H;
 		bombWave.alpha = 0.85;
@@ -757,6 +804,7 @@ class HakureiStage extends CodenameStage
 		FlxTween.tween(bombWave, {y: FRAME_Y - 150, alpha: 0}, 0.85, {ease: FlxEase.quadOut, onComplete: function(_) bombWave.visible = false});
 		clearBullets();
 		bombTimer = BOMB_TIME;
+		bombWait = BOMB_TIME + BOMB_WAIT;
 	}
 
 	// ------------------------------------------------------------------ dialogo
@@ -1098,11 +1146,17 @@ class HakureiStage extends CodenameStage
 		shaderTime += elapsed;
 		play.ownScore = Math.round(play.health / 2 * HakureiHUD.MAX_STARS); // las estrellas de vida (mision 'own')
 
-		if (Controls.instance.justPressed('dodge') && canBomb()) triggerBomb();
+		if ((Controls.instance.justPressed('dodge') #if debug || testBomb() #end) && canBomb()) triggerBomb();
 		if (bombTimer > 0)
 		{
 			bombTimer -= elapsed;
 			clearBullets();
+		}
+		if (bombWait > 0) bombWait -= elapsed;
+		if (hitTimer > 0)
+		{
+			hitTimer -= elapsed;
+			if (hitTimer <= 0 && play.health <= DYING) play.health = 0; // era la ultima y no ha llegado la bomba
 		}
 		if (invulnTimer > 0) invulnTimer -= elapsed;
 		healStars(itemLife.update(elapsed, play.health >= 2));
@@ -1124,13 +1178,8 @@ class HakureiStage extends CodenameStage
 		camOffsetTarget.y -= camOffsetTarget.y * (elapsed * 5);
 		if (!cameraFrozen) camGame.targetOffset.set(camOffset.x, camOffset.y);
 
-		if (spellCutin.visible)
-		{
-			spellCutinText.setPosition(spellCutin.x - 10, spellCutin.y + spellCutin.height - 35);
-			spellCutinText.alpha = spellCutin.alpha;
-			spellCutinText.visible = true;
-		}
-		else spellCutinText.visible = false;
+		placeCutinText(spellCutinText, spellCutin, -10);
+		placeCutinText(bombCutinText, bombCutin, (bombCutin.width - bombCutinText.width) / 2);
 
 		if (reimuFly.visible) reimuFly.setPosition(REIMU_X, REIMU_Y + Math.sin(shaderTime * 3) * 6);
 		if (flandreFly.visible)
@@ -1166,6 +1215,7 @@ class HakureiStage extends CodenameStage
 		if (hud == null) return;
 		hud.bombs = bombs;
 		hud.bombActive = bombTimer > 0;
+		hud.bombReady = bombWait <= 0;
 		hud.invulnerable = invulnTimer > 0;
 		hud.update(elapsed);
 	}
@@ -1186,7 +1236,7 @@ class HakureiStage extends CodenameStage
 	/** Las estrellas que da un objeto. */
 	function healStars(stars:Int)
 	{
-		if (stars > 0 && !play.isDead && play.health > 0.0001) play.health = Math.min(2, play.health + stars * 2 / HakureiHUD.MAX_STARS);
+		if (stars > 0 && !play.isDead && play.health > DYING) play.health = Math.min(2, play.health + stars * 2 / HakureiHUD.MAX_STARS);
 	}
 
 	override function goodNoteHit(note:Note)
@@ -1202,7 +1252,7 @@ class HakureiStage extends CodenameStage
 				FlxG.sound.play(Paths.sound('hakurei-ii/danmaku_hit'));
 				if (cardLife.poison(1) > 0) loseStar(DANMAKU_DAMAGE); // carta azul: las balas no quitan nada
 			case 'power':
-				play.health += POWER_HEAL * play.healthGain;
+				if (play.health > DYING) play.health += POWER_HEAL * play.healthGain;
 				FlxG.sound.play(Paths.sound('hakurei-ii/power_up'));
 			default:
 				if (phase == 1 && !isNoAnimNote(note.noteType))
@@ -1273,10 +1323,11 @@ class HakureiStage extends CodenameStage
 	/**
 	 * Pierde una estrella (16/12/2026): nada durante la invulnerabilidad; si era la ultima, la carta cafe la salva una vez. Al perderla
 	 * suena el golpe de Touhou (danmaku/death, de Touhou 10) y empiezan INVULN_TIME s sin perder otra, con las estrellas parpadeando.
+	 * Si se puede tirar una bomba, DEATHBOMB s para que la devuelva; la ultima no mata hasta que pasan.
 	 */
 	function loseStar(damage:Float)
 	{
-		if (invulnTimer > 0 || play.isDead || play.endingSong || play.health <= 0.0001) return; // ya sin estrellas: muere este fotograma
+		if (invulnTimer > 0 || play.isDead || play.endingSong || play.health <= DYING) return; // ya sin estrellas
 		var loss:Float = damage * play.healthLoss * backend.CardLife.roll(); // carta amarilla: nada, normal o el doble
 		if (loss <= 0)
 		{
@@ -1288,11 +1339,33 @@ class HakureiStage extends CodenameStage
 			invulnTimer = INVULN_TIME;
 			return;
 		}
+		var before:Float = play.health;
 		play.health -= loss;
+		if (canBomb())
+		{
+			hitTimer = DEATHBOMB;
+			if (play.health <= 0.0001 && !play.practiceMode) play.health = DYING;
+			hitLoss = before - Math.max(0, play.health);
+		}
 		if (play.health <= 0.0001) return; // la ultima: el game over trae su sonido
 		invulnTimer = INVULN_TIME;
 		FlxG.sound.play(Paths.sound('danmaku/death'), 0.7);
 	}
+
+	#if debug
+	/** Las pruebas no pulsan teclas: `-hk-bomb 20,21,30` la intenta en esos segundos y `-hk-deathbomb`, nada mas perder una estrella. */
+	var bombTimes:Array<Float>;
+	function testBomb():Bool
+	{
+		var args:Array<String> = Sys.args();
+		if (args.contains('-hk-deathbomb')) return hitTimer > 0 && hitTimer < DEATHBOMB - 0.1;
+		if (bombTimes == null) bombTimes = args.contains('-hk-bomb') ? args[args.indexOf('-hk-bomb') + 1].split(',').map(t -> Std.parseFloat(t) * 1000) : [];
+		if (bombTimes.length < 1 || Conductor.songPosition < bombTimes[0]) return false;
+		bombTimes.shift();
+		trace('HAKUREI: bomba a los ${Math.round(Conductor.songPosition / 100) / 10} s: ' + (canBomb() ? 'si' : 'todavia no'));
+		return true;
+	}
+	#end
 
 	// ------------------------------------------------------------------ pausa y game over
 	override function openSubState(SubState:flixel.FlxSubState)

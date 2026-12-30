@@ -117,6 +117,12 @@ class GoodLuckStars extends MapEvent
 			OverworldMusic.duck(0.12, 0.4);
 			for (letter in 0...8) later(letter * 0.34 + 0.75, () -> sound('danmaku/letter', 0.9, 1 + 0.04 * letter));
 		});
+		// las letras las ha cogido MariSAD (el usuario, 29/12/2026); quien aun no la conoce ve las estrellas y nada mas
+		if (backend.platform.PlatformLevels.marisad('') > 0)
+		{
+			var talk:RaymondDialogue = marisad();
+			for (text in backend.GameLines.list('event_luck')) tell(talk, text);
+		}
 		then(() -> OverworldMusic.duck(1, 1));
 	}
 

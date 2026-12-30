@@ -1,0 +1,19 @@
+Perfect, that is the final head. Keep it exactly like that.
+
+Now repeat that SAME head four times, in a 2x2 grid, changing only the face. The attached image shows the four expressions I need, in the same order:
+1. Top left: ANGRY. No mouth.
+2. Top right: SCARED. No mouth.
+3. Bottom left: CRAZY. No mouth.
+4. Bottom right: HAPPY, with its open smile.
+
+HEAD: copy it from YOUR last image, not from the attached one. Same silhouette, same thin lines, same highlights, same bangs, same bow and same side locks, identical in the four cells. Do not redraw it, do not improve it, do not change the hairstyle.
+
+FACE: copy it from the attached image. Remove the neutral eyes and put in their place the eyes, eyebrows, wrinkles, sweat drop and mouth of each expression, with the same shape, the same size and in the same place. Only make their lines as thin and clean as the ones in your head.
+- Do not add a mouth where I said there is none.
+- Do not add pupils to the white eyes.
+- If an eyebrow or the sweat drop crosses the bangs, draw it on top of the bangs.
+
+Same position, size, angle and direction in every cell. Do not rotate, tilt, mirror or zoom.
+Same flat colors as your last image, plus pure white #FFFFFF only inside the eyes, the sweat drop and the happy mouth. No gradients, no blush, no new colors.
+Background: flat green #00FF00, with no lines between cells. No text, no watermark.
+Output: one square image, 2048x2048.

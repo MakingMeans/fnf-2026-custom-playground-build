@@ -24,6 +24,7 @@ Partida: `characterFiles` (los que ya están puestos), `fileHurt` (tienen algo q
 
 - El de Raymond aparece cuando se presenta; el de cada tendero, al entrar por primera vez en su tienda.
 - **Mover** el de uno a la carpeta de otro: la siguiente vez que se abre el juego charlan los dos y después vuelve a su casa. Hay charla para las diez parejas. Dos como mucho.
+- **Ese arranque es de ellos** (él, 30/12/2026): Raymond no sale antes ni después. La charla de un castillo que tuviera pendiente queda para la vez siguiente. Solo la primera sesión sin acabar va por delante.
 - **Borrar** el de un tendero: vuelve al momento. Gaster solo aconseja no repetirlo; los otros tres suben sus precios un **25 %** (decisión suya) hasta superar una canción, y no lo dicen.
 - **Raymond no se deja**: con el juego abierto su archivo está en uso y Windows no lo borra ni lo mueve. Con el juego cerrado sí se borra: al abrirlo, vuelve riéndose.
 - En esas charlas Infemme sale con las poses `close` y `melted` de su tienda (suyo).
@@ -41,5 +42,6 @@ Partida: `characterFiles` (los que ya están puestos), `fileHurt` (tienen algo q
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | Con un encuentro de archivos, Raymond no sale en ese arranque |
 | 25/12/2026 | Se da cuenta si escriben en un archivo, si hay copias o si se borra la carpeta entera, y la segunda vez que se borra a alguien dice otra cosa (`player-acts.md`) |
 | 25/12/2026 | Primera versión |

@@ -159,7 +159,7 @@ class IevanExtra extends SongExtra
 
 	override function createPost()
 	{
-		leeks = new SpaceNotes(play, SongExtras.times(songName, 'leeks'), 'w2x/leek', 'w2x/leek');
+		leeks = new SpaceNotes(play, SongExtras.times(songName, 'leeks'), 'w2x/leek', 'mech/leek');
 		mods = new ArrowMods(play);
 		mods.start(false);
 		SongExtras.circles(mods, SongExtras.zones(songName, 'choruses'), 4000, 0.9);
@@ -211,7 +211,7 @@ class CataclysmExtra extends SongExtra
 		chunks = SongExtras.zones('cataclysm', 'chunks');
 		covers = new Covers(play);
 		Paths.image('w2x/lasagna');
-		Paths.sound('w2x/splat');
+		Paths.sound('mech/lasagna');
 		mods = new ArrowMods(play);
 		mods.start(false);
 		var step:Float = Conductor.stepCrochet;
@@ -232,7 +232,7 @@ class CataclysmExtra extends SongExtra
 		if (!note.isSustainNote && drains != null && SongExtra.within(note.strumTime, drains)) drain(DRAIN, FLOOR);
 
 	override function noteMiss(note:Note)
-		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('w2x/splat'), 0.8);
+		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('mech/lasagna'), 0.8);
 
 	override function update(elapsed:Float)
 	{
@@ -248,7 +248,7 @@ class CataclysmExtra extends SongExtra
 		var x:Float = covers.laneX() + FlxG.random.float(-110, 110);
 		var y:Float = covers.laneY(FlxG.random.float(240, 320));
 		covers.spawn('w2x/lasagna', x, y, x + FlxG.random.float(-20, 20), y + 110, 2.4, {pop: true, fade: 0.18, scale: 0.9, angle: FlxG.random.float(-25, 25)});
-		if (!play.distractionsHidden()) FlxG.sound.play(Paths.sound('w2x/splat'), 0.5);
+		if (!play.distractionsHidden()) FlxG.sound.play(Paths.sound('mech/lasagna'), 0.5);
 	}
 
 	override function openSubState(state:flixel.FlxSubState) if (soul != null) soul.onSubState(state);
@@ -267,20 +267,22 @@ class CataclysmExtra extends SongExtra
 class RabbitHoleExtra extends SongExtra
 {
 	static inline final TYPE:String = 'Broken Heart';
+	/** Un 30 % de la barra, el doble que las demas notas malas (el usuario, 29/12/2026). */
+	static inline final DAMAGE:Float = 0.6;
 
 	var mods:ArrowMods;
 
 	override function createPost()
 	{
-		TrapNotes.add(play, TYPE, 'wl/heart', SongExtras.notes(songName, 'traps'));
-		Paths.sound('wl/break');
+		TrapNotes.add(play, TYPE, 'wl/heart', SongExtras.notes(songName, 'traps'), DAMAGE);
+		Paths.sound('mech/broken_heart');
 		mods = new ArrowMods(play);
 		mods.start(false);
 		SongExtras.circles(mods, SongExtras.zones(songName, 'choruses'), 8000, 1);
 	}
 
 	override function noteMiss(note:Note)
-		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('wl/break'), 0.8);
+		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('mech/broken_heart'), 0.8);
 
 	override function update(elapsed:Float) if (mods != null) mods.update(elapsed);
 
@@ -304,7 +306,7 @@ class SoSorryExtra extends SongExtra
 	override function createPost()
 	{
 		TrapNotes.add(play, TYPE, 'w3x/heart', SongExtras.notes('so-sorry', 'traps'));
-		Paths.sound('wl/break');
+		Paths.sound('mech/broken_heart');
 		hp = new SongCounter(play, 'w3x/hp', 12, 26, 210, 44, 3);
 		hp.streak = 20;
 		hp.hideBar();
@@ -316,7 +318,7 @@ class SoSorryExtra extends SongExtra
 	{
 		if (hp == null || play.ignoredLong(note) || play.missSpared) return;
 		var heart:Bool = note.noteType == TYPE;
-		if (heart) FlxG.sound.play(Paths.sound('wl/break'), 0.9);
+		if (heart) FlxG.sound.play(Paths.sound('mech/broken_heart'), 0.9);
 		hp.lose(heart ? HEART : 1);
 	}
 
@@ -349,7 +351,7 @@ class WorldOfChaosExtra extends SongExtra
 		covers = new Covers(play);
 		times = SongExtras.times('world-of-chaos', 'breaks');
 		for (i in 0...4) Paths.image('w3x/hud$i');
-		Paths.sound('w12/error');
+		for (sound in ['mech/bad_note', 'mech/hud_broken']) Paths.sound(sound);
 		barX = play.healthBar.x;
 		soul = SoulPhase.forSong(play, camOther, 'world-of-chaos');
 	}
@@ -363,7 +365,7 @@ class WorldOfChaosExtra extends SongExtra
 	}
 
 	override function noteMiss(note:Note)
-		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('w12/error'), 0.8);
+		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('mech/bad_note'), 0.8);
 
 	override function update(elapsed:Float)
 	{
@@ -375,7 +377,7 @@ class WorldOfChaosExtra extends SongExtra
 			if (Conductor.songPosition < times[next] + 600 && !play.distractionsHidden() && !soul.isOpen)
 			{
 				broken = 3.4;
-				FlxG.sound.play(Paths.sound('w12/error'), 0.5);
+				FlxG.sound.play(Paths.sound('mech/hud_broken'), 0.5);
 				for (i in 0...3)
 				{
 					var x:Float = covers.laneX() + [-120, 30, 140][i] + FlxG.random.float(-20, 20);

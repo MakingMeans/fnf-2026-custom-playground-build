@@ -71,6 +71,14 @@ class SongMeter
 		return push(amount);
 	}
 
+	/** Lo que sube el solo (el miedo de Fight or Flight; el termometro de Thermal Shock): sin dado ni parpadeo, pero la Wind-up Key se lo come antes. */
+	public function climb(amount:Float)
+	{
+		var eaten:Float = Math.min(reserve, amount);
+		reserve -= eaten;
+		push(amount - eaten);
+	}
+
 	/** Lo que sube sin ser un golpe: sin dado ni reserva. */
 	public function push(amount:Float):Float
 	{

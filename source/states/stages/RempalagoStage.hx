@@ -33,8 +33,8 @@ import states.stages.objects.ExtraSingers.ExtraSingerNote;
  *
  * Carta morada: las flechas del jugador ya estan en su sitio de 6 teclas y nada se desliza.
  *
- * Nuestro (W8, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): **golpes de karate** que se esquivan con ESPACIO (SpaceAttacks), solo antes de las 6 teclas
- * (ahi las dos manos tienen de sobra). Los da el que este cantando, Shaggy o Mattpants.
+ * Nuestro (30/12/2026, el; antes, golpes de karate que se esquivaban con ESPACIO): seis veces, al acabar tu turno, un **candado** en tus flechas que hay que romper
+ * machacando ESPACIO antes de que vuelva a tocarte. Es el de la carta cafe (`PlayState.forceKeyLock`); llevarla quita estos, pero no los suyos.
  */
 @:access(states.PlayState)
 class RempalagoStage extends BikiniStage
@@ -59,9 +59,19 @@ class RempalagoStage extends BikiniStage
 	/** Orden en que se ven las 6 flechas (el de los rotulos de las teclas). */
 	static final ORDER_6K:Array<Int> = [0, 1, 4, 5, 2, 3];
 	static inline final HEALTH_FLOOR:Float = 0.32;
-	/** Pasos en que llega cada golpe de karate (.claude/lineas/mundos/golpes.py): el ultimo, seis segundos y medio antes de las 6 teclas. */
-	static final CHOPS:Array<Int> = [240, 456, 584, 712, 840, 1000, 1128, 1256, 1376, 1592, 1720];
-	var chops:states.stages.objects.SpaceAttacks;
+	/** Los candados: el descanso mas cercano a cada segundo (1:26, 1:46, 2:08, 2:18, 3:44 y 4:06) y las pulsaciones de cada uno. */
+	static final LOCKS:Array<Float> = [86, 106.4, 128.8, 138.7, 224.4, 246.4];
+	static inline final LOCK_PRESSES:Int = 9;
+	/** Lo que tarda en caer desde tu ultima nota (ms): una tocada tarde no se queda dentro. */
+	static inline final LOCK_WAIT:Float = 180;
+	/** Cuando cae cada uno y cuando vuelve a tocarte (ms). */
+	var locks:Array<{at:Float, until:Float}>;
+	var lockNext:Int;
+	/** El que esta puesto: hasta cuando se rompe a tiempo; -1, ninguno. */
+	var lockUntil:Float;
+	var lockBot:Float;
+	/** Lo que se veian las flechas en el fotograma de antes: si van a menos, el candado espera. */
+	var lockSeen:Float;
 	static inline final FONT:String = 'bikini-krabbypatty.otf';
 
 	var sol:FlxSprite;
@@ -109,7 +119,7 @@ class RempalagoStage extends BikiniStage
 	override function create()
 	{
 		super.create();
-		purple = backend.Cards.on('purple');
+		purple = backend.Cards.on('purple') && !backend.FourKeys.on; // en 4 teclas no hay nada que dejar quieto
 		canShake = verySHAKE = false;
 		drainTimes = [];
 		drainNext = 0;
@@ -200,21 +210,68 @@ class RempalagoStage extends BikiniStage
 		round2 = hudSprite('round2', 100, 250, 0.5);
 		jeepeta = hudSprite('jeepeta', 290, 41, 1);
 
-		var step:Float = Conductor.stepCrochet;
-		chops = new states.stages.objects.SpaceAttacks(play, 'w8/chop', [for (at in CHOPS) at * step], step * 8);
-		chops.damage = 0.4;
-		chops.jumpHeight = 170;
-		chops.arc = 60;
-		chops.from = function() return centerOf(activeEnemy == 2 ? gf : dad);
-		chops.to = function() return centerOf(boyfriend);
+		findLocks();
 	}
 
-	static function centerOf(char:Character):Array<Float>
+	// ------------------------------------------------------------------ candados
+	/** El descanso tuyo mas cercano a cada `LOCKS`: del final de tu ultima nota (con su larga) a la siguiente. */
+	function findLocks()
 	{
-		var mid:FlxPoint = char.getMidpoint();
-		var out:Array<Float> = [mid.x, mid.y];
-		mid.put();
-		return out;
+		locks = [];
+		lockNext = 0;
+		lockUntil = -1;
+		lockBot = 0;
+		lockSeen = 0;
+		if (play.attackHits < 0) play.attackHits = 0;
+		var rests:Array<{at:Float, until:Float}> = [];
+		var end:Float = -1;
+		for (note in play.unspawnNotes)
+		{
+			if (!play.isTurnNote(note)) continue;
+			if (end >= 0 && note.strumTime - end >= PlayState.LOCK_GAP) rests.push({at: end + LOCK_WAIT, until: note.strumTime});
+			end = Math.max(end, note.strumTime + note.sustainLength);
+		}
+		for (want in LOCKS)
+		{
+			var best:{at:Float, until:Float} = null;
+			for (rest in rests) if (Math.abs(rest.at - want * 1000) < (best != null ? Math.abs(best.at - want * 1000) : 1500)) best = rest;
+			if (best != null && best.at > PlayState.startOnTime) locks.push(best);
+		}
+	}
+
+	function updateLocks(elapsed:Float)
+	{
+		if (play.startingSong || play.endingSong || play.isDead || play.paused) return;
+		var pos:Float = Conductor.songPosition;
+		// a 1:46 y a 3:44 el mod apaga las flechas un rato: el candado espera a que vuelvan, que a oscuras no se ve
+		var seen:Bool = plyCam.alpha > 0.15 && plyCam.alpha >= lockSeen;
+		lockSeen = plyCam.alpha;
+		if (seen && lockNext < locks.length && pos >= locks[lockNext].at)
+		{
+			var rest = locks[lockNext++];
+			// ya ha pasado (rebobinar, saltar): no se pone encima de tus notas
+			if (pos < rest.until - 1500 && !play.autoDodge())
+			{
+				play.forceKeyLock(LOCK_PRESSES);
+				lockUntil = rest.until;
+				lockBot = 0;
+			}
+		}
+		if (lockUntil < 0) return;
+		var byHand:Bool = #if debug PlayState.lockBot #else false #end; // `-lockbot` los rompe pulsando ESPACIO, como un jugador
+		if (play.cpuControlled && !byHand && (lockBot += elapsed) > 0.16) // el bot no pulsa teclas
+		{
+			lockBot = 0;
+			play.pressKeyLock();
+			play.lockShake = 1;
+			FlxG.sound.play(Paths.sound(play.keysLocked() ? 'mech/unlock_press' : 'mech/unlocked'), 0.6);
+		}
+		if (!play.keysLocked()) lockUntil = -1;
+		else if (pos >= lockUntil) // vuelve a tocarte y sigue puesto: ni a tiempo ni de regalo
+		{
+			lockUntil = -1;
+			play.attackHits++;
+		}
 	}
 
 	/** round2 y la jeepeta: sprites del XML con zoomfactor 0 que el mod pasa al HUD. */
@@ -249,6 +306,7 @@ class RempalagoStage extends BikiniStage
 		oppCams = [oppCam];
 		mttCams = [mttCam];
 		plyCams = [plyCam];
+		play.lockCams = plyCams;
 		for (strum in play.opponentStrums.members) strum.cameras = [oppCam, mttCam];
 		// con la morada las 6 del jugador estan en el centro desde el principio: las del rival, a los lados para no
 		// pisarlas (se colocan al empezar y no se mueven)
@@ -283,6 +341,7 @@ class RempalagoStage extends BikiniStage
 			strum.cameras = plyCams;
 			strum.x = purple ? X_6K[lane] : X_4K[lane];
 			if (lane >= 4) strum.alpha = purple ? 1 : 0;
+			if (lane >= 4 && backend.FourKeys.on) strum.visible = false;
 		}
 	}
 
@@ -349,7 +408,7 @@ class RempalagoStage extends BikiniStage
 			drainNext++;
 			drain();
 		}
-		if (chops != null) chops.update(elapsed);
+		if (locks != null) updateLocks(elapsed);
 		noteCameras();
 	}
 
@@ -363,7 +422,7 @@ class RempalagoStage extends BikiniStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
-		if (chops != null) chops.updatePost(elapsed);
+
 		noteCameras();
 		if (iconMult < 1)
 		{
@@ -534,10 +593,11 @@ class RempalagoStage extends BikiniStage
 	/** Paso 1841: 6 teclas. La fila de Mattpants se va (y la de Shaggy no vuelve), las flechas del jugador se abren. */
 	function toSixKeys()
 	{
-		play.sawMechanic('6k');
-		play.keysArray = KEYS_6K.copy();
 		camAlpha(mttCam, 0, 0.45, FlxEase.linear);
 		camX(mttCam, -200, 0.45, FlxEase.linear);
+		if (backend.FourKeys.on) return; // en 4 teclas, tus flechas se quedan como estan
+		play.sawMechanic('6k');
+		play.keysArray = KEYS_6K.copy();
 		FlxTween.tween(hud, {comboX: 115}, 0.55, {ease: FlxEase.expoOut});
 		if (!purple)
 		{

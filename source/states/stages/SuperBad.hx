@@ -43,8 +43,8 @@ class SuperBad extends MarioStage
 	static final KEY_SPOT:Array<Float> = [452, 404];
 
 	var key:FlxSprite;
-	/** La llave mide 16 px: asi queda del tamano de la de antes (unos 55 px). */
-	static inline final KEY_SCALE:Float = 3.5;
+	/** Mide unos 131 px: asi queda en unos 55, como la de SMW que hubo antes. */
+	static inline final KEY_SCALE:Float = 0.42;
 	var keyReady:Bool;
 	var cursor:states.stages.objects.PadCursor; // el raton o, con mando, el stick (26/12/2026)
 	var keyCollected:Bool;
@@ -501,9 +501,9 @@ class SuperBad extends MarioStage
 	{
 		// sale siempre, aunque ya se tenga (20/12/2026): cogerla otra vez no da nada nuevo
 		if (key != null || keyCollected) return;
-		// la llave de SMW (20/12/2026, maqueta 05e; antes, la de Friday Night Dustin'), ampliada sin suavizar
-		key = new FlxSprite().loadGraphic(Paths.image('items/key'));
-		key.antialiasing = false;
+		// la culpable de Friday Night Dustin' (30/12/2026, el usuario: una de sus cuatro en cada cancion con llave; del 20 al 30/12, la de SMW)
+		key = new FlxSprite().loadGraphic(Paths.image('gaster_shop/keys/guilty'));
+		key.antialiasing = ClientPrefs.data.antialiasing;
 		key.scale.set(KEY_SCALE, KEY_SCALE);
 		key.updateHitbox();
 

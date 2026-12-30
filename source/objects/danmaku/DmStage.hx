@@ -18,7 +18,8 @@ class DmStage extends FlxObject
 {
 	static inline var FPS:Float = 60;
 	static inline var CUT:Float = 5; // mas cerca de esto no se dibuja (lo mismo que `cerca` en ellos)
-	static inline var DIP:Float = 0.45; // lo que tarda en irse la luz, y otro tanto en volver, al pasar a la parte de la jefa
+	/** Lo que tarda un fondo en fundirse con el siguiente (el usuario, 29/12/2026: ninguno aparece de golpe). Los dos se mueven mientras tanto. */
+	static inline var BLEND:Float = 1.4;
 
 	public static function has(id:String):Bool return Paths.fileExists('data/danmaku/stages/$id.json', TEXT);
 
@@ -33,7 +34,11 @@ class DmStage extends FlxObject
 	var bossAt:Null<Float>;
 	var acts:Array<Float>;
 	var goTo:Null<Float> = null;
-	var dip:Float = 1;
+	/** El fundido en curso: 1 = no hay, solo se ve el de ahora. El que se va sigue con su propio reloj. */
+	var blend:Float = 1;
+	var oldClock:Float = 0;
+	var oldRate:Float = 1;
+	var fade:Float = 1; // lo opaco que se esta pintando el de ahora
 	var gain:Float;
 	var spellGain:Float;
 
@@ -46,8 +51,9 @@ class DmStage extends FlxObject
 	var spells:Array<Int> = [];
 	var camera3:DmTrack;
 	var shader:DmStageShader = new DmStageShader();
+	var oldShader:DmStageShader = new DmStageShader(); // la del que se va: su niebla no es la del nuevo
 	var cardShader:DmStageShader = new DmStageShader();
-	var paint:DmStageShader; // con la que se esta pintando: la de la fase o la de la carta
+	var paint:DmStageShader; // con la que se esta pintando: la de la fase, la del que se va o la de la carta
 	var end:Float;
 
 	public function new(id:String, wide:Float, tall:Float)
@@ -64,8 +70,9 @@ class DmStage extends FlxObject
 		gain = data.gain;
 		spellGain = data.spellGain;
 		end = data.end;
-		shader.uTop.value = cardShader.uTop.value = [data.top];
+		shader.uTop.value = oldShader.uTop.value = cardShader.uTop.value = [data.top];
 		shader.uGain.value = [gain];
+		oldShader.uGain.value = [gain];
 		cardShader.uGain.value = [spellGain];
 		cardShader.uFog.value = [0, 0, 0];
 		cardShader.uNear.value = [0];
@@ -81,7 +88,7 @@ class DmStage extends FlxObject
 		if (data.spells != null) spells = data.spells;
 	}
 
-	/** Sale la jefa: la fase pasa a su parte, con la luz que se va y vuelve. */
+	/** Sale la jefa: la fase se funde con su parte. */
 	public function bossTime()
 	{
 		if (bossAt != null) goTo = bossAt;
@@ -101,27 +108,29 @@ class DmStage extends FlxObject
 		super.update(elapsed);
 		clock += elapsed * FPS * rate;
 		spellClock += elapsed * FPS;
-		if (clock >= end) goTo = bossAt == null ? 0 : bossAt;
-		if (goTo != null)
+		if (blend < 1)
 		{
-			dip -= elapsed / DIP;
-			if (spell >= 1) dip = 0; // tapada por la carta, no hace falta
-			if (dip <= 0)
-			{
-				dip = 0;
-				clock = goTo;
-				rate = 1;
-				goTo = null;
-			}
+			oldClock += elapsed * FPS * oldRate;
+			blend = Math.min(1, blend + elapsed / BLEND);
 		}
-		else if (dip < 1) dip = Math.min(1, dip + elapsed / DIP);
+		if (clock >= end && goTo == null) goTo = bossAt == null ? 0 : bossAt;
+		if (goTo == null || blend < 1) return;
+		if (spell < 1) // tapada por la carta, no hace falta fundir
+		{
+			oldClock = clock;
+			oldRate = rate;
+			blend = 0;
+		}
+		clock = goTo;
+		rate = 1;
+		goTo = null;
 	}
 
 	override public function destroy()
 	{
 		super.destroy();
 		pages = null;
-		shader = cardShader = paint = null;
+		shader = oldShader = cardShader = paint = null;
 	}
 
 	// ---------------------------------------------------------------------------------------- dibujar
@@ -139,14 +148,19 @@ class DmStage extends FlxObject
 		for (cam in cameras)
 		{
 			if (!cam.visible || !cam.exists) continue;
-			if (spell < 1) drawStage(cam);
+			if (spell < 1)
+			{
+				if (blend < 1) drawStage(cam, oldClock, oldShader, 1);
+				drawStage(cam, clock, shader, blend < 1 ? blend * blend * (3 - 2 * blend) : 1);
+			}
 			if (spell > 0) drawSpell(cam);
 		}
 	}
 
-	function drawStage(cam:FlxCamera)
+	function drawStage(cam:FlxCamera, clock:Float, shader:DmStageShader, fade:Float)
 	{
 		paint = shader;
+		this.fade = fade;
 		var c:Array<Float> = camera3.at(clock);
 		eyeX = c[1];
 		eyeY = c[2];
@@ -176,9 +190,9 @@ class DmStage extends FlxObject
 		shader.uNear.value = [c[14]];
 		shader.uFar.value = [Math.max(c[14] + 1, c[15])];
 
-		fill(cam, c[11] / 255 * dip, c[12] / 255 * dip, c[13] / 255 * dip, 1);
+		fill(cam, c[11] / 255, c[12] / 255, c[13] / 255, fade);
 		for (p in pictures)
-			if (clock >= p.start && clock < p.end) picture(cam, looks[p.look], clock - p.start, dip, 1);
+			if (clock >= p.start && clock < p.end) picture(cam, looks[p.look], clock - p.start, 1, fade);
 
 		for (p in places)
 		{
@@ -279,7 +293,7 @@ class DmStage extends FlxObject
 			var z:Float = from[i * 5 + 2];
 			vertex(item, wide / 2 + from[i * 5] * focal / z, tall / 2 - from[i * 5 + 1] * focal / z, z, from[i * 5 + 3], from[i * 5 + 4]);
 		}
-		triangles(item, first, count, ink[1] * dip, ink[2] * dip, ink[3] * dip, ink[4], o.add ? 0 : dip, o.add);
+		triangles(item, first, count, ink[1], ink[2], ink[3], ink[4] * fade, o.add ? 0 : 1, o.add);
 	}
 
 	/** Todo va en tandas normales: Flixel no deja sumar luz con triangulos (no guarda el modo), asi que lo hace el sombreado (`add`). */

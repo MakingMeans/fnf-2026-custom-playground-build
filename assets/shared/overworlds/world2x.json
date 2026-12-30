@@ -140,13 +140,13 @@
 			"x": 87,
 			"y": 21,
 			"type": "level",
-			"image": "overworld/nodes/smw_dirt_level",
-			"anim": "yellow",
+			"image": "overworld/nodes/smw_house",
+			"anim": "idle",
 			"animDone": "",
-			"fps": 6,
-			"name": "Choma",
-			"song": "choma",
-			"week": "fp_crossed_out",
+			"fps": 0,
+			"name": "Scarlet",
+			"song": "scarlet",
+			"week": "fp_touhou_funkin",
 			"difficulty": "",
 			"world": "",
 			"unlocked": true,
@@ -160,39 +160,31 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"mechanics": [
-				"Blue and orange bones",
-				"Ink notes",
-				"Jump scares",
-				"Soul battles"
-			],
-			"together": 7,
+			"note": "NUMBER ONE",
 			"missions": [
 				{
 					"type": "bad",
 					"value": 0,
-					"text": "Don't touch a single blue bone or ink note"
+					"text": "Don't touch a single Flandre note"
 				},
 				{
-					"type": "dodge",
-					"value": 3,
-					"text": "Take 3 soul hits or fewer"
+					"type": "misses",
+					"value": 25
 				}
-			],
-			"item": "pet_rock"
+			]
 		},
 		{
 			"id": "x2-4",
 			"x": 34,
 			"y": 65,
 			"type": "level",
-			"image": "overworld/nodes/smw_house",
-			"anim": "idle",
+			"image": "overworld/nodes/smw_dirt_level",
+			"anim": "red",
 			"animDone": "",
-			"fps": 0,
-			"name": "Scarlet",
-			"song": "scarlet",
-			"week": "fp_touhou_funkin",
+			"fps": 6,
+			"name": "Choma",
+			"song": "choma",
+			"week": "fp_crossed_out",
 			"difficulty": "",
 			"world": "",
 			"unlocked": false,
@@ -208,18 +200,19 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"note": "CHOMASTERED",
 			"missions": [
 				{
 					"type": "bad",
 					"value": 0,
-					"text": "Don't touch a single Flandre note"
+					"text": "Don't touch a single blue bone or ink note"
 				},
 				{
-					"type": "misses",
-					"value": 25
+					"type": "dodge",
+					"value": 6,
+					"text": "Take 6 soul hits or fewer"
 				}
-			]
+			],
+			"item": "pet_rock"
 		},
 		{
 			"id": "x2-5",

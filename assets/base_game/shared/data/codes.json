@@ -41,10 +41,10 @@
 			"says": "Try 614. I remember one thing.\nHer last song eats stars.\nBring every one you can carry."
 		},
 		{
-			"code": "CHOMASTERED",
+			"code": "NUMBER ONE",
 			"note": true,
 			"action": "song",
-			"value": "choma",
+			"value": "world-is-mine",
 			"play": true,
 			"soul": "bravery",
 			"text": "No time, she's right behind me.\nI went in alone. Somebody had to try.\nI got past the girl with the wings, I\ngot past everything, I could SEE her!\nThen she asked who I was doing this for\nand I stopped to think. I STOPPED.\nKeep running. Whatever she says, run!",

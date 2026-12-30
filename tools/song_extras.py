@@ -106,6 +106,37 @@ def traps(song, gap, seed, avoid=(), only=None, dense=7, free=240):
     return out
 
 
+# las azules de Konton Boogie: el sitio que tenian los pinchos hasta el 30/12/2026 (.claude/lineas/mundos/trampas.py)
+KONTON = [[6711, 0], [9408, 3], [12000, 2], [14303, 0], [17013, 2], [20039, 0], [31237, 3], [34066, 2], [36895, 0], [39316, 1], [42329, 3],
+          [45263, 2], [48671, 0], [51500, 3], [54658, 2], [57500, 3], [61250, 1], [64789, 3], [67237, 0], [70487, 3], [73250, 3], [75671, 2],
+          [78750, 1], [91921, 0], [94421, 2], [97224, 3], [100447, 0], [102961, 3], [106737, 2], [109237, 3], [112434, 1], [116461, 3], [118882, 1],
+          [122211, 3], [125039, 1], [127579, 0], [130461, 1]]
+KONTON_SEKAI = [[7079, 0], [9776, 3], [11921, 1], [14671, 0], [17079, 1], [20145, 3], [26526, 0], [29013, 1], [31579, 2], [34487, 3], [37132, 1],
+                [39382, 0], [41829, 0], [44882, 3], [47829, 3], [50500, 1], [52908, 3], [55908, 0], [58605, 3], [60803, 0], [63158, 1], [65776, 3],
+                [68211, 0], [70961, 2], [73711, 3], [76763, 1], [79276, 2], [82395, 3], [85316, 1], [87500, 3], [90474, 0], [93474, 1], [96079, 0],
+                [98618, 3], [101566, 2], [104224, 0], [106789, 3]]
+
+
+def orange(song, gap, blue, seed=7):
+    """Notas de BF que pasan a naranjas (no se pueden fallar), una cada `gap` ms mas o menos: sueltas, sin ser largas, fuera de las rafagas y a mas de
+    0,5 s de una azul, para que se lean de una en una (Konton Boogie, 30/12/2026)."""
+    m = mine(song)
+    rnd = random.Random(seed)
+    blocks = [(b['time'], b['lane']) for b in BLOCKS_NOW.get(song, [])]
+    out, last = [], -1e9
+    for n in m:
+        t = n[0]
+        if t - m[0][0] < 3000 or m[-1][0] - t < 1500 or t - last < gap * rnd.uniform(.8, 1.25) or n[2] > 0 or n[4]:
+            continue
+        if any(abs(b[0] - t) < 500 for b in blue) or any(abs(b - t) < 500 for b, _ in blocks):
+            continue
+        if sum(1 for o in m if abs(o[0] - t) < 60) > 1 or sum(1 for o in m if abs(o[0] - t) <= 500) > 7:
+            continue
+        out.append([round(t), n[3]])
+        last = t
+    return out
+
+
 def quiet(song, wants, room=0.0, span=2500):
     """El momento con menos notas mias alrededor (de 300 ms antes a `room` despues) cerca de cada segundo pedido, en ms."""
     m = mine(song)
@@ -140,6 +171,41 @@ def spaces(song, gap, zones=None, grid=4, room=140):
         if any(x > 25 for x in near) or len(near) > 1:
             continue
         out.append(round(t))
+
+
+def backbeat(song, choruses, bar=4, clap=3, fill=2.5, room=140):
+    """Palmas en la caja, una por compas (30/12/2026, Future Sound: el usuario pidio colocarlas mejor, como las de Fantasy Girl 01). `choruses`: de que
+    compas a cual; `clap`: el pulso del compas donde suena; `fill`: el del ultimo de cada cuatro, que lleva un redoble. Solo si cabe: a la vez que una
+    nota suelta mia, si; pegada a otra, no."""
+    m = [n[0] for n in mine(song)]
+    out = []
+    for first, last in choruses:
+        for i in range(first, last):
+            t = step(song, 4 * (i * bar + (fill if (i - first) % 4 == 3 else clap)))
+            near = [abs(x - t) for x in m if abs(x - t) < room]
+            if len(near) < 2 and not any(x > 25 for x in near):
+                out.append(round(t))
+    return out
+
+
+def snares(song, choruses, bar=8, room=140):
+    """Fantasy Girl 01 (30/12/2026, el usuario: que encajen con la cancion, el chart y la palmada). La caja suena en los contratiempos del compas de
+    2,4 s (los pasos 2, 6, 10 y 14, medido); las de antes caian en el 5 y el 13, donde no suena. Una por compas, en la ultima caja (o en la de antes, si
+    ahi no cabe) y, en uno de cada dos, tambien la segunda. Solo si cabe: a la vez que una nota suelta mia, si; pegada a otra, no."""
+    m = [n[0] for n in mine(song)]
+
+    def fits(t):
+        near = [abs(x - t) for x in m if abs(x - t) < room]
+        return len(near) < 2 and not any(x > 25 for x in near)
+    out = []
+    for first, last in choruses:
+        for i in range(first, last):
+            at = lambda beat: step(song, 4 * (i * bar + beat))
+            here = [next((b for b in (7, 5) if fits(at(b))), None)]
+            if (i - first) % 2 == 1:
+                here.insert(0, next((b for b in (3, 1) if fits(at(b))), None))
+            out += [round(at(b)) for b in here if b is not None]
+    return out
 
 
 def singing(song, every, first, last, notes=8):
@@ -210,7 +276,7 @@ BLOCKS = {
     'ballistic': [('yellow', 50), ('brown', 76), ('yellow', 114)],
     'mesmerizer': [('purple', 42), ('purple', 122)],
     'epiphany': [('red', 50), ('red', 118)],
-    'demise': [('brown', 65), ('brown', 177)],
+    'demise': [('purple', 65), ('purple', 147)],  # antes del segundo y del cuarto pisoton
     'triple-trouble': [('red', 178), ('blue', 252), ('red', 282), ('blue', 400), ('red', 470)],
     'unbeatable': [('green', 508), ('red', 534), ('blue', 562), ('purple', 590)],
     # W1X
@@ -273,7 +339,7 @@ def extras():
         'lore': {'wind': ms(36.2, 71.5, 106.5, 122.8, 141.5, 167, 194)},  # cuando canta el rival
         'medicine': {'pills': every_note('medicine', 6), 'traps': traps('medicine', 2900, 21)},
         'laughing-fit': {'laughs': sec((27, 31), (40, 44), (50, 54), (60, 64), (84, 88), (94, 98))},
-        'thermal-shock': {'ice': traps('thermal-shock', 3000, 22), 'noHeal': sec((101.8, 131.1)), 'soul': sec((46.5, 57), (178, 190))},
+        'thermal-shock': {'noHeal': sec((101.8, 131.1)), 'soul': sec((46.5, 57), (178, 190))},
         'blackened': {'lies': ms(102, 105, 115.6, 118.4, 195, 198, 208, 211), 'soul': sec((85.9, 91.2), (139.2, 146.6), (168, 173.3))},
         'shotgun-shell': {'shots': ms(22.6, 35, 49.4, 65.2, 77.6, 88, 102.8, 118.6)},
         # el infierno empieza en 99,7: sin cura los tramos de mas notas, no entero (con el drenaje, tres fallos de cada cien mataban)
@@ -281,13 +347,12 @@ def extras():
         # W14
         'markov': {'traps': traps('markov', 3200, 31), 'eyes': singing('markov', 13, 24, 222)},
         'ballistic': {'bombs': ms(13.2, 22.3, 31.4, 40.4, 45.1, 77, 81.6, 95.3, 99.8, 131.8, 136.3, 145.4)},
-        'mesmerizer': {'spirals': sec((42, 66), (99, 120), (123, 143)), 'quiz': ms(73.6, 76.0, 78.4)},
-        'demise': {'stomps': ms(28.4) + quiet('demise', (46, 58), .4) + ms(68.5, 71.6, 74.6) + quiet('demise', (92,), .4) + ms(112.6)
-                   + quiet('demise', (134, 156), .4) + ms(181, 185, 188.5, 192)},
+        'mesmerizer': {'spirals': sec((42, 66), (99, 120), (123, 143)), 'quiz': ms(73.6, 78.7)},
+        'demise': {'stomps': ms(26.526, 67.579, 111.79, 150.35)},  # cuando cae MX, en los descansos que marco el (29/12/2026)
         'unbeatable': {'traps': traps('unbeatable', 3000, 32, only=((506, 622),))},
         # W1X
         'retry-now': {'dark': sec((11.5, 51.5), (64, 96), (109, 120)), 'magic': sec((0, 11), (51.5, 62), (96, 108.5))},
-        'the-uprising': {'noHeal': sec((182.1, 201.8), (251, 272)), 'soul': sec((135.2, 141.8), (254.2, 260.2))},
+        'the-uprising': {'noHeal': sec((182.1, 201.8), (251, 272)), 'soul': sec((54.7, 62.9), (116, 122.2), (135.2, 141.8), (254.2, 260.2))},
         'overhead': {'bombs': ms(17.9, 28.6, 39.2, 49.8, 60.5, 83.5, 97.7, 108.3), 'bars': sec((66.6, 70.6), (85.2, 89.4), (110, 115))},
         'overhead-erect': {'bombs': ms(27.1, 32.1, 77.6, 82.7, 99.2, 118, 122.9, 148.4, 153.4),
                            'bars': sec((54, 59), (101, 106), (125, 130), (162, 167))},
@@ -321,7 +386,10 @@ def extras():
         'birdbrain': {'soul': sec((178.4, 197.4), (200.4, 219))},
         'perseverance': {'soul': sec((66.7, 83.4))},
         'mondaylovania': {'soul': sec((50.5, 64.6))},
-        'future-sound': {'claps': spaces('future-sound', 1900, ((54, 75), (108, 123), (129, 141), (150, 178)))},
+        'konton-boogie': {'blue': KONTON, 'orange': orange('konton-boogie', 1800, KONTON)},
+        'konton-boogie-sekai': {'blue': KONTON_SEKAI, 'orange': orange('konton-boogie-sekai', 1800, KONTON_SEKAI)},
+        'fantasy-girl-01': {'claps': snares('fantasy-girl-01', ((19, 28), (36, 42), (65, 73), (78, 82)))},
+        'future-sound': {'claps': backbeat('future-sound', ((16, 31), (80, 91), (96, 111), (120, 135)))},
     }
 
 

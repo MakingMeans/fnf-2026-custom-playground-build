@@ -69,6 +69,8 @@ class DmBullet extends DmTarget
 	public var bubble:Int = 0;
 	/** No hace dano ni se roza: la sombra de Rumia. */
 	public var harmless:Bool = false;
+	/** Segundos que le quedan de aparecer (`appear` de su patron): grande y transparente, se encoge hasta su tamano; mientras, ni dana ni se roza. */
+	public var appearing:Float = 0;
 	/** > 0: cerca de ella (este radio, de ToD) se va mas lento. */
 	public var freeze:Float = 0;
 	/** Caida en pixeles de ToD por segundo al cuadrado. */
@@ -204,6 +206,7 @@ class DmBullet extends DmTarget
 		burstOut = -1;
 		orbitMax = ORBIT_MAX;
 		noBounds = pattern.noBoundsTime;
+		appearing = pattern.appear;
 		bounceMargin = -1;
 		if (frosted) setColorTransform();
 		frosted = false;
@@ -327,6 +330,26 @@ class DmBullet extends DmTarget
 		morphShots = 0;
 		sizeUp();
 		place();
+	}
+
+	/** La niebla de nacer de Touhou: casi tres veces mas grande y casi transparente, y se cierra hasta ser ella. */
+	override public function draw()
+	{
+		if (appearing <= 0 || pattern == null || pattern.appear <= 0)
+		{
+			super.draw();
+			return;
+		}
+		var k:Float = Math.min(1, appearing / pattern.appear);
+		var size:Float = 1 + 1.8 * k * k;
+		var sx:Float = scale.x;
+		var sy:Float = scale.y;
+		var a:Float = alpha;
+		scale.set(sx * size, sy * size);
+		alpha = a * (0.15 + 0.85 * (1 - k) * (1 - k));
+		super.draw();
+		scale.set(sx, sy);
+		alpha = a;
 	}
 
 	/** El dibujo de GPT del patron: la animacion lleva ya su giro, y apunta si la pieza tiene direccion. */

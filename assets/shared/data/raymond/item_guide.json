@@ -248,7 +248,7 @@
 			"from": [
 				[
 					"world2x",
-					"x2-3",
+					"x2-4",
 					"Choma"
 				]
 			]
@@ -411,7 +411,7 @@
 				[
 					"world1",
 					"w1-6",
-					"World Is Mine"
+					"Ochame Kinou"
 				]
 			]
 		},
@@ -495,27 +495,51 @@
 		},
 		{
 			"id": "r_key",
-			"kind": "common",
+			"kind": "unique",
 			"icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArklEQVR42mNgoBAw4hD/T6x6Jmyaf/z4wYCCb2xg2DGjAqvBTNg0c3BwwDHDgx1wSWyGMOHy248bG7CKd2QEoBjChG47zEYOjQCcAYdsCKoLkJyL7IoDB07gNAyvF3C5omLGBniMMMGdj+RnGBtXOCADFhgDnzNh4MKFGyi2oxjg4KCAV/OBAw9wuuD/jxszCNqOywImSvMCCwMDA8OECTuIUozuf2TOfwozH/kAAHjoTlXIRlMEAAAAAElFTkSuQmCC",
-			"from": []
+			"from": [
+				[
+					"world10",
+					"castillo-final",
+					"SteamUnlocked"
+				]
+			]
 		},
 		{
 			"id": "diplopia",
-			"kind": "common",
+			"kind": "unique",
 			"icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAxklEQVR42p1TsRWFIAy8+H7hGI5ByRiMYekYjuAoKSkdwTHS5VfwAsITvSok78LlAoQ21MSEl9CqQS/3uVmB6YHcigtQjygiiDHmpPe+yakVqIhARAAAzrlcYGas63pTQ+ZWSg0SrIJKCTXNYmYVEWVmtTkbm3MeQW3HGKOdt4hbfk1v93pd122NlCSlIjMX5nXICoBqM/Q4jnxYlqUghxAwz3Nh/m9EbggBzjls2/aoIO85KTnPEwCw73tz9TT4lD/9yiH8AR0Jaxz+FWaYAAAAAElFTkSuQmCC",
-			"from": []
+			"from": [
+				[
+					"world5",
+					"w5-2",
+					"Kyu-kurarin"
+				]
+			]
 		},
 		{
 			"id": "plan_c",
-			"kind": "common",
+			"kind": "unique",
 			"icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqElEQVR42qWTsRHDIAxFP7oUKTMGI6hMyViM5dIlIzBGSjrSoDOWZRsfv5T0vhAIYFLuJF5H650FFmbElBCZd8l3SgeOergwo3RQ3ACIcctXbVCL6qa7ayMxIQsekZjQXaEeQ4uuimQMKy8xB6AuHljz+fyWwdcDIQMvC7o7EQCsv7R7z8cX2XbCkXYcUV/bb2JdfJvvw5dgyBtrrrIYaYV8bDz9mab1B3+3Rtm5LqdNAAAAAElFTkSuQmCC",
-			"from": []
+			"from": [
+				[
+					"world13",
+					"w13-7",
+					"Shotgun Shell"
+				]
+			]
 		},
 		{
 			"id": "steam_sale",
-			"kind": "common",
+			"kind": "unique",
 			"icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkUlEQVR42p1TSQ7DMAjEOfGkeX6OedLc6KWhpAVCimQJW57FGJb0YSFf2YXVgQn4Ro8jxWw3DhxIQN6ENiFw9ejiSRgBI/m7AIsutlJ930VVRVU/zwn5uAYRTPI/6yKS2p/9wlA5VXflQr11cCp/F7Ii8Mo/tZ06iGCSQuDsyNXNglWdV4GrwwtRB5bBKNvdpRcxkoZL1WsxKgAAAABJRU5ErkJggg==",
-			"from": []
+			"from": [
+				[
+					"world9",
+					"castillo",
+					"Fatality"
+				]
+			]
 		},
 		{
 			"id": "twitter_old",

@@ -47,5 +47,6 @@ Partida: `raymondFall` (0 sin pasar, 1 cayendo, 3 en la canción, 2 hecha), `ray
 
 ## Historial
 
+- 30/12/2026: la risa de Buggy, 7 dB más fuerte, en el sonido suelto y en el vídeo de su entrada (`LOUDER`, en `tools/ports/star_gamble_intro.py`).
 - 26/12/2026: Buggy y su risa antes de la canción.
 - 25/12/2026: hecho. Ese mismo día, él cambió lo de perder: antes llevaba directo al final secreto.

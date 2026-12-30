@@ -108,7 +108,8 @@ class DanmakuState extends MusicBeatState
 	static inline final COLLECT_LINE:Float = 90; // por encima de esta altura los objetos van solos hacia ella
 	static inline final MAX_POWER:Float = DmPlayer.MAX_POWER;
 	static inline final MAX_LIVES:Int = 5;
-	static inline final START_LIVES:Int = 3;
+	/** Las de reserva al empezar: dos desde el 30/12/2026 (el usuario; antes, tres). */
+	static inline final START_LIVES:Int = 2;
 	static inline final START_BOMBS:Int = 3;
 	// objetos, los de ToD: poder y puntos (pequenos y grandes), bomba y vida
 	static inline final ITEM_POWER:Int = 0;
@@ -214,6 +215,8 @@ class DanmakuState extends MusicBeatState
 	var debugSkipClock:Float = 0;
 	/** Solo debug: `-dm-talk <n>` entra la jefa nada mas empezar, sin oleadas, y el dialogo arranca en esa linea (desde 0). */
 	public static var debugTalk:Int = -1;
+	/** Solo debug: `-dm-losses <n>`, las veces que ya se ha perdido este castillo (para ver la oferta de Raymond). */
+	public static var debugLosses:Int = -1;
 
 	var levelId:String;
 	var fromMap:Bool;
@@ -294,10 +297,7 @@ class DanmakuState extends MusicBeatState
 	static inline final DARK_ALPHA:Float = 0.93;
 	static inline final LANTERN_LIGHT:Float = 45; // radio de luz de cada farol (pixeles de ToD)
 	static inline final PLAYER_LIGHT:Float = 20;
-	/** El viento del nivel (`wind`: la ventisca de ToD): empuja a un lado y al otro, con copos. */
-	var windForce:Float = 0;
-	var windPeriod:Float = 8;
-	var flakes:Array<FlxSprite> = [];
+
 	/** Fases que cambian de patrones cada poco (`cycle`, como los estados de Meiling en ToD). */
 	var cycleSets:Array<Dynamic> = [];
 	var cycleIndex:Int = 0;
@@ -670,10 +670,9 @@ class DanmakuState extends MusicBeatState
 		player.power = DanmakuData.num(data, 'power', 1);
 		if (fromBoss >= 0)
 		{
-			// derecho a la jefa: sin oleadas y sin volver a hablar
+			// derecho a la jefa: sin oleadas, y vuelve a empezar por su dialogo (el usuario, 29/12/2026: hasta entonces se saltaba)
 			player.power = fromBoss;
 			spawns = [];
-			talkLines = [];
 			bossAt = 0.5;
 		}
 		lives = START_LIVES; // sin vidas extra al reintentar (decision del usuario, 22/12/2026): siempre las de serie
@@ -717,6 +716,17 @@ class DanmakuState extends MusicBeatState
 		super.create();
 
 		// primero la musica del nivel; al entrar la jefa, la suya (bossEnter)
+		// la musica propia de una carta (la ultima de Kaguya), leida ya: a mitad de la pelea se notaria el tiron
+		for (a in attacks) if (DanmakuData.str(a, 'music', '') != '') Paths.music(DanmakuData.str(a, 'music', ''));
+		#if debug
+		if (debugLosses >= 0 && Main.isTestRun()) // la partida es una copia: en ella, sin ganar
+		{
+			DanmakuData.forgetDone(levelId, false);
+			DanmakuData.setLosses(levelId, debugLosses);
+			debugLosses = -1;
+		}
+		#end
+		checkSpells(); // quien ya las tuviera todas de antes de que existiera el logro
 		var track:String = DanmakuData.str(data, 'music', 'freakyMenu');
 		if (track == '') track = DanmakuData.str(data, 'ambient', ''); // «Survive Raymond» va sin musica: solo un zumbido grave
 		if (track != '') FlxG.sound.playMusic(Paths.music(track), 1);
@@ -834,21 +844,7 @@ class DanmakuState extends MusicBeatState
 			fieldBg.antialiasing = true;
 			addToField(fieldBg);
 		}
-		var wind:Dynamic = Reflect.field(data, 'wind');
-		if (wind != null)
-		{
-			windForce = DanmakuData.num(wind, 'force', 40);
-			windPeriod = DanmakuData.num(wind, 'period', 8);
-			for (i in 0...Std.int(DanmakuData.num(wind, 'flakes', 36)))
-			{
-				var f:FlxSprite = new FlxSprite(FlxG.random.float(0, FIELD_W), FlxG.random.float(0, FIELD_H)).makeGraphic(2, 2, FlxColor.WHITE);
-				f.alpha = FlxG.random.float(0.35, 0.8);
-				f.health = FlxG.random.float(30, 70); // lo que cae por segundo
-				f.moves = false;
-				flakes.push(f);
-				addToField(f);
-			}
-		}
+
 
 		// cartas de hechizo: la imagen gira en dos capas en sentidos contrarios, con vineta
 		var size:Int = Math.ceil(Math.sqrt(FIELD_W * FIELD_W + FIELD_H * FIELD_H) * 1.15);
@@ -1082,7 +1078,7 @@ class DanmakuState extends MusicBeatState
 		];
 		for (i in 0...legendValues.length) legendValues[i].text = values[i];
 		nextLineText.visible = talk;
-		if (talk) nextLineText.text = 'Next line: ' + DanmakuKeys.nextLine();
+		if (talk) nextLineText.text = backend.GameLines.at('danmaku_play', 2, ['KEY' => DanmakuKeys.nextLine()]);
 	}
 
 	static inline final LABEL_X:Float = 916; // donde acaban los rotulos del panel
@@ -1150,9 +1146,9 @@ class DanmakuState extends MusicBeatState
 	}
 
 	/** La linea de la musica, al pie del panel. */
-	function showMusic(field:String)
+	function showMusic(field:String, ?of:Dynamic)
 	{
-		var title:String = DanmakuData.str(data, field, '');
+		var title:String = DanmakuData.str(of == null ? data : of, field, '');
 		musicText.text = title == '' ? '' : '\u266A ' + title;
 	}
 
@@ -1174,7 +1170,7 @@ class DanmakuState extends MusicBeatState
 			if (into != null) into.push(b);
 			return b;
 		}
-		lastLifeText = hudText(VALUE_X, 214, 300, 'LAST LIFE', 30, PAL_CLOCK);
+		lastLifeText = hudText(VALUE_X, 214, 300, backend.GameLines.at('danmaku_play'), 30, PAL_CLOCK);
 		lastLifeText.visible = false;
 		// el marco: una raya de 3 px y otra mas suave de 3 px por dentro, alrededor del campo
 		var fh:Float = FIELD_H * 2;
@@ -1624,8 +1620,20 @@ class DanmakuState extends MusicBeatState
 			skipHold.destroy();
 			skipHold = null;
 		}
-		if (winTalk) showEnd(true);
+		if (winTalk) afterWinTalk();
 		else startFight();
+	}
+
+	/** Dicho lo suyo: la de Raymond se funde a negro; la de un castillo, su STAGE CLEAR. */
+	function afterWinTalk()
+	{
+		if (story && !replay)
+		{
+			showEnd(true);
+			return;
+		}
+		phase = 'clear';
+		win();
 	}
 
 	function skipTalk()
@@ -1766,7 +1774,8 @@ class DanmakuState extends MusicBeatState
 		}
 
 		// el bot de pruebas no hace caso del teclado (si el juego coge el foco, las teclas de quien use el PC no le llegan)
-		if (phase != 'clear' && phase != 'over' && pauseRequested(elapsed) #if debug && !bot #end)
+		// ni en la charla de la jefa ya vencida: al salir desde ahi se perderia lo ganado
+		if (phase != 'clear' && phase != 'over' && !winTalk && pauseRequested(elapsed) #if debug && !bot #end)
 		{
 			openMenu('pause');
 			return;
@@ -1818,6 +1827,8 @@ class DanmakuState extends MusicBeatState
 		}
 		#end
 		var dt:Float = Math.min(elapsed, 1 / 30); // a tirones no se atraviesan balas
+		// las que estan apareciendo (DmBullet.appearing), tambien con el tiempo parado: los cuchillos de Sakuya salen entonces
+		for (b in bullets.members) if (b != null && b.exists && b.appearing > 0) b.appearing -= dt;
 		var flow:Float = tricks.flow(dt);
 		if (flow <= 0) // Sakuya ha parado el tiempo: solo se mueve ella
 		{
@@ -1858,7 +1869,7 @@ class DanmakuState extends MusicBeatState
 		#if debug if (DmTour.on && (phase == 'waves' || (phase == 'attack' && declaring <= 0))) DmTour.step(dt, bulletCount); #end
 		updateLasers(dt);
 		updateVeil(dt);
-		updateFlakes(dt);
+
 		updateRings(dt);
 		updateItems(dt);
 		updateSpellBg(dt);
@@ -1983,7 +1994,7 @@ class DanmakuState extends MusicBeatState
 		}
 	}
 
-	/** Aguantada (o vencida): ella dice lo suyo y se acaba. */
+	/** Aguantada (o vencida): ella dice lo suyo y se acaba. Desde el 30/12/2026, tambien las jefas de los castillos, como en Touhou (`win` de su JSON). */
 	function startWinTalk()
 	{
 		if (winTalk || leaving) return;
@@ -1998,7 +2009,7 @@ class DanmakuState extends MusicBeatState
 		talkIndex = -1;
 		if (talkLines.length == 0)
 		{
-			showEnd(true);
+			afterWinTalk();
 			return;
 		}
 		// sin dialogo antes (reintento) no hay nadie cargado, y si ya se fueron del todo se solto el grupo
@@ -2163,7 +2174,7 @@ class DanmakuState extends MusicBeatState
 		var speed:Float = player.speed() * (sparking ? SPARK_SLOW : 1) * (frozenTime > 0 ? FREEZE_SLOW : 1);
 		if (dx != 0 && dy != 0) speed *= 0.7071;
 		player.steer = dx;
-		player.x = FlxMath.bound(player.x + (dx * speed + windNow() + tricks.pullOf(0)) * dt, EDGE_X, FIELD_W - EDGE_X);
+		player.x = FlxMath.bound(player.x + (dx * speed + tricks.pullOf(0)) * dt, EDGE_X, FIELD_W - EDGE_X);
 		player.y = FlxMath.bound(player.y + (dy * speed + tricks.pullOf(1)) * dt, EDGE_TOP, FIELD_H - EDGE_BOTTOM);
 
 		if (invuln > 0)
@@ -2765,7 +2776,7 @@ class DanmakuState extends MusicBeatState
 					leaves(boss.cx, boss.cy, 56, 60, 300, 1.4);
 					boom(boss.cx, boss.cy);
 					phase = 'clear';
-					new FlxTimer().start(1.6, function(_) if (story && !replay) startWinTalk() else win());
+					new FlxTimer().start(1.6, function(_) if (story && replay #if debug || DmTour.on #end) win() else startWinTalk());
 				}
 		}
 
@@ -3086,15 +3097,32 @@ class DanmakuState extends MusicBeatState
 			showMusic('bossTitle'); // la misma desde el principio: no se corta
 			return;
 		}
+		swapMusic(key);
+		showMusic('bossTitle');
+	}
+
+	/** La que se esta yendo (`swapMusic`): si se pausa o se sale antes de que acabe, se corta, que si no se quedaba sonando debajo. */
+	var oldMusic:FlxSound = null;
+
+	function dropOldMusic()
+	{
+		if (oldMusic != null) oldMusic.stop();
+		oldMusic = null;
+	}
+
+	/** Una musica sustituye a otra: la que suena baja en 1 s mientras la nueva sube. */
+	function swapMusic(key:String)
+	{
+		dropOldMusic();
 		var old:FlxSound = FlxG.sound.music;
 		if (old != null)
 		{
 			FlxG.sound.music = null;
+			oldMusic = old;
 			old.fadeOut(1, 0, function(_) old.stop());
 		}
 		FlxG.sound.playMusic(Paths.music(key), 0);
 		FlxG.sound.music.fadeIn(1, 0, 1);
-		showMusic('bossTitle');
 	}
 
 	function startFight()
@@ -3195,6 +3223,12 @@ class DanmakuState extends MusicBeatState
 			dark.visible = true;
 			dark.alpha = 1;
 		}
+		// la carta con su propia musica (`music` y `musicTitle`): la ultima de Kaguya, con Voyage 1970, como en su juego (el usuario, 29/12/2026)
+		if (DanmakuData.str(attack, 'music', '') != '')
+		{
+			swapMusic(DanmakuData.str(attack, 'music', ''));
+			showMusic('musicTitle', attack);
+		}
 		var name:String = DanmakuData.str(attack, 'name', '');
 		isSpell = name.length > 0;
 		barFlashTime = -1;
@@ -3250,11 +3284,12 @@ class DanmakuState extends MusicBeatState
 				score += spellBonus;
 				runCaptured++;
 				if (!story || replay) DanmakuData.recordCardCapture(levelId, DanmakuData.str(attack, 'name', ''));
+				checkSpells();
 				sfx.play('capture');
-				showMessage('get_bonus', formatScore(spellBonus), 'Clear Time  ' + seconds(attackTime), true);
+				showMessage('get_bonus', formatScore(spellBonus), backend.GameLines.at('danmaku_play', 6, ['TIME' => seconds(attackTime)]), true);
 			}
 			else
-				showMessage('bonus_failed', '', killed ? 'You were hit or used a bomb' : lastHit ? 'You were hit' : 'Time over  ' + seconds(attackTime));
+				showMessage('bonus_failed', '', backend.GameLines.at('danmaku_play', killed ? 7 : lastHit ? 8 : 9, ['TIME' => seconds(attackTime)]));
 		}
 		for (it in items.members) if (it != null && it.exists) it.attract = true;
 		if (isSpell)
@@ -3632,26 +3667,6 @@ class DanmakuState extends MusicBeatState
 		dark.dirty = true;
 	}
 
-	/** El empuje del viento (pixeles de nuestro campo por segundo): va y viene cada `period` s. */
-	function windNow():Float
-	{
-		if (windForce == 0 || phase == 'talk' || phase == 'clear' || phase == 'over') return 0;
-		return windForce * K * Math.sin(stageTime / windPeriod * Math.PI * 2);
-	}
-
-	function updateFlakes(dt:Float)
-	{
-		if (flakes.length == 0) return;
-		var push:Float = windForce * K * Math.sin(stageTime / windPeriod * Math.PI * 2) * 1.6;
-		for (f in flakes)
-		{
-			f.x += push * dt;
-			f.y += f.health * dt;
-			if (f.y > FIELD_H) f.y -= FIELD_H + 4;
-			if (f.x < -4) f.x += FIELD_W + 8;
-			if (f.x > FIELD_W + 4) f.x -= FIELD_W + 8;
-		}
-	}
 
 	/** Las burbujas se parten a disparos: de la grande salen dos medianas y de cada una, dos pequenas (BubbleBullet.ts). */
 	function hitBubble(b:DmBullet, amount:Float)
@@ -3713,7 +3728,7 @@ class DanmakuState extends MusicBeatState
 					b.kill();
 					continue;
 				}
-				if (b.harmless) continue;
+				if (b.harmless || b.appearing > 0) continue; // apareciendo aun no hace dano
 				var d2:Float = b.capsule > 0 ? capsule2(b, player.hitX, player.hitY) : dist2(b.cx, b.cy, player.hitX, player.hitY);
 				if (b.freeze > 0 && d2 <= b.freeze * b.freeze * K * K) frozenTime = FREEZE_TIME;
 
@@ -4247,11 +4262,11 @@ class DanmakuState extends MusicBeatState
 		helpParts[0].updateHitbox();
 		helpParts[0].setPosition(fx, y);
 		helpParts[1].setPosition(fx, y);
-		helpLine1.text = 'Hold ' + DanmakuKeys.one('dm_focus') + ': slow down, see your hitbox';
+		helpLine1.text = backend.GameLines.at('danmaku_help', 0, ['KEY' => DanmakuKeys.one('dm_focus')]);
 		// con el nombre de una tecla larga no cabria en el campo
 		helpLine1.size = 30;
 		if (helpLine1.textField.textWidth > FIELD_W * 2 - 40) helpLine1.size = 22;
-		helpLine2.text = DanmakuKeys.one('dm_bomb') + ': bomb  ·  graze bullets for points';
+		helpLine2.text = backend.GameLines.at('danmaku_help', 1, ['KEY' => DanmakuKeys.one('dm_bomb')]);
 		helpLine1.y = y + 8;
 		helpLine2.y = y + 44;
 		for (o in helpParts) o.visible = true;
@@ -4267,8 +4282,8 @@ class DanmakuState extends MusicBeatState
 		if (DanmakuData.helpSeen('hit')) return;
 		DanmakuData.markHelp('hit');
 		var fx:Float = FIELD_X * 2;
-		hintLine1.text = 'Only the small dot can be hit';
-		hintLine2.text = usedFocus ? 'It sits at the center of your character' : 'Hold ' + DanmakuKeys.one('dm_focus') + ' to show it at the center of your character';
+		hintLine1.text = backend.GameLines.at('danmaku_help', 2);
+		hintLine2.text = backend.GameLines.at('danmaku_help', usedFocus ? 3 : 4, ['KEY' => DanmakuKeys.one('dm_focus')]);
 		var w:Float = Math.max(hintLine1.textField.textWidth, hintLine2.textField.textWidth) + 56;
 		var h:Float = 80;
 		var x:Float = fx + FIELD_W - w / 2;
@@ -4343,6 +4358,7 @@ class DanmakuState extends MusicBeatState
 		#end
 		menuLockTotal = menuLock;
 		paused = true;
+		dropOldMusic();
 		pauseTweens(true);
 		switch (mode)
 		{
@@ -4354,11 +4370,17 @@ class DanmakuState extends MusicBeatState
 				FlxG.sound.play(Paths.sound('touhou/pause'), 0.9);
 				buildPause();
 			case 'over':
-				// no se puede saltar: hay que ganarlo (decision del usuario, 19/12/2026)
+				// perdido otra vez desde el mapa: a la quinta, Raymond ofrece saltarselo por 800 EXP (el usuario, 29/12/2026), y desde entonces la oferta
+				// se queda en el hueco de SAVE REPLAY
+				if (skippable())
+				{
+					DanmakuData.setLosses(levelId, DanmakuData.losses(levelId) + 1);
+					if (DanmakuData.losses(levelId) == DanmakuData.SKIP_AFTER) offerIn = OFFER_WAIT;
+				}
 				// las cinco de Touhou 11 y en su orden, las que no existen apagadas (CONTINUE: perder repite el nivel, salvo con el Spell Bookmark, que vuelve a la jefa si se habia llegado; SAVE REPLAY: no hay
 				// repeticiones); CHANGE CHARACTER es nuestra. Empieza elegida «Redo from the Beginning» (RESTART)
-				menuOptions = ['CONTINUE', backLabel(), 'SAVE REPLAY', 'RESTART', 'CHANGE CHARACTER'];
-				menuEnabled = story ? [false, true, false, true, true] : [canRechallenge(), true, false, true, true];
+				menuOptions = ['CONTINUE', backLabel(), offered() ? 'PAY TO SKIP' : 'SAVE REPLAY', 'RESTART', 'CHANGE CHARACTER'];
+				menuEnabled = story ? [false, true, false, true, true] : [canRechallenge(), true, offered(), true, true];
 				menuSel = menuEnabled[0] ? 0 : 3;
 				// la musica del game over (la de Touhou 11) sustituye a la del nivel
 				FlxG.sound.playMusic(Paths.music('danmaku/game_over'), 1);
@@ -4373,6 +4395,51 @@ class DanmakuState extends MusicBeatState
 		refreshMenu();
 		animateMenu(0);
 	}
+
+	// ---- pagar por saltarselo (el usuario, 29/12/2026; substates/DanmakuOffer)
+	/** Lo que tarda en meterse Raymond una vez abierto el game over. */
+	static inline final OFFER_WAIT:Float = 1;
+	var offerIn:Float = -1;
+
+	/** Solo el de un castillo del mapa que aun lo pide: ni EXTRAS, ni el de Raymond, ni uno ya ganado o pagado. */
+	inline function skippable():Bool
+		return fromMap && !story && !DanmakuData.isDone(levelId) && !DanmakuData.isPaid(levelId);
+
+	/** Ya lo ha ofrecido. */
+	inline function offered():Bool
+		return skippable() && DanmakuData.losses(levelId) >= DanmakuData.SKIP_AFTER;
+
+	/** `first`: sale sola, con el discurso entero. Al pagar, a la cancion del castillo; si no, el game over sigue donde estaba. */
+	function openOffer(first:Bool)
+	{
+		openedOffer = true; // salga sola o desde el menu
+		// el game over para los temporizadores y las animaciones, y ella los usa
+		FlxTimer.globalManager.active = FlxTween.globalManager.active = true;
+		var cam:FlxCamera = new FlxCamera();
+		cam.bgColor = FlxColor.TRANSPARENT;
+		FlxG.cameras.add(cam, false);
+		openSubState(new substates.DanmakuOffer(DanmakuData.losses(levelId), first, cam, function(paid:Bool)
+		{
+			FlxG.cameras.remove(cam);
+			if (!paid)
+			{
+				pauseTweens(true);
+				openedOffer = false;
+				return;
+			}
+			if (!noSave)
+			{
+				OverworldData.addXP(-DanmakuData.SKIP_PRICE);
+				DanmakuData.markPaid(levelId);
+			}
+			leaving = true;
+			if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(0.5, 0);
+			goToSong();
+		}));
+	}
+
+	/** Raymond, haciendo su oferta: mientras, el menu de debajo no hace caso. */
+	var openedOffer:Bool = false;
 
 	// ---- bloqueo de entrada al abrir la pausa y el game over (decision del usuario, 22/12/2026)
 	/**
@@ -4514,6 +4581,9 @@ class DanmakuState extends MusicBeatState
 				case 'SAVE REPLAY':
 					line = 'go_replay';
 					sub = 'go_replay_sub';
+				case 'PAY TO SKIP':
+					line = 'go_skip';
+					sub = 'go_skip_sub';
 				case 'RESTART':
 					line = 'go_retry';
 					sub = 'go_retry_sub';
@@ -4682,12 +4752,12 @@ class DanmakuState extends MusicBeatState
 	function statRows(stageScore:Float):Array<Array<String>>
 	{
 		return [
-			['Stage Score', formatScore(stageScore)],
-			['Spell Cards Captured', runCaptured + ' / ' + cardTotal],
-			['Graze', formatScore(graze)],
-			['Misses', Std.string(deaths)],
-			['Bombs Used', Std.string(bombsUsed)],
-			['Playing Time', DanmakuData.clockText(playTime)]
+			[backend.GameLines.at('danmaku_results', 0), formatScore(stageScore)],
+			[backend.GameLines.at('danmaku_results', 1), runCaptured + ' / ' + cardTotal],
+			[backend.GameLines.at('danmaku_results', 2), formatScore(graze)],
+			[backend.GameLines.at('danmaku_results', 3), Std.string(deaths)],
+			[backend.GameLines.at('danmaku_results', 4), Std.string(bombsUsed)],
+			[backend.GameLines.at('danmaku_results', 5), DanmakuData.clockText(playTime)]
 		];
 	}
 
@@ -4785,7 +4855,13 @@ class DanmakuState extends MusicBeatState
 	function updateMenu(elapsed:Float)
 	{
 		animateMenu(elapsed);
-		if (leaving || menuMode == null || menuClosing >= 0) return;
+		if (leaving || menuMode == null || menuClosing >= 0 || openedOffer) return;
+		if (offerIn > 0)
+		{
+			offerIn -= elapsed;
+			if (offerIn <= 0) openOffer(true);
+			return;
+		}
 		if (menuLock > 0)
 		{
 			// bloqueo de entrada: ni ACCEPT ni el cursor; solo se llena la barra fina (en la pausa, ESC si deja volver a jugar)
@@ -4815,6 +4891,11 @@ class DanmakuState extends MusicBeatState
 		if (!controls.ACCEPT) return;
 		FlxG.sound.play(Paths.sound(ExtrasState.SFX_OK), 0.8);
 		var choice:String = menuOptions[menuSel];
+		if (choice == 'PAY TO SKIP') // el game over se queda debajo
+		{
+			openOffer(false);
+			return;
+		}
 		closeMenu(function()
 		{
 			switch (choice)
@@ -4847,7 +4928,7 @@ class DanmakuState extends MusicBeatState
 	override function onFocusLost()
 	{
 		super.onFocusLost();
-		if (!noSave && !backend.BetaTester.on && data != null && menuMode == null && !leaving && phase != 'clear' && phase != 'over') openMenu('pause');
+		if (!noSave && !backend.BetaTester.on && data != null && menuMode == null && !leaving && !winTalk && phase != 'clear' && phase != 'over') openMenu('pause');
 	}
 
 	/** Seguir jugando: tras la pausa (y tras volver de otra ventana, que abre la pausa) hay una **cuenta atras de 1 s**, con todo parado (ver `startCountdown`). */
@@ -4887,7 +4968,7 @@ class DanmakuState extends MusicBeatState
 		countRing.replaceColor(FlxColor.BLACK, FlxColor.TRANSPARENT);
 		countRing.amount = 0;
 		countNum = hudText(0, 0, 80, '2', 32, FlxColor.WHITE, CENTER, FONT_VALUE);
-		countLabel = hudText(FIELD_X * 2, FIELD_Y * 2 + 300, FIELD_W * 2, 'Get ready', 32, FlxColor.WHITE, CENTER);
+		countLabel = hudText(FIELD_X * 2, FIELD_Y * 2 + 300, FIELD_W * 2, backend.GameLines.at('danmaku_play', 1), 32, FlxColor.WHITE, CENTER);
 		for (o in [countRingBack, countRing])
 		{
 			o.cameras = [camHUD];
@@ -4978,24 +5059,44 @@ class DanmakuState extends MusicBeatState
 		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(CLEAR_SHOW + CLEAR_LEAVE + CLEAR_BLACKOUT, 0);
 		if (noSave) return;
 		#if ACHIEVEMENTS_ALLOWED
-		// el danmaku del castillo de un mundo (castle<N>): sin que te den y sin bombas (20/12/2026), y entero: siguiendo desde la jefa no vale
+		// el danmaku del castillo de un mundo (castle<N>), sin que te den (20/12/2026), y entero: siguiendo desde la jefa no vale. El de sin bombas se
+		// cambio el 30/12/2026 por el de capturar todas sus cartas (`checkSpells`)
 		if (fromBoss < 0 && (!bot || backend.BetaTester.on) && !godMode && levelId.startsWith('castle'))
 		{
 			var world:String = 'world' + levelId.substr('castle'.length);
 			if (deaths == 0 && Achievements.exists('${world}_nohit')) Achievements.unlock('${world}_nohit');
-			if (bombsUsed == 0 && Achievements.exists('${world}_nobomb')) Achievements.unlock('${world}_nobomb');
+
 		}
 		#end
 		DanmakuData.markCleared(levelId);
 		if (fromMap)
 		{
+			var wasPaid:Bool = DanmakuData.isPaid(levelId);
 			DanmakuData.markDone(levelId);
+			DanmakuData.forgetPaid(levelId);
 			// «Beat the danmaku»: la estrella de star power del castillo, solo desde el mapa (22/12/2026); EXTRAS no la da
 			var file:OverworldFile = OverworldData.loadCached(OverworldState.curWorld);
 			var node:OverworldNodeFile = file == null ? null : OverworldData.findNode(file, OverworldState.curNodeId);
 			if (node != null && node.danmaku == levelId) OverworldState.gateStar = OverworldData.takeDanmakuStar(OverworldState.curWorld, node);
+			// se pago por saltarselo y el castillo ya esta superado: de vuelta al mapa con su estrella, sin repetir la cancion
+			backToMap = wasPaid && node != null && OverworldData.isCompleted(OverworldState.curWorld, node.id);
+			if (backToMap) OverworldState.gateStarHome(node.id);
 		}
 		DanmakuData.setHiScore(levelId, score);
+	}
+
+	/** Ganado despues de pagarlo y con el castillo ya superado: al mapa, no a la cancion. */
+	var backToMap:Bool = false;
+
+	/** El logro de capturar todas las cartas del castillo de un mundo: da igual cuando, aunque sea en partidas distintas o en EXTRAS (el usuario, 29/12/2026). */
+	function checkSpells()
+	{
+		#if ACHIEVEMENTS_ALLOWED
+		if (noSave || godMode || (bot && !backend.BetaTester.on) || !levelId.startsWith('castle')) return;
+		var name:String = 'world' + levelId.substr('castle'.length) + '_spells';
+		if (Achievements.exists(name) && !Achievements.isUnlocked(name) && DanmakuData.cardsCaptured(levelId) >= DanmakuData.cardNames(levelId).length)
+			Achievements.unlock(name);
+		#end
 	}
 
 	static inline final OUTRO_WAIT:Float = 0.9; // espera quieta antes de subir
@@ -5079,7 +5180,7 @@ class DanmakuState extends MusicBeatState
 		clearText(fx, fy + 488, fw, record, 22, clearBestTime ? GOLD : PAL_SECOND, CENTER);
 
 		clearLine(fx + 90, fy + 524, fw - 180, 0xE6C8A060, 1);
-		clearText(left, fy + 536, 300, 'Total Score', 32, FlxColor.WHITE);
+		clearText(left, fy + 536, 300, backend.GameLines.at('danmaku_results', 6), 32, FlxColor.WHITE);
 		clearText(right - 300, fy + 538, 300, formatScore(score), 32, FlxColor.WHITE, RIGHT, FONT_VALUE);
 		if (best) clearImage('msg_hiscore', right - 80, fy + 580, 0.9, 1);
 		// «ENTER Continue» con la leyenda de la guia (tecla dorada y verbo blanco, la tecla real de `DanmakuKeys`) que parpadea; debajo, la barra de lo que queda para que se vaya sola
@@ -5165,7 +5266,7 @@ class DanmakuState extends MusicBeatState
 			outroFading = true;
 			leaving = true;
 			camHUD.fade(FlxColor.BLACK, CLEAR_BLACKOUT, false, function() {
-				if (fromMap) goToSong(true) else finish();
+				if (fromMap && !backToMap) goToSong(true) else finish();
 			}, true);
 		}
 	}
@@ -5208,6 +5309,7 @@ class DanmakuState extends MusicBeatState
 	{
 		FlxTimer.globalManager.active = true;
 		FlxTween.globalManager.active = true;
+		dropOldMusic();
 		Paths.freeOnNextMenu = true; // el mapa o los extras sueltan lo del danmaku (16/12/2026)
 		if (Main.fpsVar != null) Main.fpsVar.visible = ClientPrefs.data.showFPS;
 		if (tricks != null) tricks.destroy();

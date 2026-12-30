@@ -111,6 +111,13 @@ class InventorySubState extends MusicBeatSubstate
 	var focus:String = 'tabs';
 	var dropping:Bool = false;
 	var saidNo:Bool = false;
+	/**
+	 * GUIDE (el usuario, 30/12/2026): abre la guia del programa de Raymond. En ITEMS va detras de USE y DROP (`guiding`) y sale por ese objeto; en KEY ITEMS y
+	 * HELP esta abajo a la derecha, con el corazon en 'guide'. Solo desde que la guia existe (backend/ItemGuide.ready).
+	 */
+	var guiding:Bool = false;
+	final guided:Bool = backend.ItemGuide.ready();
+	var guideTexts:Array<FlxText> = [];
 
 	var tabs:Array<FlxText> = [];
 	var stats:FlxText;
@@ -132,6 +139,9 @@ class InventorySubState extends MusicBeatSubstate
 	var foot:FlxText;
 	var foot2:FlxText;
 	var answers:Array<FlxText> = [];
+	/** El rango de lo elegido, encima de su dibujo, y una raya de su color junto a cada nombre (backend/Ranks; el usuario, 29/12/2026). */
+	var rankTxt:FlxText;
+	var rankBars:Array<FlxSprite> = [];
 	var bigIcon:FlxSprite;
 	var opening:Bool = true; // el fotograma en que se abre
 
@@ -205,6 +215,8 @@ class InventorySubState extends MusicBeatSubstate
 		}
 		bigIcon = UndertaleUI.item(968, 520, Items.ONE_UP, 5);
 		add(bigIcon);
+		rankTxt = UndertaleUI.text(860, TEXT_Y + 16, 200, '', FlxColor.WHITE, RIGHT, 24, UndertaleUI.HUD_FONT);
+		add(rankTxt);
 		itemLock = UndertaleUI.picture(1024, 566, 'items/lock', 3);
 		add(itemLock);
 		bigCurse = objects.CurseEffects.icon(968, 520, 'blind', 5);
@@ -230,7 +242,7 @@ class InventorySubState extends MusicBeatSubstate
 		{
 			page = 2;
 			curKey = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
-			focus = 'list';
+			focus = guided && bits[2] == 'guide' ? 'guide' : 'list';
 			return;
 		}
 		if (bits[0] == 'curse')
@@ -248,7 +260,7 @@ class InventorySubState extends MusicBeatSubstate
 		{
 			page = 3;
 			curHelp = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
-			focus = 'list';
+			focus = guided && bits[2] == 'guide' ? 'guide' : 'list';
 			return;
 		}
 		page = bits[0] != 'item' ? 1 : 0;
@@ -262,6 +274,13 @@ class InventorySubState extends MusicBeatSubstate
 		curItem = bits.length > 1 ? Std.parseInt(bits[1]) : 0;
 		focus = bits.length > 3 && bits[3] != 'do' ? 'ask' : (bits.length > 2 ? 'action' : 'list');
 		dropping = bits.length > 2 && bits[2] == 'drop';
+		guiding = guided && bits[2] == 'guide'; // con `:guide:do`, lo abre (y sin -box no hace nada)
+		if (guiding && bits[3] == 'do')
+		{
+			focus = 'action';
+			new FlxTimer().start(1, function(_) openGuide());
+			return;
+		}
 		saidNo = dropping;
 		if (bits[3] != 'do') return;
 		new FlxTimer().start(1, function(_) ask());
@@ -442,7 +461,25 @@ class InventorySubState extends MusicBeatSubstate
 		keyPage.add(line);
 		keyRead = UndertaleUI.text(594, 410, 150, 'READ', FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
 		keyPage.add(keyRead);
+		addGuide(keyPage);
 		add(keyPage);
+	}
+
+	/** El boton GUIDE de una pagina sin USE ni DROP. */
+	function addGuide(page:FlxTypedGroup<FlxSprite>)
+	{
+		if (!guided) return;
+		var text:FlxText = UndertaleUI.text(876, 410, 176, backend.GameLines.at('guide_button'), FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
+		guideTexts.push(text);
+		page.add(text);
+	}
+
+	/** Abre la guia por lo que este elegido: su objeto, su key item o, en HELP, el principio. */
+	function openGuide()
+	{
+		var id:String = onHelp ? null : onKeys ? keyList[curKey] : Items.bag()[curItem].id;
+		FlxG.sound.play(Paths.sound('cards/equip'));
+		backend.OfferingBox.open('shop#items' + (id == null || id == SOULS ? '' : '-$id'));
 	}
 
 	/** HELP: los avisos del mapa; los que no se han visto, - - - */
@@ -477,6 +514,7 @@ class InventorySubState extends MusicBeatSubstate
 		helpPage.add(line);
 		helpRead = UndertaleUI.text(594, 410, 150, 'READ', FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
 		helpPage.add(helpRead);
+		addGuide(helpPage);
 		add(helpPage);
 	}
 
@@ -492,12 +530,24 @@ class InventorySubState extends MusicBeatSubstate
 		openSubState(new OverworldTutorialSubState(cam, curHelp + 1));
 	}
 
-	/** Los key items no se usan ni se tiran; la nota con el codigo y las de las almas se abren para leerlas. */
+	/** El orbe elegido y ya reconocido por Tetoling: se puede usar. */
+	inline function orbReady():Bool
+		return keyList[curKey] == 'yin_yang_orb' && Items.keyWorks('yin_yang_orb');
+
+	/** Los key items no se tiran ni se gastan; la nota con el codigo y las de las almas se abren para leerlas, y con el orbe se vuela. */
 	function readKey()
 	{
 		if (keyList[curKey] == SOULS)
 		{
 			openSubState(new SoulNoteSubState(cam, souls));
+			return;
+		}
+		if (orbReady())
+		{
+			// el Yin-Yang Orb vuela como un P-Balloon, sin gastarse
+			FlxG.sound.play(Paths.sound('cards/equip'));
+			close();
+			cast(FlxG.state, states.OverworldState).chooseBalloonTarget(true);
 			return;
 		}
 		if (keyList[curKey] != Items.NOTE_OF_CODE)
@@ -521,6 +571,10 @@ class InventorySubState extends MusicBeatSubstate
 			var name:FlxText = UndertaleUI.text(594, y, 320);
 			names.push(name);
 			itemPage.add(name);
+			var bar:FlxSprite = new FlxSprite(536, y + 5).makeGraphic(4, 26, FlxColor.WHITE);
+			bar.scrollFactor.set();
+			rankBars.push(bar);
+			itemPage.add(bar);
 			var badge:FlxSprite = new FlxSprite(920, y + 5).makeGraphic(131, 27, UndertaleUI.YELLOW);
 			badge.scrollFactor.set();
 			badges.push(badge);
@@ -532,9 +586,9 @@ class InventorySubState extends MusicBeatSubstate
 		var line:FlxSprite = new FlxSprite(500, 400).makeGraphic(561, 3, EMPTY);
 		line.scrollFactor.set();
 		itemPage.add(line);
-		for (i => word in ['USE', 'DROP'])
+		for (i => word in (guided ? ['USE', 'DROP', backend.GameLines.at('guide_button')] : ['USE', 'DROP']))
 		{
-			var action:FlxText = UndertaleUI.text(i == 0 ? 594 : 800, 410, 150, word, FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
+			var action:FlxText = UndertaleUI.text(i == 0 ? 594 : i == 2 ? 876 : guided ? 735 : 800, 410, i == 2 ? 176 : 150, word, FlxColor.WHITE, LEFT, 24, UndertaleUI.HUD_FONT);
 			actions.push(action);
 			itemPage.add(action);
 		}
@@ -578,7 +632,8 @@ class InventorySubState extends MusicBeatSubstate
 				if (back) show(() -> focus = 'tabs');
 				else if (onHelp)
 				{
-					if (accept) readHelp();
+					if (sideways > 0 && guided) show(() -> focus = 'guide');
+					else if (accept) readHelp();
 					else if (vertical != 0) show(() -> curHelp = FlxMath.wrap(curHelp + vertical, 0, OverworldTutorialSubState.NAMES.length - 1));
 					else if (sideways < 0) show(() -> focus = 'tabs');
 				}
@@ -590,7 +645,8 @@ class InventorySubState extends MusicBeatSubstate
 				}
 				else if (onKeys)
 				{
-					if (accept) readKey();
+					if (sideways > 0 && guided) show(() -> focus = 'guide');
+					else if (accept) readKey();
 					else if (vertical != 0) show(() -> curKey = FlxMath.wrap(curKey + vertical, 0, keyList.length - 1));
 					else if (sideways < 0) show(() -> focus = 'tabs');
 				}
@@ -601,14 +657,24 @@ class InventorySubState extends MusicBeatSubstate
 					else if (sideways != 0) show(() -> curCard = (curCard + COLS + sideways) % COLS + row * COLS);
 					else if (vertical != 0) show(() -> curCard = (curCard + COLS) % Cards.ALL.length);
 				}
-				else if (accept) show(() -> { focus = 'action'; dropping = false; });
+				else if (accept) show(() -> { focus = 'action'; dropping = guiding = false; });
 				else if (vertical != 0) show(() -> curItem = FlxMath.wrap(curItem + vertical, 0, Items.bag().length - 1));
 				else if (sideways < 0) show(() -> focus = 'tabs');
 
 			case 'action':
 				if (back) show(() -> focus = 'list');
-				else if (sideways != 0) show(() -> dropping = !dropping);
+				else if (sideways != 0) show(function()
+				{
+					var at:Int = (chosen() + sideways + actions.length) % actions.length;
+					dropping = at == 1;
+					guiding = at == 2;
+				});
+				else if (accept && guiding) openGuide();
 				else if (accept) ask();
+
+			case 'guide':
+				if (back || sideways < 0) show(() -> focus = 'list');
+				else if (accept) openGuide();
 
 			case 'ask':
 				if (back) show(() -> focus = 'action');
@@ -649,6 +715,10 @@ class InventorySubState extends MusicBeatSubstate
 		}
 	}
 
+	/** La accion elegida de ITEMS: USE, DROP o GUIDE. */
+	inline function chosen():Int
+		return guiding ? 2 : dropping ? 1 : 0;
+
 	/** Cambia algo, con el sonido de moverse, y lo redibuja. */
 	function show(change:Void->Void)
 	{
@@ -680,7 +750,8 @@ class InventorySubState extends MusicBeatSubstate
 		notice = null;
 		var item:BagItem = Items.bag()[curItem];
 		var onMap:Bool = Items.info(item.id).onMap == true;
-		if (!dropping && Curses.has('beggar')) notice = backend.GameLines.at('ask_beggar');
+		// con los bolsillos cosidos solo entra el Rosary, que es lo que los abre
+		if (!dropping && Curses.works('beggar') && item.id != Items.ROSARY) notice = backend.GameLines.at('ask_beggar');
 		else if (!dropping && onMap) notice = mapProblem(item.id); // el Skip Ticket, solo en un nivel que valga
 		if (!dropping && (notice != null || (!onMap && (item.on || Items.inUse().length >= Items.MAX_ON))))
 		{
@@ -811,7 +882,8 @@ class InventorySubState extends MusicBeatSubstate
 			keyNames[i].color = id == null ? EMPTY : (onKeys && focus == 'list' && i == curKey ? UndertaleUI.YELLOW : FlxColor.WHITE);
 			if (id != null) UndertaleUI.setFrame(keyIcons[i], id);
 		}
-		keyRead.visible = onKeys && focus == 'list' && (keyList[curKey] == Items.NOTE_OF_CODE || keyList[curKey] == SOULS);
+		keyRead.visible = onKeys && focus == 'list' && (keyList[curKey] == Items.NOTE_OF_CODE || keyList[curKey] == SOULS || orbReady());
+		keyRead.text = orbReady() ? 'USE' : 'READ';
 		for (i => name in helpNames)
 		{
 			var seen:Bool = OverworldTutorialSubState.seen(i + 1);
@@ -843,12 +915,15 @@ class InventorySubState extends MusicBeatSubstate
 			names[i].text = item != null ? Items.info(item.id).name : '- - -';
 			names[i].color = item == null ? EMPTY : (item.on ? UndertaleUI.YELLOW : FlxColor.WHITE);
 			if (item != null) UndertaleUI.setFrame(icons[i], item.id);
+			rankBars[i].visible = item != null;
+			if (item != null) rankBars[i].color = backend.Ranks.COLORS[backend.Ranks.of(item.id)];
 			// copiando: lo que no se puede copiar, apagado
 			if (item != null && focus == 'copy') names[i].color = !Items.copyable().contains(i) ? EMPTY : i == Items.copyable()[curCopy] ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		}
 		var acting:Bool = focus == 'action' || focus == 'ask' || focus == 'notice' || focus == 'opened' || focus == 'copy';
 		for (i => action in actions)
-			action.color = !acting ? UndertaleUI.GRAY : ((i == 1) == dropping ? UndertaleUI.YELLOW : FlxColor.WHITE);
+			action.color = !acting ? UndertaleUI.GRAY : (i == chosen() ? UndertaleUI.YELLOW : FlxColor.WHITE);
+		for (text in guideTexts) text.color = focus == 'guide' ? UndertaleUI.YELLOW : focus == 'list' ? FlxColor.WHITE : UndertaleUI.GRAY;
 
 		placeHeart();
 		describe(bag);
@@ -882,7 +957,8 @@ class InventorySubState extends MusicBeatSubstate
 			case 'list' if (onCards):
 				var card:FlxSprite = cards[curCard];
 				heart.setPosition(card.x - heart.width / 2, card.y + card.height - heart.height - 10);
-			case 'action': heart.setPosition(actions[dropping ? 1 : 0].x - 42, 409);
+			case 'action': heart.setPosition(actions[chosen()].x - 42, 409);
+			case 'guide': heart.setPosition(guideTexts[0].x - 42, 409);
 			case 'offer': heart.setPosition(504, 74 + curOffer * 40);
 			case 'copy': heart.setPosition(504, 74 + Items.copyable()[curCopy] * 40);
 			case 'ask' | 'offer_ask': heart.setPosition(answers[saidNo ? 1 : 0].x - 42, TEXT_Y + 148);
@@ -898,7 +974,8 @@ class InventorySubState extends MusicBeatSubstate
 		foot.y = TEXT_Y + 126;
 		for (answer in answers) answer.visible = focus == 'ask' || focus == 'offer_ask';
 		bigIcon.visible = (page == 0 && bag.length > 0) || (onKeys && keyList.length > 0) || (offering && focus != 'offer_done');
-		itemLock.visible = page == 0 && bag.length > 0 && Curses.has('beggar');
+		itemLock.visible = page == 0 && bag.length > 0 && Curses.works('beggar');
+		rankTxt.text = '';
 
 		if (onCurses)
 		{
@@ -918,7 +995,7 @@ class InventorySubState extends MusicBeatSubstate
 			}
 			title.text = '* ' + curse.name.toUpperCase();
 			title.color = 0xFFC78CFF;
-			body.text = indent(curse.text) + (curse.id == 'robbed' && Curses.lockedCard != null ? '\n' + backend.GameLines.boxed('curse_foot', 0, ['CARD' => Cards.info(Curses.lockedCard).name]) : '');
+			body.text = indent(curse.text) + (curse.id == 'robbed' && Curses.stolenCard != null ? '\n' + backend.GameLines.boxed('curse_foot', 0, ['CARD' => Cards.info(Curses.stolenCard).name]) : '');
 			foot.text = '  ' + backend.Shops.liftHint(curse.id);
 			foot2.color = 0xFFC78CFF;
 			foot2.text = backend.GameLines.boxed('curse_foot', 1, ['WORKS' => '${100 - Curses.OFFER_FAIL}']);
@@ -939,6 +1016,13 @@ class InventorySubState extends MusicBeatSubstate
 			title.text = '* ' + key.name.toUpperCase();
 			title.color = focus == 'list' ? UndertaleUI.YELLOW : FlxColor.WHITE;
 			body.text = indent(key.id == Items.GLITCHED ? backend.TaskKiller.describe() : key.text);
+			backend.Ranks.write(rankTxt, key.id);
+			// los cuatro del secreto: lo que hacen ya, o a quien llevarlos
+			var works:Bool = Items.SECRET_KEYS.contains(key.id) && Items.keyWorks(key.id);
+			var low:String = works ? Items.keyEffect(key.id) : backend.Shops.keyHint(key.id);
+			if (low.length < 1) return;
+			foot.color = works ? UndertaleUI.YELLOW : UndertaleUI.GRAY;
+			foot.text = indent(low);
 			return;
 		}
 
@@ -985,6 +1069,7 @@ class InventorySubState extends MusicBeatSubstate
 		var info:ItemInfo = Items.info(item.id);
 		var loud:String = info.name.toUpperCase();
 		UndertaleUI.setFrame(bigIcon, item.id);
+		backend.Ranks.write(rankTxt, item.id);
 		body.color = FlxColor.WHITE;
 		switch (focus)
 		{
@@ -1063,7 +1148,7 @@ class InventorySubState extends MusicBeatSubstate
 				body.text = indent(info.text);
 				foot.text = '  ' + (info.unique == true ? backend.GameLines.at('item_foot', 0) + ' ' : '') + backend.GameLines.at('item_foot', 1, ['PRICE' => '${info.sell}']);
 				foot2.color = UndertaleUI.YELLOW;
-				if (Curses.has('beggar'))
+				if (Curses.works('beggar'))
 				{
 					foot2.color = 0xFFC78CFF;
 					foot2.text = backend.GameLines.boxed('item_foot', 2);

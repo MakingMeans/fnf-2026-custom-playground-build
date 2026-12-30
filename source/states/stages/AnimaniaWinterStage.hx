@@ -918,7 +918,7 @@ class AnimaniaWinterStage extends AnimaniaStage
 		var beat:Float = beatNow();
 		var diff:Float = beat - targetBeat;
 		if (diff < -0.65 || diff > 0.5) return;
-		var ms:Float = Math.abs(diff * Conductor.crochet);
+		var ms:Float = Math.abs(diff * Conductor.crochet) / play.spaceMargin();
 		var rating:String = ms <= 45 ? 'sick' : ms <= 90 ? 'good' : ms <= 135 ? 'bad' : ms <= 160 ? 'shit' : 'miss';
 		canHit = false;
 		splash.angle = FlxG.random.float(-50, 50);

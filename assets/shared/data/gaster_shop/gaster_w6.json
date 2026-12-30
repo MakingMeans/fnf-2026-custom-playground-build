@@ -29,6 +29,18 @@
 						},
 						{
 							"text": "The trees stare.\nLet them! I look\ngreat!"
+						},
+						{
+							"text": "One of them blinked\nat me. TWICE!"
+						},
+						{
+							"text": "So I made it a hat,\nnow it has TASTE!"
+						},
+						{
+							"text": "Do you think it\nlikes me? Be honest!"
+						},
+						{
+							"text": "No, wait! Lie to me!"
 						}
 					]
 				},
@@ -40,6 +52,12 @@
 						},
 						{
 							"text": "I hate it. Sing!"
+						},
+						{
+							"text": "The castle and me,\nwe had a thing! It never\ncalled, I never knocked!"
+						},
+						{
+							"text": "Now it just stands there,\nall dramatic, like me\non a Monday!"
 						}
 					]
 				}
@@ -52,6 +70,15 @@
 					"lines": [
 						{
 							"text": "A card is an\naccessory. One is\nplenty!"
+						},
+						{
+							"text": "Two is a crime, and three,\nthree is a MAGICIAN!"
+						},
+						{
+							"text": "The right one makes the\nsong easier, the wrong\none clashes with you!"
+						},
+						{
+							"text": "And if it clashes I'll\ntell you, loudly, in\nfront of people!"
 						}
 					]
 				},
@@ -63,6 +90,12 @@
 						},
 						{
 							"text": "We need to talk\nabout your wardrobe."
+						},
+						{
+							"text": "Put them all on the bed,\nclose your eyes and\npick ONE!"
+						},
+						{
+							"text": "That's how I choose who\nI am every morning!"
 						}
 					]
 				}
@@ -75,6 +108,12 @@
 					"lines": [
 						{
 							"text": "A hundred outfits.\nOne me. I think."
+						},
+						{
+							"text": "I counted the me's once,\nI got to SEVEN and then\none of them waved!"
+						},
+						{
+							"text": "The bread one is the best\none, don't tell the\nothers, they can hear!"
 						}
 					]
 				},
@@ -82,13 +121,16 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "I learned to wear\nother faces first."
+							"text": "I learned to wear other\nfaces first, way before\nany of them!"
 						},
 						{
-							"text": "Then I taught\na friend how."
+							"text": "Then I taught a friend,\nbecause she didn't have\none and she was sad!"
 						},
 						{
-							"text": "I should not have\ntaught her."
+							"text": "And she was SO good at\nit, she was so good she\nnever took it off."
+						},
+						{
+							"text": "I shouldn't have taught\nher... Do you like this\nribbon? I like it!"
 						}
 					]
 				}
@@ -100,10 +142,16 @@
 				{
 					"lines": [
 						{
-							"text": "Her? She is not\nthe first one."
+							"text": "Her? She isn't the first\none with that face!"
 						},
 						{
-							"text": "Ooh, look! A button!"
+							"text": "I mean, who? What face?\nI didn't say FACE!"
+						},
+						{
+							"text": "Ooh, look! A button!\nTwo buttons! LOOK AT\nTHE BUTTONS!"
+						},
+						{
+							"text": "Phew! You're so easy to\ndistract, I love that\nabout you!"
 						}
 					]
 				},
@@ -111,16 +159,69 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "That face she wears?\nIt is borrowed."
+							"text": "That face she wears? It's\nborrowed, like a library\nbook!"
 						},
 						{
-							"text": "There is a real one.\nShe wears red.\nShe sweeps a lot."
+							"text": "There's a real one, she\nwears red, she sweeps a\nlot, she's always broke!"
 						},
 						{
-							"text": "I saw her own face\nonce. Nobody else did."
+							"text": "I saw her own face once,\nnobody else ever did."
 						},
 						{
-							"text": "She is scared of\nbeing nobody. Shhh!"
+							"text": "It was a nice face. She's\nscared of being nobody,\nshhh!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The castle girls",
+			"variants": [
+				{
+					"beaten": "world1::castillo-final",
+					"lines": [
+						{
+							"text": "You met the frog one?\nWith the HAT? I did\nthat hat!"
+						},
+						{
+							"text": "I showed HER Touhou, and\nshe loved it so much she\nasked for ALL of them!"
+						},
+						{
+							"text": "She wanted fourteen\nbosses by FRIDAY! I did\nthe hats first!"
+						},
+						{
+							"text": "They're small ones, so\nthey don't know! They\nthink it's an incident!"
+						},
+						{
+							"text": "Two of them took YOUR\nside, the red one and the\nwitch! She was FURIOUS!"
+						},
+						{
+							"text": "I gave them extra\nribbons for that!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The sad witch",
+			"variants": [
+				{
+					"beaten": "world1x::x1-4",
+					"lines": [
+						{
+							"text": "MariSAD! I made her hat!\nWell, HALF a hat, she\ntook it before I finished!"
+						},
+						{
+							"text": "She never gives anything\nback, she says she's\nborrowin'! I ADORE her!"
+						},
+						{
+							"text": "And you-know-who\npretends she doesn't\ncare, right? RIGHT?"
+						},
+						{
+							"text": "Then she comes in and\nasks me for a scarf, very\nsmall, with stars on it!"
+						},
+						{
+							"text": "\"For nobody\", she said!\n\"In particular\", she said!\nI'm still laughing!"
 						}
 					]
 				}
@@ -132,13 +233,16 @@
 				{
 					"lines": [
 						{
-							"text": "The gray man is sad.\nI asked him to erase\nmy bad days."
+							"text": "The gray man is so sad!\nI asked him to erase my\nbad days for me!"
 						},
 						{
-							"text": "He said no.\nHe always says no."
+							"text": "He said no, he ALWAYS\nsays no, he says I'd miss\nthem. I would NOT!"
 						},
 						{
-							"text": "The bar lady is my\nBEST friend. I sing\nthere. For bread!"
+							"text": "The bar lady is my BEST\nfriend, I sing there\nafter closing!"
+						},
+						{
+							"text": "For bread! She says I'm\nUNFORGETTABLE!"
 						}
 					]
 				},
@@ -146,10 +250,16 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "The yellow one owes\nme a big role.\nSince day one!"
+							"text": "The yellow one owes\nme a big role since day\nONE, I have it in writing!"
 						},
 						{
-							"text": "Day one was fun.\nFive of us and one\nbig empty stage."
+							"text": "I wrote it myself,\nbut STILL!"
+						},
+						{
+							"text": "Day one was so fun, five\nof us and one big empty\nstage!"
+						},
+						{
+							"text": "Sometimes I want to go\nback there, not to the\nstage, to the five of us."
 						}
 					]
 				}
@@ -162,16 +272,22 @@
 				{
 					"lines": [
 						{
-							"text": "There was a plan!\nI was in charge of\nFACES!"
+							"text": "There was a plan, and I\nwas in charge of FACES!"
 						},
 						{
-							"text": "Every little singer\ngot one from me."
+							"text": "Five BIG ones, Alex made\nus, and I'm one of them!"
 						},
 						{
-							"text": "And the castle next\ndoor was a school!"
+							"text": "And lots of SMALL ones!\nWe made those, and I did\nthe faces!"
 						},
 						{
-							"text": "They learned who to\nbe. I never did! Haha!"
+							"text": "Big ones remember, small\nones sing and start over,\nshhh!"
+						},
+						{
+							"text": "The woods next door\nwere their school, they\nlearned who to be!"
+						},
+						{
+							"text": "I never did! Haha!\n...Haha."
 						}
 					]
 				},
@@ -181,13 +297,16 @@
 							"text": "Who made us? THE\nSIX SEVEN GUY!"
 						},
 						{
-							"text": "Best name EVER.\nI told him so myself!"
+							"text": "Best name EVER, I told\nhim so myself!"
 						},
 						{
-							"text": "The others only say\nAlex. They hate it.\nBoooring!"
+							"text": "The others only say Alex,\nbecause they HATE it!\nBoooring!"
 						},
 						{
-							"text": "I made him a shirt.\nSix. SEVEN! He cried."
+							"text": "I made him a shirt! Six!\nSEVEN! And he cried!"
+						},
+						{
+							"text": "He said it was the\nfabric. It was COTTON!"
 						}
 					]
 				},
@@ -195,16 +314,19 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "She said: never tell\nthem it is a game."
+							"text": "She said, never tell them\nit's a game, so they stay\nhappy!"
 						},
 						{
-							"text": "So they stay happy!\nWe all said yes."
+							"text": "And we all said yes,\nbecause happy is good,\nright? RIGHT?"
 						},
 						{
-							"text": "Then: make them sad.\nSad ones sing better."
+							"text": "Then she said, make\nthem sad, because the\nsad ones sing better."
 						},
 						{
-							"text": "They did. I stopped\nsewing that day."
+							"text": "And they did. I stopped\nsewing that day."
+						},
+						{
+							"text": "...For a whole WEEK! I had\nnothing to wear!"
 						}
 					]
 				},
@@ -212,16 +334,16 @@
 					"keepsake": true,
 					"lines": [
 						{
-							"text": "She came to say sorry.\nShe brought bread!"
+							"text": "She came to say sorry,\nand she brought bread!\nThe GOOD bread!"
 						},
 						{
-							"text": "She only wanted to try\non a face. Just one!"
+							"text": "She had the face by\nthen, and she wanted\nthe ORB to go with it!"
 						},
 						{
-							"text": "I lent her the orb\nand the red dress."
+							"text": "Just for one night, she\nsaid, so I lent her\nthe orb!"
 						},
 						{
-							"text": "The red came off.\nThe face did not."
+							"text": "It was a very LONG night!\nIt's still going!"
 						}
 					]
 				},
@@ -229,16 +351,16 @@
 					"all": true,
 					"lines": [
 						{
-							"text": "I asked the gray man\nto make me forget her."
+							"text": "I asked the gray man to\nmake me forget her."
 						},
 						{
-							"text": "He said no. Somebody\nhas to remember."
+							"text": "He said no. He said, and\nwho's going to miss her\nthen?"
 						},
 						{
-							"text": "Before all this, she\nwas my best friend."
+							"text": "Before all this she was\nmy best friend, we had\nmatching EVERYTHING!"
 						},
 						{
-							"text": "Do not tell\nthe bar lady!"
+							"text": "Don't tell the bar lady,\nshe thinks it was HER!"
 						}
 					]
 				}
@@ -251,10 +373,13 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "Everybody who sings\nhere is like me."
+							"text": "Everybody who sings\nhere is like me, but small,\nand nobody told them!"
 						},
 						{
-							"text": "Only smaller.\nAnd nobody told them.\nShhh!"
+							"text": "One asked me why it's\nalways the same song."
+						},
+						{
+							"text": "I said, because it's a\nGOOD song! ...I didn't\nknow what else to say."
 						}
 					]
 				}
@@ -292,30 +417,30 @@
 		],
 		"buy": [
 			{
-				"text": "Try it on!\nTry ALL of it on!"
+				"text": "Try it on! Try\nALL of it on!"
 			},
 			{
-				"text": "If I like it,\nI cut the price!"
+				"text": "If I like it, I cut\nthe price!"
 			}
 		],
 		"sell": [
 			{
-				"text": "Ooh, pockets!\nShow me, show me!"
+				"text": "Ooh, pockets! Show me,\nshow me, show me!"
 			}
 		],
 		"pray": [
 			{
-				"text": "Such ugly stitches!\nI can unpick them."
+				"text": "Such ugly stitches!\nI can unpick them!"
 			}
 		],
 		"pray_none": [
 			{
-				"text": "I only do seams.\nThat is not a seam!"
+				"text": "I only do seams, and\nthat's not a seam!"
 			}
 		],
 		"talk": [
 			{
-				"text": "Gossip? I LOVE gossip.\nSit, sit!"
+				"text": "Gossip? I LOVE gossip,\nsit, sit, SIT!"
 			}
 		],
 		"leave": [
@@ -328,7 +453,7 @@
 		],
 		"bought": [
 			{
-				"text": "It looks so good\non you! Or near you!"
+				"text": "It looks so good on you!\nOr near you!"
 			},
 			{
 				"text": "Sold! No refunds,\nno regrets!"
@@ -336,45 +461,45 @@
 		],
 		"sold": [
 			{
-				"text": "Mine! I know what\ngoes with it."
+				"text": "Mine! And I know\nEXACTLY what\ngoes with it!"
 			}
 		],
 		"poor": {
-			"text": "That would not pay\nfor the buttons!"
+			"text": "That wouldn't even pay\nfor the buttons!"
 		},
 		"full": {
-			"text": "Your pockets are\nstuffed! Sell me\nsomething!"
+			"text": "Your pockets\nare stuffed! Sell\nme something!"
 		},
 		"nothing": {
-			"text": "You have NOTHING?\nMinimalist. I see."
+			"text": "You have NOTHING? So\nminimalist! I hate it!"
 		},
 		"not_yet": {
-			"text": "Not yet! It needs\n{STARS} stars to match."
+			"text": "Not yet! It needs {STARS}\nSTAR POWER to match!"
 		},
 		"pure": {
 			"text": "No curse on you!\nSpotless! Boring!"
 		},
 		"poor_pray": {
-			"text": "Thread costs EXP.\nBring more!"
+			"text": "Thread costs EXP,\nbring more!"
 		},
 		"prayed": {
-			"text": "Snip! Gone.\nThe rest can wait."
+			"text": "Snip! Gone! The rest\ncan wait!"
 		},
 		"prayed_all": {
-			"text": "Snip! All clean!\nShe will be SO mad."
+			"text": "Snip, snip! All clean!\nShe'll be SO mad!"
 		},
 		"ask_sell": {
 			"text": "{PRICE} EXP for that.\nDeal?"
 		},
 		"ask_pray": {
-			"text": "{PRICE} EXP and I\nunpick it. Ready?"
+			"text": "{PRICE} EXP and I\nunpick it! Ready?"
 		},
 		"challenge": [
 			{
-				"text": "You came back!\nNobody comes back!"
+				"text": "You came back! NOBODY\ncomes back!"
 			},
 			{
-				"text": "So you like me.\nProve it!"
+				"text": "So you like me?\nThen prove it!"
 			}
 		],
 		"songs": {
@@ -385,45 +510,45 @@
 				"text": "You won {DONE} songs!\nYou were listening!"
 			},
 			{
-				"text": "But did you REALLY\nlisten? Quiz time!"
+				"text": "But did you REALLY\nlisten? QUIZ TIME!"
 			}
 		],
 		"ask_duel": {
-			"text": "Five questions.\nFour right. Ready?"
+			"text": "Five questions, four\nright. Ready? READY?"
 		},
 		"refused": {
-			"text": "Oh. Okay. I will just\nstand here. Dressed."
+			"text": "Oh... okay. I'll just\nstand here, all dressed."
 		},
 		"pray_first": {
-			"text": "I could unpick that!\nBut first, prove\nyou like me."
+			"text": "I could unpick that!\nBut first, prove\nyou like me!"
 		},
 		"won": [
 			{
 				"text": "You DO listen!\nNobody listens!"
 			},
 			{
-				"text": "My closet is open.\nThe good one.\nThe one in the back."
+				"text": "My closet is open\nnow, the good one,\nthe one in the back!"
 			},
 			{
-				"text": "And if she sews\nsomething on you,\nshow me first."
+				"text": "And if she sews\nsomething on you,\nshow ME first!"
 			}
 		],
 		"lost": [
 			{
-				"text": "So close! Or not!\nI was not counting."
+				"text": "So close! Or not! I\nwasn't counting!"
 			},
 			{
-				"text": "Come back whenever!\nOther questions.\nOther shoes."
+				"text": "Come back whenever!\nOther questions,\nother shoes!"
 			}
 		],
 		"hints_none": [
 			{
-				"text": "Nothing left!\nI checked every pocket!"
+				"text": "Nothing left! I checked\nevery single pocket!"
 			}
 		],
 		"hints_further": [
 			{
-				"text": "Go see more places first!"
+				"text": "Go see more places first,\nthen come tell ME gossip!"
 			}
 		],
 		"keepsake": [
@@ -431,7 +556,7 @@
 				"text": "My first costume!\nYou found the ball!"
 			},
 			{
-				"text": "I lent it to a friend.\nShe kept the face too."
+				"text": "I lent it to a friend,\nI never got it back."
 			},
 			{
 				"text": "Do not lend things.\nThat is my advice!"
@@ -443,52 +568,43 @@
 	},
 	"items": {
 		"card_pocket": {
-			"text": "I sew a pocket on you!\nIt holds ONE card! Wear\nit in your songs!"
+			"text": "I sew a pocket on you! It\nholds ONE card, and you\nwear it in your songs!"
 		},
-		"eraser": {
-			"text": "Your first 10 misses?\nErased! No damage!\nYour combo stays!"
-		},
-		"energy_drink": {
-			"text": "Fizzy! You start\nthe song with\nFULL health!"
+		"one_up": {
+			"text": "You fall, you get\nUP, with half your\nhealth! But only once!"
 		},
 		"super_mushroom": {
-			"text": "It is a hat! It takes\nthe first 25% of health\nyou would lose!"
-		},
-		"cape_feather": {
-			"text": "Let go of long notes\nearly! Not a miss!\nIt still heals!"
+			"text": "It's a hat! It takes the\nfirst 25% of health you\nwould lose!"
 		},
 		"starman": {
-			"text": "Sparkles! At 15% health\nnothing hurts you for\n8 seconds! Once!"
-		},
-		"note_block": {
-			"text": "Miss a note? So what!\nYour combo does\nNOT break!"
-		},
-		"yoshi_egg": {
-			"text": "Win 3 songs with it on\nand a 1-Up hatches!\nIt matches your shoes!"
-		},
-		"question_block": {
-			"text": "A surprise! Open it on\nthe map! I shook it.\nI know NOTHING!"
-		},
-		"red_berry": {
-			"text": "Red! My color!\nEvery 10 notes in a\nrow heal you 3%!"
-		},
-		"pink_berry": {
-			"text": "When you win, 1 EXP for\nevery 20 notes of your\nbest combo!"
-		},
-		"green_berry": {
-			"text": "Ew, green! Fine.\nWhen you win:\n20 more EXP!"
-		},
-		"skull": {
-			"text": "So edgy! Misses hurt\nyou double, but you\nget DOUBLE EXP!"
+			"text": "Sparkles! At 15% health\nnothing hurts you for 8\nseconds! Once!"
 		},
 		"p_balloon": {
-			"text": "On the map, you FLY\nto any open level!\nHold your cap!"
+			"text": "On the map, you FLY\nto any open level!\nHold on to your cap!"
 		},
 		"skip_ticket": {
-			"text": "It opens the road of a\nlevel! No EXP, no stars.\nI never tell!"
+			"text": "It opens the road of a\nlevel! No EXP, no stars,\nand I never tell!"
 		},
 		"star_shard": {
-			"text": "A REAL star! A bit of it.\nOne more star power!\nGoes with everything!"
+			"text": "One more STAR\nPOWER! It never lit\nup for me. RUDE!"
+		},
+		"yoshi_egg": {
+			"text": "Win 3 songs with it on\nand a 1-Up hatches! It\nmatches your shoes!"
+		},
+		"question_block": {
+			"text": "A surprise! Open it on the\nmap! I shook it and I\nknow NOTHING!"
+		},
+		"green_berry": {
+			"text": "Ew, green! Fine! Your\nfirst 15 BAD or SHIT hits\nturn into a SICK!"
+		},
+		"pink_berry": {
+			"text": "Pink makes you 2% more\nACCURATE! It counts for\nstars! It's SCIENCE!"
+		},
+		"two_faced_coin": {
+			"text": "Win, and it flips! DOUBLE\nEXP... or nothing at ALL!"
+		},
+		"spell_bookmark": {
+			"text": "It goes in a book! If a\ncastle beats you, start\nagain from its BOSS!"
 		},
 		"outfit_reimu_blue": {
 			"text": "Blue Reimu, for the\ncastles! It does nothing\nbut look PERFECT!"
@@ -497,16 +613,7 @@
 			"text": "Blue Marisa, for the\ncastles! Only looks!\nLooks are EVERYTHING!"
 		},
 		"outfit_marisa_green": {
-			"text": "I made it GREEN. Why?!\nMarisa wears it in the\ncastles. Only looks!"
-		},
-		"one_up": {
-			"text": "You fall, you get UP!\nWith half your health!\nOnly once!"
-		},
-		"two_faced_coin": {
-			"text": "Win, and it flips!\nDOUBLE EXP...\nor nothing at ALL!"
-		},
-		"diplopia": {
-			"text": "Two of EVERYTHING! It\nturns into a copy of an\nitem you carry!"
+			"text": "I made it GREEN! WHY?!\nMarisa wears it in the\ncastles, only for looks!"
 		}
 	},
 	"words": {

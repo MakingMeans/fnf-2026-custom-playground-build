@@ -313,6 +313,7 @@
     "glitcher",
     "glitcher-2026-ver",
     "yararara",
+    "ochame-kinou",
     "atrocity",
     "perfect-math",
     "laughing-fit",
@@ -357,7 +358,7 @@
    "difficulty": 9,
    "length": 217,
    "mechanics": [
-    "Dodge with SPACE"
+    "Stomps flip arrows"
    ]
   },
   "paranoia": {
@@ -459,7 +460,7 @@
   },
   "chaos": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 164,
    "mechanics": [
     "Dodge laser: SPACE",
@@ -643,7 +644,7 @@
   },
   "the-uprising": {
    "mod": "Friday Night Dustin'",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 279,
    "mechanics": [
     "Misses x2",
@@ -744,10 +745,11 @@
   },
   "powerscaling": {
    "mod": "Bikini Horrors",
-   "difficulty": 6,
+   "difficulty": 5,
    "length": 222,
    "mechanics": [
-    "Dodge punches"
+    "No healing in parts",
+    "Health drain in parts"
    ]
   },
   "paracetamol": {
@@ -760,12 +762,12 @@
   },
   "rempalago": {
    "mod": "Bikini Horrors",
-   "difficulty": 5,
+   "difficulty": 6,
    "length": 305,
    "mechanics": [
     "6 keys",
     "Health drain",
-    "Dodge karate chops"
+    "Locked arrows: SPACE"
    ]
   },
   "trick-or-trouble": {
@@ -789,9 +791,10 @@
   },
   "barnacles": {
    "mod": "Bikini Horrors",
-   "difficulty": 3,
+   "difficulty": 5,
    "length": 308,
    "mechanics": [
+    "Hide with SPACE",
     "No healing at the end"
    ]
   },
@@ -828,7 +831,7 @@
   },
   "mesmerizer": {
    "mod": "Vocaloid Pack",
-   "difficulty": 9,
+   "difficulty": 7,
    "length": 156,
    "mechanics": [
     "Hypnosis",
@@ -846,10 +849,10 @@
   },
   "looping-the-rooms": {
    "mod": "Vocaloid Pack",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 134,
    "mechanics": [
-    "Echo notes"
+    "Ink notes"
    ]
   },
   "young-girl-a": {
@@ -865,7 +868,8 @@
    "difficulty": 5,
    "length": 146,
    "mechanics": [
-    "No healing in the rain"
+    "No healing in the rain",
+    "Misses x2"
    ]
   },
   "kyu-kurarin": {
@@ -962,7 +966,7 @@
   },
   "tetoris": {
    "mod": "Vocaloid Pack",
-   "difficulty": 7,
+   "difficulty": 6,
    "length": 143,
    "mechanics": [
     "Rising board"
@@ -981,7 +985,8 @@
    "difficulty": 6,
    "length": 120,
    "mechanics": [
-    "Only the pills heal"
+    "Only the pills heal",
+    "Double miss damage"
    ]
   },
   "birdbrain": {
@@ -1003,7 +1008,7 @@
   },
   "so-sorry": {
    "mod": "Vocaloid Pack",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 198,
    "mechanics": [
     "12 HP",
@@ -1015,7 +1020,7 @@
    "difficulty": 7,
    "length": 149,
    "mechanics": [
-    "SPACE leeks",
+    "Middle notes",
     "Circling arrows"
    ]
   },
@@ -1039,7 +1044,7 @@
   },
   "rabbit-hole": {
    "mod": "Vocaloid Pack",
-   "difficulty": 9,
+   "difficulty": 8,
    "length": 162,
    "mechanics": [
     "Broken hearts",
@@ -1073,10 +1078,11 @@
   },
   "konton-boogie": {
    "mod": "Vocaloid Pack",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 155,
    "mechanics": [
-    "Spiked notes"
+    "Blue and Orange notes",
+    "Misses x2"
    ]
   },
   "im-talking-to-you": {
@@ -1101,7 +1107,7 @@
    "difficulty": 5,
    "length": 194,
    "mechanics": [
-    "SPACE claps"
+    "Middle notes"
    ]
   },
   "override": {
@@ -1117,7 +1123,7 @@
    "difficulty": 4,
    "length": 150,
    "mechanics": [
-    "Fake doors"
+    "Ink notes"
    ]
   },
   "kyu-kurarin-sekai": {
@@ -1152,7 +1158,8 @@
    "difficulty": 4,
    "length": 123,
    "mechanics": [
-    "Spiked notes"
+    "Blue and Orange notes",
+    "Misses x2"
    ]
   },
   "override-sekai": {
@@ -1173,7 +1180,7 @@
   },
   "rabbit-hole-metal": {
    "mod": "Vocaloid Pack",
-   "difficulty": 10,
+   "difficulty": 9,
    "length": 162,
    "mechanics": [
     "Broken hearts",
@@ -1249,14 +1256,18 @@
    "length": 190,
    "mechanics": [
     "Deadly Markov notes",
+    "Health drain",
     "Jump scares"
    ]
   },
   "epiphany-(lyrics)": {
    "mod": "Doki Doki Takeover Plus",
-   "difficulty": 8,
+   "difficulty": 9,
    "length": 190,
-   "mechanics": []
+   "mechanics": [
+    "Deadly Markov notes",
+    "Health drain"
+   ]
   },
   "markov": {
    "mod": "Doki Doki Takeover: Bad Ending",
@@ -1287,7 +1298,7 @@
    "length": 153,
    "mechanics": [
     "Burning fuse",
-    "Return bombs"
+    "Dodge bombs: SPACE"
    ]
   },
   "lo-fight-erect": {
@@ -1328,10 +1339,12 @@
   },
   "zavodila": {
    "mod": "Mid-Fight Masses",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 135,
    "mechanics": [
-    "Health drain"
+    "Health drain",
+    "Ghost notes",
+    "Empty presses hurt"
    ]
   },
   "gospel": {
@@ -1364,7 +1377,7 @@
   },
   "suffering-siblings-v3": {
    "mod": "Pibby: Apocalypse",
-   "difficulty": 9,
+   "difficulty": 10,
    "length": 494,
    "mechanics": [
     "Sword notes",
@@ -1421,7 +1434,7 @@
   },
   "silly-billy": {
    "mod": "Hit Single",
-   "difficulty": 6,
+   "difficulty": 7,
    "length": 375,
    "mechanics": [
     "Health drain",
@@ -1471,9 +1484,14 @@
   },
   "choma": {
    "mod": "Indie Cross: Crossed Out",
-   "difficulty": 6,
+   "difficulty": 7,
    "length": 350,
-   "mechanics": []
+   "mechanics": [
+    "Blue and orange bones",
+    "Ink notes",
+    "Soul battle",
+    "Jump scares"
+   ]
   },
   "vamp": {
    "mod": "VS VAMP",
@@ -1488,7 +1506,7 @@
    "difficulty": 3,
    "length": 95,
    "mechanics": [
-    "SPACE notes",
+    "Middle notes",
     "Health drain"
    ]
   },
@@ -1497,7 +1515,7 @@
    "difficulty": 4,
    "length": 133,
    "mechanics": [
-    "SPACE notes",
+    "Middle notes",
     "Health drain"
    ]
   },
@@ -1530,6 +1548,7 @@
    "length": 191,
    "mechanics": [
     "Health drain",
+    "Knife notes",
     "Clocks stop time"
    ]
   },
@@ -1543,7 +1562,7 @@
   },
   "blackened": {
    "mod": "FNF 2024 Copy-Paste",
-   "difficulty": 8,
+   "difficulty": 7,
    "length": 273,
    "mechanics": [
     "Object with SPACE",
@@ -1570,11 +1589,11 @@
   },
   "future-sound": {
    "mod": "Hatsune Miku: Project Funkin",
-   "difficulty": 3,
+   "difficulty": 4,
    "length": 205,
    "mechanics": [
     "Applause",
-    "SPACE claps"
+    "Middle notes"
    ]
   },
   "fantasy-girl-01": {
@@ -1582,7 +1601,7 @@
    "difficulty": 4,
    "length": 202,
    "mechanics": [
-    "SPACE claps"
+    "Middle notes"
    ]
   },
   "cutie-mew-mew-magic": {
@@ -1640,7 +1659,7 @@
   },
   "akage-reimagined": {
    "mod": "Akage Reimagined",
-   "difficulty": 8,
+   "difficulty": 7,
    "length": 138,
    "mechanics": [
     "Health hits",
@@ -1649,7 +1668,7 @@
   },
   "oeea": {
    "mod": "Vs OEEA Cat",
-   "difficulty": 10,
+   "difficulty": 8,
    "length": 107,
    "mechanics": [
     "Video covers screen",
@@ -1658,11 +1677,11 @@
   },
   "ghost-train": {
    "mod": "Ghost Train",
-   "difficulty": 8,
+   "difficulty": 6,
    "length": 154,
    "mechanics": [
     "Video covers screen",
-    "Invisible arrows"
+    "Vanishing arrows"
    ]
   },
   "hakurei-ii": {
@@ -1672,12 +1691,13 @@
    "mechanics": [
     "Star health",
     "Danmaku notes",
-    "Bomb with SPACE"
+    "Bomb with SPACE",
+    "Deathbomb"
    ]
   },
   "termination": {
    "mod": "QT",
-   "difficulty": 9,
+   "difficulty": 10,
    "length": 316,
    "mechanics": [
     "Dodge with SPACE",
@@ -1710,7 +1730,7 @@
   },
   "laughing-fit": {
    "mod": "Vocaloid Pack",
-   "difficulty": 8,
+   "difficulty": 5,
    "length": 117,
    "mechanics": [
     "Shaking arrows"
@@ -1721,7 +1741,7 @@
    "difficulty": 4,
    "length": 147,
    "mechanics": [
-    "SPACE leeks",
+    "Middle notes",
     "Circling arrows",
     "Tracing pages"
    ]
@@ -1737,7 +1757,7 @@
   },
   "yararara": {
    "mod": "Teto (YARARARA)",
-   "difficulty": 5,
+   "difficulty": 4,
    "length": 154,
    "mechanics": [
     "Health drain"
@@ -1745,7 +1765,7 @@
   },
   "world-of-chaos": {
    "mod": "ClubP Literature",
-   "difficulty": 2,
+   "difficulty": 5,
    "length": 255,
    "mechanics": [
     "Markov notes",
@@ -1779,9 +1799,15 @@
    "length": 247,
    "mechanics": [
     "Dodge with SPACE",
-    "Star power drain",
+    "STAR POWER drain",
     "Moving arrows"
    ]
+  },
+  "ochame-kinou": {
+   "mod": "Teto (Ochame Kinou)",
+   "difficulty": 3,
+   "length": 251,
+   "mechanics": []
   },
   "happy-ending": {
    "mod": "Vocaloid Cover",

@@ -19,11 +19,14 @@ import sys.FileSystem;
 class VocaloidGameOver extends GameOverCustom
 {
 	static inline final FOLDER:String = 'vocaloid-gameover';
-	/** Las que canta sobre todo Teto: `TETO_SONGS` de tools/ports/vocaloid.py, y Yararara. */
+	/** Las que canta sobre todo Teto: `TETO_SONGS` de tools/ports/vocaloid.py, Yararara y Ochame Kinou. */
 	static final TETO:Array<String> = ['teto-the-31st', 'spoken-for', 'tetoris', 'hito-mania', 'medicine', 'birdbrain', 'machine-love',
-		'toxic-gossip-train', 'im-talking-to-you', 'rot-for-clout', 'execution-clap', 'override', 'yararara'];
-	/** Las de Vocaloid que no son del escenario de video del pack: las dos del concierto, las de Project Funkin y Ghost Train (Miku y Teto). */
-	static final OTHERS:Array<String> = ['laughing-fit', 'ievan-polkka-bf-mix', 'future-sound', 'fantasy-girl-01', 'ghost-train', 'yararara'];
+		'toxic-gossip-train', 'im-talking-to-you', 'rot-for-clout', 'execution-clap', 'override', 'yararara', 'ochame-kinou'];
+	/** Las de Vocaloid que no son del escenario de video del pack: las dos del concierto, las de Project Funkin, Ghost Train, Ochame Kinou y Happy Ending. */
+	static final OTHERS:Array<String> = ['laughing-fit', 'ievan-polkka-bf-mix', 'future-sound', 'fantasy-girl-01', 'ghost-train', 'yararara',
+		'ochame-kinou', 'happy-ending'];
+	/** Las que cantan Miku y Teto a la vez: videos de las dos. */
+	static final BOTH:Array<String> = ['ghost-train', 'happy-ending'];
 	/** Lo que tarda en irse el video al reintentar. */
 	static inline final FADE:Float = 0.35;
 
@@ -46,7 +49,7 @@ class VocaloidGameOver extends GameOverCustom
 		#if (VIDEOS_ALLOWED && sys)
 		var song:String = Paths.formatToSongPath(PlayState.SONG.song);
 		if (PlayState.SONG.stage != 'vocaloid-video' && !OTHERS.contains(song)) return null;
-		var singers:Array<String> = song == 'ghost-train' ? ['miku_', 'teto_', 'both_'] : [TETO.contains(song) ? 'teto_' : 'miku_', 'both_'];
+		var singers:Array<String> = BOTH.contains(song) ? ['miku_', 'teto_', 'both_'] : [TETO.contains(song) ? 'teto_' : 'miku_', 'both_'];
 		var names:Array<String> = [for (who in singers) for (name in list(who)) name];
 		#if debug
 		// -deathvideo <nombre>: ese, para las capturas

@@ -104,7 +104,7 @@ class SongCounter
 		if (left >= max) return;
 		left = Std.int(Math.min(max, left + (free ? count : life.gain(count))));
 		play.ownScore = left;
-		FlxG.sound.play(Paths.sound('w10/recharge'), 0.5);
+		FlxG.sound.play(Paths.sound('mech/point_back'), 0.5);
 	}
 
 	/** Una nota buena: cuenta para la racha. */

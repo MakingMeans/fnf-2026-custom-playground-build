@@ -3,9 +3,9 @@
   w11/cloud, w11/rain   nubes y lluvia          w11/scribble   notas tachadas (Young Girl A)      w12/error   notas con error (Override)
   w12/eye               el ojo de Monitoring    w13/key        la llave de cuerda (Lore)          w13/pill, w13/pill-bad   pastillas (Medicine)
   w13/shells, w13/shot  cartuchos y escopetazo (Shotgun Shell)                                    w13/lie     el cartel de las mentiras (Blackened)
-  w13/objection         el sello OBJECTION!     w13/laugh      los JA de Laughing Fit             w14/eye     los ojos de Markov
+  w13/objection         el sello OBJECTION!     w13/laugh      los JA de Laughing Fit
   w14/chat              burbujas de chat        w14/quiz-*     las fichas del Quiz Time           w14/glitch  las interferencias de Unbeatable
-  w14/duck              la nota de pato         w14/stomp      el pisoton de MX                   w1x/bomb    la bomba que devuelve Whitty
+  w14/duck              la nota de pato                                                             w1x/bomb    la bomba que devuelve Whitty
   w2x/leek, -strum, -burst   el puerro          w2x/lasagna, w2x/lasagna-note                     wl/heart    el corazon roto
   w3x/hp                los HP de So Sorry      w3x/hands, -strum, -burst   las palmas            w3x/hud     los trozos del HUD roto
 Uso: python -B tools/build_w10_w3x_art.py [nombre...]   (los sonidos, con el ffmpeg de Krita)
@@ -380,27 +380,6 @@ def laugh():
 
 
 # ---------------------------------------------------------------- W14
-def markov_eyes():
-    rng = np.random.default_rng(14)
-    n = 230
-    img, d, p = canvas(n, 170)
-    halo = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(halo).ellipse([*p(4, 6), *p(226, 164)], fill=(20, 0, 6, 235))
-    halo = halo.filter(ImageFilter.GaussianBlur(8 * S))
-    halo.alpha_composite(img)
-    d = ImageDraw.Draw(halo)
-    almond = [(115 + math.cos(a) * 96, 85 + math.sin(a) * (56 if math.sin(a) < 0 else 46)) for a in np.linspace(0, math.tau, 80)]
-    poly(d, p, almond, (246, 232, 226, 255), 6)
-    for a in np.linspace(0, math.tau, 19)[:-1]:
-        q = a + rng.random() * .2
-        d.line([p(115 + math.cos(q) * 90, 85 + math.sin(q) * 46), p(115 + math.cos(q + .12) * 66, 85 + math.sin(q + .12) * 36), p(115 + math.cos(q) * 46, 85 + math.sin(q) * 34)],
-               fill=(200, 16, 30, 255), width=3 * S, joint='curve')
-    for r, c in ((40, INK), (36, (24, 116, 60, 255)), (26, (60, 200, 96, 255)), (10, INK)):
-        d.ellipse([*p(115 - r, 85 - r), *p(115 + r, 85 + r)], fill=c)
-    d.ellipse([*p(94, 60), *p(108, 74)], fill=WHITE)
-    save(halo, 'w14/eye.png', (n, 170))
-
-
 def chat():
     lines = (('Did you hear?', 0), ('No way!!', 1), ('Oh Miku!', 1), ('Pass it on', 0), ("That's not true!", 1), ('GOSSIP!', 0))
     font = os.path.join(FONTS, 'arial-rounded-mt-bold.ttf')
@@ -473,43 +452,6 @@ def duck():
             d.line([(154, 122), (122, 154)], fill=c, width=w)
         frames.append(outline(big, (255, 255, 255), 7, (255, 30, 50)))
     same_for_all('w14/duck', frames)
-
-
-def stomp():
-    """La bota de MX, que cae de punta (se dibuja mirando a la izquierda)."""
-    img, d, p = canvas(230, 210)
-    boot = [(84, 4), (164, 4), (168, 110), (214, 128), (220, 176), (38, 176), (12, 160), (22, 124), (78, 108)]
-    poly(d, p, boot, (118, 58, 26, 255), 9)
-    poly(d, p, [(92, 12), (112, 12), (106, 112), (42, 134), (34, 146), (28, 142), (34, 130), (84, 114)], (176, 96, 48, 255), 0)
-    poly(d, p, [(14, 170), (220, 170), (216, 200), (22, 200)], (52, 30, 24, 255), 8)
-    for x in range(34, 210, 28):
-        d.rectangle([*p(x, 184), *p(x + 14, 198)], fill=INK)
-    poly(d, p, [(80, 2), (168, 2), (166, 34), (82, 34)], (30, 60, 170, 255), 8)
-    save(outline(img.resize((230, 210), Image.LANCZOS), (255, 60, 40), 7, (255, 30, 20)), 'w14/stomp.png')
-
-
-# ---------------------------------------------------------------- W1X
-def bomb():
-    img, d, p = canvas(130, 140)
-    d.line([p(78, 40), p(88, 20), p(104, 18)], fill=INK, width=13 * S, joint='curve')
-    d.line([p(78, 40), p(88, 20), p(104, 18)], fill=(222, 190, 130, 255), width=6 * S, joint='curve')
-    d.ellipse([*p(12, 36), *p(106, 130)], fill=INK)
-    d.ellipse([*p(18, 42), *p(100, 124)], fill=(44, 42, 58, 255))
-    d.chord([*p(18, 42), *p(100, 124)], 20, 150, fill=(26, 24, 36, 255))
-    d.ellipse([*p(32, 54), *p(52, 72)], fill=(210, 210, 226, 255))
-    d.polygon([p(64, 36), p(88, 46), p(82, 58), p(60, 48)], fill=(90, 88, 108, 255), outline=INK, width=4 * S)
-    for r0, r1, c in ((21, 9, (255, 120, 24, 255)), (13, 5, (255, 236, 130, 255))):
-        poly(d, p, star(108, 17, r0, r1, 7), c, 0)
-    save(outline(img.resize((130, 140), Image.LANCZOS), (255, 255, 255), 5, (255, 90, 20)), 'w1x/bomb.png')
-
-
-# ---------------------------------------------------------------- W2X
-def badge(ring, inside, alpha=255):
-    img, d, p = canvas(120, 120)
-    d.ellipse([*p(4, 4), *p(116, 116)], fill=INK)
-    d.ellipse([*p(9, 9), *p(111, 111)], fill=ring)
-    d.ellipse([*p(18, 18), *p(102, 102)], fill=inside + (alpha,))
-    return img
 
 
 def burst(name, colors):
@@ -708,7 +650,7 @@ def sounds():
 
 
 # battery, ego, rumors, fuse, thermometer y applause ya no se dibujan: los contadores son la barra de Whitty (tools/build_mechanics_art.py)
-ALL = (clouds, scribble, error, eye, key, pills, shells, trial, laugh, markov_eyes, chat, quiz, interference, duck, stomp, bomb,
+ALL = (clouds, scribble, error, eye, key, pills, shells, trial, laugh, chat, quiz, interference, duck, bomb,
        leek, lasagna, hearts, hands, broken_hud, sounds)
 if __name__ == '__main__':
     for f in ALL:

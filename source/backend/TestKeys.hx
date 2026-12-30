@@ -35,6 +35,7 @@ class TestKeys
 	public static function startSong()
 	{
 		used = killing = false;
+		#if debug if (Sys.args().contains('-botcounts')) used = true; #end // -botcounts: lo del bot suma puntos y precision (docs/guides/testing.md)
 		if (!states.OverworldState.onSecondSong()) plainWin = fullWin = false;
 		label = null;
 	}

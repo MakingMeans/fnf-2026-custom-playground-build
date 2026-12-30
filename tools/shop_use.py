@@ -88,21 +88,21 @@ def useful(key, s):
     if heavy and s['level'] >= 5: out.add('iron_plate')
     if not own and (dry or any(k in ('health', 'steady') for k in kinds)): out.add('energy_drink')
     if any(k in ('misses', 'fc', 'sloppy') for k in kinds): out.add('eraser')
-    if 'combo' in kinds: out |= {'note_block', 'pink_berry'}
+    if 'combo' in kinds: out.add('note_block')
+    if 'accuracy' in kinds: out |= {'pink_berry', 'green_berry'}
+    if 'sloppy' in kinds: out.add('green_berry')
     if s['holds'] >= 100 or 'holds' in kinds or has(s, 'heavy holds', 'only holds heal'): out.add('cape_feather')
     rate = s['notes'] / max(1, s['seconds'])
     if rate >= 4: out.add('p_switch')
     if s['last30'] >= 150: out.add('gray_p_switch')
-    if s['seconds'] <= 130: out.add('green_berry')
+
     if s['seconds'] >= 240: out.add('lucky_penny')
     if s['seconds'] >= 300 or 'gold_coin' in s['raw']: out.add('gold_coin')
     if s['level'] <= 3 and s['seconds'] >= 180: out.add('two_faced_coin')
     if 'skull' in s['raw'] or s['level'] <= 2: out.add('skull')
     if has(s, 'at the end', 'broken hud', 'blackouts', 'video covers', 'closing darkness'): out.add('pocket_watch')
     if s['level'] <= 3: out.add('yoshi_egg')
-    if s['level'] >= 7: out.add('plan_c')
-    if len(kinds) >= 2 and s['level'] >= 5: out.add('r_key')
-    if s['notes'] >= 840: out.add('twitter_old')
+    if s['notes'] >= 800: out.add('twitter_old')
     return out
 
 

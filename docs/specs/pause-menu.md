@@ -50,7 +50,7 @@ Psych, y los sonidos son los de Touhou 11. Se pidió el 20/12/2026 para antes de
 
 ## Invariantes (no romper)
 
-- Las pausas propias de cada mod (`pauseMenuFactory`: Mario, Sonic, WoC, Gorefield, Dustin, Hakurei, DDTO, Bikini) no se tocan. A la de DDTO se le quitó su «Practice Mode» (él, 27/12/2026): era la única que lo tenía y, desde el mapa, dejaba ganar el nodo con sus estrellas sin poder morir.
+- Las pausas propias de cada mod (`pauseMenuFactory`: Mario, Sonic, WoC, Gorefield, Dustin, Hakurei, DDTO, Bikini) no se tocan. A la de Mario's Madness se le quitó su «Botplay», que salía en Freeplay (él, 29/12/2026): en ninguna pausa hay ya nada que pase la canción solo (Toggle Practice Mode y Toggle Botplay de Psych, solo en modo charting). A la de DDTO se le quitó su «Practice Mode» (él, 27/12/2026): era la única que lo tenía y, desde el mapa, dejaba ganar el nodo con sus estrellas sin poder morir.
 - `openOptions()`, `exitToMenu()`, `restartSong()` y `songName` siguen estáticos: los usan las pausas propias, los
   escenarios, Lua y `SongTester`.
 - Lo que ve el jugador, en inglés. Los dibujos se rehacen con `tools/build_pause_th11.py`, nunca a mano.

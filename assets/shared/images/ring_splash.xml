@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ring_splash.png">
+	<SubTexture name="splash0000" x="0" y="0" width="189" height="271" frameX="-33" frameY="-12" frameWidth="262" frameHeight="299"/>
+	<SubTexture name="splash0001" x="191" y="0" width="214" height="266" frameX="-28" frameY="-22" frameWidth="262" frameHeight="299"/>
+	<SubTexture name="splash0002" x="407" y="0" width="252" height="292" frameX="-5" frameY="-6" frameWidth="262" frameHeight="299"/>
+	<SubTexture name="splash0003" x="661" y="0" width="262" height="299" frameX="0" frameY="0" frameWidth="262" frameHeight="299"/>
+</TextureAtlas>

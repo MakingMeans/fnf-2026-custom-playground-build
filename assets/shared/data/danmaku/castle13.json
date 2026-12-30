@@ -48,6 +48,20 @@
 			{"who": "boss", "face": "happy", "text": "Mine! It's a STAR! That's the biggest size they make!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "I think you found the OFF button, was it my forehead?"},
+			{"who": "player", "face": "neutral", "text": "It was your forehead"},
+			{"who": "boss", "face": "surprised", "text": "It was there the whole time?! Nobody tells me anything!"},
+			{"who": "player", "face": "worried", "text": "Please don't press it again"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "Your laser won, can it come over and play with my sun?"},
+			{"who": "player", "face": "happy", "text": "Sure, if your sun's home by midnight, ze"},
+			{"who": "boss", "face": "confused", "text": "It's a sun, it doesn't know what midnight is"},
+			{"who": "player", "face": "confident", "text": "Then they're gonna get along great"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 390, "time": 30, "drift": 50, "every": 2.78, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH13_SPARKS", "SH13_FIREBALL"]},
 		{"bar": 0, "name": "Fusion Sign \"Somebody Fed the Sun\"", "hp": 450, "time": 38, "drift": 36, "every": 7.2, "moveAt": 3.0, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH13_SUNLETS", "SH13_FEEDING"]},
@@ -55,6 +69,6 @@
 		{"bar": 1, "name": "Reactor Sign \"Please Do Not Lean on the Rods\"", "hp": 480, "time": 42, "at": [128, 56], "drops": {"point": 3}, "patterns": ["SH13_RODS", "SH13_HEAT", "SH13_STEAM"]},
 		{"bar": 2, "name": "Furnace Sign \"Every Road Ends at the Chimney\"", "hp": 500, "time": 42, "at": [128, 64], "drops": {"point": 3, "life": 1}, "patterns": ["SH13_INTAKE", "SH13_EXHAUST"]},
 		{"bar": 3, "name": "Atomic Sign \"Warm-Up Laps for a Small Star\"", "hp": 440, "time": 34, "drift": 46, "every": 3.2, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH13_LAPS", "SH13_STRIDE", "SH13_STEAMING"]},
-		{"bar": 4, "name": "Sun Sign \"The Day Nobody Turned Off\"", "hp": 540, "time": 50, "drift": 40, "every": 5.68, "moveAt": 1.9, "pull": {"force": 34}, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH13_LOOSE_SUNS", "SH13_FLARES", "SH13_NOON"]}
+		{"bar": 4, "name": "Sun Sign \"The Day Nobody Turned Off\"", "hp": 540, "time": 50, "drift": 40, "every": 5.68, "moveAt": 1.9, "pull": {"force": 34}, "keep": true, "drops": {"point": 6}, "patterns": ["SH13_LOOSE_SUNS", "SH13_FLARES", "SH13_NOON"]}
 	]
 }

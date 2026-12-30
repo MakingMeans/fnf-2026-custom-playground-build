@@ -73,13 +73,13 @@ class SoulNoteSubState extends MusicBeatSubstate
 		page.add(line);
 		if (answer)
 		{
-			page.add(UndertaleUI.text(X, Y + 126, W, 'It answered you:', FADED, CENTER));
+			page.add(UndertaleUI.text(X, Y + 126, W, backend.GameLines.at('soul_paper'), FADED, CENTER));
 			for (i => text in note.says.split('\n')) page.add(UndertaleUI.text(X + 60, Y + 186 + i * 76, W - 120, text, INK, CENTER));
 		}
 		else
 		{
 			for (i => text in note.text.split('\n')) page.add(UndertaleUI.text(X + 56, Y + 116 + i * 38, W - 80, text, INK));
-			page.add(UndertaleUI.text(X, Y + 398, W, 'There is a code on the back:', FADED, CENTER));
+			page.add(UndertaleUI.text(X, Y + 398, W, backend.GameLines.at('soul_paper', 1), FADED, CENTER));
 			page.add(UndertaleUI.text(X, Y + 432, W, note.code, CODE, CENTER, 48));
 		}
 		if (notes.length > 1) page.add(UndertaleUI.text(X, Y + 488, W, '<  ${cur + 1} / ${notes.length}  >', FADED, CENTER));

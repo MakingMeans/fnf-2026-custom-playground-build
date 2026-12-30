@@ -174,11 +174,7 @@
 			"missions": [
 				{
 					"type": "accuracy",
-					"value": 91
-				},
-				{
-					"type": "with",
-					"key": "purple"
+					"value": 95
 				}
 			]
 		},
@@ -217,6 +213,10 @@
 					"type": "dodge",
 					"value": 2,
 					"text": "Take 2 hits or fewer to the heart"
+				},
+				{
+					"type": "key",
+					"key": "world13_key"
 				}
 			],
 			"item": "ice_flower"
@@ -253,7 +253,7 @@
 				},
 				{
 					"type": "misses",
-					"value": 40
+					"value": 30
 				}
 			]
 		},
@@ -306,6 +306,7 @@
 			"fps": 6,
 			"name": "Shotgun Shell",
 			"song": "shotgun-shell",
+			"item": "plan_c",
 			"week": "fp_entity",
 			"difficulty": "",
 			"world": "",
@@ -434,6 +435,7 @@
 			"fps": 0,
 			"name": "Fate - Gotta Go",
 			"song": "fate",
+			"keyItem": "shutdown_note",
 			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
@@ -698,8 +700,8 @@
 		{"image": "overworld/world13/tiles", "anim": "t0016", "fps": 0, "x": 48, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0001", "fps": 0, "x": 56, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0006", "fps": 0, "x": 72, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world13/tiles", "anim": "t0025", "fps": 0, "x": 80, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world13/tiles", "anim": "t0025", "fps": 0, "x": 88, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 80, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 88, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 96, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 104, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 112, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
@@ -723,8 +725,8 @@
 		{"image": "overworld/world13/tiles", "anim": "t0000", "fps": 0, "x": 48, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0001", "fps": 0, "x": 56, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0006", "fps": 0, "x": 72, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world13/tiles", "anim": "t0025", "fps": 0, "x": 80, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world13/tiles", "anim": "t0025", "fps": 0, "x": 88, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 80, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 88, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 96, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 104, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/tiles", "anim": "t0009", "fps": 0, "x": 112, "y": 64, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
@@ -1058,7 +1060,13 @@
 		{"image": "overworld/world13/props", "anim": "skull", "fps": 0, "x": 96, "y": 56, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/props", "anim": "skull", "fps": 0, "x": 128, "y": 56, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world13/props", "anim": "skull", "fps": 0, "x": 176, "y": 112, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world13/props", "anim": "skull", "fps": 0, "x": 208, "y": 80, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false}
+		{"image": "overworld/world13/props", "anim": "skull", "fps": 0, "x": 208, "y": 80, "flipX": true, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/raymond_statue", "anim": "raymond_lit", "fps": 0, "x": 136, "y": 7, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_lit", "fps": 0, "x": 43, "y": 36, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_lit", "fps": 0, "x": 201, "y": 40, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_lit", "fps": 0, "x": 77, "y": 57, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_lit", "fps": 0, "x": 146, "y": 100, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_lit", "fps": 0, "x": 73, "y": 124, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"}
 	],
 	"paths": [
 		{

@@ -218,6 +218,8 @@ class PlatformState extends MusicBeatState
 	var card:FlxSprite;
 	/** Ya tiene la carta: aceptar vuelve al mapa. */
 	var finished:Bool = false;
+	/** El punto del nivel que se mira, sin BF y sin topes: el interruptor ya pulsado, al volver a entrar. null: a BF. */
+	var watching:Array<Float> = null;
 
 	/** Suelto, desde PLATFORMING del menu principal (PlatformListState): no da nada y al acabar se vuelve a la lista. */
 	var free:Bool = false;
@@ -279,6 +281,7 @@ class PlatformState extends MusicBeatState
 		add(coins = new PlatformCoins(world));
 		makeBlocks();
 		makeCassettes();
+		makeNotice();
 		makeFlags();
 		makeGoal();
 		makeThings();
@@ -319,6 +322,9 @@ class PlatformState extends MusicBeatState
 		if (again)
 		{
 			finished = locked = true;
+			bf.visible = false; // solo la vista del boton pulsado, centrada (el, 29/12/2026)
+			watching = [(world.buttonAt()[0] + 1) * TILE, (world.buttonAt()[1] + 0.5) * TILE];
+			look();
 			var card:Map<String, String> = ['CARD' => info.name];
 			say(backend.GameLines.at('switch_done', 0, card), FlxColor.WHITE, backend.GameLines.at('switch_done', 1, card));
 		}
@@ -712,6 +718,26 @@ class PlatformState extends MusicBeatState
 			cassettes.push({char: char, full: one, hollow: two});
 		}
 
+	/** El cartel de los bloques negros (el, 29/12/2026): en la ultima tierra antes de los primeros, mientras el interruptor negro este sin pulsar. Su frase sale al ponerse delante. */
+	var notice:FlxSprite;
+
+	function makeNotice()
+	{
+		if (level != 'cataclysm' || world.solid.contains('black')) return;
+		for (x in 0...world.columns)
+			for (y in 0...world.lines)
+			{
+				if (PlatformWorld.colorOf(world.at(x, y)) != 'black') continue;
+				var edge:Int = x;
+				while (edge > 0 && world.at(edge - 1, y) != '#') edge--;
+				notice = new FlxSprite().loadGraphic(Paths.image('platform/notice'));
+				notice.antialiasing = false;
+				notice.setPosition(edge * TILE - notice.width - 4, y * TILE - notice.height);
+				add(notice);
+				return;
+			}
+	}
+
 	function makeFlags()
 		for (at in world.checks)
 		{
@@ -965,6 +991,8 @@ class PlatformState extends MusicBeatState
 		if (Sys.args().contains('-platform-tour') && !locked && Std.int(time / TOUR) > stop && stop < 8) // -platform-tour: nueve paradas, de punta a punta
 			jumpTo(Std.int((world.columns - 12) * (stop = Std.int(time / TOUR)) / 8) + 2);
 		#end
+		if (notice != null && !locked && !falling && feetX() > notice.x - 12 && feetX() < notice.x + notice.width + 12 && Math.abs(feetY() - notice.y - notice.height) < 72)
+			tell(backend.GameLines.at('platform_notice'), 0.8);
 		hintTime -= elapsed;
 		hint.alpha = FlxMath.bound(hintTime * 2, 0, 1);
 		if (box != null && box.visible) typeBox(elapsed);
@@ -2049,6 +2077,11 @@ class PlatformState extends MusicBeatState
 		// con BF, y no por su cuenta: si cada uno se redondeara por su lado, temblaria un pixel
 		if (focus < 0) x = fine(lens.sideways(drawX - VIEW_W / 2, feetNow));
 		y = focusFeet < 0 && !lens.pinned() ? drawY - fine(feetNow - y) : fine(y); // parada en un borde, el fondo no baila con BF
+		if (watching != null)
+		{
+			x = fine(watching[0] - VIEW_W / 2);
+			y = fine(watching[1] - VIEW_H / 2);
+		}
 		if (quakeLeft > 0)
 		{
 			quakeLeft -= FlxG.elapsed;
@@ -2367,7 +2400,7 @@ class PlatformState extends MusicBeatState
 		var ground:Float = world.state.y / 256 + PlatformWorld.HEIGHT;
 		var here:Float = world.state.x / 256 + PlatformWorld.WIDTH / 2;
 		makeRaymond();
-		herX = here + Math.min(148, stopping() + 92);
+		herX = Math.min(edgeAhead() - 14, here + Math.min(148, stopping() + 92));
 		herY = ground;
 		her.flipX = true;
 		// de golpe, con BF todavia andando: donde no habia nadie, esta ella. Sin luces ni parpadeos (el, 26/12/2026); y luego frena el, no al reves (el, 27/12/2026)
@@ -2478,6 +2511,15 @@ class PlatformState extends MusicBeatState
 	{
 		var speed:Float = Math.abs(world.state.vx);
 		return (PlatformWorld.REACT * speed + speed * speed / 80) / 256;
+	}
+
+	/** Donde se acaba el suelo que pisa BF, hacia la derecha: hasta ahi llega ella sin quedarse en el aire. */
+	function edgeAhead():Float
+	{
+		var x:Int = Std.int(feetX() / TILE), y:Int = Math.round(feetY() / TILE);
+		while (y < world.lines - 1 && world.at(x, y) != '#') y++;
+		while (x < world.columns && world.at(x, y) == '#' && world.at(x, y - 1) != '#') x++;
+		return x * TILE;
 	}
 
 	/** Ella, donde diga `herX` y `herY`. */
@@ -2620,9 +2662,7 @@ class PlatformState extends MusicBeatState
 
 	function goAway()
 	{
-		var edge:Float = 0; // donde se acaba el suelo
-		var last:Int = world.file.race == null ? world.columns : world.file.race.x + 16; // detras del precipicio sigue el nivel: la carrera
-		for (x in 0...last) if (world.at(x, world.lines - 1) == '#') edge = (x + 1) * TILE;
+		var edge:Float = edgeAhead(); // el borde del precipicio que tiene delante; al otro lado sigue el nivel, con la carrera (el, 29/12/2026: cruzaba el foso por el aire)
 		her.flipX = false;
 		her.animation.play('walk');
 		var steps:Float = 0;

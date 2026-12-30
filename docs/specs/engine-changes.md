@@ -37,7 +37,7 @@ Fuente: `git diff 3af9163 -- source/` (commits + cambios sin commitear a 05/12/2
 | `backend/Paths.hx` | `localTrackedAssets` sin repetidos; imágenes solo en la gráfica aunque "GPU Caching" esté apagado; al volver de una canción se suelta todo; copia legible de una imagen que solo está en la gráfica | `forceGPUCaching`, `gpuCaching()`, `freeOnNextMenu`, `clearAllMemory()`, `readablePixels(graphic)` |
 | `backend/ui/PsychUIDropDownMenu.hx` | Registro de listas abiertas para que el clic no atraviese | `static openMenus`, `lastItemClick`, `mouseOnOpenList()` |
 | `backend/ui/PsychUIButton.hx`, `PsychUICheckBox.hx` | Ignoran el clic si cae en una lista abierta | — |
-| `objects/Character.hx` | Atlas: pide el símbolo exacto si existe; un atlas de Animate por animación (campo `atlas`, 18/12/2026); `hitbox` opcional en el JSON (`[ancho, alto]`: tamaño fijo en vez de `updateHitbox`, para personajes cuyo motor no lo recalcula al escalar, como Crossed Out; 18/12/2026) | `mainAtlas`, `animAtlas`, `loadExtraAtlas()` |
+| `objects/Character.hx` | Atlas: pide el símbolo exacto si existe; un atlas de Animate por animación (campo `atlas`, 18/12/2026); `hitbox` opcional en el JSON (`[ancho, alto]`: tamaño fijo en vez de `updateHitbox`, para personajes cuyo motor no lo recalcula al escalar, como Crossed Out; 18/12/2026); `holdMiss`: la pose de fallo dura `singDuration`, como la de una nota, y no hasta que acaba su animación (Codename 1.0.1, Friday Night Dustin'; 30/12/2026) | `mainAtlas`, `animAtlas`, `loadExtraAtlas()`, `holdMiss` |
 | `objects/VideoSprite.hx` | El "mantener para saltar" de Psych (círculo suelto, ENTER) es ahora `HoldToSkip`: Esquivar o ENTER, con texto | `skip()`, `skipper` |
 | `objects/Note.hx` | `followStrumNote` suma al final lo que pide `ArrowMods.current.warp(...)` (espiral: el desvío de cada nota crece con su distancia a la flecha; 22/12/2026, sin efecto si no hay modchart). Tipo de nota `Black Note` (flechas negras), que sale en el editor de charts; `splashSkin` vacío = splash por defecto; el cuerpo de las notas largas se centra con su propio ancho y no con el de la cola (Psych lo dejaba a un lado si medían distinto: Murder Drones, 8 px; Ourple Guy, 10; 20/12/2026) | `BLACK_NOTE` |
 | `objects/NoteSplash.hx`, `backend/Song.hx` | Campo opcional `splashRGB` del chart: con `disableNoteRGB`, las chispas (splashes) se tiñen igualmente con el color de cada flecha (las dos Glitcher de Hex, 21/12/2026) | `SwagSong.splashRGB` |
@@ -108,6 +108,7 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 
 ### Game over y pausa
 - `GameOverSubstate.custom:GameOverCustom` (null = normal). Lo pone el escenario; `resetVariables()` lo vuelve a null.
+  `skullSounds`: si muere la calavera de Mario's Madness, con su música y su cuchillo aunque haya game over propio (Termination, 30/12/2026).
   `lateEnd`: al confirmar, la música sigue y es el game over propio quien la corta y pone la final con `sub.playEnd()`. `wholeLastFrame`: con un atlas de Animate, la animación no acaba hasta que se ve entero su último fotograma (`sub.animationOver()`).
 - `GameOverSubstate.centeredZoom:Float` (0 = la cámara de siempre): BF centrado desde el primer momento, sin giro y con ese zoom. Lo pone el escenario (Funky Murder Night).
   GameOverSubstate llama a `custom.create()` (tras crear personaje y música), `update()`, `canConfirm()` (ACCEPT),
@@ -270,10 +271,11 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 | `states/stages/` | `ClubStage` | World of Chaos (cámara/eventos de Codename propios) |
 | `states/stages/` | `ProjectFunkinStage` → `FutureSoundStage`, `ConcertStage` → `FantasyGirlStage`, `VocaloidMikuStage`; `LaunchSequenceStage` | Hatsune Miku: Project Funkin (y las dos del pack Vocaloid con Miku) y Evil B01-K1LL3R |
 | `states/stages/` | `CrossedOutStage`, `ChomaStage` | Indie Cross: Crossed Out (lógica sacada del exe). Choma añade una cámara (`camChoma`, las cajas) entre `camGame` y `camHUD` |
-| `states/stages/` | `OurpleStage` | Vs Ourple Guy (5 escenarios `ourple-*`): HUD pixel del exe rehecho, flechas ×8 (`daPixelZoom`, vuelve a 6 al salir), eventos del exe (`tweenZoom`, `setNotePosition`, `PlayVideoSprite`, `dismantledShader`), `hudAssets`/`stars` para los Lua del mod, cámara del game over al centro del muerto |
+| `states/stages/` | `OurpleStage` | Vs Ourple Guy (5 escenarios `ourple-*`): HUD normal del exe rehecho (barra a mano, pizzas, iconos fijos, estrellas; el pixel no lo usa ninguna de las cinco), eventos del exe (`tweenZoom`, `setNotePosition`, `PlayVideoSprite`, `dismantledShader`), `hudAssets`/`stars` para los Lua del mod, cámara del game over al centro del muerto |
 | `backend/` | `ArrowMods` | Mini `modManager` (22/12/2026): tabla de eventos `set` / `ease` / `pulse` por paso de canción (`x`, `y`, `spread`, `swap`, `drunk`, `tipsy`, `beat`, `bounce`, `spiralX/Y` + `Period`/`Offset`, `spin`, `hop`) que mueve las flechas y, vía `Note.followStrumNote`, las notas; `strength` 0 con la carta o el bloque morado. Lo usan Glitcher 2026, Mortal Dash, Space Girl y Bird Brain. **24/12/2026**: por fila (el nombre acabado en `#0`, la tuya, o `#1`, la del rival), `sway`, `brake`, `boost`, `ripple`, `pull()` y `stretch()` (Swing's Hell Tequilla) y los movimientos de Unbeatable (`UnbeatableMods`). Ver `songs.md` |
 | `states/stages/objects/` | `ScreenFx`, `CamSway`, `PulseVignette`, `TotEye` | Cromática y cortes de imagen sobre cámaras; desplazamiento de `camFollow` y de zoom (por `defaultCamZoom`); viñeta de color que late; ojo de Trick or Trouble compartido con Bird Brain |
 | `states/stages/` | `Glitcher2026Stage` (sobre `HexStage`), `DroneFxStage` → `MortalDashStage`, `SpaceGirlStage` (sobre `FunkyMurderStage`), `BirdBrainStage` (sobre `VocaloidVideoStage`) | Efectos y modcharts del bloque 5 |
+| `states/stages/objects/` | `HitPopup` | Lo que acaba de sacar `popUpScore` (calificación, combo y números), una vez por nota, para que el escenario lo ponga donde su mod: `HitPopup.take(play)` en su `goodNoteHit` (Ourple Guy y Doki Doki, 30/12/2026) |
 | `states/stages/objects/` | `SonicHUD`, `SonicLyrics`, `SonicRatings`, `SonicSplashes`, `DokiHUD`, `DustinHUD`, `GorefieldHUD`, `GorefieldTrail`, `HakureiHUD` | HUD, letras, splashes y rastros de los mods |
 | `states/stages/objects/` | `Prey*` (`Floors`, `HUD`, `Hazards`, `Lights`, `SkyParade`, `Splashes`), `DSWriting`, `ExtraSingers`, `BackgroundImageLoader`, `LazyCharacters` | Piezas de Prey, dibujo de No Party, cantantes extra (`extra-singers.json`), carga por fases en otro hilo (Cataclysm, Crossed Out, Choma), personajes a demanda (Bikini Horrors; `fromList` con una lista propia, Crossed Out; `preload(desde, hasta)`, para empezar a mitad de Pool-Parti) |
 | `backend/` | `Checkpoints` | Puntos de control (24/12/2026): al perder un duelo, volver al principio de la fase con lo que se llevaba. Usa lo de la jeringa (`RewindSubState.gearOf`, que guarda bloque, objetos y carta de quien juega) |
@@ -292,6 +294,60 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 
 Detalle: `docs/OVERWORLD.md` (mapa, editor, danmaku) y `docs/SONG_PORTS.md` (canciones portadas, códigos).
 
+## Los sonidos de las mecánicas (30/12/2026)
+
+Los eligió él en `docs/SUPER_SONIDOS.html`: de 58, 45 cambian y 13 se quedan. Los hace `tools/build_mechanic_sounds.py` en `sounds/mech/`, **uno por sitio**, porque varios de los de antes sonaban en sitios distintos y
+para cada uno eligió otro; salen tan fuertes como se oía el que sustituyen (`loud`, en `tools/sounds_page.py`), así que en el código solo cambia el nombre. Los de antes siguen en su carpeta y dan la medida.
+La nota de anillo, el contador en rojo, la risa de Laughing Fit, el aviso y la esquiva de ESPACIO, los de Rot for Clout, Your Demise, Yourself, la salvación de un objeto, el bloque «!», el bostezo y el rebobinado no cambian.
+
+| Sonido (número de Sonic 3) | Dónde suena | Antes |
+|---|---|---|
+| `row` (5D) | Cae una fila gris | `w9/row` |
+| `clear` (63) | Se borra una fila | `w9/clear` |
+| `topout` (35) | El tablero se llena | `w9/topout` |
+| `pill` (38) | Coges una pastilla buena | `w13/pill` |
+| `pill_bad` (44) | Coges una pastilla mala | `w13/pill-bad` |
+| `peep_open` (76) | Se abre la mirilla | `w12/open` |
+| `peep_hide` (42) | Te escondes a tiempo | `w12/hide` |
+| `peep_caught` (37) | Te ve | `w12/caught` |
+| `bad_note` (B2) | Tocas una nota mala | `w12/error` |
+| `broken_heart` (3D) | Tocas un corazón roto | `wl/break` |
+| `point_back` (33) | Recuperas un punto | `w10/recharge` |
+| `quiz` (A9) | Sale una pregunta | `w14/quiz` |
+| `quiz_right` (63) | Aciertas la pregunta | `w14/right` |
+| `quiz_wrong` (B2) | Fallas la pregunta | `w14/wrong` |
+| `rumor` (38) | Llega un rumor | `w14/message` |
+| `derail` (59) | El tren descarrila | `w14/derail` |
+| `leek` (42) | Giras el puerro | `w2x/leek` |
+| `no_signal` (45) | Tocas una nota sin señal | `w8/nosignal` |
+| `no_heal` (85) | Se acaba la cura | `w7/noheal` |
+| `heal_again` (84) | Vuelve la cura | `w7/heal` |
+| `six_keys` (AF) | Vienen las 6 teclas | `cards/equip` |
+| `captcha` (99) | Sale el captcha | `cards/move` |
+| `captcha_ok` (63) | Marcas el captcha | `cards/equip` |
+| `captcha_fail` (B2) | Se te pasa el captcha | `danmaku/boss_hit_low` |
+| `wake` (46) | Te despiertas | `w9/wake` |
+| `wind` (94) | Das cuerda al traje | `w13/wind` |
+| `wind_ok` (63) | Le das cuerda a tiempo | `w10/recharge` |
+| `spring` (37) | Salta el resorte | `w13/spring` |
+| `lie` (50) | Sale una mentira | `w13/lie` |
+| `objection` (5F) | Protestas a tiempo | `w13/objection` |
+| `lie_passed` (B2) | Se te pasa la mentira | `w12/caught` |
+| `pump` (76) | Cargan la escopeta | `w13/pump` |
+| `shot` (B4) | El escopetazo | `w13/shot` |
+| `blackout_thunder` (overworld/thunder_near) | El relámpago del apagón | `w7/thunder` |
+| `burnt` (70) | Tocas un cupcake quemado | `w6/burnt` |
+| `markov` (37) | Tocas una nota de Markov | `w12/caught` |
+| `hud_broken` (A8) | Se rompe el marcador | `w12/error` |
+| `lasagna` (39) | La lasaña | `w2x/splat` |
+| `stomp` (61) | El pisotón | `w14/stomp` |
+| `hit` (6E) | Te da un ataque | `qt/sawbladeHit` |
+| `ring` (33) | Ganas un anillo | `danmaku/item` |
+| `mushroom_gone` (3D) | Se gasta la Super Mushroom | `danmaku/damage` |
+| `p_switch` (AE) | Empieza el P-Switch | `danmaku/power` |
+| `unlock_press` (5B) | Sueltas las flechas, pulsación a pulsación | `cards/move` |
+| `unlocked` (3D) | Las flechas quedan sueltas | `cards/equip` |
+
 ## Sonidos de Sonic 3 (26/12/2026)
 
 Los eligió él de oído, entre los de antes y varias propuestas (`.claude/s3k/sonidos_sonic3.html`, local). Los hace `tools/build_s3k_sounds.py` en `sounds/s3k/`, cada uno al volumen del que
@@ -302,7 +358,7 @@ sustituye. Los de antes siguen en su carpeta. Donde no salen aquí, no cambian: 
 | `recharge` (41), `shutdown` (85) | Hito Mania: la batería sube y se acaba | `w10/recharge`, `w10/shutdown` |
 | `bolt` (79) | Midnight: empieza un apagón | `w7/powercut` |
 | `ice` (80) | Thermal Shock: nota de hielo | `w13/chill` |
-| `boom` (4E), `bumper` (AA) | Bombas de Ballistic y de Overhead (te da o la devuelves) y medidor lleno de Thermal Shock y Ballistic | `w1x/boom`, `w1x/return` |
+| `boom` (4E); `bumper` (AA), sin uso desde el 30/12 | Bombas de Ballistic y de Overhead (te da) y medidor lleno de Thermal Shock y Ballistic | `w1x/boom`, `w1x/return` |
 | `quake` (CB largo) | W10: el temblor del pantano | `events/rumble` |
 | `collapse` (59) | W12: la primera tabla del puente; las demás, `overworld/plank` | `overworld/plank` |
 | `ghost` (92) | W7: los primeros ojos; los demás, `events/tick` | `events/tick` |
@@ -314,6 +370,8 @@ Aparte: los del incendio (`tools/build_world13_fire.py`) y los dos de plataforma
 
 ## Trampas conocidas
 
+- **`backend/SelfShots` solo existe en la debug** (30/12/2026): llamarlo fuera de `#if debug` compila en la debug y en la de pruebas, pero no en la release. Antes de dar algo por hecho, comprobar también los tipos con la
+  configuración de la release: `haxe export/release/windows/haxe/release.hxml --no-output` (16 s; `.claude/tcr.sh`, y la cadena final ya lo hace sola).
 - **El centro de giro de un atlas de Animate era un punto prestado** (28/12/2026): `PsychFlxAnimate.loadAtlasEx` ponía de `origin` el `transformationPoint` del símbolo, un `FlxPoint.weak` ya devuelto al montón, y cualquier otra cosa lo pisaba.
   Se nota en los dibujos con escala, giro o volteo que no son personajes (la cabeza de Lord X salía en un sitio en Fate y en otro en Hellbent), y al destruirlo se devolvía dos veces. Ahora cada atlas tiene su punto, con el valor que trae. Regla: **nunca guardar un `FlxPoint.weak`**; se copia (`set`, `copyFrom`).
 - **flxanimate no hace lo mismo que el `flixel-animate` de los mods nuevos** (28/12/2026, medido con sus vídeos). Al traer un atlas de Animate:
@@ -331,7 +389,7 @@ Aparte: los del incendio (`tools/build_world13_fire.py`) y los dos de plataforma
   Un vídeo corto puede gastarse entero durante la carga (el de la ruptura de Yourself dura 1,7 s). A uno acabado VLC no le hace caso con `play()`: primero `stop()`, como hacen `SyncedVideo` y `BikiniStage` (29/12/2026). Se prueba con `-slowvideo` (debug), que alarga la carga 4 s.
 - **El paso fijo de flixel sigue puesto en todo el juego** (27/12/2026, medido con `-film`): `FlxG.fixedTimestep = false` de `Main.hx` no hace nada, porque flixel reinicia sus ajustes al arrancar el juego, después de esa línea.
   A los FPS puestos no se nota; por debajo, lo que no va con la música se mueve a cámara lenta y las notas se retrasan. Se arreglaría quitándolo en `FlxG.signals.preGameStart`, pero cambia el tiempo de todo. **Se queda así** (él, 27/12/2026): viene de Psych Engine, cuya base ya trae esa línea.
-  Única excepción (él, 28/12/2026): las diez canciones de Friday Night Dustin', donde `DustinStage` lo quita al entrar y lo vuelve a poner al salir (`stepFreed`).
+  Excepciones, las canciones de motor Codename: las diez de Friday Night Dustin' (él, 28/12/2026; `DustinStage`, `stepFreed`) y las de Gorefield y Bikini Horrors (él, 30/12/2026; `CodenameStage.ownClock`, que llaman `GorefieldStage` y `BikiniStage`). El escenario lo quita al entrar y lo vuelve a poner al salir.
 - **La primera ventana del proceso no tiene por qué ser la del juego** (26/12/2026): `Native.getHandle` cogía un indicador de Windows y todo lo que mira la ventana contestaba de ella. Ahora prefiere la de clase `SDL_app`.
 - **`Paths.getSparrowAtlas` con un atlas que no está en el manifiesto cierra el juego** (26/12/2026): pasa a flixel la ruta y este la lee como si fuera el XML. Un atlas nuevo, probado solo con `aparte.sh` (que no rehace el manifiesto), se carga con `Paths.getAtlas`.
 - **Un .ogg cortado sin volver a codificar cierra el juego** (25/12/2026): lime reserva la memoria con lo que el archivo dice que dura y luego lee hasta el final; si salen más muestras, escribe fuera (0xc0000374, al momento o mucho después). Había siete: dos frases de la derrota de Found You (al morir ahí, 2 de cada 7 veces), una de Chaos,

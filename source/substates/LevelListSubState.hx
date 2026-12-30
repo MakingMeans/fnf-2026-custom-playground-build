@@ -40,7 +40,10 @@ class LevelListSubState extends MusicBeatSubstate
 	static final NONE:FlxColor = 0xFF6E6E78;
 	/** Un premio que aun no se tiene: oscurecido. */
 	static final DARK:FlxColor = 0xFF4A4A4A;
-	/** Miku y Teto en la lista, con los iconos de «Happy Ending» (mod vocaloid-cover; el usuario, 27/12/2026). El de Miku es también el de las canciones sin rival propio. */
+	/** Sin icono propio (o con uno vacio, o el de Finn en negro, que en la lista no se ve): el BF de Mario's Madness, perdiendo (el usuario, 29/12/2026). */
+	static inline final LOSING_ICON:String = 'bf-mm';
+	static final UNSEEN:Array<String> = ['face', 'bikini-nothing', 'pibby-finn-black'];
+	/** Miku y Teto en la lista, con los iconos de «Happy Ending» (mod vocaloid-cover; el usuario, 27/12/2026). El de Miku es tambien el de las canciones de Vocaloid sin rival propio. */
 	static inline final MIKU_ICON:String = 'ong-miku';
 	static inline final TETO_ICON:String = 'ong-teto';
 
@@ -271,6 +274,7 @@ class LevelListSubState extends MusicBeatSubstate
 		{
 			var health:HealthIcon = new HealthIcon(iconFor(node.song));
 			health.autoAdjustOffset = false;
+			if (health.getCharacter() == LOSING_ICON) health.animation.curAnim.curFrame = 1;
 			health.scale.set(0.27, 0.27);
 			health.updateHitbox();
 			icon = health;
@@ -437,7 +441,7 @@ class LevelListSubState extends MusicBeatSubstate
 	}
 
 	// ------------------------------------------------------------------ iconos
-	/** El icono de la barra de vida de una cancion, de su semana; sin el suyo (o con el generico del pack Vocaloid), el de Miku. Las que canta Teto traen el suyo en fp_vocaloid.json. */
+	/** El icono de la barra de vida de una cancion, de su semana; con el generico del pack Vocaloid, el de Miku, y sin ninguno, el de BF perdiendo. Las que canta Teto traen el suyo en fp_vocaloid.json. */
 	static function iconFor(song:String):String
 	{
 		if (songIcons == null)
@@ -456,7 +460,8 @@ class LevelListSubState extends MusicBeatSubstate
 			}
 		}
 		var icon:String = songIcons.get(Paths.formatToSongPath(song));
-		if (icon == null || icon == 'face' || icon == 'vocaloid' || icon == 'pf-miku' || !iconExists(icon)) return MIKU_ICON;
+		if (icon == 'vocaloid' || icon == 'pf-miku') return MIKU_ICON;
+		if (icon == null || UNSEEN.contains(icon) || !iconExists(icon)) return LOSING_ICON;
 		if (icon == 'akage-teto') return TETO_ICON;
 		return icon;
 	}

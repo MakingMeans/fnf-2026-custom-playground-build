@@ -7784,6 +7784,7 @@
 		"speed": 2.5,
 		"bpm": 110,
 		"arrowSkin": "ourple/NOTE_assets",
+		"splashSkin": "ourple/noteSplashes",
 		"disableNoteRGB": true
 	}
 }

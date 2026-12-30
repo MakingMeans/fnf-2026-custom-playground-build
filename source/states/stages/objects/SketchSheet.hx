@@ -9,20 +9,21 @@ import haxe.Json; // el de Haxe: con 450 KB, TJSON tardaba
  * Una hoja con un dibujo a medio hacer, el lapiz con el que se completa y su nota (28/12/2026: sacado de `SketchPages`, sin cambiar nada, para usarlo tambien fuera
  * de una cancion, en `DrawingShowState`). Quien la usa la pone en pantalla, la mueve por `paper` (con `place` despues) y le dice cuanto tiempo queda.
  *
- * Cada dibujo, en `data/sketches.json` (tools/build_sketches.py; `image`, lo que se ve, y los trazos `done` y `todo`, para puntuar). La nota: la parte de los puntos
- * que faltan con tinta a menos de `COVER` px, menos lo que se pinte a mas de `STRAY` px de cualquier linea (repasar lo ya hecho ni suma ni resta); y si menos de `AIM`
- * de la tinta va por lo que falta, la nota baja al cuadrado: garabatear la hoja entera sin mirar no vale (el usuario, 26/12/2026). Clic derecho: empezar otra vez.
+ * Cada dibujo, en `data/sketches.json` (tools/build_sketches.py; `image`, lo que se ve, y los trazos `done` y `todo`, para puntuar). La nota es la precision de verdad
+ * (el usuario, 30/12/2026: uno regular no puede pasar de 90): cuanto de lo rojo lleva tinta encima, por cuanto de la tinta va por lo rojo. Cada punto vale entero a
+ * `NEAR` px o menos y nada a `FAR`; repasar lo ya hecho ni suma ni resta. Garabatear la hoja entera da un 5 %. Clic derecho: empezar otra vez.
  */
 class SketchSheet
 {
 	/** Radio del lapiz. Era 6; desde el 28/12/2026, un poco mas fino y con menos margen: que pida algo de esfuerzo, sin ser dificil (el usuario). */
 	static inline final BRUSH:Float = 4.5;
-	/** Hasta donde cuenta el trazo (era 12) y desde donde es tinta fuera (era 20). Medido con jugadores simulados: docs/specs/song-sections.md. */
-	static inline final COVER:Float = 8;
-	static inline final STRAY:Float = 15;
-	/** La parte de la tinta que tiene que ir por lo que falta (a menos de `COVER`). La que repasa lo ya hecho, a menos de `BESIDE` px, no cuenta. */
-	static inline final AIM:Float = 0.75;
+	/** Hasta donde el trazo vale entero y desde donde no vale nada (px): entre medias, su parte. Medido con jugadores simulados: docs/specs/song-sections.md. */
+	static inline final NEAR:Float = 3.5;
+	static inline final FAR:Float = 11;
+	/** La tinta que repasa lo ya hecho, a menos de esto, no cuenta. */
 	static inline final BESIDE:Float = 4;
+	/** Las notas en que cambia lo que se dice (`drawing_grade` en data/game_lines.json; la primera frase, para la hoja en blanco). */
+	static final GRADES:Array<Float> = [60, 70, 80, 90, 97];
 	static inline final PAD_SPEED:Float = 460;
 	static inline final INK:FlxColor = 0xFF2B2F77;
 	/** Lo que la hoja ya trae dibujado. */
@@ -408,43 +409,46 @@ class SketchSheet
 
 	// ------------------------------------------------------------------ la nota
 
-	/** 0 a 100: los puntos con tinta cerca, menos lo pintado lejos de la linea, y menos aun si la tinta no va por lo que falta. */
+	/** 0 a 100: lo rojo con tinta encima, por la tinta que va por lo rojo. */
 	public function score():Float
 	{
 		var inked:Array<Array<Float>> = [for (cell in cells.keys()) [(cell % 1000 + 0.5) * CELL, (Std.int(cell / 1000) + 0.5) * CELL]];
 		if (inked.length < 1) return 0;
-		var covered:Int = 0;
-		for (point in points)
-			for (spot in inked)
-				if (near(point, spot, COVER))
-				{
-					covered++;
-					break;
-				}
-		var stray:Int = 0, aimed:Int = 0, loose:Int = 0;
+		var covered:Float = 0;
+		for (point in points) covered += worth(closest(inked, point));
+		var right:Float = 0, whole:Int = 0;
 		for (spot in inked)
 		{
-			if (any(points, spot, COVER))
-			{
-				aimed++;
-				continue;
-			}
-			if (!any(given, spot, BESIDE)) loose++;
-			if (!any(points, spot, STRAY) && !any(given, spot, STRAY)) stray++;
+			var far:Float = closest(points, spot);
+			if (far > FAR && closest(given, spot) <= BESIDE) continue;
+			whole++;
+			right += worth(far);
 		}
-		var aim:Float = Math.min(1, aimed / Math.max(1, aimed + loose) / AIM);
-		return Math.max(0, 100 * Math.pow(covered / points.length, 0.9) * (1 - 0.9 * stray / inked.length) * aim * aim);
+		return whole < 1 ? 0 : 100 * (covered / points.length) * (right / whole);
 	}
 
-	static function any(line:Array<Array<Float>>, spot:Array<Float>, far:Float):Bool
+	/** Lo que se dice de esa nota, en las canciones y en el teatro. */
+	public function remark(score:Float):String
+		return backend.GameLines.at('drawing_grade', blank ? 0 : 1 + GRADES.filter(from -> score >= from).length);
+
+	/** Lo que vale un punto a esa distancia. */
+	static inline function worth(far:Float):Float
+		return FlxMath.bound((FAR - far) / (FAR - NEAR), 0, 1);
+
+	/** A cuanto esta el mas cercano; en cuanto uno vale entero, no sigue. */
+	static function closest(line:Array<Array<Float>>, spot:Array<Float>):Float
 	{
+		var best:Float = 1e9;
 		for (point in line)
-			if (near(point, spot, far)) return true;
-		return false;
+		{
+			var x:Float = point[0] - spot[0], y:Float = point[1] - spot[1];
+			var far:Float = x * x + y * y;
+			if (far >= best) continue;
+			best = far;
+			if (best <= NEAR * NEAR) break;
+		}
+		return Math.sqrt(best);
 	}
-
-	static inline function near(a:Array<Float>, b:Array<Float>, far:Float):Bool
-		return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) <= far * far;
 
 	public function destroy()
 	{

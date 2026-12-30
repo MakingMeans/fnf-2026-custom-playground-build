@@ -17,15 +17,17 @@ import states.stages.DustinStage.DustinZoomSprite;
  * Las imagenes estan recortadas y reducidas por tools/ports/bikini_horrors.py (ver BikiniStage.setFitScale): para
  * repetir las capas del espacio se usa la altura de la imagen original.
  *
- * Nuestro (W8, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): Bob da **punetazos** que se esquivan con ESPACIO (SpaceAttacks), en compases con pocas notas
- * del jugador y nunca con una vineta en pantalla.
+ * Nuestro (30/12/2026, el; antes, punetazos que se esquivaban con ESPACIO): tres tramos de unos 15 s. En el primero **no se cura**, en el segundo **la vida
+ * baja sola** y en el tercero, las dos cosas a la vez. Y Patricio se mueve (en el mod se queda en su primer fotograma).
  */
 class PowerscalingStage extends BikiniStage
 {
 	static inline final DIR:String = 'powerscaling/bob_cave/';
-	/** Pasos (185 pulsos por minuto) en que llega cada punetazo (.claude/lineas/mundos/golpes.py). */
-	static final PUNCHES:Array<Int> = [168, 440, 616, 776, 1000, 1128, 1240, 1448, 1592, 1816, 2232, 2328, 2504];
-	var punches:states.stages.objects.SpaceAttacks;
+	/** Los tramos, en pasos (185 pulsos por minuto) y a compas: 0:45 a 1:00, 1:08 a 1:23 y 2:40 a 2:55. */
+	static final NO_HEALING:Array<Array<Int>> = [[560, 744], [1976, 2160]];
+	static final DRAIN:Array<Array<Int>> = [[840, 1024], [1976, 2160]];
+	var noHeal:states.stages.objects.NoHealZones;
+	var drains:states.stages.objects.DrainZones;
 
 	var cave:FlxSprite;
 	var emerald:FlxSprite;
@@ -83,8 +85,8 @@ class PowerscalingStage extends BikiniStage
 		cave = addSprite('cave', -2824, -3320, 0.7);
 		emerald = addSprite('emerald', -2733, -3343, 0.7, 1.05, 1);
 		floor = addSprite('no_se_xd', -2826, -3321, 0.7, 1.1, 1);
-		// atlas sin <anim> en el XML: Codename lo deja en su primer fotograma (como en ThermalShockStage)
-		patrisio = stageSprite(DIR + 'patrisio', 1114, -36, 0.7, 1, 1, []);
+		// su atlas trae el reposo entero, pero el XML del mod no lo pone (sin <anim>) y se quedaba tieso (el, 29/12/2026)
+		patrisio = stageSprite(DIR + 'patrisio', 1114, -36, 0.7, 1, 1, [['idle', 'idle', 24, true]]);
 		add(patrisio);
 
 		// el espacio (invisible hasta el paso 1631)
@@ -195,21 +197,14 @@ class PowerscalingStage extends BikiniStage
 		blackOverlay.cameras = [camHUD];
 		play.add(blackOverlay);
 
-		var step:Float = Conductor.stepCrochet;
-		punches = new states.stages.objects.SpaceAttacks(play, 'w8/punch', [for (at in PUNCHES) at * step], step * 8, 2, 'TO DODGE!', 'powerscaling');
-		punches.damage = 0.4;
-		punches.jumpHeight = 230;
-		punches.from = function() return centerOf(dad);
-		punches.to = function() return centerOf(boyfriend);
+		var heartX:Float = play.healthBar.x + play.healthBar.width + 44;
+		var heartY:Float = play.healthBar.y + play.healthBar.height / 2;
+		noHeal = new states.stages.objects.NoHealZones(play, inMs(NO_HEALING), 24, 300, heartX, heartY);
+		drains = new states.stages.objects.DrainZones(play, inMs(DRAIN), 24, 410, heartX + 62, heartY);
 	}
 
-	static function centerOf(char:objects.Character):Array<Float>
-	{
-		var mid:FlxPoint = char.getMidpoint();
-		var out:Array<Float> = [mid.x, mid.y];
-		mid.put();
-		return out;
-	}
+	static function inMs(zones:Array<Array<Int>>):Array<Array<Float>>
+		return [for (zone in zones) [for (step in zone) step * Conductor.stepCrochet]];
 
 	function panel(name:String, scale:Float, alpha:Float):FlxSprite
 	{
@@ -238,10 +233,10 @@ class PowerscalingStage extends BikiniStage
 			boyfriend.angle = Math.cos(t / 2) * dadSineAmount / (50 * 1.2);
 		}
 		else if (bfPinned) setCnPos(boyfriend, 0, 0);
-		if (punches != null)
+		if (noHeal != null)
 		{
-			if (bfFly || bfPinned) boyfriend.y += punches.lift; // se acaba de colocar: el salto va encima
-			punches.update(elapsed);
+			noHeal.update(elapsed);
+			drains.update(elapsed, Conductor.songPosition > DRAIN[1][0] * Conductor.stepCrochet - 2000); // en el tercero suena solo el otro
 		}
 
 		// el giro de la escena y, encima, el de PlayScripts (BikiniStage.updateCameraTilt)
@@ -254,7 +249,7 @@ class PowerscalingStage extends BikiniStage
 	override function updatePost(elapsed:Float)
 	{
 		super.updatePost(elapsed);
-		if (punches != null) punches.updatePost(elapsed);
+
 		darkLights.angle = -camGame.angle;
 	}
 

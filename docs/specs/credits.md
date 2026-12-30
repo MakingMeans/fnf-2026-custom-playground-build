@@ -3,7 +3,7 @@
 > Estado: hecho, pendiente de la prueba del usuario · Última revisión: 26/12/2026
 
 Dos estilos de créditos y el menú para elegirlos. Los **largos** son los de *Vs Sonic.exe Unofficial* con nuestro texto y nuestras capturas; los
-**cortos** son los de Raymond, los primeros que hubo. Los de Psych Engine ya no están: sus autores salen en los largos.
+**cortos** son los de Raymond, los primeros que hubo. Los cortos dicen cuántas canciones hay de cada mod, y su total (174) es el de `freeplay.json`: al añadir o quitar una, cambiarlos. Los de Psych Engine ya no están: sus autores salen en los largos.
 
 ## Archivos
 
@@ -53,3 +53,4 @@ Dos estilos de créditos y el menú para elegirlos. Los **largos** son los de *V
 - 24/12/2026: los cortos, con los finales de Raymond.
 - 25/12/2026: los largos, el menú para elegir, CREDITS escondido y fuera los de Psych.
 - 26/12/2026: la primera vez, enteros: sin saltarlos ni cambiarles la velocidad.
+- 30/12/2026: la lista de mods de los cortos, recontada: 174 canciones, «Indie Cross: Crossed Out» se queda porque es el mod de Choma, aunque sus dos canciones propias ya no estén. `build_raymond_credits.py` escribiría la vieja: no ejecutarlo.

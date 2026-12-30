@@ -101,11 +101,11 @@ Al superar el castillo hay un terremoto de unos 12 s: tiembla el mapa, salen las
 La teoría, con la lista de las que se pueden ver cerradas: `world-graph.md`.
 
 - **Pasos con un nivel en cada orilla**: el río de W3 a W6 (`w3-3` y `w6-5`), el mar de W7 a W8 (`w7-4` y `w8-5`) y la tubería helada
-  de W11 a W1X (`w11-3` y `x1-4`) se abren desde cualquiera de las dos, y desde un nodo rojo piden **todas sus estrellas** (el río, desde el 25/12/2026; el mar y la tubería, desde el 29/12/2026). Por eso los caminos de alrededor llevan
-  `unlockedBy: "*"` (`either()` en el generador): se abren al superar cualquiera de sus puntas.
+  de W11 a W1X (`w11-3` y `x1-4`) se abren desde cualquiera de las dos, y desde un nodo rojo piden **todas sus estrellas** (el río, desde el 25/12/2026; el mar y la tubería, desde el 29/12/2026). Hasta el 30/12/2026
+  los caminos de alrededor llevaban `unlockedBy: "*"` y se abrían al superar cualquiera de sus puntas; ahora, solo hacia delante (`world-graph.md`, «Siempre hacia delante»).
 - **Un nodo rojo tiene siempre dos caminos** (regla suya, 29/12/2026): el normal, que se abre al ganar, y otro secreto, con todas sus estrellas. Los siete que abrían los dos a la vez, corregidos: `w3-4` (la
   tienda), `w5-7` (la tubería morada), `w6-3` (`w6-5`), `w7-4` (el mar a W8), `w7-6` (la tubería oscura a W10), `w8-3` (`w8-5`) y `w11-3` (la tubería helada). `tools/world_graph.py` avisa si falta alguno. En `w6-3` y `w8-3`
-  el camino se abre también desde la otra punta: `secretFrom` dice desde cuál es secreto (`overworld-data.md`).
+  el camino se abría también desde la otra punta, hasta el 30/12/2026.
 - **Las puertas de llegada** (las salidas `salida-sur`, `entrada`, `ciudad`, `hueco`..., y las tuberías y estrellas por las que se llega)
   no las abre ningún nivel de su mundo: se abren cuando se abre la del otro (`overworld-data.md`, "Reglas de apertura").
 - **Las tuberías moradas** van por parejas con nombre (`pair`), porque entre W2X y W5 hay además una estrella: la derecha de W2X
@@ -158,7 +158,7 @@ Lo eligió el usuario (`docs/PLAN_W1.md`). 27 estrellas con la del interruptor (
 | `w1-3` | Poems n' Thorns | — | Un 1-Up (25/12/2026), para llegar con ayuda a Ursed |
 | `w1-4` | Weathergirl (hasta el 23/12/2026, Miku) | Más del 90 % de precisión; las dos hojas de dibujo con un 60 % o más (27/12/2026) | — (la nota TEAL TWINTAILS, en W5 `castillo` desde el 27/12/2026: `souls.md`) |
 | `w1-5` | Chocolate Milk | Superar el remix, Vanilla Milk; más del 95 % de precisión (jugando cualquiera de las dos) | Sunky's Cereal |
-| `w1-6` | World Is Mine | — | Un Super Mushroom, el rojo (él, 26/12/2026; del 25 al 26/12, otro 1-Up) |
+| `w1-6` | Ochame Kinou (hasta el 30/12/2026, World Is Mine, que ahora se abre con el código NUMBER ONE) | — | Un Super Mushroom, el rojo (él, 26/12/2026; del 25 al 26/12, otro 1-Up) |
 | `castillo-final` | No Party (hasta el 23/12/2026, Let There Be Light, que va en W13) | El danmaku; todas las palabras con 80 o más (`dodge` con id `words`); menos de 15 fallos | — |
 | `w1-7` | Ursed | Ganar con solo medio corazón (`hearts` 0,5) | — |
 | `w1-8` | Bad Day | Encontrar la llave secreta; más del 80 % de precisión | Camino secreto a `w1-9`, y de ahí a W6 |
@@ -167,8 +167,8 @@ Lo eligió el usuario (`docs/PLAN_W1.md`). 27 estrellas con la del interruptor (
 
 ## Las misiones de carta (25/12/2026)
 
-**Total: 436 estrellas** (428 en canciones y 8 de los interruptores). El 29/12/2026 él quitó la de ganar I'm Talking to You con la carta azul (−1). El 28/12/2026 sumó ocho, dos misiones en cada nodo del Star Road del 1 al 4 (abajo). Antes, 429: las 422 de antes, la de superar cada uno de los cinco nodos del Star Road y las dos misiones de `ws-5` (esquivar los cinco tajos de Fate; las dos canciones con 10 fallos o menos). Eran 420, el total que quería el usuario, con doce misiones de carta. El 27/12/2026 él quitó las de Weathergirl, Promenade y Vamp (−3), eligió dos nuevas
-(+2: aprobar los dos dibujos en Weathergirl y un combo de 100 en Promenade; Vamp se queda sin misión) y pidió la de pasar el nivel de plataformas en los cuatro castillos amarillos que lo tienen (+4), aunque se pasara de 420. Ese mismo día quitó también la de la carta roja en Heatwave (−1). El último escalón del star power sigue en 420.
+**Total: 432 estrellas** con el superplan del 30/12/2026 acabado (8 son de los interruptores). Eran 437 con la llave de Thermal Shock (`w13-5`; él, 29/12/2026: cuatro misiones de llave en todo el juego); él quitó siete (dos de W8, una de W7, tres de W11 y la de la carta morada de Laughing Fit, `w13-4`) y suman dos una de W8 y la cuarta de Epiphany (`w14-8`). El 29/12/2026 él quitó la de ganar I'm Talking to You con la carta azul (−1). El 28/12/2026 sumó ocho, dos misiones en cada nodo del Star Road del 1 al 4 (abajo). Antes, 429: las 422 de antes, la de superar cada uno de los cinco nodos del Star Road y las dos misiones de `ws-5` (esquivar los cinco tajos de Fate; las dos canciones con 10 fallos o menos). Eran 420, el total que quería el usuario, con doce misiones de carta. El 27/12/2026 él quitó las de Weathergirl, Promenade y Vamp (−3), eligió dos nuevas
+(+2: aprobar los dos dibujos en Weathergirl y un combo de 100 en Promenade; Vamp se queda sin misión) y pidió la de pasar el nivel de plataformas en los cuatro castillos amarillos que lo tienen (+4), aunque se pasara de 420. Ese mismo día quitó también la de la carta roja en Heatwave (−1). El último escalón del star power (y su logro, `star_power_432`) es el total.
 
 Quedan siete. Son `{"type": "with", "key": "<color>"}`: ganar con esa carta puesta desde el principio, en la normal o en el remix.
 
@@ -178,7 +178,7 @@ Quedan siete. Son `{"type": "with", "key": "<color>"}`: ganar con esa carta pues
 | Verde (W2) | Birdbrain (`w3-8`) |
 | Roja (W4) | Your Demise (`w4-8`) |
 | Naranja (W8) | Rolling Girl (`w7-5`), Retry Now (`x1-3`) |
-| Morada (W9) | Laughing Fit (`w13-4`) |
+| Morada (W9) | Ninguna (Laughing Fit, `w13-4`, hasta el 30/12/2026) |
 | Café (W10) | Machine Love (`w3-5`) |
 
 Miku, Spoken For y Human se abren con las notas de Found You, Your Demise y Tetoris (27/12/2026; `souls.md`).
@@ -194,7 +194,7 @@ Elegidas con el usuario, canción por canción (`docs/PLAN_W4_EN_ADELANTE.md`, s
 | `w4-1` | Atrocity | Combo de 200; que te den 3 huesos o menos; ganar con la Skull en uso | El camino a `w4-8` |
 | `w4-8` | Your Demise | Ganar con la carta roja; sin cartas ni objetos | La nota ALREADY TAKEN (superarla abre el Red Switch) |
 | `w4-2` | Teto the 31st | No soltar antes más de 5 notas largas | — |
-| `w4-3` | Execution Clap | Fallar 3 palmadas o menos | — |
+| `w4-3` | Execution Clap | «Miss 3 middle notes or fewer» | — |
 | `w4-4` | Crucify (Yuri Mix) | 10 teclas al aire o menos; menos de 15 fallos | Bible |
 | `w4-5` | Rot for Clout | Acabar con 10.000 seguidores; con la carta amarilla | — |
 | `castillo` | Bite | No bajar nunca del 30 % de vida; tocarle la nariz a Freddy 5 veces | — |
@@ -238,10 +238,10 @@ Igual que W4 y W5: elegidas con el usuario, canción por canción.
 | `w7-2` | Dismantle | Ganar con la Skull en uso | — |
 | `w7-3` | I'm Talking to You | No bajar nunca del 30 % de vida | — |
 | `w7-4` | Endless US (remix: Endless JP) | El remix; más del 90 % | El mar a W8 |
-| `w7-5` | Rolling Girl | No bajar nunca del 30 % de vida; con la carta naranja | — |
-| `w7-6` | Chaos | Reunir las 7 esmeraldas; menos de 30 fallos; más del 90 % | Dark Emerald y la tubería oscura a W10 |
+| `w7-5` | Rolling Girl | No bajar nunca del 30 % de vida | — |
+| `w7-6` | Chaos | Reunir las 7 esmeraldas; menos de 10 fallos; más del 90 % | Dark Emerald y la tubería oscura a W10 |
 | `w7-7` | Midnight | Combo de 200; sin cartas ni objetos | Security Badge |
-| `castillo` | Silly Billy | El danmaku (`castle7`); menos de 30 fallos; combo de 300; encontrar la llave escondida | — |
+| `castillo` | Silly Billy | El danmaku (`castle7`); menos de 10 fallos; ninguno; encontrar la llave escondida | — |
 
 ## W8 y W9, con canciones (23/12/2026)
 
@@ -251,24 +251,24 @@ Igual: elegidas con el usuario, canción por canción.
 
 | Nodo | Canción | Estrellas, además de superarla | Con todas |
 |---|---|---|---|
-| `w8-1` | Barnacles | Menos de 20 fallos; acabar con más del 50 % de vida | **Orange Switch** (camino secreto a `palacio`) |
-| `w8-2` | Larping the Rooms | Ni una puerta falsa; sin cartas ni objetos | — |
-| `w8-3` | Powerscaling | Ganar con la Skull en uso; 3 puñetazos o menos | El camino a `w8-5`, la tienda |
-| `castillo-final` | Rempalago | El danmaku (`castle8`); esquivar todos los golpes; más del 85 % | — |
+| `w8-1` | Barnacles | Menos de 20 fallos; acabar con más del 50 % de vida; «Never get caught by the eyes» | **Orange Switch** (camino secreto a `palacio`) |
+| `w8-2` | Larping the Rooms | «Don't touch a single ink note»; sin cartas ni objetos | — |
+| `w8-3` | Powerscaling | Ganar con la Skull en uso | El camino a `w8-5`, la tienda |
+| `castillo-final` | Rempalago | El danmaku (`castle8`); «Break every lock in time»; más del 85 % | — |
 | `w8-4` | Pop-a-Corn | Menos de 15 fallos | Stale Popcorn |
-| `w8-5` | Static | Ni una nota sin señal; menos de 40 fallos | — |
+| `w8-5` | Static | Ni una nota sin señal | — |
 
 **W9 · Niagara Falls**, 29 estrellas:
 
 | Nodo | Canción | Estrellas, además de superarla | Con todas |
 |---|---|---|---|
-| `w9-1` | Looping the Rooms | 5 ecos o menos; ni un eco | — |
+| `w9-1` | Looping the Rooms | «Touch 5 ink notes or fewer»; «Don't touch a single ink note» | — |
 | `w9-2` | Sorry Missclick | Combo de 150; encontrar la llave escondida | **Purple Switch** (camino secreto a `palacio`) |
 | `w9-3` | Tetoris | No pasar de 6 filas; acabar con el tablero vacío | La nota NOT A ROBOT |
-| `castillo` | Fatality | Nunca más de 8 ventanas abiertas; sin cartas ni objetos | Nota BLUE SCREEN |
+| `castillo` | Fatality | Más del 92 %; sin cartas ni objetos | Nota BLUE SCREEN |
 | `w9-4` | Zavodila | No bajar nunca del 40 % de vida; ganar después de que te salve un 1-Up | — |
-| `w9-5` | Fantasy Girl 01 | Fallar 3 palmas o menos; acertarlas todas | Glow Stick |
-| `w9-6` | Konton Boogie (remix: Konton Boogie Sekai) | El remix; ni un pincho; combo de 200 | — |
+| `w9-5` | Fantasy Girl 01 | «Miss 3 middle notes or fewer»; «Don't miss a single middle note» | Glow Stick |
+| `w9-6` | Konton Boogie (remix: Konton Boogie Sekai) | El remix; «Don't touch a single blue note»; combo de 200 | — |
 | `w9-7` | Power Hour | No pasar de media oscuridad; sin cartas ni objetos | — |
 | `castillo-final` | Terminated | El danmaku (`castle9`); menos de 25 fallos; más del 94 % | — |
 
@@ -290,12 +290,12 @@ Igual: elegidas con el usuario, canción por canción.
 
 | Nodo | Canción | Estrellas, además de superarla | Premio |
 |---|---|---|---|
-| `w11-1` | Parasite | Acabar con más del 60 % de vida; menos de 10 fallos | — |
+| `w11-1` | Parasite | Acabar con más del 60 % de vida | — |
 | `w11-2` | Baumkuchen End Credits | Menos de 25 fallos; combo de 250 | — |
 | `w11-3` | Kinemorto | Más del 82 %; menos de 25 fallos | Papyrus Spaghetti y la tubería helada a W1X |
-| `castillo` | It's Complicated (Sayori Mix) | Más del 92 %; menos de 8 fallos | — |
+| `castillo` | It's Complicated (Sayori Mix) | «Finish with 2 misses or fewer» | — |
 | `w11-4` | Perfect Math | «Don't touch a single ice note»; 9 malas o menos | Cirno 9 |
-| `w11-5` | Young Girl A | «Don't touch a single crossed-out note»; combo de 300 | — |
+| `w11-5` | Young Girl A | «Don't touch a single crossed-out note» | — |
 | `castillo-final` | Bonetravaganza | El danmaku (`castle11`); menos de 45 fallos; más del 85 % | — |
 
 **W12**
@@ -316,9 +316,9 @@ Igual: elegidas con el usuario, canción por canción.
 | `w13-1` | YARARARA | No bajar nunca del 30 % de vida; más del 93 % | — |
 | `w13-2` | Lore | «Always wind the suit up in time»; combo de 400 | Wind Up Key |
 | `w13-3` | Medicine | «Don't take a single bad pill»; más del 93 % | — |
-| `w13-4` | Laughing Fit | Más del 91 %; con la carta morada | — |
-| `w13-5` | Thermal Shock | «Never let it get over 70% hot»; «Take 2 hits or fewer to the heart» | Ice Flower |
-| `castillo` | Suffering Siblings (remix: Suffering Siblings V3) | El remix; menos de 40 fallos | — |
+| `w13-4` | Laughing Fit | Más del 95 % (él, 30/12/2026; antes, 91 y con la carta morada) | — |
+| `w13-5` | Thermal Shock | «Never let it get over 70% hot» (la barra sube sola desde el 30/12: once fallos la dejan justo ahí); «Take 2 hits or fewer to the heart»; encontrar la llave escondida (30/12/2026) | Ice Flower |
+| `castillo` | Suffering Siblings (remix: Suffering Siblings V3) | El remix; menos de 30 fallos (él, 30/12/2026; antes, 40) | — |
 | `w13-6` | Blackened | «Object to every single lie»; «Take 2 hits or fewer to the heart» | — |
 | `w13-7` | Shotgun Shell | «Dodge every shotgun blast»; combo completo | — |
 | `castillo-final` | Let There Be Light | El danmaku (`castle13`); «dodge»; «dodge» | nota PIPIPI CRIES |
@@ -329,16 +329,16 @@ Igual: elegidas con el usuario, canción por canción.
 
 | Nodo | Canción | Estrellas, además de superarla | Premio |
 |---|---|---|---|
-| `w14-1` | Akage Reimagined | Menos de 28 fallos; sin cartas ni objetos | — |
+| `w14-1` | Akage Reimagined | Menos de 18 fallos; sin cartas ni objetos | — |
 | `w14-2` | No Hero Remix | «Don't touch a single Glitch note»; menos de 25 fallos | — |
-| `w14-3` | Toxic Gossip Train | «Never go over 15 rumors»; combo de 250 | — |
-| `w14-4` | You Can't Run | «Touch 3 Phantom Notes or fewer»; menos de 30 fallos | — |
-| `w14-5` | Markov | «Don't touch a single Markov note»; menos de 40 fallos | — |
-| `castillo` | Termination | «Take 1 saw or fewer»; menos de 80 fallos | Return By Death |
-| `w14-6` | Ballistic | «Send every bomb back»; más del 82 % | — |
+| `w14-3` | Toxic Gossip Train | «Keep the rumors at 67% or less»; combo de 250 | — |
+| `w14-4` | You Can't Run | «Don't touch a single Phantom Note»; 10 fallos o menos | — |
+| `w14-5` | Markov | «Don't touch a single Markov note»; menos de 15 fallos | — |
+| `castillo` | Termination | «Take 1 saw or fewer»; menos de 50 fallos | Return By Death |
+| `w14-6` | Ballistic | «Dodge every bomb»; más del 82 % | — |
 | `w14-7` | Mesmerizer | «Get the whole Quiz Time right»; combo de 250 | Lemon |
-| `w14-8` | Epiphany (Lyrics) (remix: Epiphany) | El remix; menos de 45 fallos | — |
-| `w14-9` | Demise | «Dodge every stomp»; más del 82 % | — |
+| `w14-8` | Epiphany (remix: Epiphany (Lyrics)) | El remix; combo completo; nunca por debajo del 25 % de vida | — |
+| `w14-9` | Demise | 25 fallos o menos; más del 82 % | — |
 | `castillo-14` | Triple Trouble | El danmaku (`castle14`); «Touch 10 Phantom Notes or fewer»; menos de 110 fallos | — |
 | `castillo-final` | Unbeatable | Menos de 120 fallos; sin cartas ni objetos | — |
 
@@ -357,8 +357,10 @@ Igual: elegidas con el usuario, canción por canción.
 |---|---|---|---|
 | `x2-1` | Ego Renegade Boy | «Never let the ego drop below half»; más del 92 % | — |
 | `x2-2` | Flowering Night | «Don't miss a single knife»; menos de 60 fallos | — |
-| `x2-3` | Choma (Crossed Out y su remix, hasta el 29/12/2026) | «Don't touch a single blue bone or ink note»; «Take 3 soul hits or fewer» (dificultad 7 en el mapa, con las mecánicas; 6 en Freeplay) | Pet Rock |
-| `x2-4` | Scarlet | «Don't touch a single Flandre note»; menos de 25 fallos | nota CHOMASTERED |
+| `x2-3` (casa café) | Scarlet | «Don't touch a single Flandre note»; menos de 25 fallos | nota NUMBER ONE (hasta el 30/12/2026, CHOMASTERED) |
+| `x2-4` (de tierra, roja) | Choma (Crossed Out y su remix, hasta el 29/12/2026) | «Don't touch a single blue bone or ink note»; «Take 6 soul hits or fewer» (eran 3 con ocho batallas; desde el 30/12/2026 son dieciséis) | Pet Rock |
+
+Choma y Scarlet cambiaron de sitio el 30/12/2026 (él), cada una con su dibujo, sus misiones y su premio: el secreto pasa a ser de Choma, y por eso su nodo es rojo.
 | `x2-5` | Too Slow | «Don't miss a single Static Note»; menos de 20 fallos | — |
 | `x2-6` | Ievan Polkka (remix: Ievan Polkka BF Mix) | El remix; «Spin the leek every single time»; menos de 25 fallos | Leek |
 | `castillo` | Cataclysm | El nivel de plataformas; más del 85 %; no bajar nunca del 20 % de vida; «Take 3 hits or fewer to the heart» | Garfield's Plush (key item) |
@@ -390,7 +392,7 @@ Igual: elegidas con el usuario, canción por canción.
 | `x3-1` | So Sorry | «Finish with 8 HP or more»; «Don't touch a single broken heart» | — |
 | `x3-2` | Mew 4 Mew (remix: Mew 4 Mew (Meaner Mix)) | El remix; menos de 25 fallos | Cat Ears |
 | `castillo` | World of Chaos | Menos de 6 fallos (antes, combo completo: 26/12/2026); «Don't touch a single Markov note» | Love Letter (key item) |
-| `x3-3` | Future Sound | «Don't miss a single clap»; combo de 300 | — |
+| `x3-3` | Future Sound | «Don't miss a single middle note»; combo de 300 | — |
 
 ## Quién genera cada uno
 
@@ -428,7 +430,10 @@ fondo `overworld/backgrounds/smw_sea`, que solo usaba la isla. Si hicieran falta
   `castillo-final` de W3 se llamaba «Crystal Castle» y llevaba Avulsion). El danmaku de ese castillo puede seguir con su propio título dentro
   (el de Cirno, «Crystal Hollow»).
 - **Los nodos «de tierra»** (`smw_dirt_level`, animación `yellow` o `red`) y **las casas** (`smw_house`, `idle`, fps 0): ver cada mundo; en
-  W3, `w3-1` y `w3-6` son de tierra amarilla y `w3-4`, de tierra roja; en W2, `w2-3` (Promenade) es una casa (fantasma), y también `w7-2`, `w11-2`, `x2-2` y `x2-4`; `w13-5`, `w14-2` y `w14-7` son de tierra amarilla. En `x1-1` están las setas de `x3-2` en color teja: el fotograma `w1x` de `smw_mushrooms` (una textura suelta nueva no la carga el juego sin recompilar).
+  W3, `w3-1` y `w3-6` son de tierra amarilla y `w3-4`, de tierra roja; en W2, `w2-3` (Promenade) es una casa (fantasma), y también `w7-2`, `w11-2`, `x2-2` y `x2-3`; `w13-5`, `w14-2` y `w14-7` son de tierra amarilla, y `x2-4`, de tierra roja. En `x1-1` están las setas de `x3-2` en color teja: el fotograma `w1x` de `smw_mushrooms` (una textura suelta nueva no la carga el juego sin recompilar).
+- **Las estatuas de Raymond** (él, 29/12/2026): seis en W13 y siete en W14, para que se note de quién es el sitio. Son sus dibujos pequeños del mapa en piedra, sin pedestal y con su sombra, en los sitios que aprobó él (`docs/maqueta_estatuas_*.png`).
+  Van como decorados (`overworld/raymond_statue`, `depth: ysort`: BF les pasa por delante o por detrás) y no estorban a ningún nodo ni camino. En **W13** tienen los ojos apagados hasta el incendio, y entonces se les encienden uno a uno, de la más cercana a la hoguera a la más lejana
+  (`WorldFire.wake`); en **W14**, siempre encendidos y con una llama azul que se mueve un poco. El dibujo, de `tools/build_raymond_statues.py`. El mapa de la M enseña las de W13 como toque.
 - **El punto grande** (`level_dot`, animación `yellow`, o `red` el rojo): amarillo en `w1-6`, `w2-6`, `w3-8`, `w4-5`, `w5-1`, `w8-4`, `w9-7`, `w10-1`, `w11-4`, `w12-3`, `w13-2` y `w13-6`; rojo en `w6-3` y `w7-4`. El usuario quiere repartir
   más el amarillo, y el rojo en menor medida (25/12/2026).
 - Qué es pared y qué es suelo: los colores de W1 y W6 los reconoce `OverworldTerrain.classify`; un mundo con otra
@@ -474,3 +479,6 @@ Hasta la última fila, con los números de antes (tabla de arriba).
 | 27/12/2026 | El Star Road, con la organización de él: Yourself, Dad Battle, Happy Ending, Winter Horrorland y Fate - Gotta Go (seguidas); la montaña, secreto del nodo 5; música del menú de Touhou 8; 429 estrellas |
 | 28/12/2026 | Ocho misiones en los nodos 1 a 4 del Star Road: **437 estrellas**. Fate - Gotta Go, secreto hasta llegar a la segunda. Overhead (`x1-2`), nodo rojo que abre el camino a `x1-1`. En W0, rocas (`closesWith`, `overworld-data.md`) donde va la tienda de Gaster, hasta que llega |
 | 29/12/2026 | **Los siete nodos rojos que lo abrían todo al ganar tienen ya su camino secreto**; Hellbent y Fate - Gotta Go cambian de mundo (cada una con sus misiones, su premio y su secreto; el nodo se queda con su dibujo y sus caminos); fuera la misión de la carta azul: **436 estrellas**; Casanova 40, Beathoven combo completo y Last Course 10 |
+| 30/12/2026 | Choma y Scarlet cambian de sitio; la llave de Thermal Shock (437 estrellas entonces; **432** al acabar el plan, con lo que se quitó después); las estatuas de Raymond en W13 y W14; ganar un nivel con dos salidas abre solo la que va hacia delante (`world-graph.md`) |
+| 30/12/2026 | Ochame Kinou en `w1-6`, el nodo de World Is Mine, que sale del mapa y se abre con código (el de Scarlet). Misiones de Konton Boogie, It's Complicated, Fatality, Tetoris y las de la tecla del medio, con sus números o sus palabras nuevas; el total no cambia |
+| 30/12/2026 | Misiones de Bikini Horrors y las Rooms: fuera la de los puñetazos de Powerscaling, entra la de los ojos de Barnacles (el total no cambia), y las de Rempalago, Larping, Looping y Choma, con sus mecánicas nuevas |

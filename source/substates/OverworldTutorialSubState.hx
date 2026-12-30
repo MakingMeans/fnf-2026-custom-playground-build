@@ -370,7 +370,7 @@ class OverworldTutorialSubState extends MusicBeatSubstate
 					['shop', 0xFFFF9CC8, l[1]],
 					['lock', 0xFFC8C8D2, l[2]],
 					['star', 0xFFFFD83C, l[3]],
-					['pin', 0xFF8CE05A, l[4]],
+					['ask', 0xFFFF4696, l[4]],
 					['flag', 0xFFFF5A3C, l[5]]
 				];
 				var y:Float = 128;

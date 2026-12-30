@@ -132,8 +132,8 @@ class DmTricks
 		starTurn = 0;
 		stopLeft = slowLeft = cloakLeft = pullRing = 0;
 		side = 1;
-		if (surviving) st.notice('Hold out until the time runs out!', 0xFFFFC8E8);
-		if (lastSpell) st.notice('Last Spell: no bombs, no lives lost', 0xFFFFE0A0);
+		if (surviving) st.notice(backend.GameLines.at('danmaku_play', 3), 0xFFFFC8E8);
+		if (lastSpell) st.notice(backend.GameLines.at('danmaku_play', 4), 0xFFFFE0A0);
 	}
 
 	inline function first(trick:Dynamic):Float
@@ -156,7 +156,7 @@ class DmTricks
 		var memories:Dynamic = Reflect.field(attack, 'recall');
 		var memory:Dynamic = memories == null ? null : Reflect.field(memories, st.who + (st.second ? 1 : 0));
 		if (memory == null) return DanmakuData.list(attack, 'patterns');
-		st.notice('Recollection: ' + DanmakuData.str(memory, 'who', '???'), 0xFFFFB0E0);
+		st.notice(backend.GameLines.at('danmaku_play', 5, ['WHO' => DanmakuData.str(memory, 'who', '???')]), 0xFFFFB0E0);
 		return DanmakuData.list(attack, 'patterns').concat(DanmakuData.list(memory, 'patterns'));
 	}
 

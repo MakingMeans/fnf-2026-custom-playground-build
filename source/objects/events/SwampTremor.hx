@@ -4,8 +4,9 @@ import backend.OverworldMusic;
 import states.OverworldState;
 
 /**
- * W10, de Hito Mania a la siguiente, nadando: un temblor pequeno y el agua del pantano burbujea un poco. Nada mas: ni texto, ni acercamiento, ni se queda nada
+ * W10, de Hito Mania a la siguiente, nadando: un temblor pequeno y el agua del pantano burbujea un poco. Ni acercamiento, ni se queda nada
  * (el usuario, 25/12/2026; antes nadaba una sombra enorme por debajo y asomaban dos ojos). Las burbujas van por debajo del dibujo de la tierra: solo se ven en el agua.
+ * Al calmarse habla Raymond (el, 29/12/2026), con BF a flote, y despues sigue nadando mas deprisa. Si ella aun no ha salido, se queda mudo.
  */
 @:access(states.OverworldState)
 class SwampTremor extends MapEvent
@@ -87,6 +88,12 @@ class SwampTremor extends MapEvent
 			sound('s3k/quake', 0.7);
 			for (i in 0...9) later(0.4 + i * 0.27, () -> sound('events/bubble', 0.28, 0.7 + (i * 7) % 10 / 14));
 		});
+		if (backend.Raymond.phase >= backend.Raymond.MET || Main.isTestRun())
+		{
+			var talk:RaymondDialogue = raymond();
+			for (text in backend.GameLines.list('event_tremor')) tell(talk, text, '', _ -> map.player.y = floor + Math.sin(time * 2.2) * 0.8);
+			hurry = 1.5;
+		}
 		then(function()
 		{
 			for (spr in bubbles) spr.visible = false;

@@ -214,8 +214,7 @@
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"tuberia-w4",
-				"x1-3"
+				"tuberia-w4"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [
@@ -1380,7 +1379,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "x1-1",
 			"secret": false,
 			"road": true,
 			"move": "swim"
@@ -1425,7 +1424,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "x1-3",
 			"secret": false,
 			"road": true,
 			"move": "swim"

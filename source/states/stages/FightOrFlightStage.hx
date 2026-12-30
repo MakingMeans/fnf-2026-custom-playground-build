@@ -71,6 +71,7 @@ class FightOrFlightStage extends SonicStage
 		Paths.forceGPUCaching = true; // fondos de 3200x2800 y los dos atlas: solo en la grafica
 		play.songCard = false;
 		firstPlay = !PlayState.seenCutscene;
+		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: al reintentar, ni titulo ni espera
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		GameOverSubstate.custom = new FightOrFlightGameOver();
 		GameOverSubstate.deathSoundName = ''; // gameOver.hx: 'empty'
@@ -160,7 +161,7 @@ class FightOrFlightStage extends SonicStage
 			if (spr.dark != null) add(spr.dark);
 		}
 
-		starvedHUD = new FightOrFlightHUD(play);
+		starvedHUD = new FightOrFlightHUD(play, vg);
 		play.saveCounter = function():Dynamic return {fear: fear, reserve: windReserve};
 		play.loadCounter = function(v:Dynamic)
 		{
@@ -196,12 +197,13 @@ class FightOrFlightStage extends SonicStage
 		}
 	}
 
+	/** Debajo de las dos viñetas, como la barra de vida: mech.lua las anade detras de los personajes, y ellas van delante. */
 	function fearPart(spr:FlxSprite):FlxSprite
 	{
 		spr.cameras = [camHUD];
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		if (Curses.hudHidden()) spr.visible = false;
-		play.insert(play.members.indexOf(play.comboGroup), spr);
+		play.insert(play.members.indexOf(vg), spr);
 		return spr;
 	}
 
@@ -397,6 +399,7 @@ class FightOrFlightStage extends SonicStage
 				shakeSection = true;
 				inTrans = false;
 				dadSuffix = '-alt';
+				dad.idleSuffix = '-alt'; // no tiene reposo "-alt": hasta que acabe la fase se queda en la ultima pose, como en el mod
 				shaderTween('saturation', 1, 1, 0.1, 'linear');
 				for (spr in sprites)
 				{
@@ -414,7 +417,7 @@ class FightOrFlightStage extends SonicStage
 				isDark = true;
 
 			case 'starved':
-				dadSuffix = '';
+				dadSuffix = dad.idleSuffix = '';
 				inTrans = true;
 				for (spr in sprites) if (spr.dark != null && spr.hide) tint(spr.dark, 1, FlxColor.WHITE, FlxColor.BLACK);
 				tint(boyfriend, 1, FlxColor.RED, FlxColor.BLACK);
@@ -563,7 +566,8 @@ class FightOrFlightHUD
 	var lerpHealth:Float = 1;
 	var oldText:String = '';
 
-	public function new(play:PlayState)
+	/** @param vignette  la viñeta del escenario: tapa la barra y los iconos, pero no la puntuacion (visto en su video) */
+	public function new(play:PlayState, vignette:FlxSprite)
 	{
 		this.play = play;
 		frame = new FlxSprite().loadGraphic(Paths.image('fight-or-flight/hud'));
@@ -588,7 +592,7 @@ class FightOrFlightHUD
 		{
 			part.cameras = [play.camHUD];
 			if (Curses.hudHidden()) part.visible = false;
-			play.insert(play.members.indexOf(play.comboGroup), part);
+			play.insert(play.members.indexOf(part == scoreText ? play.comboGroup : vignette), part);
 		}
 		frame.antialiasing = ClientPrefs.data.antialiasing;
 		play.healthBar.visible = play.scoreTxt.visible = play.iconP1.visible = play.iconP2.visible = false;

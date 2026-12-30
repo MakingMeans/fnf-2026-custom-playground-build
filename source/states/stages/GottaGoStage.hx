@@ -76,6 +76,7 @@ class GottaGoStage extends SonicStage
 		hudFrame = 'hellbent/hud';
 		play.songCard = false;
 		firstPlay = !PlayState.seenCutscene;
+		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: al reintentar, ni titulo ni espera
 		pixelSize = glitchChance = blockSize = 0;
 		frozen = false;
 		frozenTime = 0;
@@ -133,7 +134,6 @@ class GottaGoStage extends SonicStage
 		}
 		noteSpeed();
 		super.createPost();
-		useStartPlan();
 
 		var ring:FlxSprite = new FlxSprite(-1100, -310).loadGraphic(Paths.image(PATH + 'ring'));
 		ring.scale.set(0.65, 0.65);
@@ -267,6 +267,7 @@ class GottaGoStage extends SonicStage
 			startCountdown();
 			return;
 		}
+		play.skipArrowStartTween = true; // las flechas caen opacas sobre el azul: con el fundido de Psych no se las veia caer
 		blueCam = new FlxCamera();
 		blueCam.bgColor = FlxColor.TRANSPARENT;
 		FlxG.cameras.add(blueCam, false);

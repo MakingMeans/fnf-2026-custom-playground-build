@@ -54,10 +54,24 @@
 			{"who": "boss", "face": "determined", "text": "Now THAT is the quote I needed. On your mark!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "No photos of the last part, please, my good side was on fire"},
+			{"who": "player", "face": "neutral", "text": "So who's writing tomorrow's headline?"},
+			{"who": "boss", "face": "happy", "text": "Still me, it says you tripped and I let you win"},
+			{"who": "player", "face": "angry", "text": "I'll be at the printer's before you"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "Alright, you're fast, but I'm printing it in very small letters"},
+			{"who": "player", "face": "happy", "text": "How small we talkin'?"},
+			{"who": "boss", "face": "confident", "text": "Page nine, under the mushroom prices"},
+			{"who": "player", "face": "surprised", "text": "The mushroom prices?! That's the only part I read, ze!"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 380, "time": 32, "move": "stops", "stops": [[128, 60], [52, 50], [204, 80], [96, 44], [166, 86], [64, 76]], "every": 1.35, "moveTime": 0.4, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH9_FANS", "SH9_LEAVES"]},
 		{"bar": 0, "name": "Wind Sign \"Extra Edition From the Eye of the Storm\"", "hp": 420, "time": 40, "drift": 40, "every": 6.76, "moveAt": 3.0, "keep": true, "drops": {"point": 4}, "patterns": ["SH9_TYPHOON", "SH9_HEADLINE", "SH9_CONFETTI"]},
-		{"bar": 1, "hp": 380, "time": 32, "drift": 60, "every": 3.0, "moveAt": 1.4, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH9_GUST_R", "SH9_GUST_L", "SH9_DRIFTERS"]},
+		{"bar": 1, "hp": 380, "time": 32, "drift": 60, "every": 3.0, "moveAt": 1.4, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH9_GUST_R", "SH9_GUST_L", "SH9_DRIFTERS"]},
 		{"bar": 1, "name": "Tengu Sign \"Nobody Blinks on the Front Page\"", "hp": 480, "time": 44, "drift": 50, "every": 3.38, "moveAt": 2.5, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH9_POSE", "SH9_CANDID", "SH9_CAPTION"]},
 		{"bar": 2, "name": "Leaf Sign \"Every Leaf Is a Witness\"", "hp": 400, "time": 34, "drift": 46, "every": 3.2, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH9_WITNESS", "SH9_TESTIMONY"]},
 		{"bar": 3, "name": "Gale Sign \"Tomorrow's News, Delivered Yesterday\"", "hp": 430, "time": 46, "at": [128, 60], "rush": {"at": 3.4, "every": 12.4, "step": 1.0, "times": [0.83, 0.75, 0.67, 0.58, 0.5, 0.42, 0.33, 0.27], "high": 80, "low": 160, "patterns": ["SH9_WAKE", "SH9_SCOOP"]}, "drops": {"point": 6}, "patterns": ["SH9_POSTER", "SH9_BYLINE"]}

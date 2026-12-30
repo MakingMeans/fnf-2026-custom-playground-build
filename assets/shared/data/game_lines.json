@@ -15,6 +15,34 @@
 		"...It was YOU. Marvelous. Very natural.",
 		"Places, everyone!"
 	],
+	"map_hint": [
+		"HINT - {OWNER}"
+	],
+	"event_tremor": [
+		"That wasn't me.",
+		"We used to throw the broken things down there. They still move around.",
+		"...Swim faster."
+	],
+	"event_forest": [
+		"Don't mind the trees! They were in my class!",
+		"They still turn around when somebody walks in.",
+		"Smile! They remember faces!"
+	],
+	"event_snow": [
+		"SOMEBODY WALKED HERE\nBEFORE YOU.",
+		"THE SNOW STILL WALKS\nWITH THEM.",
+		"KEEP YOUR SHOES ON, KID."
+	],
+	"event_luck": [
+		"Pretty, right? I borrowed the letters, ze!",
+		"Nobody was usin' 'em!",
+		"Wait, no. BAD luck! I'm racin' ya in there!"
+	],
+	"event_gaster": [
+		"KID. DOWN HERE.",
+		"THE SHOP IS SMALLER.\nTHE PRICES ARE NOT.",
+		"MIND THE BOXES."
+	],
 	"soul_lost": [
 		"...",
 		"The voice broke up. You missed {MISSED} black arrows.",
@@ -26,6 +54,26 @@
 		"You need the Black Card on.",
 		"It has already answered you. Read its note again.",
 		"It is still hers. But it can talk."
+	],
+	"soul_help": [
+		"MOVE THE SOUL WITH {MOVE}!",
+		"JUMP AWAY FROM THE FLOOR! HOLD TO JUMP HIGHER!",
+		"BLOCK THE ARROWS WITH {MOVE}!\n~YELLOW ONES SWITCH SIDES!~",
+		"MOVE WITH {MOVE}\nAND SHOOT WITH {SHOOT}!",
+		"UP AND DOWN TO CHANGE STRINGS!",
+		"@BLUE: DO NOT MOVE!@   #ORANGE: KEEP MOVING!#"
+	],
+	"soul_paper": [
+		"It answered you:",
+		"There is a code on the back:"
+	],
+	"song_prompts": [
+		"PRESS [{KEY}] TO DODGE!",
+		"PRESS [{KEY}] TO OBJECT!",
+		"PRESS [{KEY}] TO HIDE!",
+		"MASH [{KEY}] TO STAY AWAKE!",
+		"TRACE THE RED LINES",
+		"ONLY THE PILLS HEAL\nDon't take the purple ones"
 	],
 	"notice": [
 		"This game does not stay inside its window.",
@@ -43,7 +91,7 @@
 	],
 	"help": [
 		"The controls and the roads\nof the map.",
-		"The song menu, missions, stars\nand star power.",
+		"The song menu, missions, stars\nand STAR POWER.",
 		"What the switches give you\nand how blocks work.",
 		"How to use the things\nyou carry.",
 		"What waits inside before\nthe song.",
@@ -92,7 +140,7 @@
 	"tutorial_power": [
 		"Every star is\nSTAR POWER.",
 		"Some roads and some\ngoods need it.",
-		"She says it’s just a\nnumber. So why does she\nkeep counting yours?",
+		"She says stars are\ntacky. So why does she\nkeep counting yours?",
 		"See it in your\ninventory."
 	],
 	"tutorial_cards": [
@@ -182,6 +230,8 @@
 		"*** PROTECTED FILE ***   (sealed by A.)",
 		"If you can read this, you opened it with Notepad. Good. She cannot.",
 		"",
+		"I found these numbers loose in here. I locked them up before she saw them. - A.",
+		"",
 		"Only the person sitting in front of this screen can read this.",
 		"Anything that lives INSIDE this computer just sees ################."
 	],
@@ -196,6 +246,632 @@
 	"page_ticker": [
 		"*** NEW!! 100% GENUINE KEY CARDS *** NO REFUNDS *** YOU ARE VISITOR #000001 ***",
 		"*** YOU CAN'T DELETE ME *** YOU CAN'T DELETE ME *** YOU CAN'T DELETE ME ***"
+	],
+	"gallery_words": [
+		"MariSAD's drawings",
+		"The thirty-eight drawings from MariSAD's show, all of them finished. You did the finishing, I only hung them up and straightened them, twice.",
+		"Oh, you found her drawings! There are a lot of deer. I asked, she doesn't know either."
+	],
+	"gallery_titles": [
+		"Deer, very pleased with itself",
+		"Money, ze!",
+		"The landlady's ID photo",
+		"The letter L",
+		"Her first job interview",
+		"Number",
+		"Carried away, part 4",
+		"The maid, with one bar of WiFi less",
+		"Office job",
+		"A broken V",
+		"The landlady, front view",
+		"Deer says hi",
+		"Three ways to draw Frisk",
+		"Carried away, part 5",
+		"Three Christmas naps",
+		"She has the stick",
+		"Big hat, bigger eyes",
+		"Two halos and a tablet",
+		"How to get to Terraria",
+		"Cirno, the movie poster",
+		"Best movie ever made",
+		"Carried away, part 3",
+		"The classic one",
+		"Father and son, as a tree",
+		"Standing up. Took me a week",
+		"Happy Crima",
+		"My self-portrait",
+		"A circus movie that isn't real yet",
+		"How a Touhou grows up",
+		"The landlady stole a kart",
+		"Carried away, part 2",
+		"A skeleton with a trophy",
+		"Carried away, part 1",
+		"Thank ya, Kitasan",
+		"The good ending",
+		"Girl, mushroom, girl, mushroom",
+		"All of 'em at once",
+		"THE ANGRY TERRARIAN GRANDMOTHER"
+	],
+	"map_road": [
+		"The rest of the road is up ahead, you have never been there."
+	],
+	"map_notice": [
+		"The door is locked: you need a key",
+		"You need {N} cleared levels in this world (you have {HAVE})",
+		"Stand on a level first.",
+		"It doesn't work on castles\nor switches.",
+		"This level is already open."
+	],
+	"cursed_castle": [
+		"THERE IS A CURSE ON YOU",
+		"THERE ARE {COUNT} CURSES ON YOU",
+		"You should get rid of it before you walk in there: make an offering from your inventory, or pray in a shop.",
+		"You should get rid of them before you walk in there: make offerings from your inventory, or pray in a shop.",
+		"Unless you want to see a different ending..."
+	],
+	"danmaku_offer": [
+		"Five times, I counted them, and honestly by the last one I was rooting for the bullets a little",
+		"So here's a really nice offer, you give me {PRICE} EXP and this whole thing never happened, the castle just opens up",
+		"{LOSSES} times now, and the price is still {PRICE}, I'm not even raising it, that's how nice I am",
+		"Pay {PRICE} EXP",
+		"No way",
+		"You have {HAVE} EXP",
+		"Pleasure doing business! I already told her you won, she's very confused",
+		"Oh, you only have {HAVE} EXP... that's kind of sad, come back when you have {PRICE}",
+		"Suit yourself, it stays on that menu in case your pride gets tired"
+	],
+	"danmaku_choice": [
+		"DANMAKU",
+		"SONG",
+		"Best",
+		"Spell cards",
+		"Tries",
+		"No record yet"
+	],
+	"danmaku_play": [
+		"LAST LIFE",
+		"Get ready",
+		"Next line: {KEY}",
+		"Hold out until the time runs out!",
+		"Last Spell: no bombs, no lives lost",
+		"Recollection: {WHO}",
+		"Clear Time  {TIME}",
+		"You were hit or used a bomb",
+		"You were hit",
+		"Time over  {TIME}"
+	],
+	"danmaku_help": [
+		"Hold {KEY}: slow down, see your hitbox",
+		"{KEY}: bomb  ·  graze bullets for points",
+		"Only the small dot can be hit",
+		"It sits at the center of your character",
+		"Hold {KEY} to show it at the center of your character"
+	],
+	"danmaku_results": [
+		"Stage Score",
+		"Spell Cards Captured",
+		"Graze",
+		"Misses",
+		"Bombs Used",
+		"Playing Time",
+		"Total Score"
+	],
+	"danmaku_select": [
+		"Beat your first castle",
+		"Shot preview",
+		"Not yours yet",
+		"Sold by {WHO}",
+		"Buy it in the shop to wear it"
+	],
+	"guide_button": [
+		"GUIDE"
+	],
+	"mechanics_notice": [
+		"NEW MECHANIC",
+		"NEW MECHANICS",
+		"BEFORE YOU START",
+		"MECHANIC",
+		"MECHANICS"
+	],
+	"mechanics_page": [
+		"Mechanics",
+		"What each song does to you, and what to do about it.",
+		"You have met {SEEN} of {ALL}.",
+		"All",
+		"Arrows",
+		"Meters",
+		"Health",
+		"SPACE",
+		"Map",
+		"Platforms",
+		"What it does",
+		"What helps",
+		"Where you met it",
+		"You haven't met this one yet. I know which song it's in, but I'm not telling you!",
+		"Something you don't have yet helps here too.",
+		"Nothing, this one is between you and it.",
+		"The {CARD}, and its blocks.",
+		"{SONG}, in {WORLD}.",
+		"{SONG}, in Freeplay.",
+		"Oh, you want to know what hit you? It's all in here, I even drew the little pictures."
+	],
+	"mech_drain": [
+		"Health drain",
+		"KEEP IT HIGH",
+		"Your opponent takes some of your health when they sing, so you end up one miss away."
+	],
+	"mech_noheal": [
+		"No healing",
+		"BE CAREFUL",
+		"Notes don't heal you, for the whole song or just in some parts. What you lose is gone."
+	],
+	"mech_misses": [
+		"Heavy misses",
+		"DON'T MISS",
+		"Every miss takes twice as much health as usual."
+	],
+	"mech_soul": [
+		"Soul battle",
+		"DODGE",
+		"The heart in the box is you. Get out of the way, each hit takes about 25% of your health."
+	],
+	"mech_sketch": [
+		"Drawing pages",
+		"DRAW",
+		"Trace the red lines before time runs out. 60% is enough, a blank page takes 55% of your health."
+	],
+	"mech_dodge": [
+		"Attacks",
+		"SPACE",
+		"You get a warning, then it comes. Press SPACE just as it arrives, or it will hurt a lot."
+	],
+	"mech_moving": [
+		"Moving arrows",
+		"FOLLOW THEM",
+		"The arrows sway, spin or jump around, and the notes go wherever they go. Keep your eyes on them."
+	],
+	"mech_swap": [
+		"Swapped sides",
+		"FOLLOW THEM",
+		"Your arrows trade places with your opponent's. If you can't find yours, look on the other side."
+	],
+	"mech_flip": [
+		"Stomps",
+		"WATCH THE JUMP",
+		"When he lands you lose some health, and your arrows go to the other end of the screen."
+	],
+	"mech_middle": [
+		"Middlescroll",
+		"HEADS UP",
+		"Your arrows are in the middle of the screen."
+	],
+	"mech_invisible": [
+		"Invisible arrows",
+		"REMEMBER THEM",
+		"Your arrows disappear from time to time. The notes still go to them, so trust your fingers."
+	],
+	"mech_sixkeys": [
+		"6 keys",
+		"{KEYS}",
+		"Halfway through, your four arrows turn into six. You get a few seconds to find the new keys."
+	],
+	"mech_ghost": [
+		"Ghost notes",
+		"REMEMBER THEM",
+		"One out of every three notes fades away before it reaches you, and you still have to hit it."
+	],
+	"mech_knife": [
+		"Knife",
+		"HIT IT",
+		"If you miss it: -42% health (-20% in some songs)."
+	],
+	"mech_clock": [
+		"Clock",
+		"HIT IT",
+		"If you miss it, time stops and four knives come."
+	],
+	"mech_vanish": [
+		"Vanishing arrows",
+		"REMEMBER THEM",
+		"Your arrows fade out for whole parts, but the notes still land there. The green card keeps them."
+	],
+	"mech_hearts12": [
+		"12 HP",
+		"DON'T MISS",
+		"Twelve hearts instead of a health bar. A miss takes one, 20 hits in a row give one back."
+	],
+	"mech_broken_heart": [
+		"Broken heart",
+		"DON'T TOUCH",
+		"If you touch it: -30% health, or three hearts where you have twelve. Let it go by."
+	],
+	"mech_ink": [
+		"Ink note",
+		"DON'T TOUCH",
+		"It stains the screen. Touch five without letting it clean up and you die."
+	],
+	"mech_sans_bones": [
+		"Blue and orange bones",
+		"KNOW YOUR COLORS",
+		"Blue: don't touch it, -25% health. Orange: don't miss it, -20% health."
+	],
+	"mech_scares": [
+		"Jump scares",
+		"DON'T LOOK AWAY",
+		"Something jumps in front of you and covers the screen for a second. It doesn't hurt."
+	],
+	"mech_hide": [
+		"Watching eyes",
+		"SPACE",
+		"When the eyes open, press SPACE to hide. If they see you: -50% health."
+	],
+	"mech_locks": [
+		"Locked arrows",
+		"SPACE",
+		"When your turn ends, your arrows get locked. Press SPACE nine times before the next one starts."
+	],
+	"mech_leaks": [
+		"Health drain in parts",
+		"HOLD ON",
+		"In some parts your health drops by itself, for about 15 seconds. It stops at 10%."
+	],
+	"mech_hearts5": [
+		"5 hearts",
+		"KEEP THEM",
+		"Your health is five hearts instead of a bar. Misses take them away, notes fill them again."
+	],
+	"mech_rooms": [
+		"Bullet-hell battle",
+		"MOVE",
+		"Move with your soul keys and get out of the marked rows and columns. Each hit: -25% health."
+	],
+	"mech_mud": [
+		"Mud on screen",
+		"KEEP GOING",
+		"Mud covers the middle of the screen for nine seconds. Your notes keep coming behind it."
+	],
+	"mech_traffic": [
+		"Traffic light",
+		"SPACE",
+		"Red, yellow, and just before green, press SPACE. If you don't: -70% health."
+	],
+	"mech_trick": [
+		"Trap notes",
+		"DON'T TOUCH",
+		"The red ones take 15% of your health and the green ones 25%. Let them go by."
+	],
+	"mech_space": [
+		"Middle notes",
+		"SPACE",
+		"A fifth note comes down the middle. Hit it with SPACE, a miss takes up to 12% of your health."
+	],
+	"mech_captcha": [
+		"I'm not a robot",
+		"SPACE",
+		"You have four seconds to tick the box. If you don't, your arrows get locked until you do."
+	],
+	"mech_object": [
+		"Lies",
+		"SPACE",
+		"When somebody lies, press SPACE before time runs out to object. If you stay quiet: -40% health."
+	],
+	"mech_windup": [
+		"Wind it up",
+		"SPACE",
+		"Press SPACE seven times before time runs out. If you don't: -50% health."
+	],
+	"mech_wake": [
+		"Falling asleep",
+		"SPACE",
+		"The screen and the music fade out. Mash SPACE to wake up. If you fall asleep, you lose."
+	],
+	"mech_attack": [
+		"Your attack",
+		"SPACE",
+		"A cursor crosses the bar. Press SPACE when it's in the middle to hit him and heal, up to 31%."
+	],
+	"mech_half": [
+		"Half a health bar",
+		"FIGHT BACK",
+		"Half of your bar is locked. When it says so, attack with SPACE and you take some of it back."
+	],
+	"mech_ringnotes": [
+		"Ring notes",
+		"SPACE",
+		"Hit the ones in the middle with SPACE to get rings. Each ring pays for one miss."
+	],
+	"mech_badnotes": [
+		"Bad notes",
+		"DON'T TOUCH",
+		"They don't look like yours. Touching one takes 15% to 45% of your health, so let them go by."
+	],
+	"mech_markov": [
+		"Markov notes",
+		"DON'T TOUCH",
+		"They take up to 40% of your health. Let them go by."
+	],
+	"mech_markov_dead": [
+		"Deadly Markov notes",
+		"DON'T TOUCH",
+		"Touch one and you die. Let them go by."
+	],
+	"mech_phantom": [
+		"Phantom notes",
+		"DON'T TOUCH",
+		"Touch one and you lose 15% of your health, and another 15% in the next ten seconds."
+	],
+	"mech_poison": [
+		"Poison notes",
+		"DON'T TOUCH",
+		"Touching one is a miss, and the screen turns purple and wavy for a while."
+	],
+	"mech_lasagna": [
+		"Bad lasagna",
+		"DON'T TOUCH",
+		"These notes take 15% of your health, and some pieces slide in front of the good ones."
+	],
+	"mech_fakes": [
+		"Fake notes",
+		"IGNORE THEM",
+		"You can't hit them, and letting them go by is not a miss."
+	],
+	"mech_colors": [
+		"Blue and orange notes",
+		"KNOW YOUR COLORS",
+		"Blue: don't touch it. Orange: don't miss it. Get one wrong and you lose 12% to 25% health."
+	],
+	"mech_sword": [
+		"Sword notes",
+		"HIT IT",
+		"Miss three and you die. In No Hero Remix, the first one is enough."
+	],
+	"mech_bullets": [
+		"Bullet Bill",
+		"HIT BOTH",
+		"They come in pairs, so press both notes at once. If one gets away, you die."
+	],
+	"mech_gold": [
+		"Crown and golden notes",
+		"DON'T MISS THEM",
+		"They heal you two or three times as much, but missing one takes twice the health."
+	],
+	"mech_static": [
+		"Static notes",
+		"HIT IT",
+		"If you miss it, static covers the screen for a moment."
+	],
+	"mech_stolen": [
+		"Stolen notes",
+		"JUST HIT THEM",
+		"They slide in from the left and always count as BAD. It's not your fault."
+	],
+	"mech_silhouette": [
+		"Silhouette notes",
+		"LOOK AT THE SHAPE",
+		"In the choruses they lose their color, all black or all white like the video."
+	],
+	"mech_near": [
+		"Hidden notes",
+		"GET READY",
+		"In the dark scenes you don't see the notes until they're about to arrive."
+	],
+	"mech_spinning": [
+		"Spinning notes",
+		"WAIT FOR THEM",
+		"They come spinning out of the opposite arrow and land on their own at the last moment."
+	],
+	"mech_holds": [
+		"Heavy holds",
+		"DON'T LET GO",
+		"Letting go of a long note too soon costs you twice the health."
+	],
+	"mech_split": [
+		"Split arrows",
+		"LOOK AT BOTH SIDES",
+		"In the choruses, two of your arrows go to each side of the screen."
+	],
+	"mech_mirrored": [
+		"Mirrored arrows",
+		"LOOK TWICE",
+		"Your arrows swap their order, like in a mirror. The keys are still the same."
+	],
+	"mech_direction": [
+		"Flipping arrows",
+		"LOOK UP AND DOWN",
+		"Your arrows go to the other end of the screen, and the notes come from the other side."
+	],
+	"mech_tilt": [
+		"Moving screen",
+		"FOLLOW IT",
+		"The screen or the game window tilts and floats around, and your arrows go with it."
+	],
+	"mech_wind": [
+		"Rain and wind",
+		"FOLLOW THEM",
+		"The wind pushes your arrows to one side and the rain gets in the way, more in the choruses."
+	],
+	"mech_botplay": [
+		"Autoplay",
+		"HANDS OFF",
+		"For a moment the game plays for you. Get ready to take over again."
+	],
+	"mech_empty": [
+		"Empty presses",
+		"DON'T SPAM",
+		"Every press with no note to hit takes 2.5% of your health."
+	],
+	"mech_covers": [
+		"Something in the way",
+		"KEEP GOING",
+		"Petals, eyes, clouds, bones or pop-ups cover your notes for a bit. They're still coming behind."
+	],
+	"mech_blackouts": [
+		"Blackouts",
+		"HOLD ON",
+		"The lights go out and you only see around your arrows, until lightning strikes."
+	],
+	"mech_closing": [
+		"Closing darkness",
+		"DON'T MISS",
+		"Every miss closes the dark around your arrows. Your combo opens it up again."
+	],
+	"mech_broken_hud": [
+		"Broken HUD",
+		"KEEP GOING",
+		"The numbers turn into garbage and pieces of the HUD fall in front of your notes."
+	],
+	"mech_flames": [
+		"Flames",
+		"KEEP GOING",
+		"They climb up the edges as your health goes down. They don't hurt, they just get in the way."
+	],
+	"mech_meter": [
+		"Side meter",
+		"DON'T MISS",
+		"Battery, ego, applause or a fuse. Misses use it up, streaks bring it back. Empty, you lose."
+	],
+	"mech_rising": [
+		"Rising meter",
+		"KEEP HITTING",
+		"It goes up on its own, and a lot more when you miss. Your hits bring it down. Full, you lose."
+	],
+	"mech_fear": [
+		"Fear meter",
+		"KEEP HITTING",
+		"It goes up with his notes and your misses. The higher it is, the faster you lose health."
+	],
+	"mech_heat": [
+		"Overheating",
+		"HIT CLEAN",
+		"Misses, SHIT and BAD heat you up, and each SICK cools you down a little. At 100 you burn up."
+	],
+	"mech_board": [
+		"Rising board",
+		"DON'T MISS",
+		"Every miss adds a row, and 20 hits in a row clear one. With 12 rows, you lose."
+	],
+	"mech_followers": [
+		"Followers",
+		"DON'T MISS",
+		"Your notes bring followers, more with a big combo. Every miss makes 250 of them leave."
+	],
+	"mech_starpower": [
+		"STAR POWER drain",
+		"KEEP YOUR STARS",
+		"Buggy steals your stars the whole song. If you run out of stars you lose, same as with health."
+	],
+	"mech_shells": [
+		"Six shells",
+		"DON'T MISS",
+		"Shells instead of a health bar. Misses and shots spend them, 25 hits in a row give one back."
+	],
+	"mech_rings": [
+		"Rings",
+		"KEEP THEM",
+		"Your rings are your health. With none left, the next miss or hit kills you."
+	],
+	"mech_hearts3": [
+		"Three hearts",
+		"DON'T MISS",
+		"Each miss takes half a heart, and your notes don't give it back."
+	],
+	"mech_hits": [
+		"Health hits",
+		"HOLD ON",
+		"At set moments the song takes some of your health. You can't dodge it, but it won't kill you."
+	],
+	"mech_nomiss": [
+		"No-miss section",
+		"DON'T MISS",
+		"From 2:23 to 2:54, one miss and you die."
+	],
+	"mech_everything": [
+		"Everything at once",
+		"HOLD ON",
+		"The last part has static, bad notes, health drain and moving arrows, all at the same time."
+	],
+	"mech_holdsheal": [
+		"Only long notes heal",
+		"HOLD THEM",
+		"Short notes don't give you any health. Hold the long ones until the end."
+	],
+	"mech_pills": [
+		"Pills",
+		"TAKE THE RIGHT ONES",
+		"Only the green and white ones heal you. The purple ones take 15% of your health."
+	],
+	"mech_weak": [
+		"Weak healing",
+		"DON'T MISS",
+		"Your notes heal less than usual, so lost health takes longer to come back."
+	],
+	"mech_almost_dead": [
+		"Almost dead",
+		"DON'T MISS",
+		"You start with almost no health, and you don't see the bar for the first 23 seconds."
+	],
+	"mech_mirror": [
+		"The mirror",
+		"DON'T BREAK IT",
+		"Each miss cracks it. With seven cracks, your notes heal half for the rest of the song."
+	],
+	"mech_power": [
+		"Power",
+		"DON'T MISS",
+		"Nothing heals you here. The power goes down on its own, and every miss takes more."
+	],
+	"mech_silence": [
+		"Silence",
+		"KEEP SINGING",
+		"If you stop hitting notes, you lose 8% health per second until the next one. It won't kill you."
+	],
+	"mech_flood": [
+		"Flood",
+		"HIT THE DIAMONDS",
+		"The water rises and takes your health. Each diamond note you hit brings it down."
+	],
+	"mech_quiz": [
+		"Quiz Time",
+		"ANSWER",
+		"Read the question and hit the note with the right letter. Get it wrong: -90% of your health."
+	],
+	"mech_popups": [
+		"Error windows",
+		"MOUSE",
+		"Close them with the mouse or the left stick. Let 15 pile up and you die."
+	],
+	"mech_write": [
+		"Write the word",
+		"MOUSE",
+		"Trace it with the mouse or the left stick. The worse it looks, the more health you lose."
+	],
+	"mech_hk_power": [
+		"Power arrow",
+		"HIT IT",
+		"It gives you one star back."
+	],
+	"mech_hk_bullet": [
+		"Bullet arrow",
+		"DON'T TOUCH",
+		"It takes one star. Let it go by."
+	],
+	"mech_hk_bomb": [
+		"Bomb",
+		"SPACE",
+		"Three of them. For 3 seconds nothing hurts you. Five seconds apart."
+	],
+	"mech_hk_deathbomb": [
+		"Deathbomb",
+		"SPACE",
+		"Bomb right after a hit and you keep the star."
+	],
+	"hakurei_bomb": [
+		"Spirit Sign \"Fantasy Seal\""
+	],
+	"mech_flandre": [
+		"Flandre",
+		"DON'T TOUCH",
+		"If you touch it: -42% health and a miss. Let it go by."
 	],
 	"curse_hint": [
 		"Offer it an item to lift it."
@@ -219,48 +895,38 @@
 		"I've never told a lie.",
 		"The trial is over."
 	],
+	"blackened_soul": [
+		"RED IS SUS",
+		"WHERE BODY",
+		"I WAS IN MEDBAY",
+		"HE VENTED",
+		"JUST DOING WIRES",
+		"SKIP VOTE"
+	],
 	"mesmerizer": [
 		[
-			"What is this called?",
-			"A hypnotist",
-			"An eraser",
-			"A sandwich"
-		],
-		[
-			"What does this one do?",
-			"It erases",
-			"It sings",
-			"It bites"
-		],
-		[
-			"What was before this one?",
-			"A lemon",
-			"A cat",
-			"A hat"
-		],
-		[
-			"What does it taste like?",
-			"Sweet",
-			"Salty",
-			"Sour"
-		],
-		[
-			"What color is it?",
+			"What color is the hat?",
 			"Purple",
 			"Yellow",
 			"Pink"
 		],
 		[
-			"What was before this one?",
+			"What comes after the hat?",
+			"A lemon",
 			"An eraser",
-			"A hat",
-			"A lemon"
+			"A sandwich"
 		],
 		[
-			"How many letters is that?",
-			"Two",
-			"Ten",
-			"Way too many"
+			"What does an eraser do?",
+			"It sings",
+			"It bites",
+			"It erases"
+		],
+		[
+			"What does a lemon taste like?",
+			"Sweet",
+			"Salty",
+			"Sour"
 		],
 		[
 			"How are you feeling?",
@@ -344,7 +1010,7 @@
 	],
 	"ask_copy": [
 		"Copy the {LOUD}?",
-		"The Diplopia turns into another one.\nPick any item that isn't one of a kind.",
+		"The Diplopia turns into another one,\neven if it's one of a kind.",
 		"There is nothing in your bag\nthat it can copy.",
 		"It turned into a {LOUD}!"
 	],
@@ -356,12 +1022,44 @@
 		"The next thing you buy costs half,\nin any shop."
 	],
 	"freeplay_cards": [
-		"drawbacks",
-		"on",
-		"off",
-		"The card costs you what it costs on the map.",
-		"The card only does its good part.",
-		"no drawbacks"
+		"wear as many as you want, only for freeplay",
+		"FULL",
+		"NO NERF",
+		"It costs you what it costs on the map.",
+		"It only does its good part.",
+		"ON",
+		"OFF",
+		"Press its switch on the map to get it.",
+		"#left/right# move   #enter# off, full, no nerf   #esc# back",
+		"#left/right# move   #up/down# cards, key items   #enter# change   #esc# back"
+	],
+	"key_owner": [
+		"{WHO} would want to see this.\nTake it to his shop.",
+		"{WHO} would want to see this.\nTake it to her shop.",
+		"Somebody who runs a shop\nis missing this."
+	],
+	"key_woke": [
+		"The {LOUD} woke up!"
+	],
+	"key_shop": [
+		"Bring the {ITEM} here."
+	],
+	"item_ranks": [
+		"COMMON",
+		"RARE",
+		"EPIC",
+		"LEGENDARY"
+	],
+	"four_keys": [
+		"4 KEYS",
+		"4K REMIX",
+		"Not in 4 keys"
+	],
+	"key_effects": [
+		"Songs with 5 or 6 keys can be played\nwith 4. You choose before each one.",
+		"Beating a song again gives you 40% of\nits EXP instead of 20%.",
+		"On the map: fly to any open level,\nas many times as you want.",
+		"You start every song with\nfull health."
 	],
 	"steam_sale": [
 		"Half price! Only for one thing."
@@ -385,7 +1083,9 @@
 		"With your Purple Card it only heals to 50%.",
 		"Your Brown Card already does this.",
 		"Your Red Card already does this.",
-		"Your Blue Card already does this."
+		"Your Blue Card already does this.",
+		"Your {CARD} already does this.",
+		"The Love Letter already does this."
 	],
 	"no_use": [
 		"You can't use it here.",
@@ -639,6 +1339,9 @@
 		"* You already had the {CARD}.",
 		"  Equip it in the inventory."
 	],
+	"platform_notice": [
+		"Hollow blocks ahead, nobody gets past them without the Black Switch. Come back when it's pressed"
+	],
 	"platform_black": [
 		"Hollow black blocks. Somewhere there is a switch for them."
 	],
@@ -647,9 +1350,15 @@
 		"ORANGE BONES: DON'T MISS THEM",
 		"INK NOTES: LET THEM PASS"
 	],
-	"choma_souls": [
-		"PATIENCE: HOLD STILL WHILE THE BLUE PASSES,\nTHEN TAKE THE GAP!",
-		"BRAVERY: YOU CAN'T STOP!\nSTEER WITH {MOVE}!"
+	"choma_yellow": [
+		"HOLD {SHOOT} TO SHOOT UP\n~BREAK THE STARS TO OPEN A WAY!~",
+		"@BLUE STRIP: GET OUT OF IT, A SHOT IS COMING!@"
+	],
+	"health_drain": [
+		"HEALTH DRAIN!",
+		"Your health drops by itself",
+		"THE DRAIN IS OVER",
+		"Notes are safe again"
 	],
 	"bad_luck": [
 		"SEVEN YEARS OF BAD LUCK",
@@ -664,6 +1373,25 @@
 	"platform_labels": [
 		"HOW THINGS WORK",
 		"PICK HER OUTFIT"
+	],
+	"platform_keys": [
+		"Move",
+		"Jump (hold to go higher)",
+		"Run (jumps go farther)",
+		"Kick off the wall",
+		"Choose a way out",
+		"Fly",
+		"Steer",
+		"Go down",
+		"Go in",
+		"Drop down",
+		"Jump",
+		"Run",
+		"Duck"
+	],
+	"platform_list": [
+		"Only for fun: it gives no cards or stars.",
+		"Beat it on the map to play it here."
 	],
 	"suit_names": [
 		"Black",
@@ -690,9 +1418,17 @@
 	],
 	"drawing_grade": [
 		"NOT A SINGLE LINE...",
-		"NOT ENOUGH!",
+		"WHAT IS THAT?!",
+		"I CAN KINDA SEE IT...",
+		"IT'S GETTING THERE",
+		"SO CLOSE!",
 		"LOVELY!",
 		"STRAIGHT TO THE FRIDGE!"
+	],
+	"drawing_tiers": [
+		"YOU LOSE",
+		"{N}%+",
+		"UNDER {N}%"
 	],
 	"drawing_pause": [
 		"Keep drawing",
@@ -712,13 +1448,13 @@
 		"{WHO} could lift it. Not for a stranger."
 	],
 	"buggy_error": [
-		"buggy.exe has stopped working.\nToo much star power for something that small.",
+		"buggy.exe has stopped working.\nToo much STAR POWER for something that small.",
 		"The game will reload what it was holding.",
-		"Reloading star power...  {N} / {ALL}",
-		"Star power restored: {N}.",
+		"Reloading STAR POWER...  {N} / {ALL}",
+		"STAR POWER restored: {N}.",
 		"Error: {N} star shard could not be recovered.",
 		"Error: {N} star shards could not be recovered.",
-		"Star power restored: {N}. Star shards: 0.",
+		"STAR POWER restored: {N}. Star shards: 0.",
 		"OK"
 	],
 	"code_unknown": [

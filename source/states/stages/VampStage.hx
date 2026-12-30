@@ -58,6 +58,7 @@ class VampStage extends VSliceStage
 	var drainTween:FlxTween;
 	var scoreNote:Note;
 	var spaceMissTest:Bool;
+	var fourKeys:Bool;
 	/** Cat Ears: la ultima nota de ESPACIO que ya ha avisado. */
 	var earsAt:Int;
 
@@ -209,14 +210,24 @@ class VampStage extends VSliceStage
 	function initSpace()
 	{
 		spaceReady = true;
-		play.spaceMisses = 0; // estrella 'space' del mapa
-		play.sawMechanic('5k');
+		fourKeys = backend.FourKeys.on; // las de ESPACIO son flechas del chart (Heart Locket): aqui, la sangre y los gestos de BF
+		if (fourKeys)
+		{
+			spaceTimes = [];
+			play.centerHit = cheer;
+			play.centerMiss = bleed;
+		}
+		else
+		{
+			play.spaceMisses = 0; // estrella 'space' del mapa
+			play.sawMechanic('5k');
+		}
 		Paths.sound('vamp/bloodNote');
 		// el receptor en medio de las flechas del jugador, que se separan 52 px a cada lado
 		var strums = play.playerStrums.members;
 		var centerX:Float = (strums[0].x + strums[3].x + strums[3].width) / 2;
 		var strumY:Float = ClientPrefs.data.downScroll ? (FlxG.height - 150) : 50;
-		for (i in 0...4) strums[i].x += i < 2 ? -X_SHIFT : X_SHIFT;
+		if (!fourKeys) for (i in 0...4) strums[i].x += i < 2 ? -X_SHIFT : X_SHIFT;
 		// V-Slice: 22 px mas abajo que el centro de las flechas (y 4 a la izquierda)
 		spaceCenter = FlxPoint.get(centerX - 4, strumY + strums[0].height / 2 + 22);
 
@@ -235,6 +246,7 @@ class VampStage extends VSliceStage
 		spaceStrum.alpha = 0;
 		FlxTween.tween(spaceStrum, {y: spaceStrum.y + 10, alpha: 1}, 1, {ease: FlxEase.circOut, startDelay: 0.9});
 		add(spaceStrum);
+		spaceStrum.visible = !fourKeys;
 		game.mirrored.push(spaceStrum); // con Curse of the Wicked, en espejo con las flechas
 
 		var graphic = Paths.image('vamp/game/space-note/note');
@@ -337,6 +349,7 @@ class VampStage extends VSliceStage
 		var speed:Float = 0.45 * play.songSpeed * (ClientPrefs.data.downScroll ? -1 : 1);
 		// -spacemiss (pruebas): el bot no toca las notas de espacio y cuenta lo pulsado con -press
 		var bot:Bool = play.autoMechanics && !spaceMissTest;
+		var window:Float = HIT_WINDOW * play.spaceMargin(); // Cat Ears: mas margen
 		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.lockAte; // el bloqueo de la cafe se lo come
 		var released:Bool = !bot && Controls.instance.justReleased('dodge');
 		var hit:Int = -1;
@@ -362,14 +375,14 @@ class VampStage extends VSliceStage
 				hit = i;
 			else if (!bot && pos >= t && backend.Cards.on('brown') && play.autoDodge())
 				hit = i; // carta cafe (21/12/2026): la nota de ESPACIO se toca sola, y vale para la estrella 'space' (el, 27/12/2026)
-			else if (pos - t > HIT_WINDOW && pos - t < HIT_WINDOW + 1000 && !bot && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
-			else if (pos - t > HIT_WINDOW)
+			else if (pos - t > window && pos - t < window + 1000 && !bot && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
+			else if (pos - t > window)
 			{
 				spaceDone[i] = true;
 				note.visible = false;
 				spaceMiss(false);
 			}
-			else if (pressed && hit < 0 && Math.abs(pos - t) <= HIT_WINDOW)
+			else if (pressed && hit < 0 && Math.abs(pos - t) <= window)
 				hit = i;
 			if (hit >= 0) break;
 		}
@@ -400,7 +413,7 @@ class VampStage extends VSliceStage
 		spaceSprites[i].visible = false;
 		play.combo++;
 		if (play.combo > 9999) play.combo = 9999;
-		var late:Bool = Conductor.songPosition - spaceTimes[i] > HIT_WINDOW; // la ha salvado un bloque o el Task Manager
+		var late:Bool = Conductor.songPosition - spaceTimes[i] > HIT_WINDOW * play.spaceMargin(); // la ha salvado un bloque o el Task Manager
 		scoreNote.strumTime = late ? Conductor.songPosition : spaceTimes[i];
 		play.popUpScore(scoreNote);
 		play.stageNoteHit(scoreNote);
@@ -414,7 +427,12 @@ class VampStage extends VSliceStage
 			case 'shit': play.health -= 0.02;
 			default:
 		}
-		// BF: "hey", "hey" o "cheer" al azar (si no la tiene, nada, como en V-Slice)
+		cheer();
+	}
+
+	/** BF: "hey", "hey" o "cheer" al azar (si no la tiene, nada, como en V-Slice). */
+	function cheer()
+	{
 		var anim:String = ['hey', 'hey', 'cheer'][FlxG.random.int(0, 2)];
 		// nuestro BF de Psych no trae "cheer" (el de V-Slice si): en su lugar, su "hey". El del coche no trae "hey" (ni el
 		// de V-Slice, por eso el mod le anade un "cheer"), asi que ahi solo sale el "cheer"
@@ -447,6 +465,14 @@ class VampStage extends VSliceStage
 			play.RecalculateRating(true);
 			return;
 		}
+		bleed();
+		play.stageMiss(0.16 * play.healthLoss, play.cpuControlled ? 0 : 20); // con los objetos de cualquier fallo
+		if (play.spaceMisses >= 0) play.spaceMisses++;
+	}
+
+	/** La sangre de una nota de ESPACIO fallada; a la tercera seguida quita vida un rato. */
+	function bleed()
+	{
 		var snd:FlxSound = FlxG.sound.play(Paths.sound('vamp/bloodNote'), 1);
 		if (snd != null) snd.pitch = FlxG.random.float(0.75, 1.25);
 		bloodPhase = Std.int(Math.min(3, bloodPhase + 1));
@@ -466,8 +492,6 @@ class VampStage extends VSliceStage
 			if (drainTween != null) drainTween.cancel();
 			drainTween = FlxTween.num(50, 0, play.health > 1 ? 3.5 : 6, null, function(v:Float) drain = v);
 		}
-		play.stageMiss(0.16 * play.healthLoss, play.cpuControlled ? 0 : 20); // con los objetos de cualquier fallo
-		if (play.spaceMisses >= 0) play.spaceMisses++;
 	}
 
 	/** Lo que chupa cada nota de Vamp (sin las largas): un poco menos de lo que cura una tuya (0,023). */

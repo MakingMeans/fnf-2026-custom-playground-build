@@ -678,9 +678,11 @@ class NCDStage extends SonicStage
 				FlxTween.cancelTweensOf(glow);
 				FlxTween.tween(blackBehind, {alpha: alpha}, time);
 				FlxTween.tween(glow, {alpha: arg(0) != '0' ? alpha - 0.4 : 0.75}, time);
-				// con "true", el negro pasa detras de Amy (ya no la tapa); sin el, delante de ella
+				// con "true", el negro pasa detras de Amy (ya no la tapa); sin el, delante de ella. El sitio de Amy se mira antes de quitar el
+				// negro, como setObjectOrder: la segunda vez (237,3 s) queda por eso delante, y ella se oscurece mientras se va
+				var amy:Int = members.indexOf(gfGroup);
 				remove(blackBehind, true);
-				insert(members.indexOf(arg(2).length > 0 ? gfGroup : dadGroup), blackBehind);
+				insert(arg(2).length > 0 ? amy : members.indexOf(dadGroup), blackBehind);
 
 			case 'showNotes':
 				switch (arg(0))
@@ -898,6 +900,7 @@ class NCDGameOver extends GameOverCustom
 		retry.y -= 100;
 		retry.x += 30;
 		laugh.visible = false;
+		laughDone = true; // aceptando antes de que acabe la risa, ni segundo destello ni fondo blanco
 	}
 
 	override function leave()

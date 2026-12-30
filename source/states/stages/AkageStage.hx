@@ -288,11 +288,11 @@ class AkageStage extends VSliceStage
 		if (scaryActive)
 		{
 			// bloque naranja: mientras dura, aqui si se cura
-			// un objeto que devuelve vida de golpe (1-Up, Paracetamol, Butcher's Knife) sube el tope: si no, se la quitaba el fotograma siguiente
+			// un objeto que devuelve vida de golpe (1-Up, Paracetamol) sube el tope: si no, se la quitaba el fotograma siguiente
 			if (play.health - scaryCap > 0.15 && backend.Items.active.length > 0) scaryCap = Math.min(2, play.health);
 			if (play.blockOn('orange')) scaryCap = Math.max(scaryCap, Math.min(play.health, 2));
-			else if (backend.Items.count(backend.Items.ICE_FLOWER) > 0 && play.health > scaryCap) // Ice Flower: la mitad de lo que curaria
-				scaryCap = Math.min(2, scaryCap + (play.health - scaryCap) / 3);
+			else if (backend.Items.coldHeal() > 0 && play.health > scaryCap) // Ice Flower (la mitad de lo que curaria) y Leek (la cuarta parte)
+				scaryCap = Math.min(2, scaryCap + (play.health - scaryCap) * backend.Items.coldHeal() / (1 + 1.15 * backend.Items.coldHeal()));
 			play.capHealth(scaryCap);
 			if (play.health < 0.05) play.health = 0.05;
 		}

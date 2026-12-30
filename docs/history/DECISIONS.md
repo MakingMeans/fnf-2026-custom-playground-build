@@ -747,3 +747,19 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | De las tres, **la A**: BF llega a la puerta de un nivel, con Raymond dentro si ya se la conoce | 29/12/2026 |
 | Todo lo que dicte para un plan se apunta en `docs/LISTA_DE_PEDIDOS.md` en el momento, como una lista, y se tacha al hacerlo | 29/12/2026 |
 | **La release sale ya, sin esperar a las carreras nuevas**: quiere jugar y probar más canciones. Las carreras y la animación de la pelea, en la siguiente (anula el «Que espere» del 28/12) | 29/12/2026 |
+| Superplan del 29 y 30/12, contestado en cuatro páginas y seis tandas (`docs/SUPER_RESPUESTAS.md`, `docs/PLAN_SUPER_2026-12-29.md`). Las que cambian algo de esta lista, debajo | 30/12/2026 |
+| Dificultades: OEEA 8, Ghost Train 6, Rabbit Hole 8 y su Metal 9, So Sorry 4, World of Chaos 5, Future Sound 4, Akage 7, las dos Epiphany 9, Mesmerizer 7, Termination 10, YARARARA 4, Laughing Fit 5, Suffering Siblings V3 10, Blackened 7, Powerscaling 5, Rempalago 6, Barnacles 5, Looping 4, las dos Konton Boogie 4 y Ochame Kinou 3 (esta, mía) | 30/12/2026 |
+| **432 estrellas**: 436 menos las misiones que quitó y más las que pidió | 30/12/2026 |
+| Cartas de Freeplay: todas las que se quieran, cada una con sus pegas o sin ellas (cambia lo de «una carta»); en el mapa, una sola | 30/12/2026 |
+| Ganar una canción con dos caminos normales abre solo el que va hacia delante | 30/12/2026 |
+| Danmakus: 2 vidas en vez de 3, y Raymond ofrece saltárselo por 800 EXP tras cinco derrotas, sin dar la estrella | 30/12/2026 |
+| La maldición Robbed la quita Gaster, e Indebted, Spongephanes, que ahora quita 10 EXP por fallo | 30/12/2026 |
+| Steam Sale, Plan C, R Key y Diplopia no se venden: se ganan en una canción. Los objetos llevan rango (común, raro, épico y legendario) | 30/12/2026 |
+| Los key items hacen algo desde que su dueño los reconoce: orbe, P-Balloon que no se gasta; Heart Locket, 4 teclas; Love Letter, empezar con la vida llena; Garfield's Plush, el 40 % de la EXP al repetir | 30/12/2026 |
+| La palmada de la tecla del medio se queda; lo que cambia es dónde caen las notas | 30/12/2026 |
+| Ballistic se esquiva exactamente como Overhead | 30/12/2026 |
+| Avisos de las mecánicas: se pueden poner siempre o solo la primera vez, y **de fábrica salen siempre** (por la tarde había dicho una sola vez). Los tutoriales del mapa siguen en una vez | 30/12/2026 |
+| El icono de la ventana es Raymond, con trazo fino y seis caras según la historia | 30/12/2026 |
+| Las estatuas de W13 y W14, en los sitios que marcó él, sin pedestal | 30/12/2026 |
+| World Is Mine sale del mapa y se abre con NUMBER ONE; en su nodo, Ochame Kinou | 30/12/2026 |
+| En la historia, el candado de Alex solo deja pasar a quien juega; Raymond quiere a MariSAD aunque no lo admita; a Raymond le gusta Touhou, y por eso hay danmakus | 30/12/2026 |

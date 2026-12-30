@@ -43,7 +43,8 @@ ARCHIVES = {
 """
 De que fase es cada castillo. `path`: por que fotograma de la fase se empieza; `boss`: a cual se salta al salir la jefa (sin el, sigue el mismo recorrido, como en
 la suya); `acts`: a cual, con cada barra nueva; `labels`: cuando se le da al guion cada etiqueta, que es como su jefa le cambia la fase; `end`: hasta donde da su
-recorrido. `spell`: la imagen de sus cartas (archivo y guiones, de abajo a arriba). `light` y `top`: la luz media que se le deja y de donde no pasa, para que no
+recorrido. `enter`: lo que se saltan de su principio la parte de la jefa y cada barra, para entrar ya colocadas en el fundido de DmStage y no por un
+fogonazo, un negro o unos arboles que llegan de golpe (30/12/2026). `spell`: la imagen de sus cartas (archivo y guiones, de abajo a arriba). `light` y `top`: la luz media que se le deja y de donde no pasa, para que no
 tape las balas.
 """
 STAGES = {
@@ -55,14 +56,14 @@ STAGES = {
     'castle6': dict(game=7, std='stage5.std', anm='stg5bg.anm', path=900, boss=9652, spell=('eff05.anm', 0, 1)),
     'castle7': dict(game=7, std='stage3.std', anm='stg3bg.anm', path=1190, boss=8310, spell=('eff03.anm', 0)),
     'castle8': dict(game=10, std='stage03.std', anm='stage03.anm', path=1100, spell=('stgenm03.anm', 18, 19)),
-    'castle9': dict(game=10, std='stage04.std', anm='stage04.anm', path=200, light=66, gain=.35, lift={4: 2.2}, boss=8688, spell=('stgenm04.anm', 19, 20)),
+    'castle9': dict(game=10, std='stage04.std', anm='stage04.anm', path=200, light=66, gain=.35, lift={4: 2.2}, boss=8688, enter=[120], spell=('stgenm04.anm', 19, 20)),
     'castle10': dict(game=10, std='stage05.std', anm='stage05.anm', path=1250, gain=.6, spell=('stgenm05.anm', 12, 13)),
-    'castle11': dict(game=7, std='stage6.std', anm='stg6bg.anm', path=390, seam=(0, 0, 0, 512, 256), boss=7000, acts=[14000, 21000, 28000], labels=[(7000, 1), (14000, 2), (21000, 3), (28000, 4)],
+    'castle11': dict(game=7, std='stage6.std', anm='stg6bg.anm', path=390, seam=(0, 0, 0, 512, 256), boss=7000, acts=[14000, 21000, 28000], enter=[0, 330, 90, 90], labels=[(7000, 1), (14000, 2), (21000, 3), (28000, 4)],
                      spell=('eff06.anm', 0, 1)),
-    'castle12': dict(game=8, std='stage7.std', anm='stg7bg.anm', path=400, gain=.9, spellGain=1.0, gone=7188, boss=7000, acts=[14000, 21000, 28000], labels=[(7000, 1), (14000, 2), (21000, 3), (28000, 4)],
+    'castle12': dict(game=8, std='stage7.std', anm='stg7bg.anm', path=400, gain=.9, spellGain=1.0, gone=7188, boss=7000, acts=[14000, 21000, 28000], enter=[270, 0, 0, 0], labels=[(7000, 1), (14000, 2), (21000, 3), (28000, 4)],
                      rings=[(2, 7200, 14000, (128, 32, 255)), (2, 14000, 21000, (255, 32, 32)), (3, 21000, 28000, (255, 32, 32)), (3, 28000, LENGTH, (255, 32, 255))],
                      spell=('eff07.anm', -16, -15)),
-    'castle13': dict(game=11, std='stage06.std', anm='stage06.anm', path=300, boss=6952, spell=('stgenm06.anm', 18, 17)),
+    'castle13': dict(game=11, std='stage06.std', anm='stage06.anm', path=300, boss=6952, enter=[65], spell=('stgenm06.anm', 18, 17)),
     'castle14': dict(game=6, std='stage6.std', anm='stg6bg.anm', path=0, boss=4400, spell=('eff06.anm', 0)),
 }
 
@@ -649,8 +650,11 @@ def bake(stage):
             entry[key] = k[:1] if len(k) == 2 and k[0][1:] == k[1][1:] else k
         looks.append(entry)
     n = lambda v: round(float(v), 2) + 0.0
+    enter = cfg.get('enter') or [0] * 4
+    into = [cfg['boss'] + enter[0]] if cfg.get('boss') else [None]
+    into += [a + e for a, e in zip(cfg.get('acts') or [], enter[1:])]
     data = dict(
-        de='tools/danmaku_stages.py, de TH%02d %s' % (stage['game'], cfg['std']), path=cfg['path'], boss=cfg.get('boss'), acts=cfg.get('acts'), end=cfg.get('end', LENGTH), rate=cfg.get('rate', 1),
+        de='tools/danmaku_stages.py, de TH%02d %s' % (stage['game'], cfg['std']), path=cfg['path'], boss=into[0], acts=into[1:] or None, end=cfg.get('end', LENGTH), rate=cfg.get('rate', 1),
         gain=gain, spellGain=choose_spell(stage), top=cfg.get('top', TOP), pages=len(stage['textures']), spells=stage['spells'], looks=looks,
         shapes={str(k): dict(layer=layer, quads=[dict(look=l, at=[n(v) for v in c], corners=[n(v) for p in q for v in p]) for l, c, q in shape]) for k, (layer, shape) in stage['shapes'].items()},
         places=[[i, n(x), n(y), n(z)] for i, x, y, z in stage['places']], pictures=stage['pictures'],

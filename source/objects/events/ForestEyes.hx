@@ -89,6 +89,11 @@ class ForestEyes extends MapEvent
 			for (spr in eyes) spr.visible = false;
 			sound('events/pop', 0.6, 0.5);
 		});
+		// ya con luz, Tetoling: esos arboles eran sus alumnos (el usuario, 29/12/2026)
+		during(0.5);
+		var speech:EventSpeech = new EventSpeech('teto', map.camHUD);
+		map.eventsHud.add(speech);
+		for (text in backend.GameLines.list('event_forest')) line(speech, text);
 		then(() -> OverworldMusic.duck(1, 0.8));
 	}
 

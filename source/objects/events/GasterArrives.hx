@@ -80,7 +80,7 @@ class GasterArrives extends MapEvent
 		then(function()
 		{
 			if (hole.animation.getByName('open') != null) hole.animation.play('open', true);
-			sound(OverworldState.SFX_UNLOCK);
+			sound(OverworldState.SFX_SHOP, 0.9); // como las demas tiendas (el, 29/12/2026)
 		});
 		during(road.length * PIECE_TIME, function(t:Float)
 		{
@@ -92,7 +92,12 @@ class GasterArrives extends MapEvent
 			while (shown < road.length) map.popDot(road[shown++]);
 			map.revealFocus = null;
 		});
-		during(0.9);
+		during(0.5);
+		// y se le oye: sin texto no se sabia de quien era el agujero (el usuario, 29/12/2026)
+		var speech:EventSpeech = new EventSpeech('gaster', map.camHUD);
+		map.eventsHud.add(speech);
+		for (text in backend.GameLines.list('event_gaster')) line(speech, text);
+		during(0.3);
 		then(function()
 		{
 			focus = null;

@@ -715,8 +715,8 @@ class DemiseStage extends MarioStage
 	// ------------------------------------------------------------------ video de entrada
 	/**
 	 * demise_cutscene (PlayState.hx de Mario's Madness, startVideo): el video encima de todo en camOther, con negro debajo
-	 * solo al arrancar, y la cancion empieza debajo (sin cuenta atras; en el mod, a los 0,32 s). Al acabar o saltarlo
-	 * (VideoSprite lleva el HoldToSkip), destello rojo de 2 s en el HUD, como en el mod.
+	 * solo al arrancar, y la cancion empieza debajo (sin cuenta atras; en el mod, a los 0,32 s). No se puede
+	 * saltar (30/12/2026). Al acabar, destello rojo de 2 s en el HUD, como en el mod.
 	 */
 	function startIntro()
 	{
@@ -724,10 +724,10 @@ class DemiseStage extends MarioStage
 		var path:String = Paths.video(INTRO_VIDEO);
 		if (#if sys sys.FileSystem.exists(path) #else true #end)
 		{
-			introVideo = new VideoSprite(path, false, true);
+			introVideo = new VideoSprite(path, false, false); // no se puede saltar (el usuario, 29/12/2026)
 			introVideo.cameras = [camOther];
 			introVideo.videoSprite.bitmap.rate = play.playbackRate;
-			introVideo.finishCallback = introVideo.onSkip = endIntro;
+			introVideo.finishCallback = endIntro;
 			add(introVideo);
 			introVideo.play();
 			new FlxTimer().start(INTRO_DELAY, function(_)
@@ -745,7 +745,7 @@ class DemiseStage extends MarioStage
 	function endIntro()
 	{
 		#if VIDEOS_ALLOWED
-		introVideo = null; // VideoSprite se destruye solo al acabar o saltarse
+		introVideo = null; // VideoSprite se destruye solo al acabar
 		#end
 		if (ClientPrefs.data.flashing) camHUD.flash(FlxColor.RED, 2);
 	}

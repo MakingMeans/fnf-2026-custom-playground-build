@@ -8,7 +8,8 @@ import objects.UndertaleUI;
 typedef PlatformPrompt =
 {
 	var keys:Array<String>;
-	var text:String;
+	@:optional var text:Int; // su frase en `platform_keys` (game_lines.json)
+	@:optional var words:String; // o la que se le de (la ficha de cada pieza, PlatformLearn)
 }
 
 /**
@@ -19,19 +20,19 @@ typedef PlatformPrompt =
 class PlatformPrompts extends FlxSpriteGroup
 {
 	static final ALL:Map<String, PlatformPrompt> = [
-		'move' => {keys: ['pf_left', 'pf_right'], text: 'Move'},
-		'jump' => {keys: ['pf_jump'], text: 'Jump (hold to go higher)'},
-		'run' => {keys: ['pf_run'], text: 'Run (jumps go farther)'},
-		'wall' => {keys: ['pf_jump'], text: 'Kick off the wall'},
-		'aim' => {keys: ['pf_left', 'pf_up', 'pf_down', 'pf_right'], text: 'Choose a way out'},
-		'fly' => {keys: ['pf_left', 'pf_up', 'pf_down', 'pf_right'], text: 'Fly'},
-		'steer' => {keys: ['pf_up', 'pf_down'], text: 'Steer'},
-		'wind' => {keys: ['pf_down'], text: 'Go down'},
-		'door' => {keys: ['pf_up'], text: 'Go in'},
-		'drop' => {keys: ['pf_down', 'pf_jump'], text: 'Drop down'}
+		'move' => {keys: ['pf_left', 'pf_right'], text: 0},
+		'jump' => {keys: ['pf_jump'], text: 1},
+		'run' => {keys: ['pf_run'], text: 2},
+		'wall' => {keys: ['pf_jump'], text: 3},
+		'aim' => {keys: ['pf_left', 'pf_up', 'pf_down', 'pf_right'], text: 4},
+		'fly' => {keys: ['pf_left', 'pf_up', 'pf_down', 'pf_right'], text: 5},
+		'steer' => {keys: ['pf_up', 'pf_down'], text: 6},
+		'wind' => {keys: ['pf_down'], text: 7},
+		'door' => {keys: ['pf_up'], text: 8},
+		'drop' => {keys: ['pf_down', 'pf_jump'], text: 9}
 	];
 	/** En la pausa, todas. */
-	public static final LIST:Array<PlatformPrompt> = [ALL['move'], {keys: ['pf_jump'], text: 'Jump'}, {keys: ['pf_run'], text: 'Run'}, {keys: ['pf_down'], text: 'Duck'}, {keys: ['pf_up'], text: 'Go in'}, ALL['drop']];
+	public static final LIST:Array<PlatformPrompt> = [ALL['move'], {keys: ['pf_jump'], text: 10}, {keys: ['pf_run'], text: 11}, {keys: ['pf_down'], text: 12}, ALL['door'], ALL['drop']];
 	/** Lo que hay que hacer, en pasos de un sesentavo, para darlo por aprendido. */
 	static final ENOUGH:Map<String, Int> = ['move' => 25, 'run' => 30, 'fly' => 90, 'steer' => 25, 'wind' => 15];
 	/** Encima de la cabeza de BF, que esta siempre en el centro. */
@@ -133,7 +134,8 @@ class PlatformPrompts extends FlxSpriteGroup
 			caps.push(cap);
 			at += cap.wide + GAP;
 		}
-		var text:FlxText = UndertaleUI.text(at + 6, y + 5, 0, prompt.text, FlxColor.WHITE, LEFT, size);
+		var said:String = prompt.words != null ? prompt.words : backend.GameLines.at('platform_keys', prompt.text);
+		var text:FlxText = UndertaleUI.text(at + 6, y + 5, 0, said, FlxColor.WHITE, LEFT, size);
 		text.setBorderStyle(OUTLINE, FlxColor.BLACK, 3);
 		into.add(text);
 		return at + 6 + text.width - x;

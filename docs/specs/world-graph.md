@@ -1,6 +1,6 @@
 # El grafo de los mundos
 
-> Estado: descrito y comprobado con `tools/world_graph.py`; pendiente de que el usuario lo dé por bueno · Última revisión: 27/12/2026 (el Star Road y la tubería naranja de W4; los recuentos de abajo son de antes: los de hoy los dice el script)
+> Estado: descrito y comprobado con `tools/world_graph.py`; pendiente de que el usuario lo dé por bueno · Última revisión: 30/12/2026 («Siempre hacia delante»; los recuentos de las uniones entre mundos son de antes: los de hoy los dice el script)
 > Qué mundos hay y cómo se unen: `worlds.md` · Las reglas en el código: `overworld-data.md`, "Reglas de apertura"
 
 Cómo funciona el mapa visto como un grafo: por dónde se anda, quién abre cada camino y qué tiene que cumplirse siempre.
@@ -32,21 +32,29 @@ la vuelta por el Lost World. Una vez abierta, se sube y se baja como por cualqui
 
 ## Quién abre cada camino
 
-Hay 218 caminos dentro de los mundos. Cada uno es de una de estas cinco clases:
+Hay 234 caminos dentro de los mundos (30/12/2026). Cada uno es de una de estas cinco clases:
 
 | Clase | Cuántos | Cómo se abre | Ejemplo |
 |---|---|---|---|
-| De un solo sentido | 145 | Al ganar el nivel de una punta se abre la otra | `w1-2` → `w1-3` |
-| De dos sentidos | 16 | Al ganar el nivel de cualquiera de las dos puntas (`unlockedBy: "*"`) | `w7-3` ↔ `w7-4` |
-| A distancia | 12 | Lo abre un nivel que no está en ninguna de las puntas | La tubería gris, que abre el castillo |
+| De un solo sentido | 169 | Al ganar el nivel de una punta se abre la otra | `w1-2` → `w1-3` |
+| De dos sentidos | 1 | Al ganar el nivel de cualquiera de las dos puntas (`unlockedBy: "*"`) | `w8-3` ↔ `w8-5` |
+| A distancia | 18 | Lo abre un nivel que no está en ninguna de las puntas | La tubería gris, que abre el castillo |
 | De llegada | 39 | Se abre desde el otro mundo (14 son las tuberías de W0) | La bajada de la casa azul |
 | De entrada | 7 | Ya está abierto | Los cruces de W0 y su tienda provisional |
 
 Los de un solo sentido son la regla, no la excepción: dentro de un mundo no se notan, porque se llega siempre por el lado que
 abre. Se notan en las puertas que se ven cerradas desde dentro.
 
-**Los de dos sentidos** hacen falta donde a un mundo se entra por más de un sitio: si no, al llegar por detrás no habría nada que
-abrir. Están en W3, W6, W7, W8, W11 y W1X, entre la entrada normal y el nivel rojo del atajo.
+**Los de dos sentidos** hacían falta donde a un mundo se entra por más de un sitio. Estaban en W3, W6, W7, W8, W11 y W1X, entre la entrada normal y el nivel rojo del atajo.
+
+### Siempre hacia delante (él, 29/12/2026)
+
+Llegó a Kinemorto por el secreto de The Uprising, ganó sin todas las estrellas y se le abrieron dos caminos. La regla, en todo el juego: **ganar una canción con dos salidas normales abre solo la que va hacia delante**, se llegue por donde se llegue; la de atrás la abre su propio nivel, y los secretos,
+todas las estrellas. Aplicada en Cat Patella (`w3-3`), Beathoven (`w6-3`), Worship (`w6-5`), I'm Talking to You (`w7-3`), Endless (`w7-4`), Powerscaling (`w8-3`) y Kinemorto (`w11-3`), y, por decisión mía, en The Uprising (`x1-4`).
+
+- Entrando por el atajo se sigue hacia delante hasta el castillo; lo de atrás se hace desde la entrada normal. Para que desde la tubería gris siempre haya por dónde seguir, los castillos de W3, W6 y W8 abren además el nodo que tiene al lado (`w3-2`, `w6-2`, `w8-2`).
+- Las llegadas, los secretos y el Star Road, como estaban. Static (`w8-5`), también: desde la orilla de W8 solo hay un camino.
+- **Nadie pierde nada**: al abrir una partida de antes, cada camino que ya estaba abierto se apunta y se queda abierto (`OverworldData.keepOpen`, `overworld-data.md`).
 
 ## Las uniones entre mundos
 

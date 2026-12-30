@@ -139,8 +139,7 @@
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"w3-4",
-				"w3-2"
+				"w3-4"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [
@@ -409,7 +408,8 @@
 			"unlocked": false,
 			"unlocks": [
 				"tuberia-verde",
-				"tuberia"
+				"tuberia",
+				"w3-2"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [],
@@ -1046,7 +1046,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w3-1",
 			"secret": false,
 			"road": true,
 			"move": "walk"
@@ -1070,7 +1070,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w3-2",
 			"secret": false,
 			"road": true,
 			"move": "walk"

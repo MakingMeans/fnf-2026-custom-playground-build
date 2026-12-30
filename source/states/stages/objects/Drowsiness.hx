@@ -55,7 +55,7 @@ class Drowsiness
 		this.starts = starts;
 		play.gaugePeak = 0;
 		group = new FlxSoundGroup(1);
-		for (sound in ['w9/yawn', 'w9/wake']) Paths.sound(sound);
+		for (sound in ['w9/yawn', 'mech/wake']) Paths.sound(sound);
 
 		tunnel = overlay(new FlxSprite().loadGraphic(Paths.image('w9/sleep')));
 		tunnel.antialiasing = true;
@@ -72,7 +72,7 @@ class Drowsiness
 		eye.visible = false;
 		play.add(eye);
 
-		help = new FlxText(0, 0, 0, 'MASH [${InputFormatter.actionName("dodge").toUpperCase()}] TO STAY AWAKE!', 34);
+		help = new FlxText(0, 0, 0, backend.GameLines.at('song_prompts', 3, ['KEY' => InputFormatter.actionName('dodge').toUpperCase()]), 34);
 		help.setFormat(Paths.font('vcr.ttf'), 34, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		help.borderSize = 3;
 		help.cameras = [play.camOther];
@@ -189,7 +189,7 @@ class Drowsiness
 		setVolume(1);
 		eye.visible = help.visible = false;
 		tunnel.alpha = veil.alpha = 0;
-		if (sound) FlxG.sound.play(Paths.sound('w9/wake'), 0.7);
+		if (sound) FlxG.sound.play(Paths.sound('mech/wake'), 0.7);
 	}
 
 	/** Un 1-Up lo ha salvado: despierto. */

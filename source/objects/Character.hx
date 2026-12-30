@@ -300,7 +300,7 @@ class Character extends FlxSprite
 			specialAnim = false;
 			dance();
 		}
-		else if (getAnimationName().endsWith('miss') && isAnimationFinished())
+		else if (!holdMiss && getAnimationName().endsWith('miss') && isAnimationFinished())
 		{
 			dance();
 			finishAnimation();
@@ -482,6 +482,8 @@ class Character extends FlxSprite
 	}
 
 	public var danceEveryNumBeats:Int = 2;
+	/** true = la pose de fallo dura lo mismo que la de una nota (`singDuration`), como en Codename; si no, hasta que acaba su animacion (Psych). */
+	public var holdMiss:Bool = false;
 	private var settingCharacterUp:Bool = true;
 	public function recalculateDanceIdle() {
 		var lastDanceIdle:Bool = danceIdle;

@@ -473,7 +473,7 @@ class Escenas:
                 jefa = d['name']
             momento = {'raymond1': 'Broken Reality: Raymond', 'raymond2': 'Última batalla: Raymond'}[nivel] if suyo else f'W{n}: {jefa}'
             sitio = {'raymond1': 'Tras ganar Broken Reality', 'raymond2': 'Tras el código que apaga a Raymond'}[nivel] if suyo else f'En el castillo final de W{n}'
-            for clave, titulo, cuando in [('dialogue', 'Antes de pelear', f'{sitio}, al aparecer {jefa}, antes de la pelea.'), ('win', 'Después de ganar', f'{sitio}, al ganarle, antes de fundirse a negro.')]:
+            for clave, titulo, cuando in [('dialogue', 'Antes de pelear', f'{sitio}, al aparecer {jefa}, antes de la pelea.'), ('win', 'Después de ganar', f'{sitio}, al ganarle, antes de ' + ('fundirse a negro.' if suyo else 'la tarjeta de resultados. En EXTRAS también.'))]:
                 for quien, nombre in [('reimu', 'Reimu'), ('marisa', 'Marisa')]:
                     if quien in d.get(clave, {}):
                         self.mete('danmaku', momento, D + archivo, [clave, quien], 'danmaku', C.s('', f'{titulo}, con {nombre}', cuando, f'Jugando con {nombre}.', f'-practice -raymond-phase 9 -danmaku {nivel} -dm-player {quien}' if clave == 'dialogue' else ''),
@@ -516,8 +516,11 @@ class Escenas:
             duena = {'gaster': 'gaster', 'femme': 'femme', 'tetoling': 'tetoling', 'phanes': 'phanes'}[h['owner']]
             nombres.setdefault(duena, []).append(i)
             self.mete('mapa', f'Pistas de {C.DUENOS[duena]}', HINTS, ['hints', i, 'lines'], 'lineas',
-                      C.s('', f'Pista: {self.nodo(h["world"], h["node"])}', f'En su tienda, en TALK, al elegir «{self.json(T + dict(gaster="gaster_w3", femme="gaster_w5", tetoling="gaster_w6", phanes="gaster_w8")[duena] + ".json")["words"]["hints"]}»: una pista gratis cada vez, y el camino queda marcado en el mapa.',
-                          f'Si ya se conoce {"W" + h["world"][5:].upper()} y ese camino secreto sigue cerrado.', caja=duena), quien=duena)
+                      C.s('', f'Pista: {self.nodo(h["world"], h["node"])}', f'En su tienda, en TALK, al elegir «{self.json(T + dict(gaster="gaster_w3", femme="gaster_w5", tetoling="gaster_w6", phanes="gaster_w8")[duena] + ".json")["words"]["hints"]}»: una pista gratis cada vez, y {"ese nivel queda marcado" if "item" in h else "el camino queda marcado"} en el mapa.',
+                          f'Si ya se conoce {"W" + h["world"][5:].upper()} y ' + ('aún no se ha conseguido lo que da ese nivel: ' + h['item'] + '.' if 'item' in h else 'ese camino secreto sigue cerrado.'), caja=duena), quien=duena)
+            if h.get('clear'):
+                self.mete('mapa', f'Pistas de {C.DUENOS[duena]}', HINTS, ['hints', i, 'clear'], 'lineas',
+                          C.s('', f'Pista explicada: {self.nodo(h["world"], h["node"])}', 'Al volver a preguntarle, si aún no se ha conseguido: la misma pista, explicada del todo.', 'Después de la adivinanza de arriba.', caja=duena), quien=duena)
 
     # -------------------------------------------------- lo demas
     def resto(self):

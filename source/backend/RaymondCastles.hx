@@ -31,7 +31,9 @@ class RaymondCastles
 	{
 		if (Raymond.phase != Raymond.DONE || !OverworldData.isCastle(node) || OverworldData.danmakuStar(node) == null) return;
 		if (talked().contains(world) || Raymond.lines('castle_${number()}').length < 1) return;
-		FlxG.save.data.raymondCastle = world;
+		// si ya habia otra esperando (se cerro a mitad y ese dia hablaron los archivos), primero esa; esta, la vez siguiente
+		if (pending != null && pending != world) FlxG.save.data.raymondCastleNext = world;
+		else FlxG.save.data.raymondCastle = world;
 		FlxG.save.flush();
 		fromMap = true;
 	}
@@ -123,10 +125,14 @@ class RaymondCastles
 	/** En estas charlas, lo del castillo va tras la segunda frase, para no cortarle la idea. */
 	static final AFTER_TWO:Array<Int> = [2, 4, 6, 7, 8];
 
+	/** Y en esta, detras, por que las que guardan los castillos son las de Touhou (`castle_touhou`; el usuario, 29/12/2026). */
+	static inline final TOUHOU:Int = 2;
+
 	/** Mete en la charla lo que dice del castillo que se acaba de ganar (`castle_at_<mundo>`; el usuario, 28/12/2026). */
 	static function withPlace(talk:Array<RaymondLine>):Array<RaymondLine>
 	{
 		var own:Array<RaymondLine> = pending == null ? [] : Raymond.lines('castle_at_$pending');
+		if (number() == TOUHOU) own = own.concat(Raymond.lines('castle_touhou'));
 		var at:Int = Std.int(Math.min(talk.length, AFTER_TWO.contains(number()) ? 2 : 1));
 		return talk.slice(0, at).concat(own).concat(talk.slice(at));
 	}
@@ -156,7 +162,8 @@ class RaymondCastles
 		var list:Array<String> = talked();
 		if (pending != null && !list.contains(pending)) list.push(pending);
 		FlxG.save.data.raymondChats = list;
-		FlxG.save.data.raymondCastle = null;
+		FlxG.save.data.raymondCastle = FlxG.save.data.raymondCastleNext;
+		FlxG.save.data.raymondCastleNext = null;
 		FlxG.save.flush();
 		fromMap = false;
 	}

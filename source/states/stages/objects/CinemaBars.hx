@@ -34,14 +34,22 @@ class CinemaBars
 	var usual:Array<BitmapFilter>;
 	var on:Bool = false;
 
-	/** `put`: coloca la camara nueva entre la del juego y el HUD (`insertCamera` del escenario). */
-	public function new(play:PlayState, parts:Array<Array<Float>>, put:FlxCamera->Void)
+	/** `put`: coloca la camara nueva entre la del juego y el HUD (`insertCamera` del escenario); sin el, justo encima de la del juego. */
+	public function new(play:PlayState, parts:Array<Array<Float>>, ?put:FlxCamera->Void)
 	{
 		this.play = play;
 		this.parts = parts;
 		cam = new FlxCamera();
 		cam.bgColor = FlxColor.TRANSPARENT;
-		put(cam);
+		if (put != null) put(cam);
+		else
+		{
+			var game:FlxCamera = play.camGame;
+			FlxG.cameras.add(cam, false);
+			FlxG.cameras.list.remove(cam);
+			FlxG.cameras.list.insert(FlxG.cameras.list.indexOf(game) + 1, cam);
+			FlxG.game.setChildIndex(cam.flashSprite, FlxG.game.getChildIndex(game.flashSprite) + 1);
+		}
 		top = bar();
 		bottom = bar();
 		if (ClientPrefs.data.shaders) gray = new ColorMatrixFilter(matrix(0));
@@ -90,6 +98,7 @@ class CinemaBars
 				filters = usual == null ? [gray] : usual.concat([gray]);
 			}
 			if (on || game.filters == filters) game.filters = on ? filters : usual;
+			else if (game.filters != null) game.filters = game.filters.filter(one -> one != gray); // otro ha puesto o quitado el suyo mientras (el tiempo parado de Sakuya)
 		}
 		if (on) gray.matrix = matrix(level * (1 - COLOR));
 	}

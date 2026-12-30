@@ -214,6 +214,7 @@ class WorldPicture
 		{
 			ground.add(WorldFire.coldGround());
 			items = items.filter(spr -> !WorldFire.isFire(spr));
+			for (spr in items) if (WorldFire.isStatue(spr)) WorldFire.lightStatue(spr, false);
 		}
 
 		haxe.ds.ArraySort.sort(items, (a, b) -> keys.get(a) < keys.get(b) ? -1 : (keys.get(a) > keys.get(b) ? 1 : 0));

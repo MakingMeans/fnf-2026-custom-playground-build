@@ -42,7 +42,7 @@ callada, ENTER/ESC lo cortan), `tv` (uno o varios archivos en la tele, con exten
 | ALREADY TAKEN | Kindness | Superar Your Reality (W2, `w2-2`) | Abre Spoken For en Freeplay y empieza a jugarla (se quedó sin nodo al rehacer W1) |
 | NOT A ROBOT | Integrity | Superar Machine Love (W3, `w3-5`) | Abre Human en Freeplay y empieza a jugarla (se quedó sin castillo en W2) |
 | BLUE SCREEN | Perseverance | Superar Fatality (W9, `castillo`) | Abre Glitcher (VS Hex) |
-| CHOMASTERED | Bravery | Superar Scarlet (W2X, `x2-4`) | Abre en Freeplay Choma (Indie Cross) **como en su mod, sin las mecánicas del mapa** (29/12/2026: desde entonces es también el nodo `x2-3`). Texto mío |
+| NUMBER ONE | Bravery | Superar Scarlet (W2X, `x2-3`) | Abre World Is Mine, que hasta el 30/12/2026 estaba en W1 (él). Antes era CHOMASTERED y abría Choma, que ya tiene su nodo: quien ya la tenía ve el código nuevo (`CodesState.notes`). El texto de la nota es el mismo |
 | TEAL TWINTAILS | Patience | Superar Weathergirl (W1, `w1-4`) | Abre Miku, que estaba en ese nodo. Texto mío |
 
 ## Códigos de la tele (libres, 26/12/2026)
@@ -118,6 +118,7 @@ su `.txt` si cada archivo está). `-codes-try -` abre la hoja y `-notes "PIPIPI 
 | 25/12/2026 | La nota sale al superar la canción, sin pedir sus estrellas; debajo queda lo que contestó el alma |
 | 25/12/2026 | Cada nota, de una de las seis almas, con lo que le pasó |
 | 05/12/2026 | Pantalla de códigos; después, códigos de vídeo e imagen del mod y CHART = vídeo |
+| 30/12/2026 | NUMBER ONE (World Is Mine) en el sitio de CHOMASTERED |
 | 23/12/2026 | BLUE SCREEN (W9), CHOMASTERED (W2X) y TEAL TWINTAILS (W1); PIPIPI CRIES pasa a W13 |
 | 21/12/2026 | ALREADY TAKEN (W2) y NOT A ROBOT (W3) |
 | 19/12/2026 | Fuera todos los códigos de antes (4 nuestros y 28 del mod) y `fp_codes`; notas que se ganan en el mapa, PIPIPI CRIES y el mensaje de no tenerla |

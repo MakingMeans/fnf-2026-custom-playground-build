@@ -34,3 +34,4 @@ fp_mew_mew
 fp_power_star
 fp_vocaloid_cover
 fp_animania
+fp_teto

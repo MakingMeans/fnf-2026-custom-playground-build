@@ -201,7 +201,7 @@ class PlatformEvent
 				state.herY = ground - 12;
 				look = 'jump';
 			case 'fire':
-				state.herX = state.feetX() + Math.min(148, state.stopping() + 88);
+				state.herX = Math.min(state.edgeAhead() - 14, state.feetX() + Math.min(148, state.stopping() + 88)); // nunca mas alla del suelo (el, 29/12/2026)
 				state.herY = ground;
 			default:
 				var bridge:PlatformThing = null;

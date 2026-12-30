@@ -17,6 +17,9 @@ class NesBeatGameOver extends GameOverCustom
 	var tvOff:FlxSprite;
 	var time:Float = 0;
 	var music:Bool = false;
+	/** coolStartDeath del mod: cada 2 s (floor(1 + 108 BPM / 60)) desde que entra la musica, un golpe de zoom. */
+	static inline var KICK:Float = 2;
+	var nextKick:Float = 0;
 
 	/** Los filtros de tele del escenario (vacio sin sombreadores). */
 	var filters:Void->Array<openfl.filters.BitmapFilter>;
@@ -72,9 +75,19 @@ class NesBeatGameOver extends GameOverCustom
 	override function update(elapsed:Float)
 	{
 		time += elapsed;
-		if (music || sub.isEnding || time < 1.5) return;
-		music = true;
-		sub.startDeathLoop();
+		if (sub.isEnding || time < 1.5) return;
+		if (!music)
+		{
+			music = true;
+			sub.startDeathLoop();
+			nextKick = time + KICK;
+		}
+		else if (time >= nextKick)
+		{
+			nextKick += KICK;
+			FlxG.camera.zoom = 1.1;
+			FlxTween.tween(FlxG.camera, {zoom: 1}, 0.4, {ease: FlxEase.quadOut});
+		}
 	}
 
 	override function confirm()

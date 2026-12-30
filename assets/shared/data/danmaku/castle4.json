@@ -54,6 +54,20 @@
 			{"who": "boss", "face": "angry", "text": "Loser doesn't walk anywhere, sister. That's the business!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "Nya... my wheel came off, do you know what a wheel costs down here?"},
+			{"who": "player", "face": "neutral", "text": "One star, for the review"},
+			{"who": "boss", "face": "worried", "text": "One?! I was saving you the good side of the cart!"},
+			{"who": "player", "face": "angry", "text": "Make that half a star"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "Okay, you win the cart, but the brakes are more of a suggestion"},
+			{"who": "player", "face": "happy", "text": "Brakes? On a wheelbarrow? Fancy, ze"},
+			{"who": "boss", "face": "confused", "text": "Also there might be somebody in there, I stopped counting"},
+			{"who": "player", "face": "surprised", "text": "...Ya know what, keep it"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 320, "time": 30, "drift": 56, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH4_FLAMES", "SH4_CART"]},
 		{"bar": 0, "name": "Cat Sign \"The Long Way Round the Bowl\"", "hp": 340, "time": 34, "drift": 44, "every": 4.68, "moveAt": 1.5, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH4_ZIGZAG", "SH4_POUNCE"]},

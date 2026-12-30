@@ -796,7 +796,8 @@ class SongTester extends FlxBasic
 		if (lifeLog && lastPos >= nextLife)
 		{
 			nextLife = (Math.floor(lastPos / 1000) + 1) * 1000;
-			lives.push('${Math.round(lastPos / 1000)}:${Math.round(play.health * 1000) / 1000}/${play.songMisses}/${backend.Items.active.length}/${play.combo}');
+			lives.push('${Math.round(lastPos / 1000)}:${Math.round(play.health * 1000) / 1000}/${play.songMisses}/${backend.Items.active.length}/${play.combo}'
+				+ (play.gaugePeak >= 0 ? '/barra ${Math.round(play.gaugePeak)}' : ''));
 		}
 		if (noChars && shotsTaken > 0 && !FileSystem.exists('song_winshot.txt'))
 		{
@@ -914,7 +915,8 @@ class SongTester extends FlxBasic
 		finished = true;
 		if (lives.length > 0) log.push('Vida (segundo:vida/fallos/objetos en uso/combo): ' + lives.join(' '));
 		if (backend.Items.active.length > 0)
-			log.push('Objetos: mejor combo ${backend.Items.bestCombo}, EXP fija ${backend.Items.bonusXP()} (P-Switch ${backend.Items.switchXP}, SICK! del final ${backend.Items.lateSicks})');
+			log.push('Objetos: EXP fija ${backend.Items.bonusXP(PlayState.SONG.song)} (P-Switch ${backend.Items.switchXP}, SICK! del final ${backend.Items.lateSicks}), cartas prestadas ${backend.Cards.lent.join('+')}'
+				+ (PlayState.instance == null ? '' : ', precision +${Math.round(PlayState.instance.itemAccuracy() * 1000) / 10}%'));
 
 		var play:PlayState = PlayState.instance;
 		if (play != null) log.push('Final: segundo ${Math.round(lastPos / 100) / 10}, puntos ${play.songScore}, fallos ${play.songMisses}, vida ${Math.round(play.health * 100) / 100}');

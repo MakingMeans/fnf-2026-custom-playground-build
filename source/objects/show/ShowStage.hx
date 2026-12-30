@@ -72,7 +72,11 @@ class ShowStage extends FlxGroup
 	/** El centro de la capsula y su tapa. */
 	static inline final CX:Int = 113;
 	static inline final LID:Int = FLOOR - 62;
-	static inline final FEET:Int = FLOOR - 9;
+	/** Lo vacio que traen sus dibujos por debajo de los pies: sin contarlo, en el suelo se le veia flotando (el usuario, 29/12/2026). */
+	static inline final BF_SOLE:Int = 2;
+	/** El contorno del suelo, que con lo oscuro que tiene detras no se ve: se pisa la piedra clara. */
+	static inline final EDGE:Int = 2;
+	static inline final FEET:Int = FLOOR - 11 + BF_SOLE;
 	/** La tarima, y donde esta cada una. */
 	static inline final DAIS:Int = 176;
 	public static inline final HER_X:Int = 326;
@@ -82,8 +86,7 @@ class ShowStage extends FlxGroup
 	static final BUGGY_AT:Array<Int> = [12, 121];
 	/** Por donde le entra la cuerda. */
 	static final MOUTHS:Map<String, Array<Int>> = ['0' => [62, 146], '1' => [56, 143]];
-	/** El Star Power que va por la cuerda en cada fallo: cuantas estrellas se ven, cada cuanto sale una y lo que tarda en llegar. */
-	static inline final SIPS:Int = 8;
+	/** El Star Power que va por la cuerda en cada fallo: cada cuanto sale una estrella y lo que tarda en llegar. */
 	static inline final SIP_EVERY:Float = 0.11;
 	static inline final SIP_TIME:Float = 0.5;
 
@@ -215,13 +218,13 @@ class ShowStage extends FlxGroup
 		for (key => spr in ropes) spr.visible = key == name;
 	}
 
-	/** Bebe: las estrellas salen de la capsula y van por la cuerda. `gulp`, con cada una que traga; `then`, al acabar. */
-	public function drain(gulp:Void->Void, then:Void->Void)
+	/** Bebe `count` estrellas: salen de la capsula y van por la cuerda. `gulp`, con cada una que traga; `then`, al acabar. */
+	public function drain(count:Int, gulp:Void->Void, then:Void->Void)
 	{
 		gulped = gulp;
 		drained = then;
 		pose('s1');
-		for (i in 0...SIPS)
+		for (i in 0...count)
 		{
 			var spr:FlxSprite = part('star${i % 4 + 1}');
 			spr.scale.set(0.75, 0.75);
@@ -307,7 +310,7 @@ class ShowStage extends FlxGroup
 			bits.add(bar);
 		}
 		bf.cx = CX + 14;
-		bf.feet = FLOOR;
+		bf.feet = FLOOR + BF_SOLE + EDGE;
 		bf.look('bf_victory');
 	}
 

@@ -31,7 +31,7 @@ su grupo, un fondo tramado oscuro de ese color y, encima, **un dibujo que ya est
 | Grupo | Color | Logros |
 |---|---|---|
 | Mapa (los de cada mundo) | `(255, 204, 0)` amarillo | castillo, 100 % |
-| Danmaku | `(70, 150, 255)` azul | sin que te den, sin bombas |
+| Danmaku | `(70, 150, 255)` azul | sin que te den, todas las cartas |
 | Explorar | `(70, 200, 80)` verde | Warp Zone, primer interruptor, primer objeto, primer secreto |
 | Morir | `(232, 60, 60)` rojo | 1, 10, 50 y 67 muertes; los vídeos de Miku y los de Teto (24/12/2026) |
 | Canciones | `(168, 96, 255)` violeta | los de Psych al jugar: viernes, menos del 30 %, 99 %, cantar 10 s, sin volver al reposo, dos teclas |
@@ -80,8 +80,8 @@ descripción van en el menú.
 | `world1_castle` | mapa | el castillo (`overworld/nodes/smw_castle`) | W1 |
 | `world1_complete` | mapa | la estrella llena del menú previo (`items/stars`, `menu_full`), 10 px más arriba | W1 y `100%` |
 | `world1_nohit` | danmaku | Reimu (`danmaku/sprites`, `reimu_default_`) | W1 |
-| `world1_nobomb` | danmaku | la bomba del danmaku (`item_bomb`) | W1, tachada |
-| `world2_*` a `world14_*`, y `world1x_complete`, `world2x_*`, `world3x_*` y `worldl_*` (sin danmaku: solo castillo y 100 %) | mapa y danmaku | los mismos cuatro dibujos que W1 (`castle`, `complete`, `nohit`, `nobomb`) | la chapa W2 (naranja), W3 (azul violáceo), W4 (rojo), W5 (acero), W6 (verde oliva), W7 (añil), W8 (turquesa) o W9 (azul agua) |
+| `world1_spells` | danmaku | tres cartas de hechizo, la de delante con su estrella (`cartas()`; 30/12/2026, antes la bomba tachada de `_nobomb`) | W1 |
+| `world2_*` a `world14_*`, y `world1x_complete`, `world2x_*`, `world3x_*` y `worldl_*` (sin danmaku: solo castillo y 100 %) | mapa y danmaku | los mismos cuatro dibujos que W1 (`castle`, `complete`, `nohit`, `spells`) | la chapa W2 (naranja), W3 (azul violáceo), W4 (rojo), W5 (acero), W6 (verde oliva), W7 (añil), W8 (turquesa) o W9 (azul agua) |
 
 ## Invariantes (no romper)
 
@@ -103,3 +103,4 @@ descripción van en el menú.
 | 21/12/2026 | Los cuatro de W2 y de W3 (chapa naranja y azul violáceo) y los siete de star power (grupo nuevo, rosa); `logros()` los genera con un bucle por mundo |
 | 23/12/2026 | Los cuatro de W4 y de W5, y los `nohit` de W1 a W3 rehechos con la Reimu nueva. El de castillo (`_castle`) lo da la torre con danmaku, no el primer castillo del mundo |
 | 27/12/2026 | Ocho nuevos (5 y 6 teclas, dibujo, alma y dificultades 7 a 10); el de Raymond, con su dibujo de SMW centrado, y los `_nohit` y `_nobomb` con Reimu y la bomba de Touhou 11 (los píxeles de GPT, solo en las tiendas: decisión suya) |
+| 30/12/2026 | Los catorce `_nobomb` son ahora `_spells` (capturar todas las cartas del castillo), con dibujo nuevo |

@@ -79,6 +79,8 @@ class CodenameStage extends BaseStage
 	// --- animaciones
 	var altAnims:Map<Int, Bool>;
 	var lockedChars:Array<Character>;
+	/** `ownClock` ha quitado el paso fijo de flixel: `destroy` lo vuelve a poner. */
+	var clockFreed:Bool;
 
 	override function create()
 	{
@@ -542,8 +544,21 @@ class CodenameStage extends BaseStage
 		}
 	}
 
+	/**
+	 * Sin camara lenta (30/12/2026, el, para Gorefield y Bikini Horrors; antes, solo Friday Night Dustin', que lleva lo suyo): el paso fijo de flixel frenaba camara,
+	 * fundidos y ataques si no se llegaba a los FPS puestos. En Codename van siempre a la hora de la musica. Lo llama el escenario en `createPost`.
+	 */
+	function ownClock()
+	{
+		if (!FlxG.fixedTimestep) return;
+		FlxG.fixedTimestep = false;
+		clockFreed = true;
+	}
+
 	override function destroy()
 	{
+		if (clockFreed) FlxG.fixedTimestep = true;
+		clockFreed = false;
 		if (focusOffset != null) focusOffset.put();
 		super.destroy();
 	}

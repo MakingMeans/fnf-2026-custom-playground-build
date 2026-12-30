@@ -221,7 +221,11 @@ class GorefieldStage extends CodenameStage
 		if (custom != null) custom.musicBpm = gameOverBpm;
 
 		setupNotes();
-		if (!CodenameFeel.old) feel = new CodenameFeel(play, RULES);
+		if (!CodenameFeel.old)
+		{
+			feel = new CodenameFeel(play, RULES);
+			ownClock();
+		}
 		hud = new GorefieldHUD(play, healthBarColor);
 		extraNotes = ExtraSingers.load(songName);
 		singers = new ExtraSingers();

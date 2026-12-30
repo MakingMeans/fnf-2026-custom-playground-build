@@ -99,6 +99,7 @@ class OfferingBox
 		#if sys
 		// si la partida ha avanzado desde la ultima vez (o es de antes del programa), sus paginas al dia
 		if (!Main.isTestRun() && (FileSystem.exists(path('shop.html')) || TaskKiller.started()) && FlxG.save.data.offeringBox != stamp()) write();
+		try readAt = FileSystem.exists(path('out.txt')) ? File.getContent(path('out.txt')).length : 0 catch (e:Dynamic) {} // lo que dijo la otra vez ya no cuenta
 		#end
 		FlxG.signals.preUpdate.add(watch);
 		// lo abierto en una pantalla no pasa a la siguiente (la intro, despues de la primera sesion): el programa se cierra solo
@@ -123,6 +124,8 @@ class OfferingBox
 		signal();
 		var there:Bool = allowed() && alive();
 		if (there) FlxG.autoPause = false; // si no, al mirar el programa el juego se quedaria parado
+		// lo que diga la pagina cuando no la espera ninguna pantalla: ha probado el codigo en ella y ha visto como falla
+		if (there && !waitedOn && poll().contains('fooled')) PlayerActs.fooled();
 		// en ventana mientras se abre y mientras esta abierto (tambien si lo abre el jugador con doble clic)
 		if (there || waiting != null) ScreenGrip.release('box');
 		else ScreenGrip.take('box');
@@ -171,14 +174,14 @@ class OfferingBox
 	/** Los datos de la guia la ultima vez que se miro. */
 	static var told:String = null;
 
-	/** La guia de objetos al dia: si se ha conocido algo desde que se escribio la pagina, se escribe otra vez y se le dice a la que este abierta. */
+	/** La guia de objetos, la de mecanicas y los dibujos de MariSAD, al dia: si se ha conocido algo desde que se escribio la pagina, se escribe otra vez y se le dice a la que este abierta. */
 	static function refresh()
 	{
 		#if sys
 		if (!allowed() || !ItemGuide.ready() || !FileSystem.exists(path('shop.html'))) return; // si ha tirado la carpeta, no se le devuelve por esto
 		try
 		{
-			var now:String = ItemGuide.json();
+			var now:String = '${ItemGuide.json()}|${MechanicsGuide.known()}|${DrawingGallery.on()}';
 			if (now == told) return;
 			told = now;
 			var page:String = Raymond.shopPage();
@@ -192,7 +195,7 @@ class OfferingBox
 
 	/** Con que version de la historia se escribieron las paginas. */
 	static function stamp():String
-		return '3|${Raymond.phase >= Raymond.SCARED}|${TaskKiller.version()}'; // el primer numero sube al cambiar el programa
+		return '4|${Raymond.phase >= Raymond.SCARED}|${TaskKiller.version()}'; // el primer numero sube al cambiar el programa
 
 	/** Deja el programa y sus dos paginas en su carpeta. */
 	public static function write()

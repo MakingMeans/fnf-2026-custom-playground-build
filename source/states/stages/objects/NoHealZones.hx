@@ -38,7 +38,7 @@ class NoHealZones
 		homeX = x;
 		for (note in play.unspawnNotes)
 			if (note.mustPress && zoneAt(note.strumTime) >= 0) note.hitHealth = 0;
-		for (sound in ['w7/noheal', 'w7/heal']) Paths.sound(sound);
+		for (sound in ['mech/no_heal', 'mech/heal_again']) Paths.sound(sound);
 		Paths.image('w7/heal');
 
 		banner = new FlxSpriteGroup(x, y);
@@ -86,7 +86,7 @@ class NoHealZones
 	{
 		title.text = top;
 		body.text = under;
-		icon.loadGraphic(Paths.image(sound == 'w7/heal' ? 'w7/heal' : 'w7/no-heal')); // el corazon, entero o tachado
+		icon.loadGraphic(Paths.image(sound == 'mech/heal_again' ? 'w7/heal' : 'w7/no-heal')); // el corazon, entero o tachado
 		time = 0;
 		FlxG.sound.play(Paths.sound(sound), 0.8);
 	}
@@ -99,14 +99,14 @@ class NoHealZones
 			if (warned < i && pos >= zone[0] - AHEAD)
 			{
 				warned = i;
-				if (pos < zone[1]) show('NO HEALING!', 'Misses stay for good', 'w7/noheal');
+				if (pos < zone[1]) show('NO HEALING!', 'Misses stay for good', 'mech/no_heal');
 			}
 		var now:Bool = zoneAt(pos) >= 0;
 		if (now != inside)
 		{
 			inside = now;
 			play.noHealing = now;
-			if (!now && !play.endingSong) show('YOU CAN HEAL AGAIN', 'Hit your notes!', 'w7/heal');
+			if (!now && !play.endingSong) show('YOU CAN HEAL AGAIN', 'Hit your notes!', 'mech/heal_again');
 		}
 		if (play.endingSong) time = -1;
 

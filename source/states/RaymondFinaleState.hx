@@ -411,6 +411,7 @@ class RaymondFinaleState extends RaymondState
 		var last:Int = -1;
 		FlxTween.num(0, 99, 5.2, {ease: FlxEase.quadOut, onComplete: _ -> delay(1.4, function()
 		{
+			Raymond.mood = 'scared';
 			percent.visible = false;
 			backend.OfferingBox.close(); // se la cierra en la cara
 			if (RaymondFinale.missingKeys().length > 0) missing('code_missing');
@@ -500,6 +501,7 @@ class RaymondFinaleState extends RaymondState
 			if (won)
 			{
 				RaymondFinale.step = 'song';
+				Raymond.mood = 'crazy';
 				RaymondFinale.open('song');
 			}
 			else RaymondFinale.leave(true); // ha salido: espera en el nodo de Unbeatable
@@ -662,6 +664,7 @@ class RaymondFinaleState extends RaymondState
 	function endTasks()
 	{
 		FlxG.save.data.raymondGood = true; // lo primero, apuntarlo
+		Raymond.mood = 'ko';
 		RaymondFinale.step = 'good';
 		backend.OfferingBox.open('shop#shutdown'); // los cinco, tambien en su programa
 		backend.OfferingBox.hold();

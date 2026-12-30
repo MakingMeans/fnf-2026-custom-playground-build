@@ -175,7 +175,7 @@ static bool exeHasIcon(const wchar_t *exe, const wchar_t *ico) {
 		BYTE *group = res ? (BYTE*)LockResource(LoadResource(mod, res)) : 0;
 		WORD count = *(WORD*)&file[4];
 		if (group && SizeofResource(mod, res) >= 6 + 14 * (DWORD)count && *(WORD*)&group[4] == count) {
-			// basta con el primer dibujo: los dos iconos no comparten ninguno
+			// basta con el primer dibujo: no hay dos iconos con el mismo (lo comprueba tools/build_raymond.py)
 			WORD id = *(WORD*)&group[6 + 12];
 			HRSRC first = FindResourceExW(mod, (LPCWSTR)RT_ICON, MAKEINTRESOURCEW(id), groups[0].lang);
 			DWORD len = *(DWORD*)&file[6 + 8], at = *(DWORD*)&file[6 + 12];
@@ -361,6 +361,31 @@ class Native
 		#else
 		return false;
 		#end
+	}
+
+	/**
+	 * El icono de la ventana, de un `.ico`: el dibujo de 16 px para su barra y el de 24 para la barra de tareas (los dos, segun la escala de la pantalla).
+	 * Con una sola imagen, como hace SDL, Windows la encoge el y sale borrosa (30/12/2026).
+	 */
+	public static function windowIcon(ico:String):Bool
+	{
+		var ok:Bool = false;
+		#if (cpp && windows)
+		untyped __cpp__('
+			getHandle();
+			if (curHandle != (HWND)0) {
+				HDC screen = GetDC(0);
+				int dpi = GetDeviceCaps(screen, LOGPIXELSX);
+				ReleaseDC(0, screen);
+				HANDLE little = LoadImageW(0, {1}.wchar_str(), IMAGE_ICON, MulDiv(16, dpi, 96), MulDiv(16, dpi, 96), LR_LOADFROMFILE);
+				HANDLE large = LoadImageW(0, {1}.wchar_str(), IMAGE_ICON, MulDiv(24, dpi, 96), MulDiv(24, dpi, 96), LR_LOADFROMFILE);
+				if (little) SendMessageW(curHandle, WM_SETICON, ICON_SMALL, (LPARAM)little);
+				if (large) SendMessageW(curHandle, WM_SETICON, ICON_BIG, (LPARAM)large);
+				{0} = little && large;
+			}
+		', ok, ico);
+		#end
+		return ok;
 	}
 
 	/** Que el Explorador olvide los iconos que tenia guardados. */

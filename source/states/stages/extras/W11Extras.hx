@@ -40,6 +40,7 @@ class BaumkuchenExtra extends SongExtra
 
 	override function createPost()
 	{
+		TrapNotes.harder(play, 2); // los fallos, el doble (el usuario, 30/12/2026)
 		var strums = play.playerStrums.members;
 		lane = (strums[0].x + strums[3].x + strums[3].width) / 2;
 		rain = new FlxBackdrop(Paths.image('w11/rain'));

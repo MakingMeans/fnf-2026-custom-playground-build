@@ -13,8 +13,8 @@ typedef CardInfo =
  * Las cartas de los interruptores (14/12/2026, peticion del usuario): pulsar el de cada color da su carta para siempre. En el
  * mapa se equipa una, siempre una (el segundo hueco que vendia Gaster se quito el 24/12/2026, decision del usuario), en un hueco que hay que
  * comprar en cualquiera de sus tiendas (POCKET, tambien del 24/12), y su efecto
- * vale en las canciones que se juegan desde el mapa; a media cancion no se puede cambiar. En Freeplay se lleva otra, aparte (`freeplayCard`, tecla C). Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
- * Desde el 20/12/2026 (diseno del usuario) cada una anula un tipo de mecanica y cobra algo a cambio. Ver docs/specs/cards.md.
+ * vale en las canciones que se juegan desde el mapa; a media cancion no se puede cambiar. En Freeplay se llevan otras, aparte y sin limite (`freeplayCards`, tecla C). Lo que hace cada una esta repartido por donde actua: buscar `Cards.on(`.
+ * Desde el 20/12/2026 (diseno del usuario) cada una anula un tipo de mecanica y cobra algo a cambio: lo bueno se mira con `on`; lo que cobra, con `pays`. Ver docs/specs/cards.md.
  */
 class Cards
 {
@@ -143,17 +143,41 @@ class Cards
 
 	static var blackNotes:Bool = false;
 
+	/** Lo bueno de esa carta vale en esta cancion: porque se lleva, o porque lo presta un objeto (`lent`). Lo que cobra a cambio se mira con `pays`. */
 	public static inline function on(id:String):Bool
-		return active.contains(id);
+		return active.contains(id) || lent.contains(id);
+
+	/** Los colores cuyo efecto bueno presta un objeto en uso, siempre sin pega (el usuario, 29/12/2026; el reparto, en Items.LENDS). */
+	public static var lent:Array<String> = [];
+
+	/** Esa carta se lleva de verdad y cobra lo suyo: ni la Bible ni el NO NERF de Freeplay la libran. */
+	public static function pays(id:String):Bool
+		return active.contains(id) && !free.contains(id) && Items.count(Items.BIBLE) < 1;
 
 	/** Si la cancion se ha elegido en Freeplay (lo pone FreeplayState): ni Codes, ni los duelos, ni las de Raymond llevan carta. */
 	public static var fromFreeplay:Bool = false;
 
-	/** La que se lleva en Freeplay (el usuario, 27/12/2026), o null. Va aparte de la del mapa: no hace falta el hueco, y poner o quitar una no toca la otra. */
-	public static function freeplayCard():String
+	/**
+	 * Las que se llevan en Freeplay, en su orden: todas las que se quiera (el usuario, 29/12/2026; hasta entonces, una). Van aparte de la del mapa: no hace
+	 * falta el hueco, y poner o quitar una no toca la otra.
+	 */
+	public static function freeplayCards():Array<String>
 	{
-		var id:String = Reflect.field(FlxG.save.data, 'freeplayCard');
-		return id != null && canFreeplay(id) ? id : null;
+		moveFreeplay();
+		var on:Array<String> = list('freeplayCards');
+		return [for (card in ALL) if (on.contains(card.id) && canFreeplay(card.id)) card.id];
+	}
+
+	/** Una partida de antes del 30/12/2026 guardaba una sola carta y si iba o no sin pegas. */
+	static function moveFreeplay()
+	{
+		var data:Dynamic = FlxG.save.data;
+		if (Reflect.field(data, 'freeplayCards') != null) return;
+		var old:String = Reflect.field(data, 'freeplayCard');
+		Reflect.setField(data, 'freeplayCards', old != null ? [old] : []);
+		Reflect.setField(data, 'freeplayCardsFree', Reflect.field(data, 'freeplayCardFree') == true ? [for (card in TABLE) card.id] : []);
+		Reflect.deleteField(data, 'freeplayCard');
+		Reflect.deleteField(data, 'freeplayCardFree');
 	}
 
 	/** Las que se pueden llevar en Freeplay: las que se tienen, menos la negra, que alli vale sin equiparla. */
@@ -164,35 +188,48 @@ class Cards
 	public static function toggleFreeplay(id:String):Bool
 	{
 		if (!canFreeplay(id)) return false;
-		Reflect.setField(FlxG.save.data, 'freeplayCard', freeplayCard() == id ? null : id);
-		FlxG.save.flush();
+		moveFreeplay();
+		flip('freeplayCards', id);
 		return true;
 	}
 
-	/** En Freeplay, si la carta va sin sus pegas (el usuario, 29/12/2026: «con los nerfeos o sin los nerfeos»). Se recuerda; de serie, con ellas. */
-	public static inline function freeplayFree():Bool
-		return FlxG.save.data.freeplayCardFree == true;
-
-	public static function toggleFreeplayFree()
+	/** En Freeplay, si esa carta va sin sus pegas (NO NERF) o entera (FULL), carta por carta (el usuario, 29/12/2026). Se recuerda; de serie, FULL. */
+	public static function freeplayFree(id:String):Bool
 	{
-		FlxG.save.data.freeplayCardFree = !freeplayFree();
+		moveFreeplay();
+		return list('freeplayCardsFree').contains(id);
+	}
+
+	public static function toggleFreeplayFree(id:String)
+	{
+		moveFreeplay();
+		flip('freeplayCardsFree', id);
+	}
+
+	/** Mete o saca `id` de una lista de la partida. */
+	static function flip(field:String, id:String)
+	{
+		var now:Array<String> = list(field);
+		if (!now.remove(id)) now.push(id);
+		Reflect.setField(FlxG.save.data, field, now);
 		FlxG.save.flush();
 	}
 
-	/** La carta de esta cancion no cobra nada, como con la Bible (Items.freeCards, que es quien lo mira). Solo en Freeplay: en el mapa, siempre con sus pegas. */
-	public static var free:Bool = false;
+	/** Las cartas de esta cancion que no cobran nada (NO NERF). Solo en Freeplay: en el mapa, siempre con sus pegas, salvo con la Bible. */
+	public static var free:Array<String> = [];
 
-	/** PlayState, al empezar: las equipadas si la cancion se ha abierto desde el mapa, o la de Freeplay. */
+	/** PlayState, al empezar: las equipadas si la cancion se ha abierto desde el mapa, o las de Freeplay. */
 	public static function startSong(fromMap:Bool)
 	{
-		var loose:String = fromFreeplay && !fromMap ? freeplayCard() : null;
-		active = fromMap ? equipped() : loose != null ? [loose] : [];
-		free = loose != null && freeplayFree();
+		var loose:Bool = fromFreeplay && !fromMap;
+		active = fromMap ? equipped() : loose ? freeplayCards() : [];
+		free = loose ? active.filter(freeplayFree) : [];
+		lent = []; // las pone Items.startSong, que va detras
 		#if debug
 		// -card <carta,carta>: como si se llevaran en esta cancion (para probarlas con -song; no toca la partida)
 		var at:Int = Sys.args().indexOf('-card');
 		if (at > -1 && at + 1 < Sys.args().length) active = Sys.args()[at + 1].split(',');
-		if (at > -1 && Sys.args().contains('-card-free')) free = true; // como en Freeplay sin pegas
+		if (at > -1 && Sys.args().contains('-card-free')) free = active.copy(); // como en Freeplay sin pegas
 		#end
 		// en Freeplay las flechas negras se pueden pulsar con solo tener la carta
 		blackNotes = on('black') || (!fromMap && has('black'));

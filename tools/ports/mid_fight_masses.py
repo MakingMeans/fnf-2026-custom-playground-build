@@ -41,15 +41,15 @@ SONGS = {
     'casanova': {'title': 'Casanova', 'stage': 'mfm-void', 'opponent': 'mfm-selever', 'player': 'vs-bf', 'gf': 'vs-gf',
                  'dead': 'vs-bf-dead', 'voices': ('bf', 'selever'), 'icon': 'mfm-selever'},
     'parish': {'title': 'Parish', 'stage': 'mfm-church', 'opponent': 'mfm-sarvente', 'player': 'mfm-bf',
-               'gf': 'mfm-gf', 'dead': 'mfm-bf-dead', 'voices': ('bf', 'sarvente'), 'icon': 'mfm-sarvente'},
+               'gf': 'mfm-gf', 'dead': 'bf-mm-dead', 'voices': ('bf', 'sarvente'), 'icon': 'mfm-sarvente'},
     'worship': {'title': 'Worship', 'stage': 'mfm-church-rainy', 'opponent': 'mfm-sarvente-angry',
-                'player': 'mfm-bf-car', 'gf': 'mfm-gf-car', 'dead': 'mfm-bf-car-dead', 'voices': ('bf', 'sarvente'),
+                'player': 'mfm-bf-car', 'gf': 'mfm-gf-car', 'dead': 'bf-mm-dead', 'voices': ('bf', 'sarvente'),
                 'icon': 'mfm-sarvente-angry'},
     'zavodila': {'title': 'Zavodila', 'stage': 'mfm-church-stormy', 'opponent': 'mfm-ruv', 'player': 'mfm-bf-car',
-                 'gf': 'mfm-gf-car', 'dead': 'mfm-bf-car-dead', 'voices': ('bf', 'ruv'), 'icon': 'mfm-ruv'},
+                 'gf': 'mfm-gf-car', 'dead': 'bf-mm-dead', 'voices': ('bf', 'ruv'), 'icon': 'mfm-ruv'},
     # V-Slice busca Voices-<personaje> quitando sufijos: bf-car -> bf, sarvente-demon -> sarvente
     'gospel': {'title': 'Gospel', 'stage': 'mfm-church-death', 'opponent': 'mfm-sarvente-demon',
-               'player': 'mfm-bf-car', 'gf': 'mfm-gf-car', 'dead': 'mfm-bf-car-dead', 'voices': ('bf', 'sarvente'),
+               'player': 'mfm-bf-car', 'gf': 'mfm-gf-car', 'dead': 'bf-mm-dead', 'voices': ('bf', 'sarvente'),
                'icon': 'mfm-sarvente-demon'},
 }
 

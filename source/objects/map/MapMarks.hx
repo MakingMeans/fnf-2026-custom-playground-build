@@ -16,7 +16,9 @@ class MapMarks
 		'pipe' => ['#########', '#ooooooo#', '#########', '.#ooooo#.', '.#ooooo#.', '.#ooooo#.', '.#######.'],
 		'switch' => ['..#####..', '.#ooooo#.', '#ooowooo#', '#ooowooo#', '#ooowooo#', '#ooooooo#', '#ooowooo#', '#########'],
 		'shop' => ['..###..', '.#...#.', '#######', '#ooooo#', '#oo#oo#', '#ooooo#', '#######'],
-		'pin' => ['.#####.', '#ooooo#', '#owwoo#', '#owwoo#', '#ooooo#', '#ooooo#', '.#ooo#.', '..#o#..', '...#...'],
+		'ask' => ['...#####...', '.##ooooo##.', '.#oowwwoo#.', '#oowwowwoo#', '#oooowwooo#', '#ooowwoooo#', '#ooooooooo#', '#ooowwoooo#', '.#ooooooo#.', '.##ooooo##.', '...#####...'],
+		'ask_dark' => ['...#####...', '.##ooooo##.', '.#oo###oo#.', '#oo##o##oo#', '#oooo##ooo#', '#ooo##oooo#', '#ooooooooo#', '#ooo##oooo#', '.#ooooooo#.', '.##ooooo##.', '...#####...'],
+		'call' => ['...#####...', '.##ooooo##.', '.#ooo#ooo#.', '#oooo#oooo#', '#oooo#oooo#', '#oooo#oooo#', '#ooooooooo#', '#oooo#oooo#', '.#ooooooo#.', '.##ooooo##.', '...#####...'],
 		'flag' => ['##.......', '#w###....', '#wooo##..', '#woooo##.', '#wooooo#.', '#woooo##.', '#wooo##..', '#w###....', '#w#......', '#w#......', '###......']
 	];
 

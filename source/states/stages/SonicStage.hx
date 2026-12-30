@@ -165,13 +165,15 @@ class SonicStage extends BaseStage
 
 	var hasCameraSettings:Bool;
 
-	/** El plano del principio de cameraSettings.json: centrado ("MiddleCamera") y sin el bote de cada compas ("AutoZoomBump": false). */
+	/**
+	 * El plano del principio de cameraSettings.json: centrado ("MiddleCamera", hasta el primer "cameracenter false"), sin el bote de cada
+	 * compas ("AutoZoomBump": false) y con el zoom de su plano, menos con "OverrideZoom" (Triple Trouble), que se queda con el de la cancion.
+	 */
 	function useStartPlan()
 	{
-		if (cameraSettings == null) return;
 		cameraCenter = cameraSettings.MiddleCamera == true;
 		if (cameraSettings.AutoZoomBump == false) play.camZoomingMult = 0;
-		restZoom();
+		if (cameraSettings.OverrideZoom != true) restZoom();
 	}
 
 	/** El `cpuAssist` del motor del mod: mientras esta puesto, las notas de BF se tocan solas. */
@@ -323,6 +325,7 @@ class SonicStage extends BaseStage
 
 		// camFollow ya existe aqui (no en create): desde ahora la camara la lleva esta clase
 		if (!hasCameraSettings) return;
+		useStartPlan();
 		play.isCameraOnForcedPos = true;
 		updateCameraTarget();
 		camGame.snapToTarget();

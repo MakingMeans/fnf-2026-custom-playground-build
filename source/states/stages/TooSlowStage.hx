@@ -75,6 +75,7 @@ class TooSlowStage extends SonicStage
 	{
 		super.create();
 		firstPlay = !PlayState.seenCutscene;
+		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: al reintentar, ni titulo ni espera
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		hudFrame = 'too-slow/hud';
 		hudFrameOffset.set(-190, -65); // es la misma hoja que hud_general: a -75, el marco tapaba el relleno
@@ -173,7 +174,7 @@ class TooSlowStage extends SonicStage
 		redGame = screenBlock(FlxColor.RED, camGame);
 		redGame.blend = ADD;
 		redGame.alpha = 0;
-		add(redGame);
+		addBehindGF(redGame); // Graphics.lua ("front = false"): tiñe el fondo, no a los personajes
 		blackGame = screenBlock(FlxColor.BLACK, camGame);
 		add(blackGame);
 
@@ -189,6 +190,8 @@ class TooSlowStage extends SonicStage
 		screenStatic.alpha = 0.5;
 		hitStatic = overlay('hitStatic', 'staticANIMATION', true);
 		hitStatic.cameras = [camHUD];
+		remove(hitStatic, true);
+		insert(0, hitStatic); // detras de la barra, las flechas y las notas (Static Note.lua: addLuaSprite sin "true")
 
 		getcha = animated('dialogue', 0, 0, 'idle', false, 25);
 		getcha.antialiasing = false;
@@ -240,7 +243,8 @@ class TooSlowStage extends SonicStage
 		spr.updateHitbox();
 		spr.screenCenter();
 		spr.scrollFactor.set();
-		spr.cameras = [cam];
+		// los de juego se quedan con las camaras por defecto: con la pantalla partida, tambien las dos mitades (Split Screen.hx)
+		if (cam != camGame) spr.cameras = [cam];
 		return spr;
 	}
 
@@ -261,7 +265,7 @@ class TooSlowStage extends SonicStage
 		var video = firstPlay ? play.startVideo('too-slow/tooslow') : null;
 		if (video == null)
 		{
-			SonicStartScreen.slide(play, 'too-slow/StartScreen');
+			if (firstPlay) SonicStartScreen.slide(play, 'too-slow/StartScreen');
 			startCountdown();
 			return;
 		}
@@ -327,8 +331,8 @@ class TooSlowStage extends SonicStage
 			if (!still && waveMode != '')
 			{
 				var angle:Float = Conductor.songPosition / waveSpeed + i;
-				x = Math.cos(angle) * waveIntensity * 30;
 				if (waveMode == 'y') y = Math.sin(angle) * waveIntensity * 30;
+				else x = Math.cos(angle) * waveIntensity * 30;
 			}
 			strum.x = baseX[i] + x;
 			strum.y = baseY + reveal[i].y + y;
@@ -336,6 +340,14 @@ class TooSlowStage extends SonicStage
 	}
 
 	// ---------------------------------------------------------------- notas
+	/** Split Screen.hx: el golpe de cada compas, tambien en las dos mitades. */
+	override function sectionHit()
+	{
+		super.sectionHit();
+		if (!camLeft.visible || !play.camZooming || !ClientPrefs.data.camZooms || FlxG.camera.zoom >= 1.35) return;
+		for (cam in [camLeft, camRight]) cam.zoom += 0.015 * play.camZoomingMult;
+	}
+
 	override function noteMiss(note:Note)
 	{
 		super.noteMiss(note);
@@ -343,8 +355,7 @@ class TooSlowStage extends SonicStage
 		play.attackHits++;
 		if (play.distractionsHidden()) return; // carta o bloque verde: sin estatica ni temblor
 		FlxG.sound.play(Paths.sound('too-slow/hitStatic1'), FlxG.random.float(0.4, 0.8));
-		camGame.shake(0.005, 0.1);
-		camHUD.shake(0.005, 0.1);
+		camGame.shake(0.005, 0.005);
 		if (!ClientPrefs.data.flashing) return;
 		hitStatic.visible = true;
 		hitStatic.animation.play('idle', true);
@@ -506,7 +517,7 @@ class TooSlowStage extends SonicStage
 
 			case 'revealHUD':
 				if (hud != null)
-					for (part in hud.healthParts()) fade(part, 1, 1);
+					for (part in hud.healthParts()) fade(part, 1, 0.5);
 
 			case 'revealNotes':
 				var first:Int = args[0] == 'player' ? 4 : 0;
@@ -518,6 +529,14 @@ class TooSlowStage extends SonicStage
 				}
 
 			case 'notesMovement':
+				if (args[0] == 'x' && waveMode == 'y') // de subir y bajar a mecerse de lado: la altura vuelve en 0,9 s
+					for (i => strum in play.strumLineNotes.members)
+					{
+						if (strum == null || reveal[i] == null) continue;
+						FlxTween.cancelTweensOf(reveal[i]);
+						reveal[i].y = strum.y - (ClientPrefs.data.downScroll ? FlxG.height - 150 : 50);
+						FlxTween.tween(reveal[i], {y: 0}, 0.9 / play.playbackRate, {ease: FlxEase.circOut});
+					}
 				waveMode = args[0];
 
 			case 'setModchartSettings':

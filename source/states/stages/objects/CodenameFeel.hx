@@ -67,7 +67,7 @@ class CodenameFeel
 		play.looseHolds = rules.drop <= 0;
 		play.musicClock = true;
 		play.ratingHeal = rules.ratingHeal;
-		var dial:Float = Items.count(Items.MOON_DIAL) > 0 ? Items.DIAL_WINDOW : 1;
+		var dial:Float = Items.hitWindow();
 		for (rating in play.ratingsData)
 		{
 			var mine:Array<Float> = rules.ratings.get(rating.name);

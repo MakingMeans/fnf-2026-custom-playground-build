@@ -19,6 +19,9 @@ import objects.StrumNote;
 class MewMods extends ArrowMods
 {
 	static inline final PERSPECTIVE:Float = 1100;
+	/** `sudden`: los px que tardan en encenderse, y los ms antes de su flecha en que ya tienen que verse del todo. */
+	static inline final SUDDEN_FADE:Float = 120;
+	static inline final SEEN:Float = 500;
 
 	var tables:Array<Map<String, Array<ModEvent>>>;
 	var cursors:Array<Map<String, Int>>;
@@ -284,8 +287,13 @@ class MewMods extends ArrowMods
 		var sudden:Float = m(field, 'sudden') * strength;
 		if (sudden > 0)
 		{
-			var seen:Float = Math.max(160, 420 - 100 * m(field, 'suddenOffset'));
-			note.alpha *= 1 - sudden * (1 - FlxMath.bound((seen - Math.abs(distance)) / 90, 0, 1));
+			// la cuenta del mod (AlphaModifier): se encienden entre 480 y 360 px de su flecha, mas 360 por cada `suddenOffset`, y a medio camino ya se ven del
+			// todo. Hasta el 30/12/2026 aqui iba al reves (420 - 100 * offset): se veian 60 a 190 ms antes de tener que darles.
+			// SEEN: y nunca mas tarde que eso, para que dé tiempo a leerlas (el usuario; solo se nota en Meaner Mix)
+			var near:Float = 360 + 360 * m(field, 'suddenOffset');
+			near = Math.max(near, SEEN * 0.45 * play.songSpeed * note.multSpeed - SUDDEN_FADE / 2);
+			var shown:Float = 1 - sudden * FlxMath.bound((Math.abs(distance) - near) / SUDDEN_FADE, 0, 1);
+			note.alpha *= Math.min(1, shown * 2);
 		}
 	}
 

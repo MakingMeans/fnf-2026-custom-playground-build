@@ -8,40 +8,50 @@ import states.stages.objects.SpaceAttacks;
 import states.stages.objects.TrapNotes;
 
 /**
- * Toxic Gossip Train (W14): los rumores. Cada fallo suma uno y cada 20 notas seguidas quitan otro; con 30 el tren descarrila y se pierde. Cuantos mas
- * hay, mas burbujas de chat tapan las notas (con la verde, ninguna).
+ * Toxic Gossip Train (W14): los rumores, en una barra como el miedo de Fight or Flight (el usuario, 30/12/2026; antes solo subia con los fallos, uno a uno).
+ * Sube sola, baja un poco con cada acierto y mucho con cada fallo; llena, el tren descarrila y se pierde. Simulado con su chart: sin fallar no pasa del
+ * 30 %, con siete fallos pasa del 67 (su mision) y con catorce descarrila. Cuantos mas hay, mas burbujas de chat tapan las notas (con la verde, ninguna).
  */
 class GossipExtra extends SongExtra
 {
-	static inline final MAX:Int = 30;
-	static inline final STREAK:Int = 20;
+	/** Por segundo, desde tu primera nota hasta la ultima. */
+	static inline final RISE:Float = 1.5;
+	static inline final HIT:Float = 0.3;
+	static inline final MISS:Float = 5;
+	/** Con tan pocos aun no hay burbujas: ahi se llega sin fallar. */
+	static inline final QUIET:Float = 16;
 
 	var meter:SongMeter;
 	var covers:Covers;
-	var run:Int = 0;
 	var wait:Float = 6;
+	var from:Float = 0;
+	var until:Float = 0;
 
 	override function createPost()
 	{
 		for (i in 0...6) Paths.image('w14/chat$i');
-		Paths.sound('w14/message');
+		Paths.sound('mech/rumor');
 		covers = new Covers(play);
+		var mine:Array<Float> = [for (note in play.unspawnNotes) if (note.mustPress && !note.ignoreNote) note.strumTime];
+		if (mine.length < 1) return;
+		from = until = mine[0];
+		for (time in mine)
+		{
+			from = Math.min(from, time);
+			until = Math.max(until, time);
+		}
 		meter = new SongMeter(play, 'blue', 'train', true, true);
-		meter.label = function() return Math.round(meter.level * MAX / 100) + '/$MAX';
-		meter.onFull = function() FlxG.sound.play(Paths.sound('w14/derail'), 0.9);
+		meter.onFull = function() FlxG.sound.play(Paths.sound('mech/derail'), 0.9);
 	}
 
 	override function goodNoteHit(note:Note)
-		if (meter != null && SongExtra.counts(note) && ++run % STREAK == 0) meter.improve(100 / MAX);
+		if (meter != null && SongExtra.counts(note)) meter.improve(HIT);
 
-	override function noteMiss(note:Note) rumor();
+	override function noteMiss(note:Note) if (!play.ignoredLong(note)) rumor(); // una larga sin tocar no es un fallo
 	override function noteMissPress(direction:Int) rumor();
 
 	function rumor()
-	{
-		run = 0;
-		if (meter != null && !play.missSpared) meter.worsen(100 / MAX);
-	}
+		if (meter != null && !play.missSpared) meter.worsen(MISS);
 
 	override function update(elapsed:Float)
 	{
@@ -49,27 +59,30 @@ class GossipExtra extends SongExtra
 		meter.update(elapsed);
 		covers.update(elapsed);
 		if (paused || !playing()) return;
+		if (Conductor.songPosition >= from && Conductor.songPosition <= until) meter.climb(RISE * elapsed * play.playbackRate);
 		wait -= elapsed;
-		var rumors:Float = meter.level * MAX / 100;
-		if (wait > 0 || rumors < 2) return;
-		// de una cada seis segundos con dos rumores a casi una por segundo con veinte
-		wait = Math.max(1.1, 6.4 - rumors * 0.28) * FlxG.random.float(0.8, 1.2);
+		if (wait > 0 || meter.level < QUIET) return;
+		// de una cada seis segundos con la barra baja a casi una por segundo con ella por las tres cuartas partes
+		wait = Math.max(1.1, 6.4 - (meter.level - 10) * 0.09) * FlxG.random.float(0.8, 1.2);
 		var i:Int = FlxG.random.int(0, 5);
 		var x:Float = covers.laneX() + FlxG.random.float(-130, 130);
 		var y:Float = covers.laneY(FlxG.random.float(190, 430));
 		covers.spawn('w14/chat$i', x, y, x, y - 34, 2.6, {pop: true, fade: 0.22, scale: 0.92, angle: FlxG.random.float(-6, 6)});
-		if (!play.distractionsHidden()) FlxG.sound.play(Paths.sound('w14/message'), 0.45);
+		if (!play.distractionsHidden()) FlxG.sound.play(Paths.sound('mech/rumor'), 0.45);
 	}
 }
 
 /**
  * Markov (W14): notas de Markov, malas: aqui no matan como en Your Demise, pero quitan casi media barra. Y sus ojos se abren delante de las notas que
- * llegan (con la verde, no).
+ * llegan (con la verde, no): las mismas ventanas que saca la cancion por su cuenta (`BE Eye Popup`), de dos en dos.
  */
 class MarkovExtra extends SongExtra
 {
 	static inline final DAMAGE:Float = 0.8;
 	static inline final TYPE:String = 'Markov Note';
+	/** Las ventanas del mod: se abren, miran y se cierran en 110 fotogramas. */
+	static inline final EYES:String = 'badending/MarkovEyes';
+	static inline final LOOK:Float = 4.55;
 
 	var covers:Covers;
 	var times:Array<Float>;
@@ -80,15 +93,15 @@ class MarkovExtra extends SongExtra
 		for (note in TrapNotes.add(play, TYPE, MARKOV_SKIN, SongExtras.notes('markov', 'traps'))) note.missHealth = DAMAGE;
 		covers = new Covers(play);
 		times = SongExtras.times('markov', 'eyes');
-		Paths.image('w14/eye');
-		Paths.sound('w12/caught');
+		Paths.getSparrowAtlas(EYES);
+		Paths.sound('mech/markov');
 	}
 
 	/** Las de Your Demise (Doki Doki Takeover). */
 	public static inline final MARKOV_SKIN:String = 'ddto/NOTE_assets-markov';
 
 	override function noteMiss(note:Note)
-		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('w12/caught'), 0.9);
+		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('mech/markov'), 0.9);
 
 	override function update(elapsed:Float)
 	{
@@ -97,11 +110,11 @@ class MarkovExtra extends SongExtra
 		while (next < times.length && Conductor.songPosition >= times[next])
 		{
 			if (Conductor.songPosition < times[next] + 600)
-				for (i in 0...3) // tres a la vez, repartidos por donde llegan las notas
+				for (i in 0...2) // dos a la vez, una a cada lado de donde llegan las notas y a distinta altura
 				{
-					var x:Float = covers.laneX() + [-150, 20, 160][i] + FlxG.random.float(-24, 24);
-					var y:Float = covers.laneY([230, 340, 450][(i + next) % 3]);
-					covers.spawn('w14/eye', x, y, x, y, 3.2 + i * 0.3, {pop: true, fade: 0.3, scale: 2.5, angle: FlxG.random.float(-8, 8), frames: 40, fps: 14});
+					var x:Float = covers.laneX() + [-118, 118][i] + FlxG.random.float(-20, 20);
+					var y:Float = covers.laneY([236, 420][(i + next) % 2]);
+					covers.spawn(EYES, x, y, x, y, LOOK, {fade: 0.05, anim: 'MarkovWindow', fps: 24});
 				}
 			next++;
 		}
@@ -109,15 +122,13 @@ class MarkovExtra extends SongExtra
 }
 
 /**
- * Las bombas de Whitty (Ballistic, W14; Overhead y su Erect, W1X): avisan y vuelan hacia BF. En Ballistic se devuelven con ESPACIO y esta la mecha:
- * los fallos la acortan, las rachas la alargan y, al acabarse, explota; cada bomba que se escapa la acorta un buen trozo. En Overhead (el, 27/12/2026) se
- * esquivan con su animacion, avisan con la senal y el sonido de Last Course, no vuelven a Whitty y dan un 65 % de la vida; y, en vez de apagarse la farola,
- * entran las barras negras de arriba y abajo.
+ * Las bombas de Whitty (Ballistic, W14; Overhead y su Erect, W1X): avisan con la senal y el sonido de Last Course, vuelan hacia BF y se esquivan con su
+ * animacion; si dan, un 65 % de la vida (el, 27/12/2026; Ballistic, igual desde el 30/12: antes se devolvian). En Ballistic, ademas, la mecha: los fallos
+ * la acortan, las rachas la alargan y, al acabarse, explota. En Overhead, las barras negras de arriba y abajo.
  */
 class WhittyBombsExtra extends SongExtra
 {
 	static inline final MISS:Float = 4;
-	static inline final BOMB:Float = 18;
 	static inline final STREAK:Int = 15;
 	static inline final LONGER:Float = 4;
 
@@ -139,7 +150,7 @@ class WhittyBombsExtra extends SongExtra
 
 	override function createPost()
 	{
-		for (sound in ['s3k/bumper', 's3k/boom']) Paths.sound(sound);
+		Paths.sound('s3k/boom');
 		if (!ballistic)
 		{
 			barZones = SongExtras.zones(songName, 'bars');
@@ -156,31 +167,18 @@ class WhittyBombsExtra extends SongExtra
 				bars.push(bar);
 			}
 		}
-		if (ballistic) bombs = new SpaceAttacks(play, 'w1x/bomb', SongExtras.times(songName, 'bombs'), 560, 2, 'TO SEND IT BACK!');
-		else
-		{
-			bombs = new SpaceAttacks(play, 'w1x/bomb', SongExtras.times(songName, 'bombs'), 480, 2, 'TO DODGE!', 'last-course');
-			bombs.warns = 3;
-			bombs.flight = 760;
-			bombs.pose = 'dodge';
-			bombs.peek = 420;
-		}
-		bombs.returns = ballistic;
-		bombs.damage = ballistic ? 0.25 : 1.3;
+		bombs = new SpaceAttacks(play, 'w1x/bomb', SongExtras.times(songName, 'bombs'), 480, 2, 0, 'last-course');
+		bombs.warns = 3;
+		bombs.flight = 760;
+		bombs.pose = 'dodge';
+		bombs.peek = 420;
+		bombs.damage = 1.3;
 		bombs.arc = 190;
 		bombs.spin = 520;
-		if (ballistic) bombs.onSave = function() FlxG.sound.play(Paths.sound('s3k/bumper'), 0.9);
-		bombs.onReturn = function()
-		{
-			FlxG.sound.play(Paths.sound('s3k/boom'), 0.45);
-			camGame.shake(0.006, 0.15);
-			if (dad != null) FlxTween.color(dad, 0.4, 0xFF303030, FlxColor.WHITE);
-		};
 		bombs.onHit = function()
 		{
 			FlxG.sound.play(Paths.sound('s3k/boom'), 0.9);
 			if (ClientPrefs.data.flashing) camGame.flash(0xCCFF8A20, 0.35, null, true);
-			if (fuse != null) fuse.worsen(BOMB);
 		};
 		if (!ballistic) return;
 		fuse = new SongMeter(play, 'red', 'heart', true, true); // la rabia de Whitty, como en su mod; a la izquierda, que a la derecha va la mecha del mod
@@ -219,14 +217,14 @@ class WhittyBombsExtra extends SongExtra
 
 /**
  * Mesmerizer (W14). Hipnosis: en los estribillos tus flechas giran en espiral (con la morada, no). Y el Quiz Time del video (1:09 a 1:18, sin notas):
- * tres preguntas; por tres de tus carriles bajan las respuestas A, B y C y hay que tocar la buena. Fallar una (o no contestar) quita el 90 % de la vida
+ * dos preguntas, con 4,5 s cada una (el usuario, 29/12/2026: no daba tiempo a leer; eran tres de 2,35 s); por tres de tus carriles bajan las respuestas A, B y C y hay que tocar la buena. Fallar una (o no contestar) quita el 90 % de la vida
  * que haya. Ninguna carta ayuda; el Lemon tacha una de las malas. Las preguntas son provisionales: las ajusta el usuario.
  */
 class MesmerizerExtra extends SongExtra
 {
-	/** La respuesta buena (0 a 2) de cada pregunta. Las preguntas, en data/game_lines.json (`mesmerizer`): [pregunta, A, B, C], tres por cada dibujo del
-	 *  video (la goma, el limon y la molecula), y de las tres sale una al azar. */
-	static final RIGHT:Array<Int> = [1, 0, 2, 2, 1, 0, 2, 1, 0];
+	/** La respuesta buena (0 a 2) de cada pregunta. Las preguntas, en data/game_lines.json (`mesmerizer`): [pregunta, A, B, C]. De las tres primeras sale una al
+	 *  azar mientras el video ensena el sombrero y la goma; de las otras tres, con el limon y la molecula: tienen que valer con los dos dibujos. */
+	static final RIGHT:Array<Int> = [0, 1, 2, 2, 1, 0];
 	static inline final TYPE:String = 'Quiz Note';
 	static inline final LOSS:Float = 0.9;
 
@@ -255,7 +253,7 @@ class MesmerizerExtra extends SongExtra
 			mods.ease(zone[0] / step, zone[0] / step + 16, 'spiralX', 0.4, 'sineInOut'); // y las notas bajan en espiral
 			mods.ease(zone[1] / step - 16, zone[1] / step, 'spiralX', 0, 'sineInOut');
 		}
-		for (sound in ['w14/quiz', 'w14/right', 'w14/wrong']) Paths.sound(sound);
+		for (sound in ['mech/quiz', 'mech/quiz_right', 'mech/quiz_wrong']) Paths.sound(sound);
 		play.attackHits = 0;
 		var hits:Array<Float> = SongExtras.times('mesmerizer', 'quiz');
 		var questions:Array<Dynamic> = cast backend.GameLines.raw('mesmerizer');
@@ -265,8 +263,7 @@ class MesmerizerExtra extends SongExtra
 			var data:Array<String> = cast questions[pick];
 			var lanes:Array<Int> = [0, 1, 2, 3];
 			lanes.splice(FlxG.random.int(0, 3), 1); // un carril se queda sin respuesta
-			var round:QuizRound = {time: ms, question: data[0], answers: data.slice(1), right: RIGHT[pick], notes: [], lanes: lanes, answered: false, cut: -1};
-			if (backend.Items.count(backend.Items.LEMON) > 0) round.cut = FlxG.random.int(0, 2, [round.right]);
+			var round:QuizRound = {time: ms, question: data[0], answers: data.slice(1), right: RIGHT[pick], notes: [], lanes: lanes, answered: false};
 			for (k in 0...3)
 			{
 				var note:Note = TrapNotes.add(play, TYPE, 'w14/quiz-' + 'abc'.charAt(k), [[Std.int(ms), lanes[k]]])[0];
@@ -274,9 +271,9 @@ class MesmerizerExtra extends SongExtra
 				note.ignoreNote = true;
 				note.missHealth = 0;
 				note.lateHitMult = note.earlyHitMult = 1;
-				note.multSpeed = 0.55; // despacio, para leerlas
+				note.multSpeed = 0.35; // despacio, para ver con tiempo en que carril va cada letra
 				note.extraData.set('quiz', i * 10 + k);
-				if (k == round.cut) note.multAlpha = 0.18;
+
 				round.notes.push(note);
 			}
 			asked.push(round);
@@ -284,12 +281,12 @@ class MesmerizerExtra extends SongExtra
 		card = new FlxSprite(0, 0).loadGraphic(Paths.image('w14/quiz'));
 		card.antialiasing = ClientPrefs.data.antialiasing;
 		card.scrollFactor.set();
-		card.cameras = [camOther];
+		card.cameras = [camHUD]; // detras de las flechas y las notas: su canto llega al carril de la izquierda
 		card.scale.set(0.78, 0.78);
 		card.updateHitbox();
 		card.setPosition(22, 250);
 		card.visible = false;
-		add(card);
+		under(card);
 		question = line(card.x + 14, card.y + 64, card.width - 28, 27, 0xFF14101C, CENTER);
 		for (k in 0...3)
 		{
@@ -301,9 +298,9 @@ class MesmerizerExtra extends SongExtra
 			badge.updateHitbox();
 			badge.setPosition(card.x + 36, card.y + 97 + k * 30);
 			badge.scrollFactor.set();
-			badge.cameras = [camOther];
+			badge.cameras = [camHUD];
 			badge.visible = false;
-			add(badge);
+			under(badge);
 			badges.push(badge);
 		}
 		verdict = line(card.x, card.y + card.height + 6, card.width, 40, FlxColor.WHITE, CENTER);
@@ -316,14 +313,17 @@ class MesmerizerExtra extends SongExtra
 		text.setFormat(Paths.font('vcr.ttf'), size, color, align);
 		text.antialiasing = ClientPrefs.data.antialiasing;
 		text.scrollFactor.set();
-		text.cameras = [camOther];
+		text.cameras = [camHUD];
 		text.visible = false;
-		add(text);
+		under(text);
 		return text;
 	}
 
+	/** Justo debajo de las flechas, y encima del resto del HUD. */
+	function under(object:FlxSprite) play.insert(play.members.indexOf(play.noteGroup), object);
+
 	/** Lo que se ve antes de cada pregunta (ms). */
-	static inline final AHEAD:Float = 2350;
+	static inline final AHEAD:Float = 4500;
 
 	override function update(elapsed:Float)
 	{
@@ -347,13 +347,14 @@ class MesmerizerExtra extends SongExtra
 		current = i;
 		var round:QuizRound = asked[i];
 		question.text = round.question;
+		question.size = Std.int(Math.min(27, question.fieldWidth / (round.question.length * 0.6))); // en una linea: la de abajo es la respuesta A
 		for (k in 0...3)
 		{
 			answers[k].text = round.answers[k];
-			answers[k].alpha = badges[k].alpha = k == round.cut ? 0.25 : 1;
+
 			answers[k].color = 0xFF14101C;
 		}
-		FlxG.sound.play(Paths.sound('w14/quiz'), 0.8);
+		FlxG.sound.play(Paths.sound('mech/quiz'), 0.8);
 	}
 
 	/** `pick`: la que se ha tocado (-1, ninguna). */
@@ -373,7 +374,7 @@ class MesmerizerExtra extends SongExtra
 		verdict.text = good ? 'CORRECT!' : (pick < 0 ? 'TIME IS UP!' : 'WRONG!');
 		verdict.color = good ? 0xFF5BF07A : 0xFFFF4A4A;
 		verdictTime = 0.75;
-		FlxG.sound.play(Paths.sound(good ? 'w14/right' : 'w14/wrong'), 0.9);
+		FlxG.sound.play(Paths.sound(good ? 'mech/quiz_right' : 'mech/quiz_wrong'), 0.9);
 		if (good) return;
 		play.attackHits++;
 		play.health *= 1 - LOSS;
@@ -404,37 +405,100 @@ private typedef QuizRound =
 	var lanes:Array<Int>;
 	var answered:Bool;
 	/** La que tacha el Lemon. */
-	var cut:Int;
+
 }
 
-/** Demise (W14): el monstruo de Rumbeling (Bikini Horrors), que se le echa encima a BF: avisa y se esquiva con ESPACIO; si no, quita vida. */
+/**
+ * Demise (W14): cuatro veces, en descansos tuyos, MX salta y al caer pisa tan fuerte que las flechas cambian de lado, de arriba abajo o de abajo arriba (el usuario,
+ * 29/12/2026; antes habia que esquivar con ESPACIO al monstruo de Rumbeling). Cada pisoton quita ademas un 10 % de la barra, sin matar (la carta azul lo para).
+ * Con la carta o el bloque morados, las flechas se quedan donde estan. El salto es el dibujo de MX de la cinematica del mod; los golpes, `stomps` en
+ * data/song_extras.json: el momento en que cae.
+ */
 class DemiseExtra extends SongExtra
 {
-	var stomps:SpaceAttacks;
+	/** Lo que esta en el aire (ms), y lo que sube (px del escenario). */
+	static inline final AIR:Float = 1050;
+	static inline final HIGH:Float = 2300;
+	/** Lo que tardan las flechas en cruzar (ms). */
+	static inline final TURN:Float = 350;
+	static inline final DAMAGE:Float = 0.2;
+	/** Nunca por debajo de esto. */
+	static inline final FLOOR:Float = 0.1;
+	/** Donde pisa MX, desde la esquina de su personaje, y lo que ocupa el dibujo del salto. */
+	static inline final MX_X:Float = 700;
+	static inline final MX_FEET:Float = 1650;
+
+	var times:Array<Float> = [];
+	var next:Int = 0;
+	var jumping:Bool = false;
+	var jumper:FlxSprite;
+	/** Las flechas estan (o van a estar) del reves, desde este momento de la cancion. */
+	var turned:Bool = false;
+	var landed:Float = Math.NEGATIVE_INFINITY;
 
 	override function createPost()
 	{
-		stomps = new SpaceAttacks(play, 'w14/stomp', SongExtras.times('demise', 'stomps'), 480);
-		stomps.damage = 0.5;
-		stomps.size = 1.35;
-		stomps.frames = 2;
-		// viene corriendo desde la izquierda y salta sobre BF
-		stomps.arc = 240;
-		stomps.from = function() return [boyfriend.x - 1300, boyfriend.y + boyfriend.height - 90];
-		stomps.to = function() return [boyfriend.x + boyfriend.width / 2, boyfriend.y + boyfriend.height / 2];
-		stomps.onHit = function() ground(0.02);
-		stomps.onSave = function() ground(0.012);
-		Paths.sound('w14/stomp');
+		times = SongExtras.times('demise', 'stomps');
+		jumper = new FlxSprite().loadGraphic(Paths.image('w14/mx-jump'));
+		jumper.scale.set(2, 2);
+		jumper.updateHitbox();
+		jumper.antialiasing = ClientPrefs.data.antialiasing;
+		jumper.visible = false;
+		play.insert(play.members.indexOf(play.dadGroup) + 1, jumper);
+		for (sound in ['mech/stomp', 'platform/smw_jump']) Paths.sound(sound);
+		play.saveCounter = function():Dynamic return turned;
+		play.loadCounter = function(v:Dynamic) turned = v == true;
 	}
 
-	function ground(force:Float)
+	override function updatePost(elapsed:Float)
 	{
-		FlxG.sound.play(Paths.sound('w14/stomp'), 0.9);
-		camGame.shake(force, 0.25);
+		if (jumper == null || paused) return;
+		var pos:Float = Conductor.songPosition;
+		var part:Float = FlxMath.bound((pos - landed) / TURN, 0, 1); // por la cancion y no por fotogramas: con un tiron, a su hora igual
+		play.stageTurn = turned ? part : 1 - part;
+		while (!jumping && next < times.length && pos > times[next] - AIR / 2) next++; // se ha empezado a mitad: los de antes, fuera
+		if (next >= times.length) return;
+		part = (pos - times[next] + AIR) / AIR;
+		if (!jumping && part >= 0 && playing()) jump();
+		if (!jumping) return;
+		if (part >= 1 || play.isDead)
+		{
+			land();
+			return;
+		}
+		// sube en un tercio del tiempo, se queda arriba, fuera de la vista, y cae de golpe
+		var up:Float = part < 0.42 ? FlxEase.quadOut(part / 0.42) : part < 0.62 ? 1 : 1 - FlxEase.quadIn((part - 0.62) / 0.38);
+		jumper.angle = part < 0.5 ? 8 : -10;
+		jumper.color = play.dad.color;
+		jumper.setPosition(play.dad.x + MX_X - jumper.width / 2, play.dad.y + MX_FEET - jumper.height - HIGH * up);
 	}
 
-	override function update(elapsed:Float) if (stomps != null) stomps.update(elapsed);
-	override function updatePost(elapsed:Float) if (stomps != null) stomps.updatePost(elapsed);
+	function jump()
+	{
+		jumping = true;
+		jumper.visible = true;
+		play.dad.alpha = 0; // sus piernas y su brazo se esconden con el (DemiseStage.updateMx)
+		var sound:FlxSound = FlxG.sound.play(Paths.sound('platform/smw_jump'), 0.9);
+		if (sound != null) sound.pitch = 0.5; // el salto de Mario, pero con lo que pesa este
+		camGame.shake(0.008, 0.2); // y se nota al despegar, aunque la camara este en BF
+	}
+
+	function land()
+	{
+		jumping = false;
+		next++;
+		jumper.visible = false;
+		play.dad.alpha = 1;
+		if (play.isDead) return;
+		FlxG.sound.play(Paths.sound('mech/stomp'), 1);
+		camGame.shake(0.03, 0.45);
+		camHUD.shake(0.012, 0.35);
+		play.drainHealth(Math.max(0, Math.min(DAMAGE * play.healthLoss / backend.Items.skullDamage(), play.health - FLOOR)));
+		if (backend.Cards.on('purple') || play.blockOn('purple')) return;
+		turned = !turned;
+		landed = Conductor.songPosition;
+		#if debug trace('DEMISE pisoton a los ${Conductor.songPosition / 1000}: flechas ${turned ? 'del reves' : 'como siempre'}'); #end
+	}
 }
 
 /**
@@ -456,7 +520,7 @@ class UnbeatableExtra extends SongExtra
 		TrapNotes.add(play, TYPE, 'w14/duck', SongExtras.notes('unbeatable', 'traps'));
 		covers = new Covers(play);
 		for (i in 0...3) Paths.image('w14/glitch$i');
-		Paths.sound('w12/error');
+		Paths.sound('mech/bad_note');
 	}
 
 	override function opponentNoteHit(note:Note)
@@ -466,7 +530,7 @@ class UnbeatableExtra extends SongExtra
 		return Conductor.songPosition >= FINAL[0] && Conductor.songPosition < FINAL[1];
 
 	override function noteMiss(note:Note)
-		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('w12/error'), 0.8);
+		if (note.noteType == TYPE) FlxG.sound.play(Paths.sound('mech/bad_note'), 0.8);
 
 	override function update(elapsed:Float)
 	{

@@ -164,7 +164,7 @@ def h_salida(l):
     l.x = EAST
     l.land(16, LOW)
     l.check(-13, LOW)
-    l.extra['event'] = dict(kind='fire', at=l.x - 8, speed=420)
+    l.extra['event'] = dict(kind='fire', at=l.x - 11, speed=420)
     l.paso('fuego', (EAST, LOW), (l.x - 5, LOW, 5))
 
 

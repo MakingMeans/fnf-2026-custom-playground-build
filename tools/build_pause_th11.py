@@ -90,6 +90,7 @@ GO_LINES = {
     'go_title': ('Return to Title Screen', None),
     'go_replay': ('Store a Replay', 'Save Replay'),
     'go_retry': ('Redo from the Beginning', 'Give up and Retry'),
+    'go_skip': ('Take the Offer & Move On', 'Pay 800 EXP'),  # la de Raymond (30/12/2026), en el hueco de Save Replay
     'go_change': ('Choose Another Heroine', 'Change Character'),
 }
 # go_boss_sub: la de «Keep at it & Rechallenge» con el Spell Bookmark (reintentar desde la jefa, 23/12/2026)

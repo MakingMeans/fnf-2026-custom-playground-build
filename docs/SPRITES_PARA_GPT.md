@@ -64,11 +64,7 @@
 | Pétalo (Bake no Hana) | `S/w6/petal.png` | 510x230 · 3 de 170x230 | build_w6_w7_art.py | pétalo con un ojo que se abre |
 | Cupcake quemado (Beathoven, Natsuki Mix) | `S/w6/cupcake.png` | 766x190 · 4 de 190x190 | build_w6_w7_art.py | nota mala |
 | Sin cura / cura (Rolling Girl, Silly Billy, Barnacles, Ourple, Sorry Missclick) | `S/w7/no-heal.png`, `heal.png` | 96x96 cada uno | build_w6_w7_art.py | corazón tachado y entero |
-| Puerta falsa (Larping the Rooms) | `S/w8/door.png` | 768x190 · 4 de 190x190 | build_w8_w9_art.py | nota trampa con ojos |
 | Sin señal (Static) | `S/w8/nosignal.png` | 2968x191 · 16 | build_w8_w9_art.py | estática; la silueta es de la flecha M1KU |
-| Puño (Powerscaling) | `S/w8/punch.png` | 210x140 | build_w8_w9_art.py | puño amarillo |
-| Golpe de kárate (Rempalago) | `S/w8/chop.png` | 200x160 | build_w8_w9_art.py | mano de canto |
-| Eco (Looping the Rooms) | `S/w9/echo.png` | 2968x191 · 16 | build_w8_w9_art.py | flecha descolorida con ondas; silueta M1KU |
 | Bola de pinchos (Konton Boogie) | `S/w9/spike.png` | 768x190 · 4 de 190x190 | build_w8_w9_art.py | nota trampa con una X |
 | Tablero (Tetoris) | `S/w9/board.png`, `board-danger.png` | 256x304 cada uno | build_w8_w9_art.py | tablero y borde rojo de peligro |
 | Filas (Tetoris) | `S/w9/row.png` | 2400x24 · 10 de 240x24 | build_w8_w9_art.py | filas grises |

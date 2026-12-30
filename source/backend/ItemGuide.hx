@@ -118,8 +118,10 @@ class ItemGuide
 	{
 		var id:String = item.id, kind:String = item.kind;
 		var info:ItemInfo = Items.info(id);
-		var out:Dynamic = {i: item.icon, k: kind, n: nameOf(id, kind), q: quoteOf(id, kind)};
+		var out:Dynamic = {u: id, i: item.icon, k: kind, n: nameOf(id, kind), q: quoteOf(id, kind)};
 		if (info != null && info.onMap == true) out.m = 1;
+		var rank:Int = Ranks.of(id);
+		if (rank > -1) out.r = ([rank, Ranks.name(rank)] : Array<Dynamic>);
 		var written:Dynamic = Reflect.field(texts.items, id);
 		if (written != null)
 		{
@@ -160,8 +162,10 @@ class ItemGuide
 		}
 		var rules:Array<String> = (texts.rules : Array<String>).copy();
 		if (Curses.everCursed()) rules.push(texts.curse);
-		var text:String = haxe.Json.stringify({on: 1, items: items, rules: rules, words: texts.words, unknown: texts.unknown, locked: texts.locked_tip});
-		// dentro de un <script>: ni una etiqueta ni un salto de linea raro pueden salirse de su cadena
-		return text.replace('<', '\\u003c').replace('{{', '{ {').replace(String.fromCharCode(0x2028), ' ').replace(String.fromCharCode(0x2029), ' ');
+		return safe({on: 1, items: items, rules: rules, words: texts.words, unknown: texts.unknown, locked: texts.locked_tip});
 	}
+
+	/** Unos datos para ir dentro de un `<script>` de la pagina: ni una etiqueta ni un salto de linea raro pueden salirse de su cadena. */
+	public static function safe(data:Dynamic):String
+		return haxe.Json.stringify(data).replace('<', '\\u003c').replace('{{', '{ {').replace(String.fromCharCode(0x2028), ' ').replace(String.fromCharCode(0x2029), ' ');
 }

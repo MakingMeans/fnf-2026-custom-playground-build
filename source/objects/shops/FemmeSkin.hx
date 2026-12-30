@@ -307,6 +307,7 @@ class FemmeSkin extends ShopSkin
 		art(page, 'board', 960, 150);
 		var y:Float = 188;
 		if (picture(page, row.picture, 1075, 236, 96) != null) y = 314;
+		rank(page, row.picture, 1075, 172, SERIF, 20, 2);
 		for (fact in row.facts)
 		{
 			label(page, 982, y, fact[0], THIN, 24, 0xFFBEB0BA);
@@ -380,6 +381,7 @@ class FemmeSkin extends ShopSkin
 		{
 			art(page, 'board', 960, 150);
 			picture(page, view.picture, 1075, 236, 96);
+			rank(page, view.picture, 1075, 172, SERIF, 20, 2);
 			var y:Float = 314;
 			for (fact in (view.facts != null ? view.facts : []))
 			{

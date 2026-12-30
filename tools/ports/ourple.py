@@ -9,10 +9,8 @@ Todo va directo a las carpetas del juego (nada en mods/):
                                               (los eventos propios del mod van aqui como event-*.lua, no en custom_events/)
   assets/base_game/shared/characters/         personajes (+ su .lua si lo tenian)
   assets/base_game/shared/stages/             ourple-<escenario>.json + .lua
-  assets/base_game/shared/images/ourple/      personajes, escenarios, HUD (hud/) y las flechas normales del mod (Bite)
-  assets/base_game/shared/images/pixelUI/ourple/  flechas pixel del mod (NOTE_assets, NOTE_assetsENDS)
-  assets/base_game/shared/images/ourpleUI/    calificaciones y numeros: pixel (stageUI "ourple-pixel", <nombre>-pixel.png)
-                                              y normales (stageUI "ourple", solo Bite)
+  assets/base_game/shared/images/ourple/      personajes, escenarios, HUD (hud/), flechas y chispas del mod
+  assets/base_game/shared/images/ourpleUI/    calificaciones y numeros (stageUI "ourple")
   assets/base_game/shared/images/icons/       icon-ourple-*.png
   assets/base_game/shared/sounds/ourple/, music/ourple/, shaders/ourple-*.frag
   assets/base_game/songs/<cancion>/           Inst.ogg y Voices.ogg
@@ -76,7 +74,6 @@ SONGS = {
         'events': [],
         'sounds': ['ourple_death'],
         'music': ['wind'],
-        'credits': 'mods/data/lore/credits.json',
         'color': [111, 61, 183],
         'icon': 'ourple-mat',
     },
@@ -88,7 +85,6 @@ SONGS = {
         'characters': ['bf_ourple', 'prange', 'gf_ourple', 'prangealt', 'bfalt'],
         'stage_images': ['midnight'],
         'events': ['Object Play Animation', 'Alter Visibility'],
-        'credits': 'mods/data/midnight/credits.json',
         'color': [138, 96, 32],
         'icon': 'ourple-prange-pixel',
     },
@@ -101,7 +97,6 @@ SONGS = {
         'stage_images': ['dismantle'],
         'events': ['Add Alpha', 'Alter Visibility', 'Cinema', 'Flash Camera', 'Object Play Animation', 'Set CamZoom'],
         'videos': ['dismantle'],
-        'credits': 'mods/data/dismantle/credits.json',
         'color': [163, 73, 164],
         'icon': 'ourple-guy-pixel',
     },
@@ -117,7 +112,6 @@ SONGS = {
         'events': ['Add Alpha', 'Object Play Animation'],
         'scripts': {'mods/data/terminated/game over.lua': 'game-over.lua'},
         'sounds': ['termingameover'],
-        'credits': 'mods/data/terminated/credits.json',
         'color': [60, 60, 60],
         'icon': 'ourple-henry-pixel',
     },
@@ -131,11 +125,8 @@ SONGS = {
         'extra_images': ['stage/terminated/static.png', 'stage/terminated/static.xml'],
         'events': [],
         'sounds': ['bBoop', 'bBlocked', 'bDoordown', 'bDoorup', 'bitedeath'],
-        'credits': 'assets/data/bite/credits.json',
         'color': [94, 61, 30],
         'icon': 'face',  # en el mod, Freddy y Mark no tienen icono propio (y en Bite no se ven)
-        # en el mod Bite no es pixel (bite.json: isPixelStage false): flechas y calificaciones normales del mod
-        'stage_ui': 'ourple',
     },
 }
 ORDER = ['lore', 'midnight', 'dismantle', 'terminated', 'bite']
@@ -215,30 +206,24 @@ def fix_lua(text):
 
 def port_common():
     hud = 'assets/shared/images/'
-    # flechas pixel del mod (4x4 casillas de 14 px: quieta, nota, pulsada, acierto) al formato pixel de Psych
-    # (4x5: quieta, nota/pulsada 1, pulsada 2, acierto 1, acierto 2)
-    notes = Image.open(src(hud + 'pixelHUD/NOTE_assets.png')).convert('RGBA')
-    cell = notes.width // 4
-    out = Image.new('RGBA', (cell * 4, cell * 5), (0, 0, 0, 0))
-    for row_out, row_in in enumerate([0, 1, 2, 3, 3]):
-        out.paste(notes.crop((0, row_in * cell, cell * 4, (row_in + 1) * cell)), (0, row_out * cell))
-    dest = os.path.join(SHARED, 'images', 'pixelUI', 'ourple', 'NOTE_assets.png')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    out.save(dest)
-    copied.append(dest)
-    copy(hud + 'pixelHUD/NOTE_assetsENDS.png', os.path.join(SHARED, 'images', 'pixelUI', 'ourple', 'NOTE_assetsENDS.png'))
-    # calificaciones y numeros (stageUI "ourple-pixel": images/ourpleUI/<nombre>-pixel.png)
-    for name in ['sick', 'good', 'bad', 'shit', 'combo'] + ['num%d' % i for i in range(10)]:
-        copy(hud + 'pixelHUD/%s-pixel.png' % name, os.path.join(SHARED, 'images', 'ourpleUI', '%s-pixel.png' % name))
-    # las normales del mod (stageUI "ourple", Bite): flechas images/ourple/NOTE_assets y calificaciones images/ourpleUI/
+    # Ninguna de estas canciones es pixel en el mod (isPixelStage: false en los cinco escenarios): van con su HUD normal,
+    # no con el de pixelHUD/ (30/12/2026; antes, por error, cuatro llevaban el pixel). Flechas images/ourple/NOTE_assets,
+    # chispas images/ourple/noteSplashes (a 0.8, como en el exe) y calificaciones images/ourpleUI/ (stageUI "ourple")
     for ext in ('.png', '.xml'):
         copy(hud + 'NOTE_assets' + ext, os.path.join(SHARED, 'images', 'ourple', 'NOTE_assets' + ext))
-    for name in ['sick', 'good', 'bad', 'shit', 'combo']:
+        copy(hud + 'noteSplashes' + ext, os.path.join(SHARED, 'images', 'ourple', 'noteSplashes' + ext))
+        copy(hud + 'star' + ext, os.path.join(SHARED, 'images', 'ourple', 'hud', 'star' + ext))
+    write_json(os.path.join(SHARED, 'images', 'ourple', 'noteSplashes.json'), {
+        'animations': {color + str(n + 1): {'name': color + str(n + 1), 'noteData': i + n * 4, 'indices': [],
+                                            'prefix': 'note splash %s %d' % (color, n + 1), 'offsets': [0, 0], 'fps': [22, 26]}
+                       for n in range(2) for i, color in enumerate(('purple', 'blue', 'green', 'red'))},
+        'scale': 0.8, 'allowRGB': False, 'allowPixel': False, 'rgb': None})
+    for name in ['sick', 'sick100', 'good', 'bad', 'shit', 'combo']:
         copy(hud + '%s.png' % name, os.path.join(SHARED, 'images', 'ourpleUI', '%s.png' % name))
     for i in range(10):
         copy('assets/images/num%d.png' % i, os.path.join(SHARED, 'images', 'ourpleUI', 'num%d.png' % i))
-    for name in ('hpbar', 'pizzaL', 'pizzaR', 'stars'):
-        copy(hud + 'pixelHUD/%s.png' % name, os.path.join(SHARED, 'images', 'ourple', 'hud', name + '.png'))
+    for name in ('healthBar', 'pizza'):
+        copy(hud + '%s.png' % name, os.path.join(SHARED, 'images', 'ourple', 'hud', name + '.png'))
     copy(hud + 'timeBars/blank.png', os.path.join(SHARED, 'images', 'ourple', 'hud', 'timebars', 'blank.png'))
     for old, new in FONT_NAMES.items():
         rel = find_src('assets/fonts/' + old, 'mods/fonts/' + old)
@@ -305,8 +290,8 @@ def port_chart(song, cfg):
                 note[4] = char_id(note[4])
     chart['song'] = cfg['title']
     chart['stage'] = cfg['stage'][1]
-    chart['arrowSkin'] = 'ourple/NOTE_assets'  # pixelUI/ourple/NOTE_assets
-    chart.pop('splashSkin', None)  # sin salpicaduras: las apaga OurpleStage nota a nota
+    chart['arrowSkin'] = 'ourple/NOTE_assets'
+    chart['splashSkin'] = 'ourple/noteSplashes'
     chart['disableNoteRGB'] = True  # las flechas del mod ya traen su color
     chart.pop('player3', None)
     write_json(os.path.join(SHARED, 'data', song, song + '-hard.json'), data)
@@ -357,8 +342,7 @@ def port_stage(song, cfg):
     stage = json.loads(read_text('mods/stages/%s.json' % old))
     stage['directory'] = ''
     stage.pop('isPixelStage', None)
-    # flechas, calificaciones y numeros del mod: pixel ("ourple-pixel") o normales ("ourple", Bite)
-    stage['stageUI'] = cfg.get('stage_ui', 'ourple-pixel')
+    stage['stageUI'] = 'ourple'  # sus calificaciones (images/ourpleUI/)
     write_json(os.path.join(SHARED, 'stages', new + '.json'), stage)
     lua = fix_lua(STAGE_FIXES.get(song, lambda t: t)(read_text('mods/stages/%s.lua' % old)))
     lua = rename_characters(lua, old + '.lua')
@@ -434,8 +418,8 @@ end
 
 
 def fix_bite(lua):
-    # sin rotulo: Bite tiene su intro (portada, periodico, "12:00 AM")
-    lua = replace_once(lua, "function onCreate()\n", "function onCreate()\n\taddCharacterToList('mark', 'boyfriend')\n\tsetProperty('songCard', false)\n", 'bite.lua')  # a Mark se vuelve al final: sin esto se carga en plena cancion
+    # con el rotulo de por defecto encima de su intro (pedido 211, 30/12/2026)
+    lua = replace_once(lua, "function onCreate()\n", "function onCreate()\n\taddCharacterToList('mark', 'boyfriend')\n", 'bite.lua')  # a Mark se vuelve al final: sin esto se carga en plena cancion
     # sin cuenta atras en este juego: los sprites de la cuenta atras no existen
     lua = re.sub(r"\tsetProperty\('countdown(Go|Ready|Set|Onyourmarks)\.visible',false\)\n", '', lua)
     lua = replace_once(lua, "\tsetProperty('mutedIntroSounds',true)\n", '', 'bite.lua')
@@ -535,20 +519,10 @@ def port_song_files(song, cfg):
             copy(audio + '/' + name, os.path.join(SONGS_DIR, song, 'Inst.ogg' if low == 'inst.ogg' else 'Voices.ogg'))
     for video in cfg.get('videos', []):
         copy('mods/videos/%s.mp4' % video, os.path.join(VIDEOS, 'ourple', video + '.mp4'))
-    # rotulo (sin cuenta atras): titulo y los musicos de su credits.json
-    credits = json.loads(read_text(cfg['credits']))
-    write_json(os.path.join(out, 'songcard.json'), {
-        'title': cfg['title'],
-        'subtitle': 'Music: ' + ', '.join(credits.get('music', [])),
-        'style': 'banner',
-        'font': 'ourple-pixel.otf',
-        'titleSize': 48,
-        'color': '#1A0F2E',
-        'accent': '#B05CFF',
-        'textColor': '#FFFFFF',
-        'subtitleColor': '#D8B8FF',
-    })
-    timebar = 'assets/shared/images/timeBars/%s.png' % song
+    # rotulo (sin cuenta atras): el de por defecto, "Vs Ourple Guy - <titulo>" (el usuario, 29/12/2026). Bite no lo saca
+    write_json(os.path.join(out, 'songcard.json'), {'style': 'jukebox'})
+    # el exe usa la de "guy" en guy, golden y dismantle
+    timebar = 'assets/shared/images/timeBars/%s.png' % ('guy' if song == 'dismantle' else song)
     if os.path.exists(src(timebar)):
         copy(timebar, os.path.join(SHARED, 'images', 'ourple', 'hud', 'timebars', song + '.png'))
 

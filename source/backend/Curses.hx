@@ -36,7 +36,7 @@ class Curses
 	public static inline final HASTE:Float = 1.15;
 	public static inline final POISON:Float = 0.008;
 	public static inline final POISON_FLOOR:Float = 0.1;
-	public static inline final MISS_PRICE:Int = 5;
+	public static inline final MISS_PRICE:Int = 10;
 
 	public static function info(id:String):CurseInfo
 		return Lambda.find(ALL, curse -> curse.id == id);
@@ -71,7 +71,7 @@ class Curses
 	/** Ganada una cancion del mapa o un duelo: la carta mas usada cuenta al ganar (ni los reintentos ni lo que rebobina la jeringa suman otra vez). */
 	public static function songWon()
 	{
-		if (Cards.equipped().length > 0 && Cards.on(Cards.equipped()[0])) countCard(Cards.equipped()[0]);
+		if (Cards.equipped().length > 0 && Cards.active.contains(Cards.equipped()[0])) countCard(Cards.equipped()[0]);
 	}
 
 	/** Los huecos de la bolsa que se pueden ofrecer: todos, tambien los objetos unicos (el usuario, 28/12/2026). */
@@ -106,11 +106,25 @@ class Curses
 		FlxG.save.flush();
 	}
 
-	/** La carta que tiene Raymond bajo llave, o null. */
+	/** La carta que se quedo Raymond, o null. */
+	public static var stolenCard(get, never):String;
+
+	static function get_stolenCard():String
+		return has('robbed') ? FlxG.save.data.cursedCard : null;
+
+	/** La carta que no se puede llevar: la que se quedo Raymond, o ninguna con el Rosary en uso. */
 	public static var lockedCard(get, never):String;
 
 	static function get_lockedCard():String
-		return has('robbed') ? FlxG.save.data.cursedCard : null;
+		return quiet() ? null : stolenCard;
+
+	/** Rosary: mientras este en uso, las maldiciones que se llevan encima no hacen nada (el usuario, 29/12/2026). Siguen ahi cuando se gasta. */
+	public static inline function quiet():Bool
+		return Items.inUse().contains(Items.ROSARY);
+
+	/** Se lleva encima y hace algo: como `has`, pero no con el Rosary en uso. */
+	public static inline function works(id:String):Bool
+		return has(id) && !quiet();
 
 	/** La carta que mas se ha llevado en las canciones. En una partida de antes de contarlas, la puesta; si no hay, la primera que se tenga. */
 	public static function favorite():String
@@ -195,11 +209,13 @@ class Curses
 	/** PlayState, al empezar (antes que las cartas y los objetos): solo desde el mapa y fuera de la historia de Raymond. */
 	public static function startSong(fromMap:Bool)
 	{
-		active = fromMap && !Raymond.playing && RaymondFinale.playing == null ? mine() : [];
+		active = fromMap && !Raymond.playing && RaymondFinale.playing == null && !quiet() ? mine() : [];
 		#if debug
 		// -curse <maldicion,maldicion>: como si se llevaran en esta cancion (para probarlas con -song; no toca la partida)
 		var at:Int = Sys.args().indexOf('-curse');
 		if (at > -1 && at + 1 < Sys.args().length) active = Sys.args()[at + 1].split(',');
+		var item:Int = Sys.args().indexOf('-item'); // y con `-item rosary`, calladas, como en el mapa
+		if (item > -1 && item + 1 < Sys.args().length && Sys.args()[item + 1].split(',').contains(Items.ROSARY)) active = [];
 		#end
 	}
 

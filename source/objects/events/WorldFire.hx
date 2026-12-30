@@ -71,6 +71,9 @@ class WorldFire extends MapEvent
 	static var ground:FlxSprite;
 	static var tint:FlxSprite;
 	static var fires:Array<FlxSprite> = [];
+	/** Las estatuas de Raymond (30/12/2026, el usuario): de piedra hasta que W13 arde, y entonces se les encienden los ojos. */
+	static var statues:Array<FlxSprite> = [];
+	static inline final STATUE:String = 'overworld/raymond_statue';
 
 	/** Todavia no ha ardido. */
 	public static function asleep(world:String):Bool
@@ -104,10 +107,23 @@ class WorldFire extends MapEvent
 	public static function isFire(spr:FlxSprite):Bool
 		return spr != null && spr.frame != null && spr.frame.name != null && spr.frame.name.startsWith('burn');
 
+	public static function isStatue(spr:FlxSprite):Bool
+		return spr != null && spr.frame != null && spr.frame.name != null && spr.frame.name.startsWith('raymond_');
+
+	/** Una estatua de W13, con los ojos encendidos o de piedra. */
+	public static function lightStatue(spr:FlxSprite, on:Bool)
+	{
+		var x:Float = spr.x, y:Float = spr.y;
+		OverworldState.buildSprite(STATUE, on ? 'raymond_lit' : 'raymond_off', 0, true, spr);
+		spr.setPosition(x, y);
+	}
+
 	/** W13 antes del incendio. */
 	public static function dress(map:OverworldState)
 	{
 		map.eventsLow.add(ground = coldGround());
+		statues = map.sortedDecor.filter(isStatue);
+		for (statue in statues) lightStatue(statue, false);
 		fires = map.sortedDecor.filter(isFire);
 		for (fire in fires) fire.visible = false; // sus lenos estan en la lamina
 		lightCastle(map.nodeSprites.get(CASTLE), OverworldData.findNode(map.worldFile, CASTLE), false);
@@ -232,9 +248,17 @@ class WorldFire extends MapEvent
 			if (FlxG.random.bool(40)) lifts[i] = Std.int(FlxMath.bound(lifts[i] + (FlxG.random.bool() ? 8 : -8), 0, LIFT));
 		}
 
+	/** Cuantas estatuas tienen ya los ojos encendidos. */
+	var awake:Int = 0;
+
+	/** Los ojos de las estatuas, uno a uno, de la mas cercana a la hoguera a la mas lejana: `t`, segundos desde que prende. */
+	function wake(t:Float)
+		while (awake < statues.length && t >= 0.25 + awake * 0.15) lightStatue(statues[awake++], true);
+
 	/** El mundo de siempre, encendido: pasa de golpe mientras el muro lo tapa. */
 	function burnAll()
 	{
+		wake(9);
 		ground.visible = false;
 		for (fire in fires) fire.visible = true;
 		lightCastle(map.nodeSprites.get(CASTLE), OverworldData.findNode(map.worldFile, CASTLE), true);
@@ -309,13 +333,19 @@ class WorldFire extends MapEvent
 			sound('events/fire_catch', 0.8);
 			pose(toFire());
 			if (hearth != null) hearth.visible = true;
+			statues.sort((a, b) -> Reflect.compare(MapEvent.distance([a.x + 9, a.y + 9], [fromX, fromY]), MapEvent.distance([b.x + 9, b.y + 9], [fromX, fromY])));
 		});
-		during(0.7, t -> zoomTo(1 - MapEvent.ease(t / 0.7)), () -> tremble = 1);
+		during(0.7, function(t:Float)
+		{
+			zoomTo(1 - MapEvent.ease(t / 0.7));
+			wake(t);
+		}, () -> tremble = 1);
 		// de golpe, la paleta; el calor ondula
 		during(0.5, function(t:Float)
 		{
 			heatPower = 1 + t * 2;
 			glow.alpha = 0.3 * t;
+			wake(0.7 + t);
 		}, function()
 		{
 			focus = [111, 83];

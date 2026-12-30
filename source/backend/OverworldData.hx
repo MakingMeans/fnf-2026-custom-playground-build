@@ -680,6 +680,7 @@ class OverworldData
 		if (isCompleted(world, id + KEYED)) setCompleted(world, id + KEYED, false);
 		if (isCompleted(world, id + SKIPPED)) setCompleted(world, id + SKIPPED, false);
 		if (isCompleted(world, id + STARS_OPEN)) setCompleted(world, id + STARS_OPEN, false);
+		if (isCompleted(world, id + OPENED)) setCompleted(world, id + OPENED, false);
 		// todas las estrellas del nodo, con y sin id de mision (las claves "id#star-tipo" y "id#star-tipo#n")
 		var progress:Map<String, Bool> = getProgress();
 		for (key in [for (k in progress.keys()) k])
@@ -832,6 +833,21 @@ class OverworldData
 			putIn('world2x', 'x2-3', [], takeOut('world2x', 'x2-3'));
 			Reflect.setField(data, 'songsMoved', true);
 		}
+		if (Reflect.field(data, 'pathsForward') != true)
+		{
+			keepOpen();
+			// Choma y Scarlet se cambian el sitio (30/12/2026): lo ganado va con la cancion, y la piedra, con Choma
+			var choma:Array<String> = takeOut('world2x', 'x2-3');
+			var scarlet:Array<String> = takeOut('world2x', 'x2-4');
+			putIn('world2x', 'x2-3', scarlet, choma);
+			putIn('world2x', 'x2-4', choma, scarlet);
+			var given:Dynamic = data.itemsGiven;
+			if (given != null && Std.isOfType(given, Array))
+				data.itemsGiven = [for (node in (given : Array<String>)) node == 'world2x::x2-3' ? 'world2x::x2-4' : node];
+			// World Is Mine sale del mapa y se abre con un codigo: quien ya la hubiera ganado en su nodo la conserva en Freeplay
+			if (isCompleted('world1', 'w1-6')) states.CodesState.unlockCodeSong('world-is-mine');
+			Reflect.setField(data, 'pathsForward', true);
+		}
 		for (world in listWorlds())
 		{
 			var file:OverworldFile = loadCached(world);
@@ -841,6 +857,35 @@ class OverworldData
 					setCompleted(world, node.id + SECRET, true, false);
 		}
 		FlxG.save.flush();
+	}
+
+	/** Sufijo de lo que ya estaba abierto cuando cambio quien lo abre (30/12/2026): "mundo::nodo#open" y, en un camino, "mundo::a>b#open". */
+	public static inline final OPENED:String = '#open';
+
+	/**
+	 * Los caminos que hasta el 30/12/2026 abria cualquiera de sus dos puntas: mundo, la punta de atras y la de delante. Desde entonces, ganar una cancion
+	 * abre solo el camino hacia delante (regla del usuario). Con un cuarto valor, ganar la de delante tambien abria el nodo de atras.
+	 */
+	static final BOTH_WAYS:Array<Array<String>> = [
+		['world3', 'w3-1', 'w3-2'], ['world3', 'w3-2', 'w3-3', 'nodo'],
+		['world6', 'w6-1', 'w6-2'], ['world6', 'w6-2', 'w6-3', 'nodo'], ['world6', 'w6-3', 'w6-5', 'nodo'],
+		['world7', 'w7-1', 'w7-2'], ['world7', 'w7-2', 'w7-3', 'nodo'], ['world7', 'w7-3', 'w7-4', 'nodo'],
+		['world8', 'w8-1', 'w8-2'], ['world8', 'w8-2', 'w8-3', 'nodo'],
+		['world11', 'w11-1', 'w11-2'], ['world11', 'w11-2', 'w11-3', 'nodo'],
+		['world1x', 'x1-1', 'x1-3'], ['world1x', 'x1-3', 'x1-4', 'nodo']
+	];
+
+	/** Lo que ya se habia abierto hacia atras se queda abierto. */
+	static function keepOpen()
+	{
+		for (way in BOTH_WAYS)
+		{
+			var file:OverworldFile = loadCached(way[0]);
+			var ahead:OverworldNodeFile = file == null ? null : findNode(file, way[2]);
+			if (ahead == null || !opensNormal(way[0], ahead)) continue;
+			setCompleted(way[0], way[1] + '>' + way[2] + OPENED, true, false);
+			if (way.length > 3) setCompleted(way[0], way[1] + OPENED, true, false);
+		}
 	}
 
 	/** Quita del progreso lo que haya de ese nodo y lo devuelve: '' (superado), '#secret', '#star-...'. */
@@ -1225,7 +1270,12 @@ class OverworldData
 		}
 
 		// los castillos vuelven a pedir su minijuego danmaku (vistos, vencidos y records se quedan para Extras)
-		if (world == null) FlxG.save.data.danmakuDone = [];
+		if (world == null)
+		{
+			FlxG.save.data.danmakuDone = [];
+			FlxG.save.data.danmakuPaid = []; // los que se pagaron por saltarselos (30/12/2026)
+			FlxG.save.data.danmakuLosses = null;
+		}
 		else
 		{
 			var file:OverworldFile = loadCached(world);
@@ -1345,7 +1395,7 @@ class OverworldData
 	{
 		// con llave: abierto en cuanto el mapa lo apunta (ignore "id#key" = como justo antes de tenerla)
 		if (isKeyed(node)) return isCompleted(world, node.id + KEYED) && (ignore == null || !ignore.contains(node.id + KEYED));
-		if (node.unlocked) return true;
+		if (node.unlocked || isCompleted(world, node.id + OPENED)) return true;
 
 		for (other in file.nodes)
 		{
@@ -1393,6 +1443,7 @@ class OverworldData
 	public static function isPathUnlocked(world:String, file:OverworldFile, pth:OverworldPathFile, ?ignore:Array<String>):Bool
 	{
 		if (pth.unlockedBy == null || pth.unlockedBy.length < 1) return true;
+		if (isCompleted(world, pth.a + '>' + pth.b + OPENED)) return true;
 		if (pth.unlockedBy == EITHER_END)
 		{
 			for (id in [pth.a, pth.b])

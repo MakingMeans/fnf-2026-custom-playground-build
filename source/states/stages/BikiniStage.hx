@@ -460,6 +460,7 @@ class BikiniStage extends CodenameStage
 		if (!CodenameFeel.old)
 		{
 			feel = new CodenameFeel(play, RULES);
+			ownClock();
 			FlxG.signals.preDraw.add(bopOn);
 			FlxG.signals.preUpdate.add(bopOff);
 		}
@@ -572,6 +573,7 @@ class BikiniStage extends CodenameStage
 			GameOverSubstate.custom = new BikiniVideoGameOver(Std.string(go.video));
 		}
 		#end
+		if (GameOverSubstate.custom == null) GameOverSubstate.custom = new BikiniGameOver();
 		updateGameOverChar();
 	}
 
@@ -1475,6 +1477,36 @@ class BikiniStage extends CodenameStage
 		introSkip = null;
 		#end
 		super.destroy();
+	}
+}
+
+/**
+ * El game over de Codename (sin video: Powerscaling, Sorry Missclick y Rempalago), con sus tiempos (30/12/2026): la musica entra cuando acaba el golpe
+ * (2,40 s) o la caida, lo que llegue antes; la camara va hacia el muerto a 0,04 y, al reintentar, el fundido dura 4,23 s.
+ */
+@:access(substates.GameOverSubstate)
+class BikiniGameOver extends GameOverCustom
+{
+	static inline var HIT:Float = 2.4;
+	var time:Float = 0;
+
+	public function new()
+	{
+		super();
+		autoLoop = false;
+		endFadeTime = 4.23;
+	}
+
+	override function create()
+		FlxG.camera.follow(sub.camFollow, LOCKON, 0.04);
+
+	override function update(elapsed:Float)
+	{
+		if (time < 0 || sub.isEnding) return;
+		time += elapsed;
+		if (time < HIT && !sub.animationOver()) return;
+		time = -1;
+		sub.startDeathLoop();
 	}
 }
 

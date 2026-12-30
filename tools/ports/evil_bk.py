@@ -21,7 +21,8 @@ Cambios respecto al mod:
   - Eventos: los tiempos en pulsos ("3b") pasan a segundos y el zoom ya va multiplicado por el de serie del escenario (0,8).
   - Las lamparas (atlas de Animate de dos fotogramas quietos) son dos imagenes ya montadas.
   - Icono: los fotogramas normal y perdiendo, en celdas de 157x150 con su sitio (el de ganar, "EZ", no cabe en Psych).
-  - Musica del game over: la nuestra. La suya (Pico) es del motor y no viene en la carpeta del mod.
+  - Musica del game over: la suya (Pico) es del motor y no viene en la carpeta del mod. Si el usuario deja gameOver-pico.ogg y
+    gameOverEnd-pico.ogg en la carpeta de los mods o en la de este, se ponen (`python -I tools/ports/evil_bk.py --musica`); si no, la nuestra.
   - Fuera: BF, el rival y las escenas de su semana, que esta cancion no usa.
 Es idempotente.
 """
@@ -36,7 +37,9 @@ import codename as cn  # noqa: E402
 import vslice as vs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MOD = sys.argv[1] if len(sys.argv) > 1 else mod_dir('evil-b01-k1ll3r')
+MUSIC_ONLY = '--musica' in sys.argv  # solo la musica del game over, sin tocar lo demas
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+MOD = ARGS[0] if ARGS else mod_dir('evil-b01-k1ll3r')
 ART = os.path.join(MOD, 'images', 'tuesday1')
 SHARED = os.path.join(ROOT, 'assets', 'base_game', 'shared')
 SONGS = os.path.join(ROOT, 'assets', 'base_game', 'songs')
@@ -96,6 +99,30 @@ def convert_events():
     return [[time, group] for time, group in sorted(groups.items())]
 
 
+def pico_music():
+    """La musica del game over de Pico, si el usuario la ha traido: los campos del chart que la piden."""
+    fields = {}
+    for field, name in (('gameOverLoop', 'gameOver-pico'), ('gameOverEnd', 'gameOverEnd-pico')):
+        found = [p for p in (os.path.join(folder, name + '.ogg') for folder in
+                             (os.path.dirname(MOD), MOD, os.path.join(MOD, 'music'))) if os.path.exists(p)]
+        if not found:
+            print('Launch Sequence: falta %s.ogg, se queda la musica de siempre' % name)
+            return {}
+        cn.convert_audio(found[0], dst('music', KEY, name + '.ogg'))
+        fields[field] = KEY + '/' + name
+    return fields
+
+
+def music_only():
+    path = dst('data', SONG, SONG + '-hard.json')
+    fields = pico_music()
+    if fields:
+        chart = cn.read_json(path)
+        chart.update(fields)
+        cn.write_json(path, chart)
+        print('Launch Sequence: musica de Pico puesta')
+
+
 def write_song():
     chart = cn.read_json(os.path.join(MOD, 'data', 'songs', 'launch-sequence-r', 'chart-hard.json'))
     section_ms = STEP_MS * 16
@@ -112,7 +139,7 @@ def write_song():
         'song': 'Launch Sequence', 'notes': sections, 'events': convert_events(), 'bpm': BPM,
         'speed': chart['meta']['scroll'], 'offset': 0, 'needsVoices': True, 'player1': 'bk', 'player2': 'vocaloid-blank',
         'gfVersion': 'einhoff', 'stage': 'bk-garage', 'format': 'psych_v1', 'gameOverChar': 'bk-dead',
-        'gameOverSound': KEY + '/blow-up',
+        'gameOverSound': KEY + '/blow-up', **pico_music(),
     })
     for audio in ('Inst', 'Voices'):
         cn.convert_audio(os.path.join(MOD, 'songs', 'Launch-Sequence-R', audio + '.ogg'),
@@ -206,4 +233,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    music_only() if MUSIC_ONLY else main()

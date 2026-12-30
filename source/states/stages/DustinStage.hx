@@ -732,7 +732,7 @@ class DustinStage extends CodenameStage
 		play.guitarHeroSustains = false;
 		play.looseHolds = true;
 		play.musicClock = true;
-		var dial:Float = backend.Items.count(backend.Items.MOON_DIAL) > 0 ? backend.Items.DIAL_WINDOW : 1;
+		var dial:Float = backend.Items.hitWindow();
 		for (rating in play.ratingsData)
 		{
 			var mine:Array<Float> = RATINGS.get(rating.name);
@@ -1244,6 +1244,7 @@ class DustinStage extends CodenameStage
 	function setupExtraLines()
 	{
 		singers = new ExtraSingers();
+		if (modFeel()) singers.repeats = function(char:Character) return true; // cada trozo de una larga vuelve a empezar su pose, como BF y el rival
 		var notes:Map<String, Array<ExtraSingerNote>> = ExtraSingers.load(songName);
 		var lines:Dynamic = config.extraLines;
 		if (lines == null) return;
@@ -1544,7 +1545,13 @@ class DustinStage extends CodenameStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
-		if (modFeel()) keepWindow();
+		if (modFeel())
+		{
+			keepWindow();
+			// tryDance de Codename 1.0.1: MISS espera el mismo holdTime que SING. Lo demas del reposo es como en Psych: en cuanto pasa ese tiempo, sin
+			// esperar al pulso (eso era del 0.1.0, el de Gorefield), y un baile cada dos pulsos
+			for (char in [dad, boyfriend, gf]) if (char != null) char.holdMiss = true;
+		}
 		updateZoom(elapsed);
 		if (singers != null) singers.update();
 		skinPendingNotes();

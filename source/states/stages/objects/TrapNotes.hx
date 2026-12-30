@@ -43,4 +43,33 @@ class TrapNotes
 		play.unspawnNotes.sort(PlayState.sortByTime);
 		return out;
 	}
+
+	/**
+	 * Lo contrario: esas notas de BF (ms y carril, de las sueltas) pasan a ser de las que no se pueden fallar. Son las mismas, en su sitio; solo cambian
+	 * el dibujo y lo que quita fallarlas (30/12/2026, Konton Boogie). Las que lleven otro tipo o un bloque «!» se quedan como estan.
+	 */
+	public static function turn(play:PlayState, type:String, image:String, list:Array<Array<Int>>, damage:Float):Void
+	{
+		for (at in list)
+			for (note in play.unspawnNotes)
+			{
+				if (!note.mustPress || note.isSustainNote || note.noteData != at[1] || Math.abs(note.strumTime - at[0]) > 3) continue;
+				if (note.noteType != '' || note.blockColor.length > 0) continue;
+				note.noteType = type;
+				note.texture = image;
+				note.rgbShader.enabled = false;
+				note.offsetX -= (note.width - Note.swagWidth) / 2;
+				note.offsetY -= (note.height - Note.swagWidth) / 2;
+				note.copyAngle = false;
+				note.missHealth = damage;
+				break;
+			}
+	}
+
+	/** En esta cancion los fallos quitan `times` veces mas: los de las notas de BF y pulsar de mas. Antes de meter las notas malas, que llevan su cuenta. */
+	public static function harder(play:PlayState, times:Float):Void
+	{
+		for (note in play.unspawnNotes) if (note.mustPress) note.missHealth *= times;
+		play.pressMissDamage *= times;
+	}
 }

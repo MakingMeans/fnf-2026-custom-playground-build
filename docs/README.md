@@ -18,7 +18,7 @@ pendientes. Leer solo lo que pida la tarea.
 | La lista de niveles del mundo (tecla L en el mapa) | `specs/level-list.md` |
 | El danmaku de los castillos o Extras | `specs/danmaku.md`; los trece que faltan, en `PLAN_DANMAKUS.md` |
 | El arte nuevo del danmaku hecho con GPT (Remilia, Reimu, Marisa, jefas, fondos) | `PLAN_ARTE_GPT.md` |
-| Los objetos de un solo uso del inventario | `specs/items.md` |
+| Los objetos de un solo uso del inventario | `specs/items.md`; la página para que él los repase, `OBJETOS.html` (la hace `tools/items_page.py`) |
 | El menú previo a una canción, las estrellas de los niveles o cuánta EXP da cada una | `specs/pre-song-menu.md` |
 | La pantalla de códigos | `specs/codes.md` |
 | La intro, la portada, el menú principal o los logros | `specs/title-and-menu.md` |
@@ -30,6 +30,7 @@ pendientes. Leer solo lo que pida la tarea.
 | Los niveles de plataformas de los interruptores y de cuatro castillos | `specs/platforming.md` |
 | Star Gamble: Buggy, la caída del puente y su final secreto | `specs/star-gamble.md` |
 | Lo que Raymond toca del PC, el aviso del principio y `UNDO_EVERYTHING.bat` | `specs/mischief.md` |
+| El aviso de las mecánicas al entrar en una canción, su opción, y su página en el programa de Raymond | `specs/mechanics-notices.md` |
 | El interruptor negro y el exe de Raymond: qué decidió él y qué propuse yo (programado el 25/12/2026) | `PLAN_INTERRUPTOR_NEGRO.md` |
 | Raymond: la primera sesión, la key card, el susto, el cambio de icono, sus visitas o las charlas de los castillos | `specs/raymond.md` (el reparto de su historia, en `PLAN_RAYMOND.md`) |
 | La historia de las cinco IAs, los key items y dónde se cuenta cada cosa | `HISTORIA.md` |
@@ -37,6 +38,7 @@ pendientes. Leer solo lo que pida la tarea.
 | El Star Road: el mundo con forma de estrella que dibujó él, por qué está así y qué falta (27/12/2026) | `PLAN_STAR_WORLD.md` |
 | Lo que apuntó el 28/12/2026 para hacerlo de una vez, de noche (Star Road, Flowering Night, W5, Overhead, W13...) | `PLAN_NOCHE_2026-12-28.md` |
 | **Todo lo que él va pidiendo, con casillas** (se tacha al hacerlo y verlo) | `LISTA_DE_PEDIDOS.md` |
+| **El superplan del 30/12** (dictado el 29/12, programado esa noche): sus palabras, lo mirado y lo que queda | `PLAN_SUPER_2026-12-29.md`; sus respuestas, `SUPER_RESPUESTAS.md`; las páginas, `SUPER_DECISIONES.html`, `SUPER_HISTORIA.html`, `SUPER_SONIDOS.html` y `OBJETOS.html`; las maquetas, `maquetas_estatuas.png` y `maquetas_avisos.png` (aprobada); las estatuas en sus sitios, `maqueta_estatuas_*.png` (aprobadas); sus frases con menos puntos, por aprobar, `DIALOGOS_ANTES_DESPUES.html` |
 | **El plan de la noche del 29/12/2026**: sus palabras, las tareas, quién lleva cada una y las reglas | `PLAN_NOCHE_2026-12-29.md` |
 | MariSAD: las dos carreras y el jefe del Black Switch (27/12/2026) | `specs/platforming.md`; la idea y de dónde sale, en `PLAN_MARISAD.md` |
 | Las maldiciones de Raymond, los rezos de la tienda, su séptimo encuentro y el hueco de carta que se compra | `specs/curses.md` |

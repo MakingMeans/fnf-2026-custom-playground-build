@@ -20067,7 +20067,7 @@
 				],
 				[
 					"CNE Change Scroll Speed",
-					"[true,3.7,128,\"quad\",\"Out\"]",
+					"[true,3.3,128,\"quad\",\"Out\"]",
 					""
 				]
 			]
@@ -20172,7 +20172,7 @@
 			[
 				[
 					"CNE Change Scroll Speed",
-					"[true,3.74,16,\"expo\",\"InOut\"]",
+					"[true,3.35,16,\"expo\",\"InOut\"]",
 					""
 				]
 			]
@@ -20327,7 +20327,7 @@
 				],
 				[
 					"CNE Change Scroll Speed",
-					"[true,4.1,32,\"quad\",\"InOut\"]",
+					"[true,3.5,32,\"quad\",\"InOut\"]",
 					""
 				],
 				[
@@ -20552,7 +20552,7 @@
 			[
 				[
 					"CNE Change Scroll Speed",
-					"[true,3.75,16,\"quart\",\"In\"]",
+					"[true,3.35,16,\"quart\",\"In\"]",
 					""
 				]
 			]
@@ -20697,7 +20697,7 @@
 				],
 				[
 					"CNE Change Scroll Speed",
-					"[false,4.15,4,\"linear\",\"In\"]",
+					"[false,3.5,4,\"linear\",\"In\"]",
 					""
 				]
 			]
@@ -21139,7 +21139,7 @@
 		]
 	],
 	"bpm": 150.0,
-	"speed": 3.1,
+	"speed": 2.9,
 	"needsVoices": true,
 	"player1": "cataclysm-nermal",
 	"player2": "cataclysm-jippi",

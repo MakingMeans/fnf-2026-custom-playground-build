@@ -36,8 +36,15 @@ class PreSongSubState extends MusicBeatSubstate
 	public var raymond(default, null):Bool = false;
 	/** El alma a la que se puede llamar aqui (backend/Souls.at): SOUL va en el sitio del remix. */
 	public var soul(default, null):backend.Souls.SoulNote = null;
+	/** Su danmaku se pago a Raymond y falta su estrella (el usuario, 29/12/2026): una vuelta mas del selector, y `danmaku` es que esta puesta. */
+	var choosing:Bool = false;
+	public var danmaku(default, null):Bool = false;
 	var remixOpen:Bool;
 	var remix:Bool = false;
+	/** En 4 teclas (el Heart Locket, backend/FourKeys): una vuelta mas del selector por cada version que se pueda, con su nombre. */
+	var four(default, set):Bool = false;
+	inline function set_four(on:Bool):Bool
+		return four = backend.FourKeys.chosen = on;
 	var onBack:Bool = false;
 	var chosen:Bool = false;
 	#if debug var testTime:Float = 0; #end
@@ -81,7 +88,73 @@ class PreSongSubState extends MusicBeatSubstate
 			hasRemix = true;
 			remixOpen = OverworldData.isCompleted(world, node.id) && Cards.equipped().contains('black');
 		}
+		four = false;
+		choosing = !viewOnly && backend.DanmakuData.choosable(node, world);
 	}
+
+	/** La hoja del danmaku pagado: su jefa en vez de la portada, y lo que se lleva hecho en el. */
+	function buildDanmaku()
+	{
+		var id:String = node.danmaku;
+		var data:Dynamic = backend.DanmakuData.load(id);
+		var back:FlxSprite = new FlxSprite(206, 46).loadGraphic(Paths.image('danmaku/fields/$id'));
+		var zoom:Float = 300 / Math.min(back.frameWidth, back.frameHeight);
+		var side:Float = 300 / zoom;
+		back.clipRect = new flixel.math.FlxRect((back.frameWidth - side) / 2, (back.frameHeight - side) / 2, side, side);
+		back.origin.set();
+		back.scale.set(zoom, zoom);
+		back.offset.set(back.clipRect.x * zoom, back.clipRect.y * zoom);
+		back.color = 0xFF8C8C96;
+		var her:FlxSprite = new FlxSprite().loadGraphic(Paths.image('danmaku/cutins/' + backend.DanmakuData.str(data, 'boss', '')));
+		zoom = 292 / her.frameHeight;
+		side = Math.min(her.frameWidth, 300 / zoom);
+		her.clipRect = new flixel.math.FlxRect((her.frameWidth - side) / 2, 0, side, her.frameHeight);
+		her.origin.set();
+		her.scale.set(zoom, zoom);
+		her.setPosition(206 + (300 - her.frameWidth * zoom) / 2, 54);
+		for (spr in [back, her])
+		{
+			spr.antialiasing = ClientPrefs.data.antialiasing;
+			spr.scrollFactor.set();
+			page.add(spr);
+		}
+
+		mine = []; // las maldiciones no llegan al danmaku
+		page.add(UndertaleUI.text(INFO_X, 52, 0, backend.DanmakuData.str(data, 'name', '').toUpperCase(), FlxColor.WHITE, LEFT, 32, UndertaleUI.HUD_FONT));
+		page.add(UndertaleUI.text(INFO_X, 86, 520, backend.DanmakuData.str(data, 'place', ''), UndertaleUI.GRAY));
+		var hi:Float = backend.DanmakuData.hiScore(id);
+		var values:Array<String> = [
+			hi > 0 ? backend.DanmakuData.commas(hi) : backend.GameLines.at('danmaku_choice', 5),
+			backend.DanmakuData.cardsCaptured(id) + ' / ' + backend.DanmakuData.cardNames(id).length,
+			'' + backend.DanmakuData.tries(id)
+		];
+		for (i => value in values)
+		{
+			page.add(UndertaleUI.text(INFO_X, rowY(i), 184, backend.GameLines.at('danmaku_choice', 2 + i), UndertaleUI.GRAY));
+			page.add(UndertaleUI.text(VALUE_X, rowY(i), 0, value));
+		}
+	}
+
+	/** Esa version (la normal o el remix) se puede jugar en 4 teclas. */
+	inline function offersFour(remix:Bool):Bool
+		return !(remix && (raymond || soul != null)) && backend.FourKeys.offered(remix ? node.remix : node.song);
+
+	/** Las vueltas del selector, en orden: [remix, 4 teclas]; con un tercero, el danmaku pagado. */
+	function versions():Array<Array<Bool>>
+	{
+		var out:Array<Array<Bool>> = [[false, false]];
+		if (choosing) out.push([false, false, true]);
+		if (offersFour(false)) out.push([false, true]);
+		if (hasRemix)
+		{
+			out.push([true, false]);
+			if (offersFour(true)) out.push([true, true]);
+		}
+		return out;
+	}
+
+	/** Hay mas de una version: el selector lleva flechas. */
+	var several:Bool = false;
 
 	override function create()
 	{
@@ -92,7 +165,11 @@ class PreSongSubState extends MusicBeatSubstate
 		var how:String = at > -1 && at + 1 < Sys.args().length ? Sys.args()[at + 1] : '';
 		if (how == 'remix') remix = hasRemix;
 		else if (how == 'back') onBack = true;
+		else if (how == 'danmaku') danmaku = choosing;
+		else if (how == '4k') four = offersFour(false);
+		else if (how == '4kremix') remix = four = hasRemix && offersFour(true);
 		#end
+		several = versions().length > 1;
 
 		var dim:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		dim.alpha = 0.6;
@@ -107,14 +184,14 @@ class PreSongSubState extends MusicBeatSubstate
 		add(page);
 
 		// abajo: jugar (con su hueco fijo, del ancho de NORMAL), BACK y lo que se lleva puesto
-		var slot:Float = raymond ? 176 : (hasRemix ? 144 : 300); // RAYMOND tiene una letra mas que NORMAL
+		var slot:Float = raymond || choosing || (hasRemix && offersFour(true)) ? 176 : (several ? 144 : 300); // RAYMOND y 4K REMIX son mas largos que NORMAL
 		// solo mirar y sin remix: BACK ocupa el sitio de PLAY (maqueta 04)
-		backX = viewOnly && !hasRemix ? 276 : BACK_X;
-		playTxt = UndertaleUI.text(hasRemix ? 266 : 276, BAR_Y + 30, slot, 'PLAY', UndertaleUI.YELLOW, hasRemix ? CENTER : LEFT, 32, UndertaleUI.HUD_FONT);
+		backX = viewOnly && !several ? 276 : BACK_X;
+		playTxt = UndertaleUI.text(several ? 266 : 276, BAR_Y + 30, slot, 'PLAY', UndertaleUI.YELLOW, several ? CENTER : LEFT, 32, UndertaleUI.HUD_FONT);
 		backTxt = UndertaleUI.text(backX, BAR_Y + 30, 200, 'BACK', FlxColor.WHITE, LEFT, 32, UndertaleUI.HUD_FONT);
-		if (!viewOnly || hasRemix) add(playTxt);
+		if (!viewOnly || several) add(playTxt);
 		add(backTxt);
-		if (hasRemix)
+		if (several)
 		{
 			for (i in 0...2)
 			{
@@ -142,7 +219,7 @@ class PreSongSubState extends MusicBeatSubstate
 		for (i in 0...items.length)
 		{
 			var icon:FlxSprite = UndertaleUI.item(902 - i * 62, BAR_Y + 22, items[items.length - 1 - i], 3);
-			if (Curses.has('beggar')) icon.color = 0xFF50505C; // cosidos: en esta cancion no hacen nada
+			if (Curses.works('beggar')) icon.color = 0xFF50505C; // cosidos: en esta cancion no hacen nada
 			add(icon);
 			icons.push(icon);
 		}
@@ -196,9 +273,14 @@ class PreSongSubState extends MusicBeatSubstate
 			onBack = !onBack;
 			move();
 		}
-		else if ((controls.justPressed('ow_up') || controls.justPressed('ow_down')) && hasRemix && (!onBack || viewOnly))
+		else if ((controls.justPressed('ow_up') || controls.justPressed('ow_down')) && several && (!onBack || viewOnly))
 		{
-			remix = !remix;
+			var all:Array<Array<Bool>> = versions();
+			var at:Int = Lambda.findIndex(all, one -> one[0] == remix && one[1] == four && one.length > 2 == danmaku);
+			var next:Array<Bool> = all[FlxMath.wrap(at + (controls.justPressed('ow_down') ? 1 : -1), 0, all.length - 1)];
+			remix = next[0];
+			four = next[1];
+			danmaku = next.length > 2;
 			move();
 		}
 	}
@@ -218,7 +300,7 @@ class PreSongSubState extends MusicBeatSubstate
 	function refresh()
 	{
 		var locked:Bool = remix && !remixOpen;
-		playTxt.text = !hasRemix ? 'PLAY' : (remix ? (raymond ? 'RAYMOND' : soul != null ? 'SOUL' : 'REMIX') : 'NORMAL');
+		playTxt.text = !several ? 'PLAY' : choosing && !remix && !four ? backend.GameLines.at('danmaku_choice', danmaku ? 0 : 1) : four ? backend.GameLines.at('four_keys', remix ? 1 : 0) : (remix ? (raymond ? 'RAYMOND' : soul != null ? 'SOUL' : 'REMIX') : 'NORMAL');
 		playTxt.color = locked ? DIM : (onBack ? FlxColor.WHITE : UndertaleUI.YELLOW);
 		backTxt.color = onBack ? UndertaleUI.YELLOW : FlxColor.WHITE;
 		heart.x = onBack ? backX - 42 : 226;
@@ -227,19 +309,41 @@ class PreSongSubState extends MusicBeatSubstate
 
 		for (spr in page.members) if (spr != null) spr.destroy();
 		page.clear();
+		if (danmaku)
+		{
+			buildDanmaku();
+			idleTxt.visible = false;
+			buildStars();
+			return;
+		}
 		var song:String = remix && !raymond && soul == null ? node.remix : node.song;
 		buildCover(song, locked);
 		buildInfo(song, locked);
 		markIdle(song);
 		if (remix && soul != null) buildSoul(locked);
+		else if (!viewOnly && backend.RaymondFinale.cursedAt(node)) buildCursed();
 		else buildStars();
+	}
+
+	/**
+	 * En el castillo de Raymond (Broken Reality) con una maldicion encima (el usuario, 30/12/2026): en el sitio de las estrellas, que asi no se pueden ganar, el
+	 * aviso de que se la quite, a menos que quiera ver otro final (backend/RaymondFinale.cursedAt).
+	 */
+	function buildCursed()
+	{
+		var several:Bool = mine.length > 1;
+		var purple:FlxColor = 0xFFC78CFF;
+		for (i => id in mine) if (i < 3) page.add(objects.CurseEffects.icon(232, 392 + i * 58, id, 3));
+		page.add(UndertaleUI.text(306, 386, 760, backend.GameLines.at('cursed_castle', several ? 1 : 0, ['COUNT' => '${mine.length}']), purple, LEFT, 32, UndertaleUI.HUD_FONT));
+		page.add(UndertaleUI.text(306, 430, 750, backend.GameLines.at('cursed_castle', several ? 3 : 2)));
+		page.add(UndertaleUI.text(306, 526, 750, backend.GameLines.at('cursed_castle', 4), UndertaleUI.GRAY));
 	}
 
 	/** En gris, y con «No effect here» encima, lo que en `song` no hace nada: no se gasta por nada (el, 26/12/2026). */
 	function markIdle(song:String)
 	{
 		idleTxt.visible = false;
-		if (Curses.has('beggar')) return;
+		if (Curses.works('beggar')) return;
 		var items:Array<String> = Items.inUse();
 		for (i => icon in icons)
 		{
@@ -341,8 +445,9 @@ class PreSongSubState extends MusicBeatSubstate
 			for (text in list) if (!mechanics.contains(text)) mechanics.push(text);
 		}
 		if (node.mechanics != null) for (text in node.mechanics) if (!mechanics.contains(text)) mechanics.push(text);
+		if (four) mechanics = [for (text in mechanics) if (!isExtraKey(text)) text];
 		mechanics = [for (text in mechanics) backend.InputFormatter.withDodge(text)];
-		if (soul != null && remix || !viewOnly && backend.BlackNotes.always(song)) mechanics.push('Black arrows: ' + backend.BlackNotes.count(song));
+		if (soul != null && remix) mechanics.push('Black arrows: ' + backend.BlackNotes.count(song));
 		var list:FlxText = value(labels.length - 1, mechanics.length > 0 ? mechanics.join('\n') : 'None');
 		if (mechanics.length > 2)
 		{
@@ -354,6 +459,10 @@ class PreSongSubState extends MusicBeatSubstate
 			list.y += 1;
 		}
 	}
+
+	/** Las mecanicas que en 4 teclas no estan: las 6 teclas y las notas de la tecla del medio. */
+	static function isExtraKey(text:String):Bool
+		return text.startsWith('6 keys') || text == 'Middle notes';
 
 	static function total(songs:Array<String>, amount:String->Int):Int
 	{
@@ -502,7 +611,8 @@ class PreSongSubState extends MusicBeatSubstate
 			case 'key': 'Find the secret key';
 			// 'dodge' solo lo usa Let There Be Light (RayAttacks): sus ataques son rayos (21/12/2026)
 			case 'dodge': OverworldData.dodgeLimit(star) > 0 ? 'Take ${OverworldData.dodgeLimit(star)} lightning hits or less' : 'Dodge every lightning bolt';
-			case 'space': OverworldData.dodgeLimit(star) > 0 ? 'Miss ${OverworldData.dodgeLimit(star)} ${objects.HoldToSkip.keyName()} ${OverworldData.dodgeLimit(star) == 1 ? 'note' : 'notes'} or less' : 'Don\'t miss a single ${objects.HoldToSkip.keyName()} note';
+			// las de la tecla del medio se llaman «middle notes» en todas las canciones, sean palmas, puerros o anillos (30/12/2026, el)
+			case 'space': OverworldData.dodgeLimit(star) > 0 ? 'Miss ${OverworldData.dodgeLimit(star)} middle ${OverworldData.dodgeLimit(star) == 1 ? 'note' : 'notes'} or fewer' : "Don't miss a single middle note";
 			case 'fc': 'Get a full combo';
 			case 'hearts': star.value <= 0.5 ? 'Win with only half a heart left' : 'Win with ${trimNumber(star.value)} hearts or less';
 			case 'sloppy': 'Bads, Shits and misses: ${Std.int(star.value)} or less in total';
@@ -536,7 +646,8 @@ class PreSongSubState extends MusicBeatSubstate
 	{
 		if (star.type == 'remix' && remix && !remixOpen) return 'Beat the song normally first';
 		if (star.type == 'accuracy' && bestAccuracy(node.song) > 0) return 'Your best: ${CoolUtil.floorDecimal(bestAccuracy(node.song), 2)}%';
-		if (star.type == 'steady' && Curses.has('injured')) return "Curse of the Injured: the slash leaves you at 5%";
+		if (star.type == 'space' && four) return backend.GameLines.at('four_keys', 2);
+		if (star.type == 'steady' && Curses.works('injured')) return "Curse of the Injured: the slash leaves you at 5%";
 		// su rival baja la vida al 20 % aunque no se falle ni una (25/12/2026)
 		if (star.type == 'steady' && node.song == 'gospel') return 'Needs the Blue Card or the Rosary';
 		if (star.type == 'misses' && node.nextSong == null && Highscore.getMisses(node.song) > -1) return 'Your best: ${Highscore.getMisses(node.song)} misses';

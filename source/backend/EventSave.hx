@@ -190,7 +190,7 @@ class EventSave
 			}
 		}
 		data.overworldVisited = worlds.concat(['world0']);
-		data.overworldNumbering = 2; data.songsMoved = true;
+		data.overworldNumbering = 2; data.songsMoved = data.pathsForward = true;
 		for (key in spec.keys ?? []) Items.giveKey(key);
 		data.keyItems = Items.keys().filter(key -> !(spec.noKeys ?? []).contains(key));
 		data.cardsEquipped = spec.equip == null ? [] : [spec.equip];

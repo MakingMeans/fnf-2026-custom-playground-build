@@ -138,7 +138,7 @@ class FreeplayState extends MusicBeatState
 
 	var player:MusicPlayer;
 	var holdTime:Float = 0;
-	var cardIcon:FlxSprite;
+	var cardIcons:Array<FlxSprite> = [];
 	var cardName:FlxText;
 
 	/** Al elegir cancion: destello, zoom y fundido a negro antes de cargarla (como Mario's Madness). */
@@ -221,9 +221,18 @@ class FreeplayState extends MusicBeatState
 			if (args.contains('-fp-listen')) new FlxTimer().start(1.5, _ -> if (screen == 'songs') listen());
 			// -fp-cards: con -fp-group, abre las cartas; -fp-card <color>, con esa puesta (la partida de las pruebas es una copia)
 			if (args.contains('-fp-cards')) new FlxTimer().start(1.5, _ -> if (screen == 'songs') { persistentUpdate = false; openSubState(new substates.FreeplayCardsSubState()); });
-			if (args.contains('-fp-card-free')) FlxG.save.data.freeplayCardFree = true; // sin sus pegas
-			at = args.indexOf('-fp-card');
-			if (at > -1 && at + 1 < args.length) { backend.Cards.give(args[at + 1]); if (backend.Cards.freeplayCard() != args[at + 1]) backend.Cards.toggleFreeplay(args[at + 1]); }
+			// varias, con comas (`-fp-card red,green`); -fp-card-free <color,...>, esas con NO NERF
+			for (arg in ['-fp-card', '-fp-card-free'])
+			{
+				at = args.indexOf(arg);
+				if (at < 0 || at + 1 >= args.length) continue;
+				for (id in args[at + 1].split(','))
+				{
+					backend.Cards.give(id);
+					if (!backend.Cards.freeplayCards().contains(id)) backend.Cards.toggleFreeplay(id);
+					if (arg == '-fp-card-free' && !backend.Cards.freeplayFree(id)) backend.Cards.toggleFreeplayFree(id);
+				}
+			}
 		}
 		#end
 
@@ -391,9 +400,14 @@ class FreeplayState extends MusicBeatState
 		unlockedLabel.x = unlockedCount.x - 12 - unlockedLabel.width;
 		add(unlockedLabel);
 
-		cardIcon = objects.UndertaleUI.card(0, 7, 'back', 0.65);
-		cardIcon.antialiasing = ClientPrefs.data.antialiasing;
-		add(cardIcon);
+		for (i in 0...backend.Cards.ALL.length)
+		{
+			var icon:FlxSprite = objects.UndertaleUI.card(0, 7, 'back', 0.65);
+			icon.antialiasing = ClientPrefs.data.antialiasing;
+			icon.visible = false;
+			cardIcons.push(icon);
+			add(icon);
+		}
 		cardName = makeText(0, 14, 0, '', 18, FlxColor.WHITE);
 		add(cardName);
 		showCard();
@@ -407,23 +421,30 @@ class FreeplayState extends MusicBeatState
 		add(bottomText);
 	}
 
-	/** La carta que se lleva en Freeplay (tecla C), arriba en medio: para no jugar con ella puesta sin saberlo. */
+	/** Las cartas que se llevan en Freeplay (tecla C), arriba en medio: para no jugar con ellas puestas sin saberlo. Con una sola, tambien su nombre. */
 	function showCard()
 	{
-		var id:String = backend.Cards.freeplayCard();
-		cardIcon.visible = cardName.visible = id != null;
-		if (id == null) return;
-		objects.UndertaleUI.setCard(cardIcon, id);
-		setText(cardName, backend.Cards.info(id).name + (backend.Cards.freeplayFree() ? '  ' + backend.GameLines.at('freeplay_cards', 5) : ''));
-		cardName.color = backend.Cards.info(id).color;
-		// pegada a las canciones abiertas; con un titulo largo, solo el dibujo
+		var ids:Array<String> = backend.Cards.freeplayCards();
+		cardName.visible = ids.length == 1;
+		// pegadas a las canciones abiertas; con un titulo largo, solo el dibujo
 		var end:Float = unlockedLabel.x - 26;
-		cardName.x = end - cardName.width;
-		cardIcon.x = cardName.x - 10 - cardIcon.width;
-		if (cardIcon.x < topTitle.x + topTitle.width + 16)
+		if (cardName.visible)
 		{
-			cardName.visible = false;
-			cardIcon.x = end - cardIcon.width;
+			setText(cardName, backend.Cards.info(ids[0]).name + '  ' + backend.GameLines.at('freeplay_cards', backend.Cards.freeplayFree(ids[0]) ? 2 : 1));
+			cardName.color = backend.Cards.info(ids[0]).color;
+			cardName.x = end - cardName.width;
+			if (cardName.x - 10 - cardIcons[0].width < topTitle.x + topTitle.width + 16) cardName.visible = false;
+			else end = cardName.x - 10;
+		}
+		var step:Float = cardIcons[0].width + 6;
+		// muchas y un titulo largo: se montan unas sobre otras
+		if (ids.length > 1) step = Math.min(step, Math.max(8, (end - cardIcons[0].width - topTitle.x - topTitle.width - 16) / (ids.length - 1)));
+		for (i => icon in cardIcons)
+		{
+			icon.visible = i < ids.length;
+			if (!icon.visible) continue;
+			objects.UndertaleUI.setCard(icon, ids[i]);
+			icon.x = end - icon.width - (ids.length - 1 - i) * step;
 		}
 	}
 
@@ -869,7 +890,7 @@ class FreeplayState extends MusicBeatState
 			persistentUpdate = false;
 			openSubState(new GameplayChangersSubstate());
 		}
-		else if (FlxG.keys.justPressed.C && backend.Cards.owned().length > 0)
+		else if (FlxG.keys.justPressed.C && (backend.Cards.owned().length > 0 || Lambda.exists(backend.Items.FREEPLAY_KEYS, backend.Items.keyWorks)))
 		{
 			persistentUpdate = false;
 			FlxG.sound.play(Paths.sound(SFX_OK));

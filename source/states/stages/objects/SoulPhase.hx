@@ -32,7 +32,8 @@ import states.stages.HeatwaveStage.HeatwaveBattleBox;
  *
  * 24/12/2026 (PLAN_CORRECCIONES_24-12, seccion 6): cinco modos, como en Undertale, cada cancion con los suyos (`forSong`):
  *  - 'red', libre. Ademas de los blancos, ataques celestes (no moverse) y naranjas (no pararse): `SoulAttack.kind`.
- *  - 'blue', con gravedad: se salta con la direccion contraria al suelo (mas alto si se mantiene), y el suelo puede cambiar de pared ('slam').
+ *  - 'blue', con gravedad: se salta con la direccion contraria al suelo (mas alto si se mantiene), y el suelo puede cambiar de pared ('slam'; desde el
+ *    30/12/2026, suyo, avisa medio segundo antes, apaga lo que este cruzando y no le pueden dar nada mas caer).
  *  - 'green', quieta en una caja pequena: un escudo hacia uno de los cuatro lados para las lanzas; las amarillas cambian de lado al final.
  *  - 'yellow', boca abajo y libre: dispara hacia arriba con `soul_shoot` (ESPACIO).
  *  - 'purple', por tres hilos: arriba y abajo cambian de hilo.
@@ -67,6 +68,9 @@ class SoulPhase
 	static inline final JUMP:Float = 484;
 	static inline final CUT:Float = 150;
 	static inline final GRAVITY:Float = 900;
+	/** Los empujones, justos (el usuario, 30/12/2026): lo que avisan antes de lanzarla y lo que esta sin que le puedan dar al caer. */
+	static inline final PUSH_WARN:Float = 0.5;
+	static inline final LANDING:Float = 0.35;
 	static inline final DOWN:Int = 0;
 	static inline final LEFT:Int = 1;
 	static inline final UP:Int = 2;
@@ -77,15 +81,12 @@ class SoulPhase
 	static inline final SPEAR_SPEED:Float = 330;
 	static inline final BULLET_SPEED:Float = 720;
 	static inline final RELOAD:Float = 0.22;
-	/** Lo que se explica encima de la caja la primera vez que sale cada modo. */
-	static final HELP:Map<String, String> = [
-		'red' => 'MOVE THE SOUL WITH {move}!',
-		'blue' => 'JUMP AWAY FROM THE FLOOR! HOLD TO JUMP HIGHER!',
-		'green' => 'BLOCK THE ARROWS WITH {move}!\n~YELLOW ONES SWITCH SIDES!~',
-		'yellow' => 'MOVE WITH {move}\nAND SHOOT WITH {shoot}!',
-		'purple' => 'UP AND DOWN TO CHANGE STRINGS!'
-	];
-	static inline final RULES:String = '@BLUE: DO NOT MOVE!@   #ORANGE: KEEP MOVING!#';
+	/** Lo que se explica encima de la caja la primera vez que sale cada modo, por el orden de `soul_help` (game_lines.json); la ultima, los colores de los huesos. */
+	static final HELP:Array<String> = ['red', 'blue', 'green', 'yellow', 'purple'];
+
+	static function rules():String
+		return backend.GameLines.at('soul_help', HELP.length);
+
 	/** Lo minimo entre patron y patron (s); se redondea a pulsos hacia arriba. */
 	static final PACE:Map<String, Float> = ['red' => 1, 'blue' => 1.3, 'green' => 0.42, 'yellow' => 1.5, 'purple' => 0.75];
 	/** Los huesos solo salen pasado este segundo de cancion (el paso 640 a 120 BPM). */
@@ -104,6 +105,8 @@ class SoulPhase
 	public var lead:Float = 1.2;
 	public var tail:Float = 1.8;
 	public var paces:Map<String, Float> = [];
+	/** Cada hueco sigue con los patrones donde lo dejo el anterior, en vez de empezar siempre por el primero (The Uprising: caben dos o tres en cada uno). */
+	public var carriesOn:Bool = false;
 	/** El modo de cada hueco, en orden (si hay mas huecos que modos, se repiten), y los patrones de cada modo. */
 	public var modes:Array<String> = ['red'];
 	public var patterns:Map<String, Array<String>> = [
@@ -143,6 +146,10 @@ class SoulPhase
 	var ground:Int = DOWN;
 	var rise:Float = 0;
 	var thrown:Bool = false;
+	/** La pared a la que la van a lanzar (-1, ninguna), lo que falta y lo que le queda de no llevarse golpes tras caer. */
+	var pushTo:Int = -1;
+	var pushIn:Float = 0;
+	var landed:Float = 0;
 	/** Alma verde: el escudo, hacia que lado mira y cuando llega la siguiente lanza. */
 	var shield:FlxSprite;
 	var facing:Int = UP;
@@ -217,7 +224,7 @@ class SoulPhase
 		help2.borderSize = 3;
 		help2.scrollFactor.set();
 		help2.cameras = [cam];
-		help2.applyMarkup(RULES, [new FlxTextFormatMarkerPair(new FlxTextFormat(SoulAttack.COLORS[1]), '@'), new FlxTextFormatMarkerPair(new FlxTextFormat(SoulAttack.COLORS[2]), '#')]);
+		help2.applyMarkup(rules(), [new FlxTextFormatMarkerPair(new FlxTextFormat(SoulAttack.COLORS[1]), '@'), new FlxTextFormatMarkerPair(new FlxTextFormat(SoulAttack.COLORS[2]), '#')]);
 		help2.visible = false;
 		play.add(help2);
 		if (play.attackHits < 0) play.attackHits = 0; // la cancion tiene golpes (mision 'nohit')
@@ -290,7 +297,7 @@ class SoulPhase
 
 	/** Con las teclas (o los botones del mando) que tenga puestas para el alma. */
 	function helpText(mode:String):String
-		return HELP[mode].replace('{move}', backend.DanmakuKeys.move('soul')).replace('{shoot}', backend.InputFormatter.actionName('soul_shoot').toUpperCase());
+		return backend.GameLines.at('soul_help', HELP.indexOf(mode), ['MOVE' => backend.DanmakuKeys.move('soul'), 'SHOOT' => backend.InputFormatter.actionName('soul_shoot').toUpperCase()]);
 
 	function open(start:Float)
 	{
@@ -304,9 +311,10 @@ class SoulPhase
 		boxW = mode == 'green' ? GREEN_BOX : BOX_W;
 		boxH = mode == 'green' ? GREEN_BOX : BOX_H;
 		innerRect.set((FlxG.width - boxW) / 2 + BORDER, (FlxG.height - boxH) / 2 + BORDER, boxW - BORDER * 2, boxH - BORDER * 2);
-		patternIndex = 0;
+		if (!carriesOn) patternIndex = 0;
 		nextPattern = start + lead;
-		invis = reload = rise = botHold = 0;
+		invis = reload = rise = botHold = landed = 0;
+		pushTo = -1;
 		ground = DOWN;
 		facing = UP;
 		string = 1;
@@ -462,12 +470,20 @@ class SoulPhase
 		else while (t >= nextPattern && nextPattern < w[1] - tail)
 		{
 			var list:Array<String> = patterns[mode];
-			spawn(list[patternIndex % list.length]);
+			var pattern:String = list[patternIndex % list.length];
+			spawn(pattern);
 			patternIndex++;
 			nextPattern += pace();
+			if (pattern == 'slam') // el aviso va aparte: lo siguiente no llega con los pinchos fuera
+			{
+				var beat:Float = Conductor.crochet / 1000;
+				nextPattern += Math.ceil(PUSH_WARN / beat - 0.05) * beat;
+			}
 		}
+		if (pushTo > -1 && (pushIn -= elapsed) <= 0) push();
 
 		invis -= elapsed;
+		landed -= elapsed;
 		var edge:Float = (SOUL_SIZE - SOUL_HIT) / 2;
 		var i:Int = attacks.length;
 		while (i-- > 0)
@@ -484,8 +500,8 @@ class SoulPhase
 				continue;
 			}
 			if (attack.clips) clip(attack.spr);
-			// lanzada contra una pared no se maneja: ahi no le dan (26/12/2026)
-			if (invis <= 0 && !thrown && attack.hits(soul.x + edge, soul.y + edge, SOUL_HIT, moving, 0, innerRect))
+			// lanzada contra una pared no se maneja: ahi no le dan (26/12/2026), ni nada mas caer (30/12/2026)
+			if (invis <= 0 && landed <= 0 && !thrown && attack.hits(soul.x + edge, soul.y + edge, SOUL_HIT, moving, 0, innerRect))
 			{
 				#if debug
 				if (backend.BetaTester.on) trace('GOLPE ${Math.round(t * 100) / 100} suelo $ground alma ${Math.round(soul.x - innerRect.x)},${Math.round(soul.y - innerRect.y)} lanzada $thrown sube ${Math.round(rise)} ataque '
@@ -534,9 +550,10 @@ class SoulPhase
 			default: innerRect.bottom - SOUL_SIZE - soul.y;
 		}
 
-	/** El sitio de pantalla de un cuadro de `w` (a lo largo del suelo) por `h` (hacia arriba), a `u` de la esquina y `v` del suelo. */
-	function place(u:Float, v:Float, h:Float):FlxPoint
-		return switch (ground)
+	/** El sitio de pantalla de un cuadro de `w` (a lo largo del suelo) por `h` (hacia arriba), a `u` de la esquina y `v` del suelo (el de `side`; sin decir
+		nada, el que haya). */
+	function place(u:Float, v:Float, h:Float, ?side:Null<Int>):FlxPoint
+		return switch (side == null ? ground : side)
 		{
 			case LEFT: FlxPoint.get(innerRect.x + v, innerRect.y + u);
 			case UP: FlxPoint.get(innerRect.x + u, innerRect.y + v);
@@ -569,6 +586,7 @@ class SoulPhase
 			if (thrown)
 			{
 				thrown = false;
+				landed = LANDING;
 				FlxG.sound.play(Paths.sound('soul/impact'), 0.6);
 				if (ClientPrefs.data.flashing) cam.shake(0.004, 0.12);
 			}
@@ -592,10 +610,80 @@ class SoulPhase
 		return made;
 	}
 
-	/** El suelo cambia de pared: el alma sale lanzada hacia ella y, tras un aviso, asoman huesos. */
+	/** El suelo va a cambiar de pared: medio segundo antes se marca en azul, con flechas hacia ella y su aviso (el usuario, 30/12/2026: antes la lanzaba de
+		golpe, con los huesos del patron de antes a medio cruzar). */
 	function slam()
 	{
-		ground = [LEFT, RIGHT, UP, DOWN].filter(side -> side != ground)[random.int(0, 2)];
+		pushTo = [LEFT, RIGHT, UP, DOWN].filter(side -> side != ground)[random.int(0, 2)];
+		pushIn = PUSH_WARN;
+		FlxG.sound.play(Paths.sound('dustin/undertale/snd_b'), 0.6);
+		var flat:Bool = pushTo == LEFT || pushTo == RIGHT;
+		var reach:Float = 46;
+		var length:Float = flat ? innerRect.height : innerRect.width;
+		var at:FlxPoint = place(0, 0, reach, pushTo);
+		var mark:SoulAttack = plain(at.x, at.y, flat ? reach : length, flat ? length : reach, 0xFF2E7BFF);
+		at.put();
+		mark.solid = false;
+		mark.life = PUSH_WARN;
+		mark.step = (a, _) -> a.spr.alpha = 0.3 + 0.25 * Math.abs(Math.cos(a.age * 12));
+		var count:Int = flat ? 3 : 4;
+		for (i in 0...count)
+		{
+			var tip:SoulAttack = add(new SoulAttack(new FlxSprite().loadGraphic(chevron())));
+			tip.clips = tip.solid = false;
+			tip.life = PUSH_WARN;
+			tip.spr.angle = pushTo * 90;
+			var u:Float = length * (i + 0.5) / count, side:Int = pushTo;
+			tip.step = function(a, _) // resbalan hacia la pared, dos veces
+			{
+				var way:Float = (a.age / PUSH_WARN * 2) % 1;
+				var spot:FlxPoint = place(u, 40 - 26 * way, 0, side);
+				a.spr.setPosition(spot.x - a.spr.width / 2, spot.y - a.spr.height / 2);
+				a.spr.alpha = Math.min(1, (1 - way) * 3);
+				spot.put();
+			};
+			tip.step(tip, 0);
+		}
+	}
+
+	/** Una flecha que apunta hacia abajo (de 20x12, al doble), para marcar la pared. */
+	static function chevron():flixel.graphics.FlxGraphic
+	{
+		var made:FlxSprite = new FlxSprite().makeGraphic(40, 24, FlxColor.TRANSPARENT, false, 'soul-chevron');
+		for (i in 0...10)
+		{
+			made.pixels.fillRect(new Rectangle(i * 2, i * 2, 2, 6), FlxColor.WHITE);
+			made.pixels.fillRect(new Rectangle(38 - i * 2, i * 2, 2, 6), FlxColor.WHITE);
+		}
+		var graphic:flixel.graphics.FlxGraphic = made.graphic;
+		graphic.destroyOnNoUse = false;
+		made.destroy();
+		return graphic;
+	}
+
+	/** El empujon: lo que estuviera cruzando se apaga y ya no hace dano, el alma sale lanzada a la pared marcada y, tras otro aviso, asoman huesos. */
+	function push()
+	{
+		var off:Int = 0;
+		for (attack in attacks)
+		{
+			if (!attack.solid) continue;
+			off++;
+			attack.solid = false;
+			if (!attack.clips) continue;
+			var from:Float = attack.age, own:SoulAttack->Float->Void = attack.step;
+			attack.life = Math.min(attack.life, from + 0.16);
+			attack.step = function(a, elapsed)
+			{
+				if (own != null) own(a, elapsed);
+				a.spr.alpha = 1 - (a.age - from) / 0.16;
+			};
+		}
+		#if debug
+		trace('ALMA empujon de $ground a $pushTo a los ${Math.round(Conductor.songPosition / 10) / 100}: $off ataques apagados');
+		#end
+		ground = pushTo;
+		pushTo = -1;
 		turnSoul();
 		thrown = true;
 		rise = -900;
@@ -901,7 +989,7 @@ class SoulPhase
 						x = p.x;
 						y = p.y;
 						p.put();
-						if (!(thrown && at < 0.2) && danger(x, y, Math.abs(u - oldU) + Math.abs(h - oldH) > 0.01, at)) break;
+						if (!(thrown && at < 0.2) && at > landed && danger(x, y, Math.abs(u - oldU) + Math.abs(h - oldH) > 0.01, at)) break;
 					}
 					var middle:Float = Math.abs(u - length / 2) * 0.002;
 					var value:Float = at * 10 - middle - (run != 0 ? 0.02 : 0) - (hold > 0 ? 0.05 + hold * 0.1 : 0);
@@ -1199,6 +1287,7 @@ class SoulPhase
 				{
 					var gone:Float = Math.max(6, (size - head.beam) / 2);
 					beam.inset(flat ? 0 : gone, flat ? gone : 0);
+					if (flat) beam.growY = gone - 6; else beam.growX = gone - 6;
 				};
 		}
 		FlxG.sound.play(Paths.sound('dustin/undertale/mus_sfx_segapower'), 0.3);
@@ -1327,18 +1416,23 @@ class SoulPhase
 		switch (song)
 		{
 			case 'the-uprising':
+				// cuatro huecos desde el 30/12/2026 (el usuario), con mas tiempo para reaccionar: los huesos, un 15 % mas despacio y mas separados
 				soul.modes = ['blue'];
-				soul.patterns['blue'] = ['hop', 'slam', 'gate', 'slam', 'twin'];
+				soul.patterns['blue'] = ['hop', 'gate', 'slam', 'twin', 'slam'];
+				soul.carriesOn = true;
+				soul.speed = 0.85;
+				soul.paces['blue'] = 1.7;
 			case 'thermal-shock':
 				soul.damage = 0.6;
 				soul.patterns['red'] = ['iceRow', 'fireRow', 'rain', 'iceFire', 'ring', 'fireRow', 'iceRow', 'rain'];
 			case 'blackened':
 				soul.damage = 0.6;
 				soul.modes = ['yellow'];
-				soul.lies = ['IT WAS YOU', 'I SAW NOTHING', 'NO WITNESSES', 'I WAS ASLEEP', 'I NEVER LIE', 'NOT MY NOTE'];
+				soul.lies = backend.GameLines.list('blackened_soul'); // memes de Among Us (el usuario, 30/12/2026)
 			case 'cataclysm':
 				soul.damage = 0.6;
 				soul.modes = ['red', 'blue', 'green', 'red'];
+				soul.patterns['red'] = ['blast', 'cross', 'blastCyan', 'blast', 'blastOrange', 'cross']; // solo Gaster Blasters (el usuario, 30/12/2026)
 				soul.patterns['blue'] = ['hop', 'gate', 'slam', 'twin'];
 			case 'cornered': soul.modes = ['green'];
 			case 'kinemorto':

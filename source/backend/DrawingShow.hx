@@ -14,9 +14,9 @@ typedef ShowLine =
 
 /**
  * El encuentro con MariSAD y Raymond en W14, entre Ballistic y Mesmerizer (28/12/2026, pedido por el usuario; docs/PLAN_DIBUJO_MARISAD.md): lo que no se ve. Un evento del
- * mapa (`objects/events/MariSurprise`) mete a BF en una capsula y `states/DrawingShowState` le hace acabar los 38 dibujos de la mecanica con un 90 % o mas.
+ * mapa (`objects/events/MariSurprise`) mete a BF en una capsula y `states/DrawingShowState` le hace acabar los 38 dibujos de la mecanica.
  *
- * El contador empieza en el star power del jugador y cada dibujo por debajo quita `cost`. **Es solo del desafio**: las estrellas de verdad no se tocan, se gane, se pierda o se
+ * El contador empieza en el star power del jugador y cada dibujo por debajo del 90 % quita lo de su tramo (`tiers`: de 10 a 40). **Es solo del desafio**: las estrellas de verdad no se tocan, se gane, se pierda o se
  * salga. Sin cartas, objetos ni maldiciones, y sin premio. A cero sale el final de Star Gamble (`ending4`) y BF vuelve a Ballistic, con el camino por pasar; al ganar, a
  * Mesmerizer, y no se repite (`mapEvents`). `showTries`, las veces que ha empezado: cambia lo que le dicen.
  *

@@ -32,6 +32,15 @@ El juego nunca impide cerrar ni castiga por hacerlo: alguien se da cuenta y lo d
 | Si se apagó de golpe (corte, fallo, Administrador de tareas) | No le echa la culpa a nadie | `cut` |
 | Se cierra su programa mientras ella espera algo | Lo dice en el momento | `box_closed_shop`, `box_closed_code` |
 
+## Escribir el código en su página
+
+`OfferingBox.exe` deja escribir el código antes de tiempo, y su barra falla. Unos 5 s después, si se está en el mapa, sale ella y marca el camino en el mapa (`PlayerActs`, `raymond/acts.json`):
+
+- `code_page`: antes de aguantar su batalla de Broken Reality. El camino lleva allí.
+- `code_page_late`: después. El camino lleva a Unbeatable.
+
+Una vez cada una. Se prueba con `-act code_page` y `-overworld` (a partir de los 9 s).
+
 ## Tocar los archivos
 
 | Qué hace el jugador | Qué pasa | Escena |
@@ -75,4 +84,5 @@ Partida: `leftAt` (qué había al cerrar), `openNow` (si sigue a `true` al abrir
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | Escribir el código en su web antes de tiempo (`code_page` y `code_page_late`): la escena y el camino a su castillo en el mapa; el detalle, en `offering-box.md` |
 | 25/12/2026 | Primera versión |

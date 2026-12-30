@@ -55,7 +55,7 @@ class SorryMissclickStage extends BikiniStage
 	/** Los dos pasan por delante de la camara y la tapan. */
 	static inline final KEY_COVERED_FROM:Float = 175250;
 	static inline final KEY_COVERED_TO:Float = 176600;
-	static inline final KEY_SCALE:Float = 3;
+	static inline final KEY_SCALE:Float = 0.42;
 
 	/** Desplazamientos de las animaciones del XML (<anim x y>), por sprite. */
 	var animOffsets:Map<FlxSprite, Map<String, Array<Float>>>;
@@ -252,8 +252,8 @@ class SorryMissclickStage extends BikiniStage
 		zones = new states.stages.objects.NoHealZones(play, NO_HEALING, 24, 300, play.healthBar.x + play.healthBar.width + 44,
 			play.healthBar.y + play.healthBar.height / 2);
 
-		key = new FlxSprite().loadGraphic(Paths.image('items/key'));
-		key.antialiasing = false;
+		key = new FlxSprite().loadGraphic(Paths.image('gaster_shop/keys/virus')); // la del virus, de Friday Night Dustin' (30/12/2026)
+		key.antialiasing = ClientPrefs.data.antialiasing;
 		key.scale.set(KEY_SCALE, KEY_SCALE);
 		key.updateHitbox();
 		key.scrollFactor.set();

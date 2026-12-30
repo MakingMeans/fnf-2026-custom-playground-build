@@ -39,13 +39,10 @@ class GameOverSubstate extends MusicBeatSubstate
 		super();
 	}
 
-	/** Los personajes que llevan el dibujo del BF por defecto (los `vs-bf*` dicen su `vs-bf-dead` en el chart). */
-	static final DEFAULT_BF:Array<String> = ['bf', 'entity-bf'];
-
 	public static function resetVariables() {
-		characterName = 'bf-dead';
-		// el BF por defecto es el de Mario's Madness desde el 23/12/2026, con su game over (tools/ports/default_skins.py)
-		if (PlayState.SONG != null && DEFAULT_BF.contains(PlayState.SONG.player1)) characterName = 'bf-mm-dead';
+		// la calavera de Mario's Madness (tools/ports/default_skins.py), para el BF por defecto desde el 23/12/2026 y, desde el 30/12/2026, para toda cancion
+		// que no ponga la suya: antes las de otro BF salian con el esqueleto de siempre (Silly Billy, Su Vecindad, Daisuki...)
+		characterName = 'bf-mm-dead';
 		deathSoundName = 'fnf_loss_sfx';
 		loopSoundName = 'gameOver';
 		endSoundName = 'gameOverEnd';
@@ -82,7 +79,7 @@ class GameOverSubstate extends MusicBeatSubstate
 
 	function useMarioSounds()
 	{
-		if (custom != null || boyfriend.imageFile != MARIO_DEAD || loopSoundName != 'gameOver' || endSoundName != 'gameOverEnd') return;
+		if ((custom != null && !custom.skullSounds) || boyfriend.imageFile != MARIO_DEAD || loopSoundName != 'gameOver' || endSoundName != 'gameOverEnd') return;
 		loopSoundName = 'mario_madness/mario_gameovernew';
 		endSoundName = 'mario_madness/mario_retry';
 		if (boyfriend.hasAnimation('deathLoop')) boyfriend.animation.getByName('deathLoop').looped = false;
@@ -119,7 +116,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		useMarioSounds();
 
 		// la calavera entra con el cuchillo clavandose, en su primer fotograma: se oye el tajo, y el golpe de siempre queda por debajo
-		var knife:Bool = custom == null && boyfriend.imageFile == MARIO_DEAD && deathSoundName == 'fnf_loss_sfx';
+		var knife:Bool = (custom == null || custom.skullSounds) && boyfriend.imageFile == MARIO_DEAD && deathSoundName == 'fnf_loss_sfx';
 		if(knife) FlxG.sound.play(Paths.sound('knife_death'));
 		if(deathSoundName.length > 0) FlxG.sound.play(Paths.sound(deathSoundName), knife ? 0.45 : 1); // '' = sin sonido (game over propio)
 		FlxG.camera.scroll.set();

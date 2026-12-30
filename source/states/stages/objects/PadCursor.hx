@@ -80,7 +80,7 @@ class PadCursor
 	function show()
 	{
 		sprite.visible = enabled && on;
-		FlxG.mouse.visible = !on && (enabled || !ownsMouse);
+		FlxG.mouse.visible = !on && (enabled || !ownsMouse || objects.SpecialItems.needsMouse);
 		if (!sprite.visible) hint.visible = false;
 	}
 
@@ -184,7 +184,7 @@ class PadCursor
 
 	public function destroy()
 	{
-		if (ownsMouse) FlxG.mouse.visible = false;
+		if (ownsMouse) FlxG.mouse.visible = objects.SpecialItems.needsMouse; // el Lemon se toca con el
 		point.put();
 	}
 }

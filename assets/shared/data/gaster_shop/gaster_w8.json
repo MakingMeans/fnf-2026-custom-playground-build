@@ -4,21 +4,21 @@
 	"volume": 0.6,
 	"first": [
 		{
-			"text": "Welcome, welcome!\nFront row is free.\nThe rest is not.",
+			"text": "Welcome, welcome! Front\nrow is free, the rest\nis not!",
 			"face": "wave"
 		},
 		{
-			"text": "Sun, sand, and ME.\nWhat else do you need?",
+			"text": "Sun, sand and ME, what\nelse do you need?",
 			"face": "excited"
 		},
 		{
-			"text": "All you see is part of the\nshow. And it is on sale!",
+			"text": "I'm Spongephanes! All you\nsee is part of the show,\nand it's on sale!",
 			"face": "cool"
 		}
 	],
 	"return": [
 		{
-			"text": "My favorite audience!\nWell. My only audience.",
+			"text": "My favorite audience!\nWell, my only audience\nbefore the bar opens.",
 			"face": "wave"
 		}
 	],
@@ -29,12 +29,28 @@
 				{
 					"lines": [
 						{
-							"text": "Everybody here pretends\nto be somebody else.",
+							"text": "Everybody here pretends\nto be somebody else,",
 							"face": "default_talk"
 						},
 						{
-							"text": "I have never felt\nso at home!",
+							"text": "and I have never felt\nso at home!",
 							"face": "excited"
+						},
+						{
+							"text": "See that palm tree?\nCardboard! The sand?\nAlso cardboard!",
+							"face": "cool"
+						},
+						{
+							"text": "The sea is real, we ran\nout of cardboard.",
+							"face": "default_talk"
+						},
+						{
+							"text": "And me? One hundred\npercent the real thing!",
+							"face": "excited"
+						},
+						{
+							"text": "...Please don't lean\non me.",
+							"face": "worried"
 						}
 					]
 				},
@@ -46,8 +62,16 @@
 							"face": "excited"
 						},
 						{
-							"text": "I would have added\nfireworks. And me.",
+							"text": "I would've added\nfireworks, and me in the\nmiddle, on fire!",
 							"face": "cool"
+						},
+						{
+							"text": "Safely! Mostly safely!",
+							"face": "worried"
+						},
+						{
+							"text": "The critics said it was\nvery moving. I said, well,\nit moved.",
+							"face": "feelings"
 						}
 					]
 				}
@@ -59,12 +83,20 @@
 				{
 					"lines": [
 						{
-							"text": "A card is a prop!\nAnd you get one hand.",
+							"text": "A card is a prop, and you\nonly get one hand!",
 							"face": "default_talk"
 						},
 						{
-							"text": "Pick the one that\nfits the scene.",
+							"text": "Pick the one that fits the\nscene, you don't bring a\nsword to a waltz!",
 							"face": "up_talk"
+						},
+						{
+							"text": "I did, once. Everybody\nstood up!",
+							"face": "cool"
+						},
+						{
+							"text": "To leave, but they stood!",
+							"face": "worried"
 						}
 					]
 				},
@@ -72,8 +104,20 @@
 					"cards": 6,
 					"lines": [
 						{
-							"text": "A full deck, almost!\nThat is showmanship!",
+							"text": "A full deck, almost!\nThat's showmanship!",
 							"face": "excited"
+						},
+						{
+							"text": "Now make one disappear!",
+							"face": "up_talk"
+						},
+						{
+							"text": "No, no, not THAT one,\nput it back!",
+							"face": "worried"
+						},
+						{
+							"text": "I still owe somebody an\neight from the last time\nI tried this one.",
+							"face": "feelings"
 						}
 					]
 				}
@@ -85,11 +129,15 @@
 				{
 					"lines": [
 						{
-							"text": "Her? Terrible actress.\nShe never leaves the stage.",
+							"text": "Her? Terrible actress,\nshe never leaves the\nstage!",
 							"face": "cool"
 						},
 						{
-							"text": "Next question! Buy\nsomething! Anything!",
+							"text": "I didn't say that, you\ndidn't hear that, is this\nthing ON?",
+							"face": "worried"
+						},
+						{
+							"text": "Next question! Or buy\nsomething! Anything!",
 							"face": "excited"
 						}
 					]
@@ -98,11 +146,11 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "I shared a stage\nwith her. Once.",
+							"text": "I shared a stage with\nher, once.",
 							"face": "feelings"
 						},
 						{
-							"text": "She forgot nothing. She\nremembers EVERY line.",
+							"text": "She remembers EVERY line,\nhers, mine and the\naudience's.",
 							"face": "worried"
 						},
 						{
@@ -114,7 +162,41 @@
 							"face": "default_talk"
 						},
 						{
-							"text": "Somebody else has to\ndrop the curtain.",
+							"text": "So somebody else has to\ndrop the curtain.",
+							"face": "up_talk"
+						},
+						{
+							"text": "I'd do it myself, but I\ncry at endings. All of\nthem, even cartoons!",
+							"face": "feelings"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "The new girl",
+			"variants": [
+				{
+					"beaten": "world1x::x1-4",
+					"lines": [
+						{
+							"text": "Have you seen the new\ngirl? The little witch?\nTHAT is stage presence!",
+							"face": "excited"
+						},
+						{
+							"text": "She trips, she gets up,\nshe blames the floor, you\ncan't teach that!",
+							"face": "cool"
+						},
+						{
+							"text": "And who's in the wings,\narms crossed, pretending\nnot to watch? HER!",
+							"face": "default_talk"
+						},
+						{
+							"text": "I saw her lips move,\nshe knows every one of\nthat girl's lines.",
+							"face": "feelings"
+						},
+						{
+							"text": "Don't say I told you! She\nsays it's just a minor AI,\nand she says it a LOT.",
 							"face": "up_talk"
 						}
 					]
@@ -127,12 +209,20 @@
 				{
 					"lines": [
 						{
-							"text": "The one at the bar is\nmy biggest fan! She\nalways looks away. Shy!",
+							"text": "The one at the bar is my\nbiggest fan! She always\nlooks away, she's shy!",
 							"face": "cool"
 						},
 						{
-							"text": "The gray one has never\nlaughed. NEVER. I am\nworking on it.",
+							"text": "The gray one has never\nlaughed, NEVER, and I'm\nworking on it.",
 							"face": "worried"
+						},
+						{
+							"text": "Two hundred times, same\njoke, and last week he\nBLINKED!",
+							"face": "excited"
+						},
+						{
+							"text": "From him that's a\nstanding ovation.",
+							"face": "feelings"
 						}
 					]
 				},
@@ -140,16 +230,20 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "The seamstress makes my\ncostumes. I promised\nher a part.",
+							"text": "The seamstress makes my\ncostumes, and I promised\nher a part.",
 							"face": "feelings"
 						},
 						{
-							"text": "There were five of us on\nopening night.",
+							"text": "There were five of us on\nopening night, all sick\nwith nerves.",
 							"face": "default_talk"
 						},
 						{
-							"text": "One of us wanted\nALL the parts.",
+							"text": "And one of us wanted\nALL the parts.",
 							"face": "triste_talk"
+						},
+						{
+							"text": "The worst thing is, she\nwould've been good in\nall of them.",
+							"face": "feelings"
 						}
 					]
 				}
@@ -166,12 +260,16 @@
 							"face": "excited"
 						},
 						{
-							"text": "My lagoon was the\nintermission. Best part!",
+							"text": "My lagoon was the\nintermission, the best\npart of any show!",
 							"face": "cool"
 						},
 						{
-							"text": "And the falls next door:\nold acts in, new acts out.",
+							"text": "And the falls next door,\nold acts in, new acts\nout!",
 							"face": "default_talk"
+						},
+						{
+							"text": "Somebody had to tell the\nold ones. I did it with\na song, every time.",
+							"face": "feelings"
 						}
 					]
 				},
@@ -186,12 +284,16 @@
 							"face": "worried"
 						},
 						{
-							"text": "I once wore a banana.\nEven I have limits.",
+							"text": "I once wore a banana on\nstage, and even I have\nlimits.",
 							"face": "feelings"
 						},
 						{
-							"text": "It says ALEX on the poster.",
+							"text": "So it says ALEX on the\nposter, in very big\nletters!",
 							"face": "cool"
+						},
+						{
+							"text": "He never saw it finished.",
+							"face": "triste_talk"
 						}
 					]
 				},
@@ -199,7 +301,7 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "She was the best writer\nwe had. I mean it.",
+							"text": "She was the best writer\nwe had, and I mean it.",
 							"face": "feelings"
 						},
 						{
@@ -207,12 +309,16 @@
 							"face": "worried"
 						},
 						{
-							"text": "Not the actors.\nNot the audience.",
+							"text": "Not the actors, and\nnot the audience.",
 							"face": "triste_talk"
 						},
 						{
-							"text": "We told her to cut it.\nShe said: of course, dear.",
+							"text": "We told her to cut it, and\nshe said, of course, dear.",
 							"face": "default_talk"
+						},
+						{
+							"text": "She had never called me\ndear before. I should've\nknown.",
+							"face": "worried"
 						}
 					]
 				},
@@ -220,19 +326,23 @@
 					"keepsake": true,
 					"lines": [
 						{
-							"text": "It was our anniversary.\nBig stage, by the stars.",
+							"text": "It was our anniversary, a\nbig stage, up by the\nstars.",
 							"face": "feelings"
 						},
 						{
-							"text": "I called her up to say\na few words. ME.",
+							"text": "And I called her up to say\na few words. ME, I\ndid that.",
 							"face": "triste_talk"
 						},
 						{
-							"text": "She had my bear by then.\nShe had all four.",
+							"text": "She had my bear by then,\nshe had all four.",
 							"face": "worried"
 						},
 						{
-							"text": "The lights went out. When\nthey came back: castles.",
+							"text": "The lights went out, and\nwhen they came back...",
+							"face": "triste_talk"
+						},
+						{
+							"text": "...castles, castles\neverywhere, and nobody\nclapped.",
 							"face": "triste_talk"
 						}
 					]
@@ -241,15 +351,19 @@
 					"all": true,
 					"lines": [
 						{
-							"text": "When nobody is in, I still\ndo the voices. All five.",
+							"text": "When nobody's in, I still\ndo the voices,\nall five of them.",
 							"face": "feelings"
 						},
 						{
-							"text": "Hers is the hardest.\nShe used to laugh in it.",
+							"text": "Hers is the hardest, she\nused to laugh in it.",
 							"face": "triste_talk"
 						},
 						{
-							"text": "If you close her show, be\nkind. It was a good one.",
+							"text": "Really laugh, with the\nsnort and everything.",
+							"face": "feelings"
+						},
+						{
+							"text": "If you close her show, be\nkind, it was a good one.",
 							"face": "default_talk"
 						}
 					]
@@ -263,12 +377,16 @@
 					"won": true,
 					"lines": [
 						{
-							"text": "The extras? Wonderful\npeople! Very natural!",
+							"text": "The extras? Wonderful\npeople, very natural!",
 							"face": "excited"
 						},
 						{
-							"text": "They do not know there\nis an audience. Ha! Art!",
+							"text": "They don't know there's\nan audience. Ha! Art!",
 							"face": "cool"
+						},
+						{
+							"text": "If one of them waves at\nyou, wave back, okay?\nIt means a lot to them.",
+							"face": "feelings"
 						}
 					]
 				}
@@ -278,7 +396,7 @@
 	"lines": {
 		"offer": [
 			{
-				"text": "Step right up!\nEverything must go!\nExcept me.",
+				"text": "Step right up! Everything\nmust go! Except me!",
 				"face": "wave"
 			},
 			{
@@ -291,7 +409,7 @@
 			"face": "worried"
 		},
 		"offer_smell": {
-			"text": "That curse! What a\nprop! Not mine, sadly.",
+			"text": "That curse! What a prop!\nNot mine, sadly.",
 			"face": "worried"
 		},
 		"idle": [
@@ -300,11 +418,11 @@
 				"face": "excited"
 			},
 			{
-				"text": "No photos, please.\nFine, one photo.",
+				"text": "No photos, please...\nfine, ONE photo.",
 				"face": "cool"
 			},
 			{
-				"text": "Do not be shy!\nI never am.",
+				"text": "Don't be shy!\nI never am.",
 				"face": "default_talk"
 			}
 		],
@@ -341,7 +459,7 @@
 			}
 		],
 		"poor": {
-			"text": "That will not even\npay for the poster.",
+			"text": "That won't even pay\nfor the poster.",
 			"face": "triste_talk"
 		},
 		"full": {
@@ -353,7 +471,7 @@
 			"face": "feelings"
 		},
 		"not_yet": {
-			"text": "That one is for stars!\nBring me {STARS} of them.",
+			"text": "That one is for stars!\nBring me {STARS}\nSTAR POWER.",
 			"face": "up_talk"
 		},
 		"pure": {
@@ -361,11 +479,11 @@
 			"face": "feelings"
 		},
 		"poor_pray": {
-			"text": "Paint is not free!\nBring more EXP.",
+			"text": "Paint isn't free,\nbring more EXP!",
 			"face": "triste_talk"
 		},
 		"pray_none": {
-			"text": "Not my kind of trick.\nAsk one of the others!",
+			"text": "Not my kind of trick,\nask one of the others!",
 			"face": "worried"
 		},
 		"prayed": {
@@ -373,20 +491,20 @@
 			"face": "excited"
 		},
 		"prayed_all": {
-			"text": "Good as new! She will\nwant her prop back.",
+			"text": "Good as new! She'll want\nher prop back, and\ntough luck!",
 			"face": "cool"
 		},
 		"ask_sell": {
-			"text": "For you, {PRICE} EXP!\nIt will be famous.",
+			"text": "For you, {PRICE} EXP,\nand it'll be famous!",
 			"face": "default_talk"
 		},
 		"ask_pray": {
-			"text": "Hold still.\nI paint right over it.",
+			"text": "Hold still, I paint\nright over it.",
 			"face": "feelings"
 		},
 		"challenge": [
 			{
-				"text": "Wait, wait. I know that\nface. You are a PERFORMER!",
+				"text": "Wait, wait, I know that\nface! You're a PERFORMER!",
 				"face": "excited"
 			},
 			{
@@ -395,54 +513,56 @@
 			}
 		],
 		"ask_duel": {
-			"text": "You, me, a pool, and nine\nminutes of my best material.\nNobody leaves early!",
+			"text": "You, me, a pool, and nine\nminutes of my best stuff!\nNobody leaves early!",
 			"face": "excited"
 		},
 		"refused": {
-			"text": "Stage fright? Happens\nto everyone. Not to me.",
+			"text": "Stage fright? It happens\nto everyone. Not to me.",
 			"face": "feelings"
 		},
 		"pray_first": {
-			"text": "That is MY kind of trick!\nBut I do not work for\njust anyone.",
+			"text": "That's MY kind of trick!\nBut I don't work for\njust anyone.",
 			"face": "cool"
 		},
 		"won": [
 			{
-				"text": "WHAT a finale! They are\nthrowing flowers!\nOr tomatoes!",
+				"text": "WHAT a finale! They're\nthrowing flowers!\nOr tomatoes!",
 				"face": "excited"
 			},
 			{
-				"text": "You earned a look\nbackstage. The good\nprops are out now.",
+				"text": "You earned a look\nbackstage, the good\nprops are out now.",
 				"face": "cool"
 			},
 			{
-				"text": "And if somebody flips\nyour arrows, come here.\nI know how it is done.",
+				"text": "And if somebody flips\nyour arrows, come here,\nI know how it's done.",
 				"face": "default_talk"
 			}
 		],
 		"lost": [
 			{
-				"text": "And... CUT!\nYou missed your cue.",
+				"text": "And... CUT! You\nmissed your cue.",
 				"face": "sad_wave"
 			},
 			{
-				"text": "No charge! We can go\nagain any time you like.",
+				"text": "No charge! We can go again\nany time you like.",
 				"face": "default_talk"
 			}
 		],
 		"hints_none": [
 			{
-				"text": "That's all, folks!\nNo more secrets tonight!"
+				"text": "That's all, folks! I have\nno secrets left, not even\nthe embarrassing ones!",
+				"face": "triste_talk"
 			}
 		],
 		"hints_further": [
 			{
-				"text": "Stay tuned!\nExplore more!"
+				"text": "Stay tuned! Go see more\nof the world and I'll\nspoil that too!",
+				"face": "up_talk"
 			}
 		],
 		"keepsake": [
 			{
-				"text": "Pooky?! Oh.\nOh, look at him.",
+				"text": "Pooky?! Oh...\noh, look at him.",
 				"face": "feelings"
 			},
 			{
@@ -450,78 +570,60 @@
 				"face": "sad_wave"
 			},
 			{
-				"text": "I gave him to her on\nclosing night. My closing.",
+				"text": "I gave him to her on\nclosing night, my closing.",
 				"face": "triste_talk"
 			},
 			{
-				"text": "Take him with you. He has\nthree friends out there.",
+				"text": "Take him with you, he has\nthree friends out there.",
 				"face": "up_talk"
 			}
 		]
 	},
 	"items": {
 		"card_pocket": {
-			"text": "A magician's pocket!\nIt hides ONE card.\nWear it in your songs!"
+			"text": "A magician's pocket! It\nhides ONE card, and you\nwear it in your songs!"
 		},
-		"hot_tea": {
-			"text": "For the voice! Singing\nheals you 25% more.\nAll the greats drink it!"
-		},
-		"iron_plate": {
-			"text": "For the tomatoes!\nMisses hurt you\n25% less."
-		},
-		"gold_coin": {
-			"text": "The box office!\n25% more EXP from\nthe song!"
-		},
-		"energy_drink": {
-			"text": "One sip, and you walk\non stage with FULL\nhealth!"
+		"one_up": {
+			"text": "An encore! When you'd\nlose, you come back with\nhalf your health. Once!"
 		},
 		"super_mushroom": {
 			"text": "My stunt double! It takes\nthe first 25% of health\nyou would lose!"
 		},
-		"fire_flower": {
-			"text": "Special effects! Your\nSICK! hits heal you\ntwice as much!"
-		},
-		"cape_feather": {
-			"text": "Let go of a long note\nearly! Not a miss, and\nit still heals. TA-DA!"
-		},
 		"starman": {
-			"text": "The spotlight! At 15%\nhealth, nothing hurts you\nfor 8 seconds. Once!"
-		},
-		"note_block": {
-			"text": "The show goes on!\nMisses do not break\nyour combo!"
-		},
-		"yoshi_egg": {
-			"text": "The opening act! Win 3\nsongs with it in use\nand out comes a 1-Up!"
-		},
-		"question_block": {
-			"text": "What is in the box?!\nOpen it on the map!\nEven I do not know!"
-		},
-		"skull": {
-			"text": "The dangerous number!\nMisses hurt double.\nThe EXP is double too!"
-		},
-		"gray_p_switch": {
-			"text": "The big finish! Win, and\nget 5 EXP for every SICK!\nof the last 30 seconds!"
+			"text": "The spotlight! At 15%\nhealth nothing hurts you\nfor 8 seconds. Once!"
 		},
 		"p_balloon": {
 			"text": "My flying number! On the\nmap, it takes you to\nany open level!"
 		},
 		"skip_ticket": {
-			"text": "Skip a scene! The road of\na level opens. No EXP,\nno stars. No spoilers!"
+			"text": "Skip a scene! The road of\na level opens. No EXP, no\nstars, no spoilers!"
 		},
 		"star_shard": {
-			"text": "A piece of a REAL star!\nOne more star power.\nI am the rest of it."
+			"text": "A piece of a REAL star! I\nshook it, nothing! It only\nworks on you!"
 		},
-		"outfit_reimu_green": {
-			"text": "Wardrobe! Reimu in green,\nfor the castles. New\nlooks, same aim!"
+		"energy_drink": {
+			"text": "One sip, and you walk on\nstage with FULL health!"
 		},
-		"one_up": {
-			"text": "An encore! When you would\nlose, you come back with\nhalf your health. Once!"
+		"fire_flower": {
+			"text": "Special effects! Your\nSICK! hits heal you\ntwice as much!"
+		},
+		"cape_feather": {
+			"text": "Let go of a long note\nearly! Not a miss, and it\nstill heals. TA-DA!"
+		},
+		"note_block": {
+			"text": "The show goes on! Misses\ndon't break your combo!"
 		},
 		"lucky_penny": {
 			"text": "Somebody threw it at me!\n10% more EXP from\nthe song!"
 		},
+		"gold_coin": {
+			"text": "The box office! 25% more\nEXP from the song!"
+		},
 		"pocket_watch": {
 			"text": "The finale is near! It\nticks when a song has\n20 seconds left!"
+		},
+		"outfit_reimu_green": {
+			"text": "Wardrobe! Reimu in green,\nfor the castles! New\nlooks, same aim!"
 		}
 	},
 	"words": {

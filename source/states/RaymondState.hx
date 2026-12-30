@@ -945,6 +945,7 @@ class RaymondState extends MusicBeatState
 	{
 		// lo primero, apuntarlo: si se cierra aqui, ya paso
 		Raymond.phase = Raymond.SCARED;
+		Raymond.mood = 'neutral';
 		dark.visible = true;
 		dark.alpha = 1;
 		var face:FlxSprite = new FlxSprite().loadGraphic(Paths.image('raymond/scare'));

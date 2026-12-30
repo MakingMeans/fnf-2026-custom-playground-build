@@ -10,6 +10,7 @@ import objects.Note;
  * palmada fuerte que eligio el entre ocho (25/12: «un sonido, que no sea el del ring»; tools/build_ring_note_sound.py).
  *    Los puerros de Ievan Polkka no son palmas: siguen con su dibujo (`picture`).
  *  - `PlayState.spaceMisses` lleva las falladas (mision 'space'); una fallada cuenta ademas como fallo.
+ *  - Al acertar un anillo, su destello (`RingSplash`; 30/12/2026).
  *  - Pulsar ESPACIO sin nota quita un poco de vida.
  *  - Carta o bloque cafe: se tocan solas. Para la mision, tocadas.
  */
@@ -18,7 +19,8 @@ class SpaceNotes
 {
 	static inline final X_SHIFT:Float = 52;
 	static inline final HIT_WINDOW:Float = 160;
-	static inline final MISS:Float = 0.12;
+	/** Un 12 % de la barra (30/12/2026, el usuario: el doble que antes). */
+	static inline final MISS:Float = 0.24;
 	static inline final GHOST:Float = 0.05;
 	static inline final RING:String = 'ring_note';
 	/** Cat Ears: suena un aviso medio segundo antes de una nota si la anterior queda a mas de esto (ms): el primero de cada tanda. */
@@ -52,6 +54,16 @@ class SpaceNotes
 		this.times = times;
 		hitSound = sound;
 		Paths.sound(sound);
+		if (backend.FourKeys.on) // son flechas del chart: de aqui solo queda el sonido y lo que haga el escenario
+		{
+			fourKeys = true;
+			play.centerHit = function()
+			{
+				clapSound();
+				if (onHit != null) onHit();
+			};
+			return;
+		}
 		play.spaceMisses = 0; // esta cancion tiene notas de ESPACIO
 		if (times.length > 0) play.sawMechanic('5k');
 		center = FlxPoint.get();
@@ -83,10 +95,24 @@ class SpaceNotes
 		// para el SICK!! y la precision de Psych
 		scoreNote = new Note(0, 0, null, false, true);
 		scoreNote.noteSplashData.disabled = true;
+		if (picture == null)
+		{
+			splash = new RingSplash(strum);
+			play.add(splash);
+			play.mirrored.push(splash);
+		}
 	}
+
+	/** El destello al acertar un anillo; los puerros no lo llevan. */
+	var splash:RingSplash;
 
 	var hitSound:String;
 	var picture:String;
+	/** En 4 teclas (backend/FourKeys) no hay tecla del medio. */
+	var fourKeys:Bool = false;
+
+	function clapSound()
+		FlxG.sound.play(Paths.sound(hitSound), hitSound == RING ? 1 : 0.7);
 
 	function make(part:String):FlxSprite
 	{
@@ -106,13 +132,14 @@ class SpaceNotes
 
 	public function update(elapsed:Float)
 	{
-		if (play.paused || play.endingSong || play.isDead) return;
+		if (fourKeys || play.paused || play.endingSong || play.isDead) return;
 		follow();
 		if (press > 0 && (press -= elapsed) <= 0) show('static');
 
 		var pos:Float = Conductor.songPosition;
 		var speed:Float = 0.45 * play.songSpeed * (ClientPrefs.data.downScroll ? -1 : 1);
 		var bot:Bool = play.autoMechanics && !missTest;
+		var window:Float = HIT_WINDOW * play.spaceMargin();
 		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.lockAte;
 		var hit:Int = -1;
 		for (i in next...notes.length)
@@ -131,15 +158,15 @@ class SpaceNotes
 			if (!note.visible && time > pos) break; // las siguientes, aun mas lejos
 			if (bot && pos >= time) hit = i;
 			else if (!bot && pos >= time && backend.Cards.on('brown') && play.autoDodge()) hit = i;
-			else if (!bot && pos - time > HIT_WINDOW && pos - time < HIT_WINDOW + 1000 && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
-			else if (pos - time > HIT_WINDOW)
+			else if (!bot && pos - time > window && pos - time < window + 1000 && play.autoDodge()) hit = i; // el bloque y el Task Manager, solo si ya se iba a fallar
+			else if (pos - time > window)
 			{
 				done[i] = true;
 				note.visible = false;
 				// al empezar a mitad de cancion, las de antes no cuentan
-				if (pos - time < HIT_WINDOW + 1000) miss();
+				if (pos - time < window + 1000) miss();
 			}
-			else if (pressed && Math.abs(pos - time) <= HIT_WINDOW) hit = i;
+			else if (pressed && Math.abs(pos - time) <= window) hit = i;
 			if (hit >= 0) break;
 		}
 		while (next < done.length && done[next]) next++;
@@ -182,10 +209,11 @@ class SpaceNotes
 		done[i] = true;
 		notes[i].visible = false;
 		show('confirm');
-		FlxG.sound.play(Paths.sound(hitSound), hitSound == RING ? 1 : 0.7);
+		if (splash != null) splash.splash();
+		clapSound();
 		play.combo++;
 		if (play.combo > play.bestCombo) play.bestCombo = play.combo;
-		scoreNote.strumTime = Conductor.songPosition - times[i] > HIT_WINDOW ? Conductor.songPosition : times[i];
+		scoreNote.strumTime = Conductor.songPosition - times[i] > HIT_WINDOW * play.spaceMargin() ? Conductor.songPosition : times[i];
 		play.popUpScore(scoreNote);
 		play.stageNoteHit(scoreNote);
 		switch (scoreNote.rating)

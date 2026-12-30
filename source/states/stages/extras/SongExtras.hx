@@ -57,9 +57,9 @@ class SongExtras
 			case 'parasite': new ParasiteExtra();
 			case 'baumkuchen-end-credits': new BaumkuchenExtra();
 			case 'its-complicated-(sayori-mix)': new ComplicatedExtra();
-			case 'young-girl-a': new TrapExtra('Crossed Note', 'w11/scribble', 'w12/error');
+			case 'young-girl-a': new TrapExtra('Crossed Note', 'w11/scribble', 'mech/bad_note', 0.9); // el triple, un 45 % (el usuario, 30/12/2026)
 			// W12
-			case 'override' | 'override-sekai': new TrapExtra('Error Note', 'w12/error', 'w12/error', 0.5); // un 25 % (el usuario, 29/12/2026)
+			case 'override' | 'override-sekai': new TrapExtra('Error Note', 'w12/error', 'mech/bad_note', 0.5); // un 25 % (el usuario, 29/12/2026)
 			case 'monitoring' | 'monitoring-best-friend-remix': new MonitoringExtra();
 			// W13
 			case 'yararara': new YararaExtra();
@@ -99,7 +99,7 @@ class SongExtras
 			// y las que solo llevan una de dibujo: W1, W4, W6 y W9
 			case 'weathergirl' | 'teto-the-31st' | 'bake-no-hana' | 'terminated': new SketchExtra(song);
 			// y las que pasan a 6 teclas a mitad: W3, W2, W6, W8 y la del codigo (la de Scarlet paso a Butcher Vanity el 29/12/2026)
-			case 'butcher-vanity' | 'paracetamol' | 'casanova' | 'pop-a-corn' | 'miku': new SixKeysExtra(song);
+			case 'butcher-vanity' | 'paracetamol' | 'casanova' | 'pop-a-corn' | 'miku': backend.FourKeys.on ? null : new SixKeysExtra(song);
 			default: null;
 		}
 	}

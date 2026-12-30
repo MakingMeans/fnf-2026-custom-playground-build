@@ -29,7 +29,7 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 **Decisión del usuario (14/12/2026, repetida el 26/12/2026): la pantalla de opciones (`source/options/`) se queda con el estilo original de Psych Engine**: su fondo, sus letras y sus submenús. No es algo que falte por hacer.
 
 - No pasarla al estilo de Hakurei II, ni proponerlo, ni hacer maquetas. Que desentone con los demás menús es a propósito.
-- Lo que sí lleva nuestro, y se queda: la música de Touhou (`OptionsState.ensureMusic`), los sonidos (`MenuSfx`) y las opciones añadidas. Una opción nueva se hace con las clases de Psych (`Option`, `BaseOptionsMenu`), con el mismo aspecto que las demás.
+- Lo que sí lleva nuestro, y se queda: la música de Touhou (`OptionsState.ensureMusic`), los sonidos (`MenuSfx`) y las opciones añadidas. Una opción nueva se hace con las clases de Psych (`Option`, `BaseOptionsMenu`), con el mismo aspecto que las demás. La última, «Mechanic Notices» (30/12/2026, `mechanics-notices.md`).
 - Descartadas el 26/12: las maquetas A, B y C de OPTIONS (`.claude/maquetas-opciones/`, local).
 
 ## La pantalla de carga
@@ -105,8 +105,8 @@ lo que hay en cada opción. De la portada al menú, del menú a los logros, y de
 - **La lista** (20/12/2026, `Achievements.init`, por grupos): canciones (Perfectionist pide un **99 %** desde el 26/12/2026, What a Funkin' Disaster! **menos del 30 %**;
   fuera Toaster Gamer; desde el 27/12/2026, High Five, Sixth Sense, Art Class y Heart to Heart —la primera canción **ganada** con quinta tecla, con seis, con dibujo y con batalla de alma— y Warming Up, Handle With Care,
   Fingers on Fire y Not Even Human —la primera de dificultad 7, 8, 9 y 10—), exploración (Welcome to the Warp Zone, Click!, Open the Box, Something's Off...), cada mundo con su castillo, todo al 100 % y
-  su danmaku sin que te den y sin bombas (`world1_castle`, `_complete`, `_nohit`, `_nobomb`: Let There Be Victory, Pure Harmony, Untouched Wings,
-  No Fireworks; W2 y W3 desde el 21/12/2026: Over the Edge, Not a Stone Unturned, Light on the Rocks, Bare Hands y Forged in Blue, Iron to the Core, Blue Steel, No Sparks Flew), de star power
+  su danmaku sin que te den y con todas sus cartas capturadas (`world1_castle`, `_complete`, `_nohit`, `_spells`: Let There Be Victory, Pure Harmony, Untouched Wings,
+  Frog in a Jar; W2 y W3 desde el 21/12/2026: Over the Edge, Not a Stone Unturned, Light on the Rocks, Mind Reader y Forged in Blue, Iron to the Core, Blue Steel, Full Freezer; el de las cartas sustituye desde el 30/12/2026 al de no usar bombas, y suma las de todas las partidas, también en EXTRAS: `DanmakuState.checkSpells`), de star power
   (`star_power_1`, `_8`, `_30`, `_50`, `_67`, `_70` y `_120`: A Star Is Born, Star Collector, Constellation, Halfway to the Sky, Six Seven Stars, Seventy Shining, Every Star in the Sky; desde el 24/12/2026, `_200`, `_350` y `_436` (`_408` hasta el 25/12, `_420` hasta el 28/12 y `_437` hasta el 29/12: va con el total de estrellas): Respect, Brighter Than Her y There Are No More Stars) y Raymond (sus cuatro finales, ocultos: `raymond_bad1` a `_bad3` y `raymond_good`; y Shady Download, `raymond_met`, oculto: con su primera sesión acabada, al llegar al menú principal, 24/12/2026) y muertes (First Blue Balls, Getting Used to It con 10, Still Standing? con 50 y Six Seven con 67, con contador; y desde el 24/12/2026 los de los vídeos del game over de Vocaloid, Number One Princess y Teto Territory, `songs.md`).
 - Los de mecánicas (`first_*`): la canción avisa cuando sale (`PlayState.sawMechanic`) y se dan en `endSong`, sin bot, sin practice y sin las teclas de prueba. Los de dificultad, con la de `data/freeplay.json`.
 - Cuándo: los de exploración, los de star power (`OverworldData.starPower()` ≥ el escalón, `Achievements.STAR_POWER_STEPS`) y los de cada mundo, al entrar al mapa si la partida ya los cumple (`OverworldState.checkAchievements`; Open the Box,

@@ -86,6 +86,7 @@ class YourselfStage extends SonicStage
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		hudFrame = 'yourself/hud';
 		play.songCard = false;
+		play.skipCountdown = true; // StartScreen.lua se la salta siempre: empieza a la primera
 		// YourselfStage.onStepHit del exe: la camara de los dos, retocada en estos pasos
 		stepSpeed = function(step:Int):Float return step == 768 ? 1000000 : 1;
 		cueAt(768, function() customCameraZoom('OGZoom', 0.65));
@@ -167,7 +168,6 @@ class YourselfStage extends SonicStage
 	override function createPost()
 	{
 		super.createPost();
-		useStartPlan();
 		if (gf != null) gf.visible = false;
 
 		// los reflejos de los reflejos, detras del cristal
@@ -269,6 +269,7 @@ class YourselfStage extends SonicStage
 		var all:Array<FlxCamera> = [camGame, camLeft, camRight, camHUD];
 		bank = new FilterBank(play);
 		bank.add('chrom', 'yourself-chromabber', 'amount', 0, all);
+		bank.set('chrom', 0.05); // shaders.lua: 'amount = 0.05', y en el chart no hay ningun chromFlash que lo mueva
 		bank.add('bw', 'yourself-blackwhite', 'grayness', 0, all);
 		bank.add('pixel', 'yourself-pixelsplash', 'pixelsize', 0.1, all);
 		var shine:ErrorHandledRuntimeShader = null;
@@ -369,7 +370,7 @@ class YourselfStage extends SonicStage
 				splitTween(camLeft, {x: 0}, 4, FlxEase.cubeOut);
 
 			case 'fuckingyeah':
-				splitTween(camLeft, {width: FlxG.width}, 6, FlxEase.smoothStepInOut);
+				splitTween(camLeft, {width: FlxG.width}, 6, FlxEase.linear);
 				splitTween(this, {zoomOffset: 0.3}, 6, FlxEase.cubeIn);
 
 			case 'byecamera':
@@ -550,17 +551,24 @@ class YourselfStage extends SonicStage
 			var swing:Float = Math.max(0, Math.min(12, Math.min(y, FlxG.height - first.height - y)));
 			var since:Float = sweepTime - 0.8 - 0.12 * i;
 			strum.x = left + homeStrumX[i + 4] - homeStrumX[4];
-			strum.y = since < 0 ? FlxMath.lerp(homeStrumY[i + 4], y, FlxEase.cubeInOut(Math.min(1, sweepTime / 0.8))) : y - Math.sin(since / 0.45 * Math.PI / 2) * swing;
+			// modchart.lua: del centro arriba en 0,45 s, y despues cada subida y cada bajada enteras, otros 0,45
+			strum.y = since < 0 ? FlxMath.lerp(homeStrumY[i + 4], y, FlxEase.cubeInOut(Math.min(1, sweepTime / 0.8)))
+				: since < 0.45 ? y - FlxEase.sineInOut(since / 0.45) * swing : y + Math.cos(since / 0.45 * Math.PI) * swing;
 		}
 	}
 
-	/** Con las franjas del cine, las del rival se apartan de ellas. */
+	/** Con las franjas del cine, las del rival se apartan de ellas, y el letrero y el combo tambien (`comboBarInset`: su borde, a 40 px, baja a la franja). */
 	function moveForBars(value1:String, value2:String)
 	{
 		var time:Float = Std.parseFloat(value1);
 		var distance:Float = Std.parseFloat(value2);
 		if (homeStrumY == null || Math.isNaN(time) || Math.isNaN(distance) || barsIn == (distance > 0)) return;
 		barsIn = distance > 0;
+		if (ratings != null)
+		{
+			FlxTween.cancelTweensOf(ratings.shift);
+			FlxTween.tween(ratings.shift, {y: barsIn ? Math.max(0, distance + 10 - 40) : 0}, Math.max(0.001, time / play.playbackRate), {ease: FlxEase.quadOut});
+		}
 		for (i in 0...4)
 		{
 			var strum:StrumNote = play.strumLineNotes.members[i];
@@ -598,7 +606,7 @@ class YourselfStage extends SonicStage
 				shade(dad, -35);
 				if (hud != null) hud.iconOpp.changeIcon(dad.healthIcon);
 				play.remove(play.dadGroup, true);
-				play.insert(play.members.indexOf(play.boyfriendGroup), play.dadGroup);
+				play.insert(play.members.indexOf(play.boyfriendGroup) + 1, play.dadGroup);
 
 			case 'bloomFlash': if (ClientPrefs.data.flashing) filterEvent('shine', value1, value2);
 			case 'bwFlash': filterEvent('bw', value1, value2);

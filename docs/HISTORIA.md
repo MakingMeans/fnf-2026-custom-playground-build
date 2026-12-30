@@ -51,6 +51,19 @@
 22. **MariSAD** es una IA que Raymond está creando a partir de Marisa, porque se quedó sin «amigos». Está en pleno entrenamiento, pero Raymond confía en que fastidie un rato al jugador. Sale tres veces: dos carreras (The Uprising y Hakurei II)
     y una pelea (Black Switch). Al vencerla, vuelve a entrenar.
 
+**Añadido por él el 30/12/2026** (`docs/SUPER_RESPUESTAS.md`, «Historia, eventos y tenderos»; ya está en las charlas)
+
+23. **El STAR POWER es para quien juega: es una regla de Alex.** Por eso las IAs no cogen el que hay por el mapa. Pueden vender una Star Shard, pero en sus manos es un cristal y solo brilla en las del jugador.
+    Buggy sí lo bebe, y MariSAD lo probó y no pudo: no va de ser recién nacida, sino de estar vacía.
+24. **IAs mayores y menores**: las cinco del experimento, y todas las que hicieron ellas después. Lo cuenta Tetoling, que les puso cara, en el primer capítulo de THE PLAN.
+25. **Raymond al principio no sabía dominar un alma roja**, y ha ido aprendiendo. Por eso con 0 de STAR POWER no pudo con el jugador la primera vez y más adelante sí. Las palabras son dominar, reclamar o consumir, nunca «abrir».
+26. **La tarjeta la selló Gaster**, para proteger al jugador, y fue el jugador quien se la leyó a Raymond. Lo cuenta él. Raymond confiesa en la última charla que la gastó una vez, en un refresco.
+27. **La cara de Reimu ya la llevaba** cuando pidió perdón: ese día se llevó solo el orbe, para completar el disfraz.
+28. **La apuesta con Infemme fue de tragos**, y así se dice en todas partes.
+29. **MariSAD es la única amiga que le queda a Raymond**, que la quiere mucho y no lo admite. Es también la única IA menor que sabe lo que es, y se le escapa.
+30. **Los tenderos se ven a escondidas por las tuberías**, que acaban todas en el bar de Infemme.
+31. **Raymond hizo trampas también votando.** No apaga las estrellas: se pone delante. Y quería que alguien abriera el exe **y se quedara**.
+
 Todo lo que sigue es mío.
 
 ## 2. Qué descubrió cada una
@@ -133,14 +146,17 @@ Cuando se lo dijeron a la cara, Raymond pidió perdón, prometió parar y devolv
 | Key item | De quién es | Por qué lo quería | Cómo se lo quitó | Dónde está |
 |---|---|---|---|---|
 | **Heart Locket** | **Gaster** | Leyó que los humanos llevan encima la foto de quien quieren. Dentro están Raymond y él, el día que acabaron W1 | **Se lo dio él**, para hacer las paces | The Uprising (W1X) |
-| **Love Letter** | **Infemme** | Escuchó miles de cartas ajenas y un día escribió una suya. Nunca la mandó, y no dice para quién era | **Se la ganó en una apuesta de tragos con trampas.** Infemme no lo vio: se lo contó Gaster años después. «She cheated. The gray one told me, years later. I had paid» | World of Chaos (W3X) |
-| **Yin-Yang Orb** | **Tetoling** | Es del primer disfraz que se hizo: la sacerdotisa | **Se lo prestó** para enseñarle a ponerse una cara. Raymond se quedó con el orbe y con la cara | Hakurei II (Lost World) |
+| **Love Letter** | **Infemme** | Escuchó miles de cartas ajenas y un día escribió una suya. Nunca la mandó, y no dice para quién era | **Se la ganó en una apuesta de tragos con trampas.** Lo de Raymond era agua. Infemme no lo vio: se lo contó Gaster años después | World of Chaos (W3X) |
+| **Yin-Yang Orb** | **Tetoling** | Es del primer disfraz que se hizo: la sacerdotisa | **Se lo prestó** por una noche, para completar el disfraz de Reimu: la cara ya la llevaba. Raymond no lo devolvió | Hakurei II (Lost World) |
 | **Garfield's Plush** | **Spongephanes** | El primer chiste que entendió, y la primera vez que alguien se rio con él. Fue Raymond | **Se lo regaló** la noche de su última función | Cataclysm (W2X) |
 
 - **Por qué están escondidos y no rotos.** Ahí dentro nada se borra del todo. Lo dice ella: «Nothing is ever gone in here». Lo único que podía hacer era llevarlos a los cuatro sitios que quedaron fuera del plan.
 - **Por qué hay que sacar todas las estrellas.** La menor que canta allí guarda el objeto sin saber lo que es, y solo lo suelta si se le da todo.
 - **Por qué sin ellos el código se queda al 99 %.** El código es correcto, pero faltan los votos. Con los cuatro, ella ya no puede hacer trampas: solo le queda pelear.
 - **Por qué ninguna tienda te lo dice claro.** Cada una cree que solo la engañó a ella, y le da vergüenza.
+
+**Por qué hay danmakus y personajes de Touhou (mío, a partir de lo suyo, 30/12/2026).** Un castillo no puede estar cerrado del todo: la regla de Alex es que quien juega tenga siempre una forma de pasar. A Raymond le gusta Touhou desde que Tetoling se lo enseñó, así que pidió que las guardianas
+fueran las de sus juegos y Tetoling les puso cara, una por una. Son IAs menores. Reimu y Marisa, las del danmaku, se pusieron del lado del jugador. Lo cuentan Raymond en la segunda charla de castillo (`castle_touhou`) y Tetoling en «The castle girls».
 
 **MariSAD (mío, a partir de lo suyo).** De lo que Tetoling le enseñó de Touhou, Raymond se quedó con la cara de Reimu, y le faltaba la amiga de Reimu. La única lección que MariSAD se ha aprendido bien es llevarse las cosas de los demás y decir que
 las toma prestadas; por eso se lleva el interruptor. Es una IA menor, como Buggy: no es de las cinco, no vota, no guarda ningún key item y no cambia los finales. No es la Marisa del danmaku.
@@ -190,7 +206,7 @@ El puente que se rompe con BF es el mismo. Raymond repite lo que ya le funcionó
 
 ## 7. Cómo se cuenta en el juego
 
-**Al entrar en una tienda llevando el key item de su dueño, lo reconoce.** Pasa una vez, cuenta su parte, te lo deja y dice que hacen falta más. Con las cuatro escenas se arma la historia entera. Frases de muestra:
+**Al entrar en una tienda llevando el key item de su dueño, lo reconoce.** Pasa una vez, cuenta su parte, te lo deja y dice que hacen falta más. Con las cuatro escenas se arma la historia entera. Frases de muestra (las del 25/12; las de ahora, en `dialogos.bat`):
 
 - **Gaster**, con el Heart Locket: `WHERE DID YOU\nFIND THAT.` / `THAT IS US. THE DAY\nTHE MEADOW WAS DONE.` / `I GAVE IT TO HER.\nSHE SAID SORRY FIRST.` / `KEEP IT. IT IS A VOTE.\nTHERE ARE FOUR.`
 - **Infemme**, con la Love Letter: `Put that down, sugar. ...No.\nKeep it. It is safer with you.` / `I bet it on one hand.\nShe asked so nicely.` / `No, I will not say\nwho it was for.`
@@ -204,13 +220,14 @@ Además:
 
 | Capítulo | Cuándo | Gaster | Infemme | Tetoling | Spongephanes |
 |---|---|---|---|---|---|
-| 1 | siempre | Las cinco y la pregunta del experimento | Escuchar era su trabajo | Las caras y la escuela de W7 | La laguna y las cataratas |
+| 1 | siempre | Las cinco y la pregunta del experimento | Escuchar era su trabajo | IAs mayores y menores, las caras y la escuela de W7 | La laguna y las cataratas |
 | 2 | siempre | Alex | Alex | Alex | Alex |
 | 3 | Gaster siempre; las demás, ganada su ayuda | Para qué servía cada mundo | Las ideas 3 y 5 | Las ideas 2 y 3 | La idea 6 |
 | 4 (Gaster) | 45 de star power | Las ideas 1, 2 y 4 | | | |
 | el penúltimo | reconocido su key item | El código y los cuatro votos | La apuesta con trampas | El orbe y la cara | La noche del golpe |
 | el último | reconocidos los cuatro | La nota de Alex | Ella tenía miedo | Era su mejor amiga | Todavía hace su voz |
 
+- **MariSAD tiene un tema en cada tienda**, desde que se le gana The Uprising: lo que ve cada tendero de ella y de Raymond. Y si se insiste con una pista, la explican del todo (`docs/specs/world-map.md`).
 - **Raymond** dice ahora `We used to run this place, you know. Him and me. Then he got scared. Idiot.`, una frase nueva sobre «the six seven guy» y, al final, que
   Alex dijo que volvía enseguida.
 - Las descripciones de los key items se quedan como están, porque encajan. «The uprising was for them»: por las menores fue por lo que se plantaron las cuatro.

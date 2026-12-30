@@ -54,6 +54,20 @@
 			{"who": "player", "face": "determined", "text": "There is now. It's called dodgin', ze!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "I didn't lose, I melted on purpose, it's a strategy"},
+			{"who": "player", "face": "neutral", "text": "You're sitting in a puddle"},
+			{"who": "boss", "face": "happy", "text": "MY puddle! So, that something you were buying me, is it soup?"},
+			{"who": "player", "face": "worried", "text": "It was going to be ice cream, but sure, soup"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "surprised", "text": "That was part two?! Part two was ME losing?!"},
+			{"who": "player", "face": "happy", "text": "Every good plan's got a twist, ze"},
+			{"who": "boss", "face": "determined", "text": "Then I'm writing part three, and you're not allowed to read it"},
+			{"who": "player", "face": "confident", "text": "Spell my name right in it, that's all I ask"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 340, "time": 30, "drift": 46, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SH3_SPRAY", "SH3_HAIL"]},
 		{"bar": 0, "name": "Ice Sign \"Nobody Leaves Without an Icicle\"", "hp": 360, "time": 36, "drift": 44, "every": 2.86, "moveAt": 1.6, "keep": true, "drops": {"point": 3}, "patterns": ["SH3_ICICLES", "SH3_SNOWFALL", "SH3_FLAKES"]},

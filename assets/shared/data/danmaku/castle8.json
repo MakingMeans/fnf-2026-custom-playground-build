@@ -54,6 +54,20 @@
 			{"who": "boss", "face": "determined", "text": "One SOCK?! That's it. Open the valves!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "Goggles off, everybody, the test was a success, just not ours"},
+			{"who": "player", "face": "neutral", "text": "The toaster surrendered before you did"},
+			{"who": "boss", "face": "worried", "text": "He's sensitive! And he makes great toast, you'd know if you asked"},
+			{"who": "player", "face": "happy", "text": "...Two slices, and we never talk about the hose"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "Fine, keep the wrenches, but the socks, please, it gets cold"},
+			{"who": "player", "face": "confident", "text": "Nope, ya lost, the socks are mine now"},
+			{"who": "boss", "face": "worried", "text": "They're both lefts, you know, I was saving the rights"},
+			{"who": "player", "face": "surprised", "text": "So THAT'S why I keep walkin' in circles, ze"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 360, "time": 32, "drift": 50, "every": 2.925, "moveAt": 2.3, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH8_HOSES", "SH8_BUBBLES"]},
 		{"bar": 0, "name": "Water Sign \"Do Not Turn This Valve\"", "hp": 400, "time": 38, "drift": 44, "every": 4.2, "moveAt": 1.4, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH8_VALVE", "SH8_LEAK"]},

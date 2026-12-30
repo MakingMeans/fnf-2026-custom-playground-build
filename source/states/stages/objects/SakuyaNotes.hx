@@ -168,7 +168,7 @@ class SakuyaNotes
 		if (!isKnife(note)) return;
 		sound('knife');
 		pose('hurt', true);
-		// carta roja o un bloque rojo (una de sus cinco): es un fallo normal (24/12/2026). La mision de no fallar ninguno, con la carta
+		// carta roja o un bloque rojo (una de sus tres): es un fallo normal (24/12/2026). La mision de no fallar ninguno, con la carta
 		// lo cuenta igual; con el bloque, no
 		if (!backend.Cards.on('red') && play.redBlocks > 0)
 		{

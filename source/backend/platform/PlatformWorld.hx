@@ -1007,6 +1007,9 @@ class PlatformWorld
 		if (enter && atDoor()) s.won = true;
 	}
 
+	/** Lo que puede pasarse por el aire de la columna del fuego, en bloques; mas alla se queda en seco. */
+	static inline final LEAP:Int = 6;
+
 	/** El evento: salta al pisar su columna. Devuelve si BF no manda: mientras se para, y encima del puente hasta que se le acaban las tablas. */
 	function happen(s:PlatformState):Bool
 	{
@@ -1016,6 +1019,11 @@ class PlatformWorld
 			if (s.fly > 0 || s.bubble > -1 || Std.int(s.x / ONE) + (WIDTH >> 1) < event.at * TILE) return false;
 			if (s.air != 0)
 			{
+				if (event.kind == 'fire' && Std.int(s.x / ONE) > (event.at + LEAP) * TILE)
+				{
+					s.vx = 0; // un salto a toda carrera: caia junto al borde, resbalaba y se iba al foso con la escena puesta
+					return true;
+				}
 				if (event.kind != 'bridge' || overBridge(s) < 0) return false;
 				s.vx = 0; // saltando por encima del puente: se queda en seco y cae en el, que si no se lo salta
 				return true;

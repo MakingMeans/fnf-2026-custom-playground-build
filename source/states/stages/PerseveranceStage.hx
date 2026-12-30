@@ -754,7 +754,7 @@ class PerseveranceStage extends DustinStage
 	function startDodge()
 	{
 		dodging = true;
-		dodgeTimer = DODGE_TIME;
+		dodgeTimer = DODGE_TIME * play.spaceMargin();
 		if (boyfriend.hasAnimation('dodge'))
 		{
 			boyfriend.playAnim('dodge', true);

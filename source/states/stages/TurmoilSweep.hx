@@ -112,7 +112,7 @@ class TurmoilSweep extends MarioStage
 			isDodging = true;
 			dodgeCooldown = true;
 			boyfriend.specialAnim = true;
-			eventTimers.push(new FlxTimer().start(0.4, function(_)
+			eventTimers.push(new FlxTimer().start(0.4 * play.spaceMargin(), function(_)
 			{
 				isDodging = false;
 				boyfriend.specialAnim = false;

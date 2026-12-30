@@ -54,11 +54,25 @@
 			{"who": "boss", "face": "determined", "text": "One. It's mostly stars. Please look directly up!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "I prayed for a miracle and I think it landed on you by mistake"},
+			{"who": "player", "face": "happy", "text": "I'll take it, do you have a receipt?"},
+			{"who": "boss", "face": "worried", "text": "No, but I have thirty-nine pages of pamphlet left"},
+			{"who": "player", "face": "worried", "text": "...You can keep the swamp"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "That was amazing, you really fly on it, there aren't even strings!"},
+			{"who": "player", "face": "confident", "text": "No strings, no batteries, all me, ze"},
+			{"who": "boss", "face": "happy", "text": "Could you sign it? The costume, I mean, I still have mine"},
+			{"who": "player", "face": "surprised", "text": "Ya own the PLASTIC one?!"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 380, "time": 32, "drift": 50, "every": 2.99, "moveAt": 2.3, "keep": true, "drops": {"point": 3}, "patterns": ["SH10_STARS", "SH10_BREEZE"]},
-		{"bar": 0, "name": "Miracle Sign \"Rated Five Stars by the Local Frogs\"", "hp": 430, "time": 40, "stars": {"at": 0.4, "every": 2.62, "time": 0.9, "size": 42, "steps": 45, "spots": [[-62, 8], [62, 8]], "pattern": "SH10_STROKE"}, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH10_WISHES", "SH10_ANSWER"]},
+		{"bar": 0, "name": "Miracle Sign \"Rated Five Stars by the Local Frogs\"", "hp": 430, "time": 40, "stars": {"at": 0.4, "every": 2.62, "time": 0.9, "size": 42, "steps": 35, "spots": [[-62, 8], [62, 8]], "pattern": "SH10_STROKE"}, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH10_WISHES", "SH10_ANSWER"]},
 		{"bar": 1, "hp": 390, "time": 32, "drift": 50, "every": 2.58, "moveAt": 1.5, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH10_SNAKES", "SH10_FROGS", "SH10_DRIZZLE"]},
 		{"bar": 1, "name": "Star Sign \"Wish Upon Something Closer\"", "hp": 410, "time": 34, "drift": 44, "every": 3.2, "moveAt": 2.4, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH10_CLOSER", "SH10_RIBBONS"]},
-		{"bar": 2, "name": "Divine Sign \"Forecast: Frogs, Then Faith\"", "hp": 480, "time": 44, "drift": 50, "every": 3.1, "moveAt": 1.6, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH10_PILLARS", "SH10_HALO", "SH10_LATE_FROGS"]}
+		{"bar": 2, "name": "Divine Sign \"Forecast: Frogs, Then Faith\"", "hp": 480, "time": 44, "drift": 50, "every": 3.1, "moveAt": 1.6, "keep": true, "drops": {"point": 6}, "patterns": ["SH10_PILLARS", "SH10_HALO", "SH10_LATE_FROGS"]}
 	]
 }

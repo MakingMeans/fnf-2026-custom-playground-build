@@ -39,6 +39,7 @@ class FateStage extends SonicStage
 
 	/** Las piezas del escenario por el nombre que les dan los eventos. */
 	var pieces:Map<String, FlxSprite>;
+	var firstPlay:Bool;
 	var frames6:Array<FlxSprite>;
 	/** El Lord X del medio: el blanco de los ojos, las pupilas y la cara, encima de su cuerpo. */
 	var face:Array<FlxSprite>;
@@ -109,6 +110,8 @@ class FateStage extends SonicStage
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		hudFrame = 'hellbent/hud';
 		play.songCard = false;
+		firstPlay = !PlayState.seenCutscene;
+		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: al reintentar, ni titulo ni espera
 		pieces = [];
 		frames6 = [];
 		illegals = [];
@@ -212,7 +215,6 @@ class FateStage extends SonicStage
 	{
 		play.attackHits = 0; // los tajos (mision 'dodge')
 		super.createPost();
-		useStartPlan();
 		if (gf != null)
 		{
 			gf.scrollFactor.set(1, 1);
@@ -221,7 +223,9 @@ class FateStage extends SonicStage
 		}
 		boyfriend.visible = false;
 
+		// justo por delante de la barra y por detras de las notas, como en el mod: los telones y la niebla la tapan
 		var behind:Int = play.members.indexOf(play.gfGroup);
+		if (hud != null) for (part in hud.healthParts()) behind = Std.int(Math.max(behind, play.members.indexOf(part) + 1));
 		inline function under(spr:FlxBasic) play.insert(behind++, spr);
 		for (y in [-1500, -3560])
 		{
@@ -269,7 +273,7 @@ class FateStage extends SonicStage
 		for (name in ['fate-bf', 'fate-bfo', 'fate-bf-right']) play.addCharacterToList(name, 0);
 		for (name in ['tick', 'whip']) Paths.sound('fate/$name');
 		SonicStartScreen.precache('fate/StartScreen');
-		if (!play.replaying) SonicStartScreen.slide(play, 'fate/StartScreen');
+		if (firstPlay && !play.replaying) SonicStartScreen.slide(play, 'fate/StartScreen');
 		makeFilters();
 	}
 
@@ -461,12 +465,12 @@ class FateStage extends SonicStage
 				strum.setPosition(homeStrumX[i] + FlxG.random.int(-1, 2), homeStrumY[i] + FlxG.random.int(-1, 2));
 	}
 
-	/** Todas a su sitio, con una vuelta. */
-	function strumsHome(time:Float, step:Float, ease:Float->Float)
+	/** Todas a su sitio; la primera vez (`spin`) con una vuelta: en la segunda ya estan a 360 grados. */
+	function strumsHome(time:Float, step:Float, ease:Float->Float, spin:Bool)
 	{
 		for (i in 0...8)
 		{
-			play.strumLineNotes.members[i].angle = 0;
+			if (spin) play.strumLineNotes.members[i].angle = 0;
 			moveStrum(i, {x: homeStrumX[i], y: homeStrumY[i], angle: still ? 0 : 360, alpha: homeStrumAlpha[i]}, time + (i % 4) * step, ease);
 		}
 	}
@@ -501,9 +505,9 @@ class FateStage extends SonicStage
 			case 'dadStrums':
 				for (i in 0...4) moveStrum(i, {x: homeStrumX[i], y: homeStrumY[i], angle: 0}, 0.9 + i * 0.1, FlxEase.smootherStepOut);
 			case 'general':
-				strumsHome(1, 0.2, FlxEase.backOut);
+				strumsHome(1, 0.2, FlxEase.backOut, true);
 			case 'generalSmoother':
-				strumsHome(3, 0.2, FlxEase.backInOut);
+				strumsHome(3, 0.2, FlxEase.backInOut, false);
 			case 'wave':
 				wave = args[1] == 'true';
 			case 'shake':
@@ -605,7 +609,7 @@ class FateStage extends SonicStage
 				if (homeStrumX == null) return;
 				for (i in 0...4)
 				{
-					moveStrum(i, {alpha: 0, x: -500}, 0.6 + i * 0.2, FlxEase.backInOut);
+					moveStrum(i, {x: -500}, 0.6 + i * 0.2, FlxEase.backInOut); // sin fundirse: su tween de x cancela el de alfa (mismo nombre)
 					if (!still) moveStrum(i + 4, {x: SonicStage.SPREAD_X[i]}, 2 + i * 0.3, FlxEase.backInOut);
 				}
 
@@ -820,6 +824,7 @@ class FateStage extends SonicStage
 		var spr:FlxSprite = new FlxSprite(350, 200).loadGraphic(Paths.image(name));
 		spr.scale.set(0.8, 0.8);
 		spr.updateHitbox();
+		if (name == 'go') spr.setPosition(spr.x - 124 * 0.8, spr.y - 96 * 0.8); // el nuestro trae margen; el del mod, no
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		spr.cameras = [camHUD];
 		add(spr);
@@ -867,7 +872,7 @@ class FateStage extends SonicStage
 		counting = dodgeOpen = true;
 		dodged = dodgeLocked = false;
 		dodgeBeats = beats;
-		dodgeAt = strumTime + beats * Conductor.crochet;
+		dodgeAt = strumTime + (beats - 1) * Conductor.crochet; // el pulso del "NOW": el del propio evento ya descuenta uno
 		dodgeText.visible = false;
 	}
 
@@ -900,8 +905,10 @@ class FateStage extends SonicStage
 		FlxTween.cancelTweensOf(dodgeText.scale);
 		FlxTween.cancelTweensOf(dodgeText, ['angle']);
 		spacebar.scale.set(0.8, 0.8);
+		spacebar.updateHitbox();
 		spacebar.alpha = 1;
 		dodgeText.scale.set(1.1, 1.1);
+		dodgeText.updateHitbox();
 		dodgeText.angle = FlxG.random.float(-5, 5);
 		var time:Float = 0.5 / play.playbackRate;
 		FlxTween.tween(spacebar.scale, {x: 0.85, y: 0.85}, time, {ease: FlxEase.circOut});
@@ -954,7 +961,6 @@ class FateStage extends SonicStage
 			return;
 		}
 		play.attackHits++;
-		camGame.shake(0.01, 0.1);
 		var lost:Float = 0;
 		FlxTween.num(0, 0.7, 0.6 / play.playbackRate, {ease: FlxEase.circOut}, function(v:Float)
 		{

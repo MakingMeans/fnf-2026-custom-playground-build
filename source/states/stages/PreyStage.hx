@@ -485,6 +485,7 @@ class PreyStage extends BaseStage
 		jumpSprite.antialiasing = false;
 		jumpSprite.visible = false;
 		insert(members.indexOf(boyfriendGroup) + 1, jumpSprite);
+		trackInFront();
 		hazards = new PreyHazards(this, play);
 
 		// preyHUD.lua
@@ -527,6 +528,21 @@ class PreyStage extends BaseStage
 		placeHitbox();
 		updateFloorY();
 		updateCamera(0);
+	}
+
+	/**
+	 * stages/prey.hx: la pista y las columnas van por delante de los personajes (la barandilla tapa los pies de Sonic); su guion las anade con
+	 * los personajes ya puestos, y aqui el escenario se crea antes que ellos. Anillos, pinchos y demas se colocan por ellas.
+	 */
+	function trackInFront()
+	{
+		var above:FlxBasic = jumpSprite;
+		for (spr in floorGroup)
+		{
+			moveAfter(spr, above);
+			above = spr;
+		}
+		if (fg != null) moveAfter(fg, above);
 	}
 
 	function lowestCharacterIndex():Int
@@ -580,6 +596,13 @@ class PreyStage extends BaseStage
 		updateFloorY();
 		updateMechanic(elapsed);
 		updateCharacters(elapsed);
+		if (play.camZooming)
+		{
+			// los golpes de zoom bajan al doble que en Psych, como en todo el mod (SonicStage.updatePost)
+			var decay:Float = Math.exp(-elapsed * 3.125 * play.camZoomingDecay * play.playbackRate);
+			camGame.zoom = FlxMath.lerp(play.defaultCamZoom, camGame.zoom, decay);
+			camHUD.zoom = FlxMath.lerp(1, camHUD.zoom, decay);
+		}
 		updateCamera(elapsed);
 
 		if (starvHit != null && curBeat < 832)
@@ -749,10 +772,10 @@ class PreyStage extends BaseStage
 		setRings(rings - lost);
 	}
 
-	/** Sin anillos, lo siguiente mata: con la carta cafe, la primera vez no (y 2 s de invulnerabilidad, como tras un golpe). */
+	/** Sin anillos, lo siguiente mata: con el Real Like, la primera vez no (y 2 s de invulnerabilidad, como tras un golpe). */
 	function cardSaves():Bool
 	{
-		if (play.practiceMode || !cardLife.savesLife()) return false;
+		if (!play.cardSavesLife()) return false;
 		invulnerable = true;
 		invulnTimer = INVULN_TIME;
 		return true;
@@ -1152,9 +1175,9 @@ class PreyStage extends BaseStage
 		cancelTag('furnaceA');
 		dad.angle = 0;
 		// setObjectOrder('dadGroup', getObjectOrder('floorBGGroup[0]') - 1)
-		var behind:FlxBasic = floorBGGroup.length > 0 ? floorBGGroup[0] : floorGroup[0];
 		remove(dadGroup, true);
-		insert(Std.int(Math.max(0, members.indexOf(behind) - 1)), dadGroup);
+		if (floorBGGroup.length > 0) insert(Std.int(Math.max(0, members.indexOf(floorBGGroup[0]) - 1)), dadGroup);
+		else insert(members.indexOf(bgLQ) + 1, dadGroup); // calidad baja: sin andamios, justo delante del fondo
 		dad.scale.set(4, 4);
 		dad.y = -200;
 		tag('starvedX', FlxTween.tween(dad, {x: 552}, beats(14), {ease: FlxEase.backOut}));
@@ -1180,7 +1203,7 @@ class PreyStage extends BaseStage
 		gf.x = -1400;
 		gf.flipX = false;
 		if (floorBGGroup.length > 0) moveAfter(gfGroup, floorBGGroup[0]);
-		else moveBefore(gfGroup, floorGroup[0]);
+		else moveAfter(gfGroup, bgLQ);
 		gf.changeCharacter('prey-furnace');
 		timer('furnaceFly', 2, function()
 		{

@@ -1,0 +1,26 @@
+{
+	"songs": [
+		[
+			"Ochame Kinou",
+			"ochame-teto",
+			[
+				247,
+				51,
+				101
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "Teto",
+	"weekBefore": "",
+	"weekName": "Teto",
+	"startUnlocked": true,
+	"difficulties": "",
+	"hideStoryMode": true,
+	"hideFreeplay": false
+}

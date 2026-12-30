@@ -259,19 +259,15 @@ def from_mods():
             at = x + i * (w + 2)
             out.alpha_composite(snow(was.crop((at, 0, at + w, h)), noise, i + x), (at, 0))
     save(out, 'w8/nosignal')
-    # 15. los ojos: la ventana de Markov (se mueve) y el que se cierra, para Power Hour
-    window = [c for _, c in frames(mod_dir('doki-doki-takeover-bad-ending') + '/assets/doki/images/MarkovEyes.png')]
-    save(strip([window[int(i * 2.4)] for i in range(40)]), 'w14/eye')
+    # 15. el ojo que se cierra, para Power Hour (los de Markov son el atlas del mod, badending/MarkovEyes, desde el 30/12/2026)
     blink = [c for _, c in frames(mod_dir('mid-fight-masses') + '/shared/images/stages/church/death/erect/eyeBlinking.png')]
     lids = [trim(blink[i].rotate(-45, expand=True, resample=Image.BICUBIC)) for i in (0, 36, 38, 40)]
     k = min(146 / max(c.width for c in lids), 92 / lids[0].height)
     lids = [c.resize((round(c.width * k), max(4, round(c.height * k))), LANCZOS) for c in lids]
     save(strip([cell(c, 150, 96) for c in lids[:3] + [lids[3].resize((lids[3].width, 12)), lids[3]]]), 'w9/eye')
-    # 16. el pisoton: el monstruo de Rumbeling
-    monster = [c for _, c in frames(bh + 'states/rumbeling/godhand.png')]
-    save(strip([cell(rim(fit(monster[i], 388, 250), 5, (255, 64, 52)), 400, 262) for i in (0, 2)]), 'w14/stomp')  # con borde: el nivel es casi negro
-    # 17. la puerta falsa: el arco
-    save(into([cell(fit(gate(k), 186, 186), 190, 190) for k in (1, .8, 1, .3)], 192, 766), 'w8/door')
+    # 16. el salto de MX (Demise): el de su cinematica, a la mitad y sin lo que le sobra alrededor (30/12/2026; antes, el monstruo de Rumbeling)
+    jump = trim(Image.open(os.path.join(ROOT, 'assets', 'base_game', 'shared', 'images', 'demise', 'cutscene', 'MXJump.png')).convert('RGBA'))
+    save(jump.resize((jump.width // 2, jump.height // 2), LANCZOS), 'w14/mx-jump')
 
 
 def rim(im, width, color):
@@ -335,8 +331,29 @@ def simples():
     pair = strip([cell(fit(im, 145, 126), 150, 130) for im in boil(F.risa, 2)])
     save(pair, 'w13/laugh2')
     one('w5/mirror', long_arrows(), 420, 150)
-    one('w8/chop', F.canto().done(), 200, 160)
     save(strip([cell(fit(F.vida(*c).done(), 42, 42), 44, 44) for c in (('#8FF5DE', '#0C7F6A'), ('#565A6E', '#23252F'))]), 'w3x/hp')
+
+
+def charred(im, edge, eyes=False):
+    """La lasana de Cataclysm, en negro con el borde claro (el usuario, 29/12/2026: que vaya con el nivel). Los ojos de la nota siguen rojos."""
+    px = np.asarray(im.convert('RGBA')).astype(float)
+    r, g, b, a = (px[..., i] for i in range(4))
+    solid = Image.fromarray(np.where(a > 128, 255, 0).astype('uint8'))
+    inner = np.asarray(solid.filter(ImageFilter.MinFilter(edge * 2 - 1))) > 0
+    light = (0.30 * r + 0.59 * g + 0.11 * b) / 255
+    # la salsa casi negra, el queso gris oscuro y los brillos algo mas claros
+    tone = np.interp(light, [0, 0.12, 0.3, 0.75, 0.93, 1], [6, 10, 24, 66, 92, 150])
+    out = np.stack([tone * 0.94, tone * 0.95, tone * 1.1, a], axis=-1)
+    if eyes:  # las dos pupilas: las manchas rojas pequenas y redondas
+        from scipy.ndimage import find_objects, label
+        spots, _ = label((r > 150) & (g < 70) & (b < 70) & (a > 128))
+        for i, box in enumerate(find_objects(spots)):
+            size = (spots[box] == i + 1).sum() / a.size
+            if 0.002 < size < 0.006 and 0.9 < (box[0].stop - box[0].start) / (box[1].stop - box[1].start) < 1.8:
+                out[spots == i + 1, :3] = (255, 46, 46)
+    rim = (a > 0) & ~inner
+    out[rim, :3] = (226, 230, 244)
+    return Image.fromarray(np.clip(out, 0, 255).astype('uint8'), 'RGBA')
 
 
 def gpt():
@@ -345,15 +362,15 @@ def gpt():
 
     def art(name):
         return Image.open(os.path.join(ROOT, 'tools', 'remaster', 'canciones', name + '.png')).convert('RGBA')
-    save(art('lasagna'), 'w2x/lasagna')
+    save(charred(art('lasagna'), 7), 'w2x/lasagna')
     save(art('quiz'), 'w14/quiz')
     for k in 'abc':
         save(strip([art('quiz_' + k)] * 2, 152), 'w14/quiz-' + k)
-    note = fit(trim(art('lasagna_note_big')), 130, 112)
+    note = fit(charred(trim(art('lasagna_note_big')), 9, True), 130, 112)
     cells = []
-    for turn in (0, -4, 0, 4):  # se menea; el halo rojo, para que se vea que es mala
+    for turn in (0, -4, 0, 4):  # se menea; el halo claro, como el borde
         c = cell(note.rotate(turn, expand=True, resample=Image.BICUBIC), 150, 132)
-        glow = Image.new('RGBA', c.size, (255, 40, 40, 0))
+        glow = Image.new('RGBA', c.size, (214, 220, 240, 0))
         glow.putalpha(c.getchannel('A').filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(4)))
         glow.alpha_composite(c)
         cells.append(glow)

@@ -182,6 +182,43 @@ class MapEvent
 		});
 	}
 
+	/** Lo mismo con el cuadro de Raymond o el de MariSAD. */
+	function tell(talk:RaymondDialogue, text:String, tone:String = '', ?each:Float->Void)
+	{
+		steps.push({
+			seconds: 0,
+			each: each,
+			start: () -> talk.say(text, tone),
+			until: () -> passed(talk.finished, talk.finish, () -> talk.visible = false)
+		});
+	}
+
+	/** El cuadro de Raymond en el mapa: ni dibujo ni nombre, solo el color de su letra y su voz (como en «La luz de casa»). */
+	function raymond():RaymondDialogue
+	{
+		var talk:RaymondDialogue = dialogue();
+		talk.hideName();
+		talk.visible = false;
+		return talk;
+	}
+
+	function marisad():RaymondDialogue
+	{
+		var talk:RaymondDialogue = dialogue();
+		talk.setName(objects.platform.PlatformRace.NAME, objects.platform.PlatformRace.COLOR);
+		talk.samples = objects.platform.PlatformRace.VOICE;
+		talk.visible = false;
+		return talk;
+	}
+
+	function dialogue():RaymondDialogue
+	{
+		var talk:RaymondDialogue = new RaymondDialogue(160, 500, 960, 196);
+		talk.cameras = [map.camHUD];
+		map.eventsHud.add(talk);
+		return talk;
+	}
+
 	var waited:Float = 0;
 
 	/** Con la frase a medias, aceptar la acaba; entera, pasa a la siguiente. En las pruebas (`-event`) pasa sola. */

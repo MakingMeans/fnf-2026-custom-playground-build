@@ -136,10 +136,20 @@ class Raymond
 		if (debugScene != null) return true;
 		#end
 		if (EventSave.hasScene()) return true;
-		if (Main.isTestRun()) return false;
+		if (Main.isTestRun() #if debug && !Sys.args().contains('-visits') #end) return false; // -visits: como en una partida de verdad
 		if (RaymondFinale.interrupted) return true; // se cerro el juego en medio de su final
 		if (states.RaymondFallState.unfinished) return true; // se cerro el juego mientras caia o en medio de Star Gamble
 		return phase == NONE ? !hasStory() : phase < DONE || RaymondCastles.pending != null || visitDue();
+	}
+
+	/**
+	 * Al abrir el juego solo le toca una visita o la charla de un castillo, nada de su historia a medias. Si ademas hay un encuentro por los archivos de los
+	 * personajes, va el y ella no sale; la charla del castillo no se pierde: sigue pendiente (`raymondCastle`) para la vez siguiente.
+	 */
+	public static function justVisiting():Bool
+	{
+		#if debug if (debugScene != null) return false; #end
+		return !booted && phase == DONE && !EventSave.hasScene() && !RaymondFinale.interrupted && !states.RaymondFallState.unfinished;
 	}
 
 	/** La escena con la que empieza al abrir el juego. */
@@ -252,7 +262,7 @@ class Raymond
 		'STARS' => () -> '${OverworldData.starPower()}',
 		'CASTLES' => () -> '${RaymondCastles.count()}',
 		'PLACE' => RaymondCastles.place, // el mundo del castillo que se comenta
-		'CARD' => () -> Curses.lockedCard ?? Curses.favorite() ?? 'favorite', // el color de la carta que se queda
+		'CARD' => () -> Curses.stolenCard ?? Curses.favorite() ?? 'favorite', // el color de la carta que se queda
 		'CURSES' => () -> '${Curses.mine().length}',
 		'HAVE' => () -> '${4 - RaymondFinale.missingKeys().length}',
 		// backend/PlayerActs: lo que ha hecho el jugador por su cuenta
@@ -519,7 +529,9 @@ class Raymond
 			'SHUTDOWN' => hash('off', code()),
 			'BUBBLE' => onPage('page_bubble', later),
 			'TICKER' => onPage('page_ticker', later),
-			'ITEMS' => ItemGuide.json() // la guia de objetos: solo lo que el jugador ha visto
+			'ITEMS' => ItemGuide.json(), // la guia de objetos: solo lo que el jugador ha visto
+			'MECHANICS' => MechanicsGuide.json(), // las mecanicas de las canciones, igual
+			'DRAWINGS' => DrawingGallery.json() // los dibujos de MariSAD, despues de su teatro
 		];
 		for (key => value in values) html = html.replace('{{$key}}', value);
 		return html;
@@ -578,8 +590,42 @@ class Raymond
 
 	// ------------------------------------------------------------------ el titulo y el icono
 
-	static inline function icon(after:Bool):String
-		return FileSystem.absolutePath(Paths.getPath('data/raymond/icon_${after ? 'after' : 'before'}.ico', BINARY));
+	/** Sus seis caras (el usuario, 30/12/2026): un .ico cada una, data/raymond/icon_<cara>.ico (tools/build_raymond.py). */
+	static final MOODS:Array<String> = ['neutral', 'happy', 'angry', 'scared', 'crazy', 'ko'];
+
+	/**
+	 * La cara que lleva el juego en el icono, segun **lo ultimo que ha pasado** con ella: seria tras el susto; contenta con un final malo; enfadada si se le
+	 * sobrevive en su castillo; asustada cuando el codigo llega al 99 %; loca al ganarle la segunda batalla; K.O. con el final bueno. Se cambia al abrir el juego.
+	 */
+	public static var mood(get, set):String;
+
+	static function get_mood():String
+	{
+		var saved:String = FlxG.save.data.raymondMood;
+		return MOODS.contains(saved) ? saved : oldMood();
+	}
+
+	static function set_mood(value:String):String
+	{
+		FlxG.save.data.raymondMood = value;
+		FlxG.save.flush();
+		return value;
+	}
+
+	/** En una partida de antes de las caras no se sabe que fue lo ultimo: la de lo mas lejos que se ha llegado. */
+	static function oldMood():String
+	{
+		if (RaymondFinale.ended) return 'ko';
+		if (FlxG.save.data.raymondYouAre == true || RaymondFinale.step == 'song' || RaymondFinale.step == 'talk') return 'crazy';
+		if (RaymondFinale.step == 'battle') return 'scared';
+		if (RaymondFinale.hasSurvived()) return 'angry';
+		for (ending in 1...6) if (RaymondFinale.seen(ending) > 0) return 'happy';
+		return 'neutral';
+	}
+
+	/** El .ico que toca: el de BF hasta el susto y, despues, ella. */
+	static function icon(?which:String):String
+		return FileSystem.absolutePath(Paths.getPath('data/raymond/icon_${which ?? (renamed ? mood : 'before')}.ico', BINARY));
 
 	/** Al arrancar: borra el exe viejo que dejo el cambio de icono y, si el icono no es el que toca (recien compilado, o partida nueva), lo cambia. */
 	public static function boot()
@@ -601,7 +647,9 @@ class Raymond
 			}
 		});
 		var exe:String = Sys.programPath();
-		if (Native.hasIcon(exe, icon(true)) != renamed) swapIcon(exe, renamed);
+		// antes del susto, el que trae el exe (el de BF): solo se repone si lleva una de sus caras
+		var wrong:Bool = renamed ? !Native.hasIcon(exe, icon()) : Lambda.exists(MOODS, name -> Native.hasIcon(exe, icon(name)));
+		if (wrong) swapIcon(exe);
 		#end
 	}
 
@@ -610,13 +658,9 @@ class Raymond
 	{
 		#if desktop
 		if (!renamed) return;
-		var window = lime.app.Application.current.window;
-		window.title = TITLE;
-		try
-		{
-			window.setIcon(lime.graphics.Image.fromFile(Paths.getPath('images/raymond/icon_after.png', IMAGE)));
-		}
-		catch (e:Dynamic) {}
+		lime.app.Application.current.window.title = TITLE;
+		var done:Bool = Native.windowIcon(icon());
+		#if debug SelfShots.note('icono de la ventana: ${renamed ? mood : 'BF'}, ${done ? 'puesto' : 'NO'}'); #end
 		#end
 	}
 
@@ -639,7 +683,7 @@ class Raymond
 	}
 
 	/** Cambia el icono del `.exe` que esta abierto: Windows no deja escribir en el, pero si renombrarlo y poner otro en su sitio. */
-	static function swapIcon(exe:String, after:Bool):Bool
+	static function swapIcon(exe:String):Bool
 	{
 		var fresh:String = exe + '.new', old:String = exe + '.old';
 		var n:Int = 1;
@@ -647,7 +691,7 @@ class Raymond
 		try
 		{
 			File.copy(exe, fresh);
-			if (!Native.setIcon(fresh, icon(after)))
+			if (!Native.setIcon(fresh, icon()))
 			{
 				FileSystem.deleteFile(fresh);
 				return false;
@@ -679,7 +723,7 @@ class Raymond
 			PlayerActs.leaving(); // se cierra ella: que luego no parezca un apagon
 			FlxG.save.flush();
 			var exe:String = Sys.programPath();
-			if ((EventSave.on || Native.hasIcon(exe, icon(true)) || swapIcon(exe, true)) && Native.launch(exe, Path.directory(exe), EventSave.on ? EventSave.again() : SWAP_TEST ? '-raymond after -raymond-pc Alex -raymond-swap -mute' : '')) Native.quit();
+			if ((EventSave.on || Native.hasIcon(exe, icon()) || swapIcon(exe)) && Native.launch(exe, Path.directory(exe), EventSave.on ? EventSave.again() : SWAP_TEST ? '-raymond after -raymond-pc Alex -raymond-swap -mute' : '')) Native.quit();
 		}
 		#end
 		dressWindow();

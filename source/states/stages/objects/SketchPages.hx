@@ -73,7 +73,7 @@ class SketchPages
 		shout.borderSize = 8;
 		shout.text = 'DRAW!';
 		order = text(48);
-		order.text = 'TRACE THE RED LINES';
+		order.text = backend.GameLines.at('song_prompts', 4);
 		for (spr in [result, remark, shout, order])
 		{
 			spr.scrollFactor.set();
@@ -153,7 +153,7 @@ class SketchPages
 		play.sawMechanic('drawing');
 		play.phase = true;
 		sheet.load(pages[i][2]);
-		sheet.title.text = 'TRACE THE RED LINES' + (pages.length > 1 ? '  ${i + 1}/${pages.length}' : '');
+		sheet.title.text = backend.GameLines.at('song_prompts', 4) + (pages.length > 1 ? '  ${i + 1}/${pages.length}' : '');
 		result.visible = remark.visible = false;
 		var paper:FlxSprite = sheet.paper;
 		paper.x = (FlxG.width - paper.width) / 2;
@@ -190,8 +190,7 @@ class SketchPages
 		#if debug if (backend.BetaTester.on) auto = -1; #end
 		result.text = '$got%';
 		result.color = got < PASS ? 0xFFFF5A5A : got > 85 ? 0xFF7CF08A : FlxColor.WHITE;
-		remark.text = sheet.blank ? 'NOT A SINGLE LINE...' : got < 25 ? 'WHAT IS THAT?' : got < PASS ? 'HMM. NOT REALLY.' : got < 75 ? 'I CAN SEE IT.' : got <= 85 ? 'NICE LINES!' : got < 97
-			? 'LOVELY!' : 'STRAIGHT TO THE FRIDGE!';
+		remark.text = sheet.remark(got);
 		result.setPosition(0, FlxG.height / 2 - 60);
 		remark.setPosition(0, FlxG.height / 2 + 12);
 		result.visible = remark.visible = true;

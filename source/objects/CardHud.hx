@@ -5,7 +5,7 @@ import backend.Cards;
 /**
  * Las cartas y los objetos que se llevan en la cancion, en pequeno en la esquina de abajo a la izquierda: salen al empezar, se
  * esconden y vuelven un momento cuando uno hace algo (la amarilla avisa, la cafe y el 1-Up salvan). Va en camOther y no tapa
- * ninguna flecha.
+ * ninguna flecha. En Freeplay pueden ir las siete a la vez: caben en esa esquina.
  */
 class CardHud extends FlxSpriteGroup
 {
@@ -116,11 +116,16 @@ class CardHud extends FlxSpriteGroup
 		item.spr.color = FlxColor.interpolate(0xFFD03030, 0xFFFFA0A0, 0.5 + 0.5 * Math.sin(Conductor.songPosition / Conductor.crochet * Math.PI));
 	}
 
-	/** La carta hace su efecto: salta a la vista. `spent` = se gasta en esta cancion (se queda en gris). */
+	/** La carta hace su efecto: salta a la vista. `spent` = se gasta en esta cancion (se queda en gris). Si lo que actua es un objeto que la presta, salta el. */
 	public function use(id:String, ?spent:Bool = false)
 	{
 		var card:FlxSprite = cards.get(id);
-		if (card == null) return;
+		if (card == null)
+		{
+			var lender:String = backend.Items.lender(id);
+			if (lender != null) pingItem(lender);
+			return;
+		}
 		jump(card);
 		if (spent) card.color = 0xFF666670;
 	}

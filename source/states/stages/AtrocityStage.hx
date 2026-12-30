@@ -53,7 +53,7 @@ class AtrocityStage extends BaseStage
 	{
 		GorefieldStage.sansfieldGameOver();
 		// con la senal y el sonido de Last Course, como Overhead (el, 27/12/2026): tres avisos, uno por pulso, y el golpe en el cuarto
-		bones = new SpaceAttacks(PlayState.instance, 'atrocity/bone', [for (beat in BONES) beat * BEAT], BEAT, 2, 'TO DODGE!', 'last-course');
+		bones = new SpaceAttacks(PlayState.instance, 'atrocity/bone', [for (beat in BONES) beat * BEAT], BEAT, 2, 0, 'last-course');
 		bones.warns = 3;
 		bones.flight = BEAT;
 		bones.picture = function() return curStep < 1529 ? 'atrocity/bone' : 'atrocity/bone-e';

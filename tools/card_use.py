@@ -3,6 +3,7 @@
     python tools/card_use.py            tablas por carta y por mundo
     python tools/card_use.py --todas    ademas, cancion a cancion
     python tools/card_use.py --html     docs/CARTAS_Y_BLOQUES.html, el reporte para leerlo
+    python tools/card_use.py --json     assets/shared/data/card_songs.json: carta -> canciones donde sirve (backend/Items.idle)
 
 USE se saco del codigo el 25/12/2026 (Cards.on, drainHealth, noHealing, distractionsHidden, autoDodge, badNote, ArrowMods...). Al dar o quitar una
 mecanica a una cancion se cambia aqui a mano. Letras: a amarilla, v verde, r roja, z azul, n naranja, m morada, c cafe.
@@ -18,20 +19,20 @@ ORDER = ['world%s' % n for n in list(range(1, 15)) + ['1x', '2x', 's', '3x', 'l'
 # por orden: W1X es el cruce que lleva a W4, y W2X el que lleva a W14
 RANK = ['world%s' % n for n in (0, 1, 2, 3, '1x', 4, 5, 6, 7, 8, 9, 10, 11, 12, 's', 13, '2x', 14, 'l', '3x')]
 USE = dict(line.split('=') for line in '''
-lo-fight=|lo-fight-erect=|parish=|poems-n-thorns=z|weathergirl=vm|chocolate-milk=zv|vanilla-milk=z|world-is-mine=|no-party=|ursed=an|bad-day=vrm|high-school-conflict=|red-terror=zm
+lo-fight=|lo-fight-erect=|parish=|poems-n-thorns=z|weathergirl=vm|chocolate-milk=zv|vanilla-milk=zv|ochame-kinou=|no-party=|ursed=an|bad-day=vrm|high-school-conflict=|red-terror=zm
 vamp=z|your-reality=|promenade=v|paracetamol=m|violent=zc|vivacious=zc|godrays=v|flintstone=v
 glitcher-(monika-mix)=m|glitcher-2026-ver=m|cutie-mew-mew-magic=m|cat-patella=m|mortal-dash=nm|machine-love=c|space-girl=m|butcher-vanity=m|birdbrain=vm|avulsion=mc
 atrocity=c|teto-the-31st=n|execution-clap=c|crucify-(yuri-mix)=v|rot-for-clout=av|bite=n|heatwave=rm|gospel=zv|paranoia=vc|your-demise=rv
 mario-sing-and-game-rythm-9=a|kyu-kurarin=m|kyu-kurarin-sekai=m|launch-sequence=a|fight-or-flight=azm|split-dance=m|cornered=m|found-you=n|prey=azc
 casanova=m|bake-no-hana=v|bake-no-hana-sekai=v|beathoven-(natsuki-mix)=r|bad-apple=v|bad-apple-sekai=v|worship=z|mondaylovania=rm
 last-course=zc|dismantle=m|im-talking-to-you=z|endless-us=zm|endless-jp=zm|rolling-girl=nm|chaos=zc|midnight=vm|silly-billy=znm
-barnacles=n|larping-the-rooms=r|powerscaling=c|rempalago=zcm|pop-a-corn=m|static=r
-looping-the-rooms=r|sorry-missclick=nm|tetoris=a|fatality=azm|zavodila=z|fantasy-girl-01=c|konton-boogie=r|konton-boogie-sekai=r|power-hour=mc|terminated=nm
+barnacles=nc|larping-the-rooms=vr|powerscaling=zn|rempalago=zcm|pop-a-corn=m|static=r
+looping-the-rooms=vr|sorry-missclick=nm|tetoris=a|fatality=azm|zavodila=zv|fantasy-girl-01=c|konton-boogie=r|konton-boogie-sekai=r|power-hour=mc|terminated=nm
 golden-land=zn|perseverance=mc|miles-de-likes=v|hito-mania=av|abandoned=az|dictator=r|steamunlocked=ar
 parasite=z|baumkuchen-end-credits=vn|kinemorto=vm|its-complicated-(sayori-mix)=v|perfect-math=rm|young-girl-a=r|bonetravaganza=v
 override=r|override-sekai=r|monitoring=c|monitoring-best-friend-remix=c|ultra-field=rm|trick-or-trouble=rc|lunadial=r|godspeed=nmv
 yararara=z|lore=c|medicine=rn|laughing-fit=m|thermal-shock=an|suffering-siblings=za|suffering-siblings-v3=za|blackened=c|shotgun-shell=ac|let-there-be-light=mc|hellbent=znm|broken-reality=zmc
-akage-reimagined=zn|no-hero-remix=rz|toxic-gossip-train=av|you-cant-run=rzm|markov=vr|termination=rzmc|ballistic=ac|mesmerizer=m|epiphany-(lyrics)=|epiphany=r|demise=c|triple-trouble=rzmavc|unbeatable=vrzm
+akage-reimagined=zn|no-hero-remix=rz|toxic-gossip-train=av|you-cant-run=rzm|markov=vr|termination=rzmc|ballistic=ac|mesmerizer=m|epiphany-(lyrics)=rz|epiphany=rz|demise=zm|triple-trouble=rzmavc|unbeatable=vrzm
 su-vecindad=z|overhead=c|overhead-erect=c|retry-now=vn|the-uprising=n
 ego-renegade-boy=av|flowering-night=r|choma=vr|scarlet=rm|too-slow=vzm|ievan-polkka=mc|ievan-polkka-bf-mix=mc|cataclysm=vrzm
 so-sorry=ar|mew-4-mew=m|mew-4-mew-(meaner-mix)=m|world-of-chaos=vrm|future-sound=ac
@@ -158,6 +159,18 @@ def order(game, rng, out):
         if pick == here: out.append(here)
 
 
+def write_json():
+    """Que canciones aprovechan cada carta: los objetos que prestan una avisan en el menu previo donde no sirven."""
+    names = {letter: color for color, letter in BLOCK.items()}
+    # dos canciones seguidas en un nodo se miran por la primera, que es la del menu previo
+    use = {song: set(USE[song]) for song in USE}
+    use['fate'] |= use['gotta-go']
+    rows = ['\t"%s": %s' % (names[card], json.dumps(sorted(song for song in use if card in use[song]))) for card in 'avrznmck']
+    open('assets/shared/data/card_songs.json', 'w', encoding='utf-8', newline='\n').write('{\n' + ',\n'.join(rows) + '\n}\n')
+    print({names[card]: sum(card in use[song] for song in use) for card in 'avrznmck'})
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    main()
+    if '--json' in sys.argv: write_json()
+    else: main()

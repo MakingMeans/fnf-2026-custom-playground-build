@@ -133,7 +133,7 @@ class OverworldState extends MusicBeatState
 	static inline final SFX_ENTER:String = 'overworld/enter';   // solo si un warp no tiene su sonido (entrar ya no suena)
 	static inline final SFX_WRONG:String = 'overworld/wrong';   // no se puede: cerrado o sin destino
 	static inline final SFX_BACK:String = 'overworld/back';     // salir del mapa
-	static inline final SFX_SHOP:String = 'overworld/shop_open'; // aparece una tienda
+	public static inline final SFX_SHOP:String = 'overworld/shop_open'; // aparece una tienda
 
 	static inline function sfx(key:String, ?volume:Float = 1):FlxSound
 		return FlxG.sound.play(Paths.sound(key), volume);
@@ -224,6 +224,21 @@ class OverworldState extends MusicBeatState
 	/** La estrella del danmaku o del nivel de plataformas recien ganada (`DanmakuState.win`, `PlatformState.goToSong`): se llena a la vista al volver de la cancion del castillo, con las demas. */
 	public static var gateStar:String = null;
 
+	/** La estrella del danmaku que se pago y se ha ganado despues, con el castillo ya superado: se vuelve al mapa sin pasar por su cancion (DanmakuState.win, 30/12/2026). */
+	public static function gateStarHome(id:String)
+	{
+		if (gateStar == null) return;
+		newStars = [gateStar];
+		gateStar = null;
+		lastLevelNode = id;
+		var file:OverworldFile = OverworldData.loadCached(curWorld);
+		var node:OverworldNodeFile = OverworldData.findNode(file, id);
+		if (!OverworldData.hasSecret(file, node) || OverworldData.isSecretCompleted(curWorld, id) || !OverworldData.allStars(curWorld, node)) return;
+		OverworldData.setCompleted(curWorld, id + OverworldData.SECRET); // era la ultima que faltaba: abre su camino, como al ganar la cancion
+		silentStar = true;
+		pendingReveal = [curWorld, id + OverworldData.SECRET];
+	}
+
 	/**
 	 * Llamado al terminar una cancion lanzada desde el overworld: marca el nivel como superado, da sus estrellas (`hits`: los
 	 * ataques que le han dado, -1 si la cancion no tiene) y, con `misses` y `accuracy` (0-1) de la partida, su salida secreta (la sacan todas las estrellas o, sin misiones, `secretMode`).
@@ -240,7 +255,7 @@ class OverworldState extends MusicBeatState
 			backend.Souls.songWon(playingSoul);
 			var gain:Float = Items.expMultiplier();
 			if (Items.coinFlips.length > 0) FlxG.sound.play(Paths.sound(gain > 0 ? 'touhou/extend' : 'overworld/wrong'));
-			var extra:Int = Items.bonusXP();
+			var extra:Int = Items.bonusXP(node.song);
 			Items.songWon();
 			return OverworldData.awardLevelXP(node.song, gain, extra);
 		}
@@ -283,7 +298,8 @@ class OverworldState extends MusicBeatState
 		var multiplier:Float = Items.expMultiplier();
 		if (Items.coinFlips.length > 0)
 			FlxG.sound.play(Paths.sound(multiplier > 0 ? 'touhou/extend' : 'overworld/wrong'));
-		var bonus:Int = Items.bonusXP(); // P-Switch, Gray P-Switch y bayas: EXP fija, aparte
+		var beaten:String = node == null ? null : firstPart != null ? node.nextSong : playingRemix ? node.remix : node.song;
+		var bonus:Int = beaten == null ? 0 : Items.bonusXP(beaten); // P-Switch, Gray P-Switch y Old Twitter: EXP fija, aparte
 		Items.songWon();
 		if (node == null || node.type != 'level') return 0;
 		var gained:Int = OverworldData.awardLevelXP(playingRemix ? node.remix : node.song, multiplier, bonus);
@@ -298,7 +314,7 @@ class OverworldState extends MusicBeatState
 
 	// ------------------------------------------------------------------ dos canciones seguidas en un nodo (`nextSong`, 27/12/2026)
 	/** Lo hecho en la primera de las dos; null: no hay ninguna a medias. Se queda al reintentar la segunda y se olvida al entrar en otro nivel. */
-	static var firstPart:{next:String, stats:backend.OverworldData.SongStats, notes:Float, fair:Bool} = null;
+	static var firstPart:{next:String, stats:backend.OverworldData.SongStats, notes:Float, fair:Bool, lives:Int, switches:Int, sicks:Int, tweets:Int} = null;
 
 	/** Se esta tocando la segunda de las dos. */
 	public static inline function onSecondSong():Bool
@@ -319,7 +335,18 @@ class OverworldState extends MusicBeatState
 	/** Ganada la primera: se guarda como ha ido (`notes`: las notas que cuentan para la precision). */
 	public static function firstPartDone(next:String, stats:backend.OverworldData.SongStats, notes:Float, fair:Bool)
 	{
-		firstPart = {next: Paths.formatToSongPath(next), stats: stats, notes: notes, fair: fair};
+		firstPart = {next: Paths.formatToSongPath(next), stats: stats, notes: notes, fair: fair,
+			lives: Items.livesUsed, switches: Items.switchXP, sicks: Items.lateSicks, tweets: Items.tweetNotes};
+	}
+
+	/** Los objetos, tambien por las dos: el 1-Up gastado en la primera ya no salva en la segunda, y la EXP fija ganada alli se cobra (Items.startSong). */
+	public static function carryItems()
+	{
+		if (firstPart == null) return;
+		Items.livesUsed = firstPart.lives;
+		Items.switchXP = firstPart.switches;
+		Items.lateSicks = firstPart.sicks;
+		Items.tweetNotes = firstPart.tweets;
 	}
 
 	/** A la segunda, sin fundidos ni pasar por el mapa. */
@@ -377,9 +404,9 @@ class OverworldState extends MusicBeatState
 	public static function skipProblem():String
 	{
 		var node:OverworldNodeFile = OverworldData.findNode(OverworldData.loadCached(curWorld), curNodeId);
-		if (node == null || node.type != 'level' || node.song == null || node.song.length < 1) return 'Stand on a level first.';
-		if (OverworldData.switchCard(node) != null || OverworldData.isCastle(node)) return "It doesn't work on castles\nor switches.";
-		if (OverworldData.isCompleted(curWorld, node.id) || OverworldData.isSkipped(curWorld, node.id)) return 'This level is already open.';
+		if (node == null || node.type != 'level' || node.song == null || node.song.length < 1) return backend.GameLines.at('map_notice', 2);
+		if (OverworldData.switchCard(node) != null || OverworldData.isCastle(node)) return backend.GameLines.at('map_notice', 3);
+		if (OverworldData.isCompleted(curWorld, node.id) || OverworldData.isSkipped(curWorld, node.id)) return backend.GameLines.at('map_notice', 4);
 		return null;
 	}
 
@@ -399,13 +426,19 @@ class OverworldState extends MusicBeatState
 	 * P-Balloon (20/12/2026, el usuario): se elige adonde en la lista de niveles (la de 'ow_levels', con los mundos ya
 	 * visitados). Si se vuelve atras sin elegir, el globo se queda.
 	 */
-	public function chooseBalloonTarget()
+	public function chooseBalloonTarget(free:Bool = false)
+	{
+		freeFlight = free;
 		openSubState(new substates.LevelListSubState(camHUD, curWorld, useBalloon));
+	}
+
+	/** Vuela con el Yin-Yang Orb, que no se gasta (Items.keyWorks). */
+	var freeFlight:Bool = false;
 
 	/** Usa el P-Balloon: se gasta, BF sale volando como por una estrella y baja en ese nodo (solo llega: no entra). */
 	function useBalloon(world:String, node:OverworldNodeFile)
 	{
-		Items.removeOne(Items.P_BALLOON);
+		if (!freeFlight) Items.removeOne(Items.P_BALLOON);
 		#if ACHIEVEMENTS_ALLOWED Achievements.unlock('first_item'); #end
 		busy = true;
 		var changing:Bool = world != curWorld;
@@ -556,9 +589,12 @@ class OverworldState extends MusicBeatState
 		actTime = 3;
 		var lines = backend.PlayerActs.notice();
 		if (lines == null) return false;
-		openSubState(new substates.RaymondInterrupt(lines, camHUD));
+		// si acaba de caer en la pagina de su tienda, despues abre el mapa con el camino a su castillo (el usuario, 30/12/2026)
+		var road:Bool = backend.PlayerActs.marksRoad && substates.WorldMapSubState.has(curWorld);
+		openSubState(new substates.RaymondInterrupt(lines, camHUD, !road ? null : () -> openSubState(new substates.WorldMapSubState(camHUD, curWorld, curNodeId))));
 		return true;
 	}
+
 
 	/** BF parado en W0 y Gaster acaba de mudarse: se ve como llega, una vez (objects.events.GasterArrives). true: empieza. */
 	function gasterDue():Bool
@@ -1991,7 +2027,7 @@ class OverworldState extends MusicBeatState
 		// una tienda que se abre suena como la Golden Land del mapa de Mario's Madness (GBSpawn; el, 27/12/2026): sin musica mientras, como alli
 		sfx(SFX_SHOP, 0.9);
 		OverworldMusic.duck(0.1, 0.3);
-		new FlxTimer().start(6.5, _ -> OverworldMusic.duck(1, 2.5));
+		new FlxTimer().start(1.6, _ -> OverworldMusic.duck(1, 1.5)); // solo el ultimo de sus cuatro golpes (el, 29/12/2026)
 	}
 
 	/** Marca como superados los nodos 'world' cuyo mundo ya esta completo y devuelve sus ids. */
@@ -3753,6 +3789,13 @@ class OverworldState extends MusicBeatState
 	/** Al pisar un nodo con todas sus estrellas que aun no ha dado su objeto, lo da (si cabe) y lo ensena. */
 	function checkNodeItem():Bool
 	{
+		// su dueno ha reconocido un key item: lo que hace desde ahora
+		if (backend.Shops.woken != null && !returnToEditor)
+		{
+			openSubState(new substates.ItemGetSubState(camHUD, backend.Shops.woken, true, false, substates.ItemGetSubState.WOKE));
+			backend.Shops.woken = null;
+			return true;
+		}
 		// un Yoshi Egg se ha abierto al ganar: su 1-Up ya esta en el inventario
 		if (Items.hatched > 0 && !returnToEditor)
 		{
@@ -4032,7 +4075,9 @@ class OverworldState extends MusicBeatState
 		if (full > -1 && full + 1 < args.length && !itemFullShown && testTime >= 1.5)
 		{
 			itemFullShown = true;
-			openSubState(new substates.ItemGetSubState(camHUD, args[full + 1], false, false, null, curWorld, 'zz-itemfull'));
+			// un key item: el cuadro al conseguirlo o, con -woke, el de despues de ensenarselo a su dueno
+			var from:String = backend.Items.keyInfo(args[full + 1]) == null ? null : args.contains('-woke') ? substates.ItemGetSubState.WOKE : substates.ItemGetSubState.KEY;
+			openSubState(new substates.ItemGetSubState(camHUD, args[full + 1], from != null, false, from, curWorld, 'zz-itemfull'));
 		}
 		Controls.testPresses = [for (press in testPresses) if (testTime >= press.time) press.action];
 		testPresses = testPresses.filter(press -> testTime < press.time);
@@ -4408,7 +4453,7 @@ class OverworldState extends MusicBeatState
 			if (lockedAhead) sfx(SFX_WRONG);
 			// un nodo de "N superados": se dice cuantos faltan
 			if (needAhead != null)
-				showError('You need ${needAhead.needLevels} cleared levels in this world (you have ${OverworldData.completedCount(curWorld, worldFile)})');
+				showError(backend.GameLines.at('map_notice', 1, ['N' => '${needAhead.needLevels}', 'HAVE' => '${OverworldData.completedCount(curWorld, worldFile)}']));
 			return;
 		}
 
@@ -4785,11 +4830,6 @@ class OverworldState extends MusicBeatState
 				});
 
 			case 'level':
-				if (backend.RaymondFinale.cursedAt(node)) // con una maldicion encima no se llega a cantar Broken Reality
-				{
-					meetCursed(node);
-					return;
-				}
 				var card:String = OverworldData.switchCard(node);
 				if (card != null)
 				{
@@ -4809,7 +4849,7 @@ class OverworldState extends MusicBeatState
 
 			case 'door':
 				// sin sonido: lo que no es un nivel no suena al pulsar ENTER (07/12/2026, el usuario)
-				if (!OverworldData.isCompleted(curWorld, node.id)) showError('The door is locked: you need a key');
+				if (!OverworldData.isCompleted(curWorld, node.id)) showError(backend.GameLines.at('map_notice'));
 
 			case 'shop':
 				enterShop(node);
@@ -5140,6 +5180,11 @@ class OverworldState extends MusicBeatState
 		menu = new substates.PreSongSubState(camHUD, curWorld, node, function(remix:Bool)
 		{
 			menu.close();
+			if (backend.RaymondFinale.cursedAt(node)) // con una maldicion encima no se llega a cantar Broken Reality; el menu ya lo ha avisado (el, 30/12/2026)
+			{
+				meetCursed(node);
+				return;
+			}
 			if (menu.raymond && remix) // se salio de su batalla a medias: vuelta a ella
 			{
 				lastLevelNode = node.id;
@@ -5150,7 +5195,8 @@ class OverworldState extends MusicBeatState
 			}
 			// el danmaku de un castillo, o su nivel de plataformas (el, 27/12/2026: el mismo orden), va antes de su cancion, solo hasta ganarlo
 			var gate:String = backend.platform.PlatformLevels.pending(curWorld, node.id);
-			if (!remix && gate != null) enterPlatform(node, gate);
+			if (menu.danmaku) startDanmaku(node); // pagado a Raymond, y ahora se quiere ganar
+			else if (!remix && gate != null) enterPlatform(node, gate);
 			else if (!remix && backend.DanmakuData.pendingFor(node, curWorld)) startDanmaku(node);
 			else startLevel(node, remix, remix && menu.soul != null ? menu.soul.soul : null);
 		});

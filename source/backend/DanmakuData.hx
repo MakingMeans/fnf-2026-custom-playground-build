@@ -10,12 +10,13 @@ import haxe.Json;
  *   castle, place, intro (el rotulo de entrada), name y boss (el jefe), color, music y musicBoss (las dos pistas: nivel y jefa), musicTitle y bossTitle
  *   waves      oleadas: `at` (segundo), enemy, path, x e y (en el campo de ToD, 256x280), count, gap, hp, patterns
  *   bossAt     segundo en que entra el jefe
- *   dialogue   lo que se dicen antes de pelear, por jugable: who ('boss' o 'player'), face y text
+ *   dialogue   lo que se dicen antes de pelear, por jugable: who ('boss' o 'player'), face y text; `win`, igual, al ganarle (30/12/2026)
  *   phases     los ataques del jefe: bar (a que barra de la jefa pertenece), hp, time, drift, every, drops, patterns y, si es una carta de hechizo, name
  * Los patrones, por su nombre en ToD, salen de `data/danmaku/patterns.json` (tools/build_danmaku.py).
  *
  * Partida (`FlxG.save.data`):
  *   danmakuDone     castillos que ya no lo piden (ganado desde el mapa; en EXTRAS no se apunta). Se olvida con `resetProgress` de su mundo.
+ *   danmakuPaid     castillos que no lo piden porque se pago a Raymond por saltarselo (30/12/2026); sale de aqui al ganarlo. danmakuLosses, las veces perdidas.
  *   danmakuStarsMigrated  ya se dio la estrella «Beat the danmaku» a los castillos ganados antes de que existiera (`OverworldData.migrateDanmakuStars`).
  *   danmakuCleared  niveles ganados alguna vez.
  *   danmakuSeen     niveles a los que se ha entrado (salen en Extras; los demas, como "???").
@@ -303,9 +304,54 @@ class DanmakuData
 	public static function markCleared(id:String) addTo('danmakuCleared', id);
 	public static function markSeen(id:String) addTo('danmakuSeen', id);
 
+	// ------------------------------------------------------------------------------------------- pagar por saltarselo (el usuario, 29/12/2026)
+	/** Lo que pide Raymond, siempre. */
+	public static inline final SKIP_PRICE:Int = 800;
+	/** A la quinta vez que se pierde el de un castillo, desde el mapa, lo ofrece ella. */
+	public static inline final SKIP_AFTER:Int = 5;
+
+	/**
+	 * Los pagados van en su propia lista, `danmakuPaid`, y no en `danmakuDone`: el castillo deja de pedirlo, pero ni da su estrella (tampoco por
+	 * `OverworldData.migrateDanmakuStars`), ni sale como vencido en DANMAKUS, ni abre a Reimu. Al ganarlo de verdad sale de aqui.
+	 */
+	public static function isPaid(id:String):Bool return savedList('danmakuPaid').contains(id);
+	public static function markPaid(id:String) addTo('danmakuPaid', id);
+
+	public static function forgetPaid(id:String)
+	{
+		var arr:Array<String> = savedList('danmakuPaid');
+		if (arr.remove(id)) Reflect.setField(FlxG.save.data, 'danmakuPaid', arr);
+	}
+
+	/** Las veces que se ha perdido desde el mapa sin haberlo ganado (`danmakuLosses`: {castle1: 3}). */
+	public static function losses(id:String):Int
+	{
+		var all:Dynamic = Reflect.field(box(), 'danmakuLosses');
+		var n:Dynamic = all == null ? null : Reflect.field(all, id);
+		return n == null ? 0 : Std.int(n);
+	}
+
+	public static function setLosses(id:String, n:Int)
+	{
+		var all:Dynamic = Reflect.field(box(), 'danmakuLosses');
+		if (all == null) Reflect.setField(box(), 'danmakuLosses', all = {});
+		Reflect.setField(all, id, n);
+		commit();
+	}
+
+	/** Pagado y aun sin su estrella: en el menu previo de ese castillo se elige entre el danmaku y la cancion (el usuario, 29/12/2026). */
+	public static function choosable(node:backend.OverworldData.OverworldNodeFile, world:String):Bool
+	{
+		if (node == null || node.danmaku == null || !isPaid(node.danmaku) || !exists(node.danmaku)) return false;
+		var star:backend.OverworldData.OverworldMission = backend.OverworldData.danmakuStar(node);
+		return star != null && !backend.OverworldData.hasStar(world, node, star);
+	}
+
 	/** El castillo vuelve a pedirlo (R en el mapa reinicia el mundo). Vistos, vencidos y records se quedan. */
 	public static function forgetDone(id:String, flush:Bool = true)
 	{
+		forgetPaid(id);
+		if (losses(id) > 0) setLosses(id, 0);
 		var arr:Array<String> = savedList('danmakuDone');
 		if (!arr.remove(id)) return;
 		Reflect.setField(FlxG.save.data, 'danmakuDone', arr);
@@ -524,7 +570,7 @@ class DanmakuData
 	/** Borra todo lo del minijuego de la partida (depuracion: Main -dm-forget). */
 	public static function resetSave()
 	{
-		for (field in ['danmakuDone', 'danmakuCleared', 'danmakuSeen', 'danmakuHiScore', 'danmakuPlayer', 'danmakuUses', 'danmakuCards', 'danmakuStats', 'danmakuHelp'])
+		for (field in ['danmakuPaid', 'danmakuLosses', 'danmakuDone', 'danmakuCleared', 'danmakuSeen', 'danmakuHiScore', 'danmakuPlayer', 'danmakuUses', 'danmakuCards', 'danmakuStats', 'danmakuHelp'])
 			Reflect.deleteField(FlxG.save.data, field);
 		FlxG.save.flush();
 	}
@@ -537,7 +583,7 @@ class DanmakuData
 	public static function pendingFor(node:backend.OverworldData.OverworldNodeFile, ?world:String):Bool
 	{
 		if (node == null || node.danmaku == null || node.danmaku.length < 1) return false;
-		if (isDone(node.danmaku) || !exists(node.danmaku)) return false;
+		if (isDone(node.danmaku) || isPaid(node.danmaku) || !exists(node.danmaku)) return false;
 		var star:backend.OverworldData.OverworldMission = backend.OverworldData.danmakuStar(node);
 		return !(world != null && star != null && backend.OverworldData.hasStar(world, node, star));
 	}

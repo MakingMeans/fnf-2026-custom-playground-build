@@ -98,12 +98,16 @@ class SongRewards
 		return load().defaultXP != null ? Std.int(load().defaultXP) : 500;
 	}
 
-	/** La EXP de volver a superarla. */
-	public static function repeatXP(song:String):Int
+	/** Lo que da repetir una cancion ganada, en % de la primera vez: 20, o 40 desde que Spongephanes reconoce el Garfield's Plush (el usuario, 29/12/2026). */
+	public static function repeatPercent():Float
 	{
 		var percent:Float = load().repeatPercent != null ? load().repeatPercent : 20;
-		return Math.round(firstXP(song) * percent / 100);
+		return Items.keyWorks('garfields_plush') ? percent * 2 : percent;
 	}
+
+	/** La EXP de volver a superarla. */
+	public static function repeatXP(song:String):Int
+		return Math.round(firstXP(song) * repeatPercent() / 100);
 
 	public static function secrets(song:String):Array<SecretHint>
 	{

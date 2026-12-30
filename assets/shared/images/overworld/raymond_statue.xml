@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="raymond_statue.png">
+	<SubTexture name="raymond_off0000" x="0" y="0" width="18" height="19" frameX="0" frameY="0" frameWidth="18" frameHeight="19"/>
+	<SubTexture name="raymond_lit0000" x="20" y="0" width="18" height="19" frameX="0" frameY="0" frameWidth="18" frameHeight="19"/>
+	<SubTexture name="raymond_blue0000" x="40" y="0" width="18" height="19" frameX="0" frameY="0" frameWidth="18" frameHeight="19"/>
+	<SubTexture name="raymond_blue0001" x="60" y="0" width="18" height="19" frameX="0" frameY="0" frameWidth="18" frameHeight="19"/>
+	<SubTexture name="raymond_blue0002" x="80" y="0" width="18" height="19" frameX="0" frameY="0" frameWidth="18" frameHeight="19"/>
+	<SubTexture name="raymond_blue0003" x="100" y="0" width="18" height="19" frameX="0" frameY="0" frameWidth="18" frameHeight="19"/>
+</TextureAtlas>

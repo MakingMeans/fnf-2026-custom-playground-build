@@ -55,6 +55,20 @@
 			{"who": "boss", "face": "determined", "text": "I do not shed. Dolls, show our guest the exit. All of it."}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "The dolls are voting on whether to forgive you, it's close"},
+			{"who": "player", "face": "confused", "text": "They vote?"},
+			{"who": "boss", "face": "neutral", "text": "Every Thursday, I haven't won one in years"},
+			{"who": "player", "face": "worried", "text": "...Put me down as sorry, then"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "Take the exit, then, the one that isn't a window"},
+			{"who": "player", "face": "happy", "text": "Aw, but the window's my thing"},
+			{"who": "boss", "face": "angry", "text": "I know it's your thing, I buy glass by the crate because of it"},
+			{"who": "player", "face": "worried", "text": "I'll bring back the M's, alright? Most of 'em, ze"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 350, "time": 32, "drift": 45, "every": 3.1, "moveAt": 2.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_DOLLS", "SH7_THREADS"]},
 		{"bar": 0, "name": "Puppet Sign \"Small Lights on Long Strings\"", "hp": 400, "time": 40, "drift": 60, "every": 4.6, "moveAt": 2.0, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 0, "bossLight": 50}, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH7_PARADE", "SH7_LAMPLIGHT"]},

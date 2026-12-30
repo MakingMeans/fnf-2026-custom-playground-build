@@ -24,6 +24,8 @@ import hxvlc.flixel.FlxVideoSprite;
  *  - Sunky se vuelve loco (crazy): gira sin parar y se mueve en una curva hasta que lo manda parar (stopcrazy).
  *  - graphShit oscurece el fondo; jumpscare, una imagen a pantalla completa que se funde.
  * Los videos son de la tele (sin sonido). La pausa los para y los reanuda.
+ * Con la carta verde (30/12/2026, el usuario: como en Chocolate Milk) no salen los que tapan: el susto, el baile de Arin y el fogonazo de Sans. Lo que
+ * va dentro de la tele, detras de los personajes, se queda.
  */
 @:access(states.PlayState)
 class VanillaMilkStage extends SunkyStage
@@ -138,16 +140,19 @@ class VanillaMilkStage extends SunkyStage
 	override function createPost()
 	{
 		super.createPost();
+		// setObjectOrder('blackPuta', getObjectOrder('dadGroup')): oscurece tambien la tele
+		play.remove(blackPuta, true);
+		addBehindDad(blackPuta);
 		#if hxvlc
 		// arin: a toda la pantalla de juego, detras de todo lo demas de camOther
 		arin.load(Paths.video(VIDEOS + 'arin'), [':no-audio']);
 		arin.bitmap.onFormatSetup.add(function()
 		{
 			if (arin.bitmap.bitmapData == null) return;
-			// el video es 16:9 y la ventana 4:3: cubre el alto y se sale por los lados
-			arin.setGraphicSize(0, 720);
+			// entero en la ventana de 4:3, estrechado, como en el mod (setGraphicSize(FlxG.width, FlxG.height), y ahi el ancho es 960)
+			arin.setGraphicSize(960, 720);
 			arin.updateHitbox();
-			arin.setPosition((960 - arin.width) / 2, 0);
+			arin.setPosition(0, 0);
 		});
 		play.add(arin);
 		#end
@@ -248,6 +253,7 @@ class VanillaMilkStage extends SunkyStage
 				if (sansTimer != null) sansTimer.cancel();
 				if (sans != null) sans.alpha = 1;
 				sansTimer = new FlxTimer().start(crochet / 1000, function(_) sansOff());
+				if (play.distractionsHidden()) return; // carta verde: ni el fogonazo blanco
 				if (bg2 != null) bg2.alpha = 1;
 				tvbg.color = FlxColor.WHITE;
 				if (blackwhite != null) camGame.filters = [new ShaderFilter(blackwhite)];
@@ -271,6 +277,7 @@ class VanillaMilkStage extends SunkyStage
 				majin = null;
 
 			case 'jumpscare':
+				if (play.distractionsHidden()) return; // carta verde (30/12/2026): tapa la pantalla
 				var jump:FlxSprite = new FlxSprite().loadGraphic(Paths.image('vanilla-milk/sunkage'));
 				jump.cameras = [camOther];
 				jump.antialiasing = ClientPrefs.data.antialiasing;
@@ -289,7 +296,7 @@ class VanillaMilkStage extends SunkyStage
 
 			#if hxvlc
 			case 'arin':
-				if (play.replaying) return;
+				if (play.replaying || play.distractionsHidden()) return; // carta verde: baila por encima de todo
 				arin.play();
 				arin.alpha = 0;
 				tweenTo('arin', arin, {alpha: 0.35}, 3);

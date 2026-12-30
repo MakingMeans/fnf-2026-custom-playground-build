@@ -3,6 +3,7 @@ package states.stages;
 import flixel.text.FlxText;
 import objects.Note;
 import openfl.display.BlendMode;
+import states.stages.objects.CinemaBars;
 import states.stages.objects.SakuyaNotes;
 import substates.GameOverSubstate;
 import substates.PauseSubState;
@@ -18,6 +19,8 @@ import substates.PauseSubState;
  *    la Classic). Aqui, la de Flandre (no tocarla: si se toca, un fallo, -700, -0,85 y BF dolido). Con sus texturas y sonidos.
  *  - Evento Invert: personajes en modo ADD y BF congelado (idle "-frozen", que no existe) hasta el siguiente. El
  *    destello del mod es 'fffff' (5 cifras): Psych 0.5 lo leia como 0x0FFFFFFF, casi transparente; se deja igual.
+ *  - De la casa (30/12/2026, pedido por el usuario), en Night of Nights: un destello al entrar Flandre (rojo) y al volver
+ *    Sakuya (blanco), y barras negras con los colores apagados en los tres tramos tranquilos (CinemaBars), como en Sarvente.
  *  - Camara: siempre en un punto fijo por personaje, que se asoma 20 px hacia la flecha que canta (script.lua).
  *  - Dos textos abajo a la izquierda (arriba con downscroll), el sonido "death" al morir, y la musica del game over
  *    y de la pausa del mod (que en el mod pisaban las del juego).
@@ -29,6 +32,8 @@ class TouhouStage extends BaseStage
 {
 	static inline final KEY:String = 'touhou-funkin';
 	static inline final FOCUS_OFFSET:Float = 20;
+	/** Night of Nights, en pulsos (180 por minuto): 0:48 a 1:04, 1:49 a 2:00 (con el tiempo parado del Invert) y 2:12 a 2:20. */
+	static final CINEMA:Array<Array<Float>> = [[144, 190], [328, 358], [396, 418]];
 
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
@@ -41,6 +46,7 @@ class TouhouStage extends BaseStage
 	var message:String;
 	var engine:String;
 	var sakuya:SakuyaNotes;
+	var cinema:CinemaBars;
 
 	override function create()
 	{
@@ -70,6 +76,7 @@ class TouhouStage extends BaseStage
 	{
 		// solo se mueve ella: los que bailan tambien se quedan quietos con el tiempo parado
 		sakuya = new SakuyaNotes([for (name in ['patchybop', 'koabop', 'meilingbop', 'cirnobop']) play.variables.get(name)]);
+		if (songName == 'night-of-nights') cinema = new CinemaBars(play, CINEMA);
 		for (note in play.unspawnNotes)
 			if (note.noteType == 'Flandre Note')
 			{
@@ -118,8 +125,17 @@ class TouhouStage extends BaseStage
 
 	override function noteMiss(note:Note) sakuya.miss(note);
 
+	/** El cambio de Sakuya a Flandre (rojo) y la vuelta (blanco): la pantalla entera se enciende y el cambio pasa debajo. */
+	function swapFlash(red:Bool)
+	{
+		if (songName != 'night-of-nights') return;
+		if (ClientPrefs.data.flashing) camGame.flash(red ? 0xFFFF1E3C : FlxColor.WHITE, 0.9, null, true);
+		if (red) camGame.shake(0.008, 0.35);
+	}
+
 	override function eventCalled(eventName:String, value1:String, value2:String, flValue1:Null<Float>, flValue2:Null<Float>, strumTime:Float)
 	{
+		if (eventName == 'Change Character') swapFlash(value2 == 'touhou-flandre');
 		if (eventName != 'Invert') return;
 		inverted = !inverted;
 		camGame.flash(0x0FFFFFFF, 0.6, null, true);
@@ -139,6 +155,7 @@ class TouhouStage extends BaseStage
 			sound('death', 0.7);
 		}
 		sakuya.update();
+		if (cinema != null) cinema.update();
 		updateCamera();
 	}
 
@@ -174,6 +191,7 @@ class TouhouStage extends BaseStage
 		if (savedMiddleScroll != null) ClientPrefs.data.middleScroll = savedMiddleScroll;
 		savedMiddleScroll = null;
 		if (sakuya != null) sakuya.destroy();
+		if (cinema != null) cinema.destroy();
 		super.destroy();
 	}
 }

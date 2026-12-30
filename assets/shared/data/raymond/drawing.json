@@ -27,7 +27,8 @@
 		["raymond", "", "Don't get used to it.", "", "idle"]
 	],
 	"buggy_new": [
-		["raymond", "", "That's Buggy. The only one of us who can drink Star Power.", "", "front"],
+		["raymond", "", "That's Buggy. The only one of us who can drink STAR POWER.", "", "front"],
+		["marisad", "", "I tried it once! Didn't fit, I'm too full of me, ze!"],
 		["marisad", "", "He's gonna suck you dry!"],
 		["raymond", "", "Don't phrase it like that..."]
 	],

@@ -44,6 +44,19 @@
 		["smug", "The box is still in VERY_IMPORTANT_STUFF. {FOLDER} Open it while the game is running."],
 		["innocent", "It's free. I already have your card."]
 	],
+	"code_page": [
+		["mocking", "You typed the whole thing! Thirty-two letters, one by one, I was watching your hands."],
+		["smug", "That page doesn't shut anything down, it's a loading bar, I made it in one afternoon and you stayed until the very end."],
+		["grin", "I fooled you! With a SHOP! Oh, I'm going to think about this for weeks..."],
+		["confident", "If you want to shut me down you do it in my castle, to my face, like everybody else."],
+		["happy", "Here, I marked the road on your map, so you don't get lost. See you there!"]
+	],
+	"code_page_late": [
+		["puzzled", "Wait, you tried the page? After everything we did in my castle?"],
+		["mocking", "It doesn't shut anything down, it's a loading bar, I even made up the percentages."],
+		["confident", "There's one castle left, the last one, bring your little code there and we'll see what it does."],
+		["smug", "I marked it on your map. Don't make me wait."]
+	],
 	"left_song": [
 		["fedup", "You left in the middle of {SONG}. I won by W."],
 		["smug", "{SONG} kept playing when you left. I let it finish."],

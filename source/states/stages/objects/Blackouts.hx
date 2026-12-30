@@ -22,7 +22,7 @@ class Blackouts
 		this.play = play;
 		this.spans = spans;
 		dark = new ClosingDark(play);
-		for (sound in ['s3k/bolt', 'w7/thunder']) Paths.sound(sound);
+		for (sound in ['s3k/bolt', 'mech/blackout_thunder']) Paths.sound(sound);
 	}
 
 	public function update(elapsed:Float)
@@ -57,7 +57,7 @@ class Blackouts
 	function lightning()
 	{
 		if (play.distractionsHidden()) return;
-		FlxG.sound.play(Paths.sound('w7/thunder'), 0.75);
+		FlxG.sound.play(Paths.sound('mech/blackout_thunder'), 0.75);
 		if (ClientPrefs.data.flashing) play.camGame.flash(0xDDFFFFFF, 0.55, null, true); // detras de las notas
 		play.camGame.shake(0.004, 0.3);
 	}

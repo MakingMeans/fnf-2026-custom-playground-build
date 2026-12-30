@@ -2,13 +2,7 @@ package objects;
 
 import backend.Cards;
 import backend.OverworldData;
-import flixel.FlxBasic;
-import flixel.group.FlxGroup.FlxTypedGroup;
-import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 import lime.media.openal.AL;
-
-/** Lo que tenia un dibujo antes de darle la vuelta (ver `turn`). */
-private typedef Turned = {spr:FlxSprite, y:Float, flip:Bool, angle:Float}
 
 /**
  * Las maldiciones de Raymond que hacen algo durante la cancion (backend/Curses, docs/specs/curses.md): el veneno, el tajo, la EXP por
@@ -268,11 +262,10 @@ class CurseEffects extends FlxSpriteGroup
 	}
 
 	// ------------------------------------------------------------------ las flechas cambian de lado
-	/** 0: como siempre; 1: del reves (de arriba abajo o de abajo arriba). */
+	/** 0: como siempre; 1: del reves (de arriba abajo o de abajo arriba). Las mueve `ArrowTurn`, desde `PlayState.draw`. */
 	public var turnShare(default, null):Float = 0;
 
 	var warned:Bool = false;
-	final turned:Array<Turned> = [];
 
 	function warn()
 	{
@@ -285,64 +278,5 @@ class CurseEffects extends FlxSpriteGroup
 		sign.angle = 0;
 		FlxTween.tween(sign, {angle: 180}, 0.4, {ease: FlxEase.backInOut, startDelay: 0.5});
 		FlxTween.tween(sign, {alpha: 0}, 0.4, {startDelay: 1.4, onComplete: function(_) remove(sign, true).destroy()});
-	}
-
-	/**
-	 * Antes de dibujar: todo lo de las flechas, en espejo. Solo cambia donde se dibuja, asi que las notas se aciertan igual y vale con
-	 * cualquier cancion, lleve los movimientos que lleve. La barra de vida y lo demas del HUD pasan al otro lado para no taparlas.
-	 */
-	public function turn()
-	{
-		walk(play.noteGroup, true);
-		walk(play.uiGroup, false);
-		walk(play.comboGroup, false);
-		if (play.phase) return;
-		for (basic in play.members)
-		{
-			if (basic == null || basic == play.uiGroup || basic == play.noteGroup || basic == play.comboGroup || !basic.exists || !basic.visible || play.stays.contains(basic)) continue;
-			if (basic.cameras.length == 1 && basic.cameras[0] == play.camHUD) walk(basic, play.mirrored.contains(basic));
-		}
-	}
-
-	/** Despues de dibujar: cada cosa, a su sitio. */
-	public function turnBack()
-	{
-		for (old in turned)
-		{
-			old.spr.y = old.y;
-			old.spr.flipY = old.flip;
-			old.spr.angle = old.angle;
-		}
-		turned.resize(0);
-	}
-
-	function walk(basic:FlxBasic, arrows:Bool)
-	{
-		if (basic == null || !basic.exists || !basic.visible) return;
-		if (Std.isOfType(basic, FlxTypedSpriteGroup))
-		{
-			for (part in (cast basic : FlxSpriteGroup).members) walk(part, arrows);
-			return;
-		}
-		if (Std.isOfType(basic, FlxTypedGroup))
-		{
-			for (part in (cast basic : FlxTypedGroup<FlxBasic>).members) walk(part, arrows);
-			return;
-		}
-		if (!Std.isOfType(basic, FlxSprite)) return;
-		var spr:FlxSprite = cast basic;
-		var middle:Float = spr.frameHeight > 0 ? spr.y - spr.offset.y + spr.origin.y + (spr.frameHeight / 2 - spr.origin.y) * spr.scale.y : spr.y + spr.height / 2;
-		var move:Float = FlxG.height - 2 * middle;
-		if (!arrows)
-		{
-			var tall:Float = spr.frameHeight * Math.abs(spr.scale.y);
-			if (tall > FlxG.height / 2 || (middle > FlxG.height * 0.3 && middle < FlxG.height * 0.7)) return; // lo del centro no estorba
-			if (middle > FlxG.height / 2) move = -FlxG.height * 0.75; // lo de abajo sube entero, sin cambiar de orden
-		}
-		turned.push({spr: spr, y: spr.y, flip: spr.flipY, angle: spr.angle});
-		spr.y += move * FlxEase.quadInOut(turnShare);
-		if (!arrows || turnShare < 0.5 || !Std.isOfType(spr, Note) || !(cast spr : Note).isSustainNote) return;
-		spr.flipY = !spr.flipY;
-		spr.angle = -spr.angle;
 	}
 }

@@ -109,7 +109,7 @@ class PlatformListState extends MusicBeatState
 			pic.setGraphicSize(PIC_W, PIC_H);
 			pic.updateHitbox();
 		}
-		about.text = row.open ? 'Only for fun: it gives no cards or stars.' : 'Beat it on the map to play it here.';
+		about.text = backend.GameLines.at('platform_list', row.open ? 0 : 1);
 		picAge = 0;
 	}
 

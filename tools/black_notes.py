@@ -2,9 +2,8 @@
 
     python tools/black_notes.py [--ver]
 
-Sale `assets/shared/data/black_notes.json`, {cancion: {"always": si sale siempre en el mapa, "notes": [[ms, carril], ...]}}. backend/BlackNotes las mete al
-generar la cancion: en las de W3X siempre (`always`) y en las seis de las almas solo jugando SOUL. Una negra va a tiempo, en la voz del jugador, y se puede
-tocar: o en un hueco, o de acorde con una nota suelta, en un carril que lleve un rato libre. Nunca cerca de una nota mala, un bloque, una palmada ni una
+Sale `assets/shared/data/black_notes.json`, {cancion: [[ms, carril], ...]}. backend/BlackNotes las mete al generar la cancion, solo jugando SOUL (las de
+W3X, que las llevaban siempre, se quitaron el 30/12/2026 porque lo pidio el usuario). Una negra va a tiempo, en la voz del jugador, y se puede tocar: o en un hueco, o de acorde con una nota suelta, en un carril que lleve un rato libre. Nunca cerca de una nota mala, un bloque, una palmada ni una
 seccion de alma o de dibujo.
 """
 import json
@@ -13,12 +12,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'assets', 'shared', 'data')
-#: cancion: (cuantas, si sale siempre). World of Chaos lleva pocas: pide combo completo.
-SONGS = {
-    'so-sorry': (24, True), 'mew-4-mew': (20, True), 'mew-4-mew-(meaner-mix)': (24, True), 'world-of-chaos': (10, True), 'future-sound': (24, True),
-    'found-you': (22, False), 'your-demise': (22, False), 'tetoris': (36, False), 'fatality': (36, False), 'scarlet': (18, False),
-    'let-there-be-light': (40, False),
-}
+#: cancion: cuantas
+SONGS = {'found-you': 22, 'your-demise': 22, 'tetoris': 36, 'fatality': 36, 'scarlet': 18, 'let-there-be-light': 40}
 FREE = 260     # ms sin ninguna nota para ir en un hueco
 CHORD = 170    # ms sin otras notas para ir de acorde
 PLAIN = ('', 'No Animation')  # tipos que se tocan como una nota normal
@@ -122,11 +117,10 @@ def choose(song, count):
 
 if __name__ == '__main__':
     data = {}
-    for song, (count, always) in SONGS.items():
+    for song, count in SONGS.items():
         notes, used = choose(song, count)
-        data[song] = {'always': always, 'notes': notes}
+        data[song] = notes
         print('%-24s %2d negras, %s por carril, de %.0f a %.0f s' % (song, len(notes), used, notes[0][0] / 1000, notes[-1][0] / 1000))
     if '--ver' not in sys.argv:
         with open(os.path.join(DATA, 'black_notes.json'), 'w', encoding='utf-8', newline='\n') as f:
-            f.write('{\n' + ',\n'.join('\t%s: {\n\t\t"always": %s,\n\t\t"notes": %s\n\t}' % (json.dumps(s), json.dumps(d['always']), json.dumps(d['notes'], separators=(',', ':')))
-                                       for s, d in data.items()) + '\n}\n')
+            f.write('{\n' + ',\n'.join('\t%s: %s' % (json.dumps(s), json.dumps(notes, separators=(',', ':'))) for s, notes in data.items()) + '\n}\n')

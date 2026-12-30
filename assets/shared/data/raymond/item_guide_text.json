@@ -5,12 +5,12 @@
 		"intro": "Everything that fits in your pockets, and what it really does.",
 		"seen": "You have seen {SEEN} of {ALL}.",
 		"all": "All",
-		"common": "Common",
+		"common": "Shop items",
 		"unique": "One of a kind",
 		"key": "Key items",
 		"first": "Read this first",
 		"click": "Click on any item to read its page. The dark ones are still out there.",
-		"tag_common": "COMMON",
+		"tag_common": "SHOP ITEM",
 		"tag_unique": "ONE OF A KIND",
 		"tag_extra": "SHOP ONLY",
 		"tag_key": "KEY ITEM",
@@ -24,7 +24,7 @@
 		"price": "Price",
 		"cost": "{EXP} EXP",
 		"asks": "Asks for",
-		"power": "{POWER} star power",
+		"power": "{POWER} STAR POWER",
 		"elsewhere": "Sold somewhere you have not been yet, too.",
 		"nowhere": "You had one. I do not know where you got it.",
 		"sells": "The shops give you {EXP} EXP for it.",
@@ -58,10 +58,11 @@
 			]
 		},
 		"tarnished_oil": {
-			"does": "Every note heals 35% more.",
+			"does": "Every note heals 35% more, and all your timing windows are 10% wider.",
 			"tips": [
 				"The more notes a song has, the more it gives. Do not waste it on a slow one.",
-				"It multiplies with tea. With a {hot_tea}, every note heals 69% more."
+				"It multiplies with tea. With a {hot_tea}, every note heals 69% more.",
+				"With a {moon_dial} too, your windows are 32% wider. At that point you are not even trying."
 			]
 		},
 		"paracetamol": {
@@ -79,17 +80,17 @@
 			]
 		},
 		"butcher_knife": {
-			"does": "Every 10 misses, if you are below 50% health, it refills to 50%. Up to 3 times per song.",
+			"does": "The good side of two cards at once, with no price: half of the time the counters of a song do not go down, and nothing covers your screen.",
 			"tips": [
-				"Ten misses cost about half a bar. Start each group of ten above that and loose misses alone will not kill you.",
-				"Misses erased by another item still count for the knife."
+				"You can still wear a card. Two cards of the knife and one of yours make three.",
+				"The menu before the song tells you when neither of the two does anything there. Believe it."
 			]
 		},
 		"ham_sandwich": {
-			"does": "While you are below 50% health, it heals 3% of the bar every second. Above that, it stops.",
+			"does": "The good side of the red card, with no price: bad notes do nothing when you hit them, and your normal misses hurt the same as always.",
 			"tips": [
-				"It turns the second half of your health bar into a cushion. Big hits go through cushions.",
-				"With the {purple_card} your health never goes above half, so the sandwich never stops."
+				"Wear another card with it. Bad notes are already on the house.",
+				"The {red_card} makes your normal misses hurt three times as much. This one does not."
 			]
 		},
 		"bible": {
@@ -100,23 +101,23 @@
 			]
 		},
 		"rosary": {
-			"does": "Your rival cannot drain you below 40% health. Your own misses still can.",
+			"does": "Your rival cannot drain you below 40% health, and the curses you carry do nothing during the song.",
 			"tips": [
 				"For songs where every note your rival sings takes a bite out of you.",
-				"The {blue_card} already stops the drain. Wearing both is praying twice for the same thing."
+				"A curse is not lifted by this. It is only told to wait outside."
 			]
 		},
 		"old_ring": {
-			"does": "Every 50 notes you hit give you a ring. You can hold up to 3. Each ring takes a miss for you: no health lost, and the miss does not count for the stars. The combo still breaks.",
+			"does": "Every 41 notes you hit give you a ring. You can hold up to 3. Each ring takes a miss for you: no health lost, and the miss does not count for the stars. The combo still breaks.",
 			"tips": [
-				"150 notes before the hard part means three free misses during the hard part.",
-				"A lost ring can be earned again with 50 more notes. Long songs pay it back many times."
+				"123 notes before the hard part means three free misses during the hard part.",
+				"A lost ring can be earned again with 41 more notes. Long songs pay it back many times."
 			]
 		},
 		"task_manager": {
-			"does": "The first 3 SPACE attacks of the song end before they reach you. They do not count as hits for the stars.",
+			"does": "The first 5 SPACE attacks of the song end before they reach you. They do not count as hits for the stars.",
 			"tips": [
-				"If a star asks you to get hit a few times or fewer, you start with three of them already handled.",
+				"If a star asks you to get hit a few times or fewer, you start with five of them already handled.",
 				"The {brown_card} dodges all of them. Do not wear both."
 			]
 		},
@@ -128,17 +129,18 @@
 			]
 		},
 		"dark_emerald": {
-			"does": "Once per song, when your combo reaches 100: 10 seconds of double healing and no damage at all.",
+			"does": "Once per song, when your combo reaches 200, your accuracy goes up 5%. It counts for the grade and for the stars.",
 			"tips": [
-				"You decide when it goes off, more or less. Count, and try to arrive at 100 right before the hard part.",
-				"With a {note_block} your combo cannot break, so it always goes off."
+				"Only the combo matters, not when. Play the easy part clean and it is already yours.",
+				"With a {note_block} your combo cannot break, so it always goes off.",
+				"It never takes you over 100%. Nothing does."
 			]
 		},
 		"security_badge": {
-			"does": "In the last 20 seconds of the song, nothing takes health from you.",
+			"does": "The good side of the purple card, with no price: your arrows stay where they belong, no matter what the song does to them.",
 			"tips": [
-				"Songs love to save the worst for last. If you get there alive, you have won.",
-				"Misses in those 20 seconds still count for the stars. It guards your health, not your pride."
+				"The {purple_card} keeps your health at half. With this one you use all of it.",
+				"The menu before the song tells you when nothing moves there. Then bring something else."
 			]
 		},
 		"stale_popcorn": {
@@ -156,24 +158,24 @@
 			]
 		},
 		"real_like": {
-			"does": "Once per song: the first hit that would take more than 20% of the bar takes nothing.",
+			"does": "Once per song, the first hit that would take more than 20% of the bar takes nothing. And once per song, the first attack that would kill you in one blow does nothing.",
 			"tips": [
 				"A normal miss takes 5%, so it is never wasted on one. It waits for something worth stopping.",
-				"Perfect for songs with one huge attack. Take that one on the face and dodge the rest."
+				"They are two different rescues. A song can spend one and leave you the other."
 			]
 		},
 		"papyrus_spaghetti": {
-			"does": "While your rival sings, it heals 3% of the bar every second.",
+			"does": "The good side of the blue card, with no price: your rival cannot take your health by singing.",
 			"tips": [
-				"A ten second turn of your rival heals you 30%. Look for songs where they talk too much.",
-				"In duets, where both sing at once, it keeps healing while you play."
+				"The {blue_card} makes your own notes heal less. This one does not.",
+				"Attacks and misses still hurt. It only stops what they steal while they sing."
 			]
 		},
 		"cirno_9": {
-			"does": "The first 9 bad notes you hit do nothing at all.",
+			"does": "The first 9 bad notes you hit do nothing at all, and each one of them gives you 0.1% more accuracy.",
 			"tips": [
-				"Nine. Not ten. Spend them where the bad notes are mixed with yours and trying to dodge costs you a real miss.",
-				"The {red_card} already does this for the whole song."
+				"Nine. Not ten. Hit them on purpose and that is almost 1% more accuracy, for free.",
+				"With the {red_card} bad notes already do nothing, but she still counts her nine."
 			]
 		},
 		"moon_dial": {
@@ -191,9 +193,10 @@
 			]
 		},
 		"leek": {
-			"does": "Long notes heal twice as much.",
+			"does": "Long notes heal twice as much. In songs where nothing can heal you, your notes heal a quarter of the normal amount.",
 			"tips": [
-				"Look at the song first. Full of long notes, it beats any tea. Without them, it is a vegetable."
+				"Look at the song first. Full of long notes, it beats any tea.",
+				"It adds up with an {ice_flower}: where nothing heals, three quarters of the normal amount."
 			]
 		},
 		"catnip": {
@@ -203,9 +206,9 @@
 			]
 		},
 		"cat_ears": {
-			"does": "The first warning of every SPACE attack comes half a second sooner. The moment to press does not change.",
+			"does": "The first warning of every SPACE attack comes half a second sooner, and you have half as much time again to press.",
 			"tips": [
-				"The early sound means get ready, not press. Pressing on the warning is how people lose their ears.",
+				"The early sound means get ready, not press. The moment to press does not change, it only gets wider.",
 				"The {brown_card} dodges for you. With it on, these are only a costume."
 			]
 		},
@@ -217,23 +220,22 @@
 			]
 		},
 		"wind_up_key": {
-			"does": "In songs with their own counter (heat, fear, battery...), the first 25% that goes against you costs nothing.",
+			"does": "The good side of the yellow card, with no price: half of the time the counters of a song do not go down. And in the ones that fill up (heat, fear, battery...), the first 25% that goes against you costs nothing.",
 			"tips": [
 				"Most songs have no counter. The menu before the song tells you when it does nothing there. Believe it.",
 				"The free part is spent first, so it covers your worst moment only if that moment is at the start."
 			]
 		},
 		"ice_flower": {
-			"does": "In songs where nothing can heal you, your notes heal half of the normal amount.",
+			"does": "The good side of the orange card, with no price: in songs where nothing can heal you, misses hurt half as much. And your notes heal half of the normal amount there.",
 			"tips": [
-				"It turns a song that only takes into one you can recover from. Anywhere else it does nothing.",
-				"With the {orange_card}, misses in those songs also hurt half as much."
+				"It turns a song that only takes into one you can recover from. Anywhere else it does nothing."
 			]
 		},
 		"lemon": {
-			"does": "In Quiz Time, it crosses out one wrong answer of every question.",
+			"does": "It does nothing. It sits there while you sing.",
 			"tips": [
-				"Three answers become two. Even if you know nothing, that is a coin toss."
+				"Put the mouse on it and click. I did. I am not telling you how many times."
 			]
 		},
 		"green_tea": {
@@ -340,7 +342,7 @@
 			]
 		},
 		"p_switch": {
-			"does": "After your first miss, every note you hit for 10 seconds gives you 3 EXP.",
+			"does": "After your first miss, every note you hit for 15 seconds gives you 10 EXP. In a song you have already beaten it pays the same share as the song.",
 			"tips": [
 				"You choose when it starts. Miss one on purpose right before the busiest part of the song.",
 				"An {eraser} pays for that first miss, and the switch starts anyway."
@@ -361,43 +363,44 @@
 			]
 		},
 		"question_block": {
-			"does": "Open it in your bag and it becomes a common item, at random. Only something your star power already lets you buy.",
+			"does": "Open it in your bag and it becomes a common item, at random. Only something your STAR POWER already lets you buy.",
 			"tips": [
 				"It does not need a free slot: what comes out stays in its place.",
 				"It is not for when you need something. It is for when you need anything."
 			]
 		},
 		"red_berry": {
-			"does": "Every 10 notes in a row heal 3% of the bar.",
+			"does": "Every 10 notes in a row heal 5% of the bar.",
 			"tips": [
-				"Ten notes already heal 10%, so this is 30% more for people who do not miss.",
+				"Ten notes already heal 10%, so this is half as much again for people who do not miss.",
 				"A miss sends the count back to zero, unless a {note_block} is holding it."
 			]
 		},
 		"pink_berry": {
-			"does": "When you win: 1 EXP for every 20 notes of your best combo.",
+			"does": "Your accuracy in the song goes up 2%. It counts for the grade and for the stars.",
 			"tips": [
-				"A combo of 400 is 20 EXP. Bring it to long songs that you play clean.",
-				"With a {note_block}, your best combo is the whole song."
+				"For the star that asks for 90% when you always get 88%.",
+				"It never takes you over 100%, so do not bring it to a song you already play perfectly."
 			]
 		},
 		"green_berry": {
-			"does": "When you win: 20 EXP. Always 20.",
+			"does": "Your first 15 BAD or SHIT hits turn into a SICK!, for the score, the accuracy and the stars.",
 			"tips": [
-				"It pays the same in the shortest and easiest song you know. Go there."
+				"It spends itself on the first ones you get, good song or bad song. You cannot save them for later.",
+				"It does nothing for misses. Being late is not the same as not being there."
 			]
 		},
 		"skull": {
-			"does": "Misses hurt you twice as much and the song gives double EXP. With two, four times each. With three, eight.",
+			"does": "Misses hurt you 4 times as much and the song gives double EXP. With two, 16 times and four times the EXP. With three, do not.",
 			"tips": [
 				"Wear it the first time you beat a level that you find easy. Repeating a level pays far less.",
-				"In songs that count hits instead of health, every hit costs double too."
+				"In songs that count hits instead of health, every hit costs four times as much too."
 			]
 		},
 		"gray_p_switch": {
-			"does": "When you win: 5 EXP for every SICK! in the last 30 seconds of the song.",
+			"does": "When you win: 10 EXP for every SICK! in the last 30 seconds of the song. In a song you have already beaten it pays the same share as the song.",
 			"tips": [
-				"Look for songs that end loud. 60 SICK! are 300 EXP.",
+				"Look for songs that end loud. 60 SICK! are 600 EXP.",
 				"A {moon_dial} turns more of those hits into SICK!."
 			]
 		},
@@ -416,9 +419,10 @@
 			]
 		},
 		"diplopia": {
-			"does": "Used on the map: it becomes a second copy of an item in your bag. Not a one of a kind, and not another Diplopia.",
+			"does": "Used on the map: it becomes a second copy of an item in your bag, one of a kind or not. It cannot copy another Diplopia, and it cannot copy key items.",
 			"tips": [
-				"Copy the most expensive thing you carry. A {skip_ticket}, if you are lucky enough to have one."
+				"There is only one of these, so copy the thing you would never dare to spend.",
+				"Then use the copy and keep the original. Or the other way around. They will not know."
 			]
 		},
 		"plan_c": {
@@ -429,20 +433,20 @@
 			]
 		},
 		"steam_sale": {
-			"does": "Used on the map: the next thing you buy, in any shop, costs half. Two of them do not add up.",
+			"does": "Used on the map: the next thing you buy, in any shop, costs half.",
 			"tips": [
-				"It has to save you more than it cost. Never use it on something cheap.",
+				"There is only one of these. Never use it on something cheap.",
 				"The sale waits for you. Use it when you have the EXP ready, not before."
 			]
 		},
 		"twitter_old": {
-			"does": "When you win: 20 EXP for every 140 notes you hit.",
+			"does": "When you win: 20 EXP for every 100 notes you hit.",
 			"tips": [
-				"Long songs only. 560 notes are 80 EXP. 139 notes are nothing."
+				"Long songs only. 500 notes are 100 EXP. 99 notes are nothing."
 			]
 		},
 		"star_shard": {
-			"does": "It does not go in your bag. When you buy it, you get 1 more star power, forever.",
+			"does": "It does not go in your bag. When you buy it, you get 1 more STAR POWER, forever.",
 			"tips": [
 				"Buy it when a single star keeps a door closed. Otherwise, go and earn one. They are free."
 			]
@@ -450,25 +454,29 @@
 		"heart_locket": {
 			"does": "A key item. It takes no room in your bag and it cannot be used, dropped or sold.",
 			"tips": [
-				"Carry it into the shops. Somebody there might know whose picture that is."
+				"Carry it into the shops. Somebody there might know whose picture that is.",
+				"It wakes up when its owner sees it. After that, songs of five and six keys can be played with four."
 			]
 		},
 		"garfields_plush": {
 			"does": "A key item. It takes no room in your bag and it cannot be used, dropped or sold.",
 			"tips": [
-				"Carry it into the shops. Somebody there might miss it."
+				"Carry it into the shops. Somebody there might miss it.",
+				"It wakes up when its owner sees it. After that, the songs you repeat pay you twice as much."
 			]
 		},
 		"yin_yang_orb": {
 			"does": "A key item. It takes no room in your bag and it cannot be used, dropped or sold.",
 			"tips": [
-				"Carry it into the shops. Somebody there might recognise it."
+				"Carry it into the shops. Somebody there might recognise it.",
+				"It wakes up when its owner sees it. After that, it is a {p_balloon} that never pops."
 			]
 		},
 		"love_letter": {
 			"does": "A key item. It takes no room in your bag and it cannot be used, dropped or sold.",
 			"tips": [
-				"Carry it into the shops. Somebody there might know who wrote it."
+				"Carry it into the shops. Somebody there might know who wrote it.",
+				"It wakes up when its owner sees it. After that, every song starts with full health."
 			]
 		},
 		"spell_bookmark": {

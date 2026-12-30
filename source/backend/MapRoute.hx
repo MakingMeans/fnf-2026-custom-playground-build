@@ -103,8 +103,8 @@ class MapRoute
 	static function open(world:String, file:OverworldFile, pth:OverworldPathFile, to:OverworldNodeFile):Bool
 		return OverworldData.isPathUnlocked(world, file, pth) && OverworldData.isUnlocked(world, file, to);
 
-	/** Los pasos hasta alli; vacio si ya se esta, null si no hay forma conocida. */
-	public static function find(world:String, node:String, toWorld:String, toNode:String):Array<RouteStep>
+	/** Los pasos hasta alli; vacio si ya se esta, null si no hay forma conocida. Con `blind`, tambien por mundos en los que no se ha estado (el camino que marca Raymond). */
+	public static function find(world:String, node:String, toWorld:String, toNode:String, blind:Bool = false):Array<RouteStep>
 	{
 		var goal:String = key(toWorld, toNode);
 		var start:String = key(world, node);
@@ -124,7 +124,7 @@ class MapRoute
 			if (closed.exists(at)) continue;
 			closed.set(at, true);
 			var w:String = worldOf(at);
-			for (step in stepsFrom(w, nodeOf(at)))
+			for (step in stepsFrom(w, nodeOf(at), blind))
 			{
 				var to:String = key(step.next != null ? step.next : w, step.to);
 				var total:Int = cost.get(at) + 1 + (step.lock == null ? 0 : (step.lock.kind == 'other' ? ONE_WAY : CLOSED));
@@ -147,7 +147,7 @@ class MapRoute
 		return route;
 	}
 
-	static function stepsFrom(world:String, id:String):Array<RouteStep>
+	static function stepsFrom(world:String, id:String, blind:Bool = false):Array<RouteStep>
 	{
 		var file:OverworldFile = OverworldData.loadCached(world);
 		var here:OverworldNodeFile = OverworldData.findNode(file, id);
@@ -160,7 +160,12 @@ class MapRoute
 			steps.push({world: world, from: id, to: to.id, path: pth, lock: open(world, file, pth, to) ? null : lockOf(world, file, pth, here, to)});
 		}
 		var door:OverworldNodeFile = here != null ? OverworldData.partnerOf(world, here) : null;
-		if (door != null && OverworldData.isWorldVisited(here.world))
+		if (door != null && !OverworldData.isWorldVisited(here.world))
+		{
+			// por esa puerta se entra la primera vez; las tuberias de la Warp Zone no, que solo llevan a donde ya se ha estado
+			if (blind && world != OverworldData.HUB_WORLD) steps.push({world: world, from: id, to: door.id, next: here.world});
+		}
+		else if (door != null)
 			steps.push({world: world, from: id, to: door.id, next: here.world, lock: OverworldData.isUnlocked(here.world, OverworldData.loadCached(here.world), door) ? null : {kind: 'other'}});
 		return steps;
 	}
@@ -202,7 +207,7 @@ class MapRoute
 		{
 			case 'beat': 'Beat ${nameOf(lock.node)} to open it';
 			case 'stars': 'Get every star in ${nameOf(lock.node)}';
-			case 'power': 'It opens with ${lock.count} star power';
+			case 'power': 'It opens with ${lock.count} STAR POWER';
 			case 'levels': 'Beat ${lock.count} levels in this world';
 			case 'other': 'It opens from the other side';
 			default: 'It is not open yet';

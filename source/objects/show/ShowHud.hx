@@ -4,13 +4,14 @@ import flixel.group.FlxGroup;
 import flixel.text.FlxText;
 
 /**
- * El marcador del encuentro de W14 (28/12/2026): las estrellas que quedan, con las cifras de Star Gamble; por que dibujo va, lo que se pide, una casilla por dibujo (verde, bien;
- * roja, fallado) y cuantos fallos aguanta. Tambien la nota de cada hoja y lo que dice cada una mientras se dibuja.
+ * El marcador del encuentro de W14 (28/12/2026): las estrellas que quedan, con las cifras de Star Gamble; por que dibujo va, lo que quita cada nota (30/12/2026: por tramos) y
+ * una casilla por dibujo, del color de lo que costo. Tambien la nota de cada hoja y lo que dice cada una mientras se dibuja.
  */
 class ShowHud extends FlxGroup
 {
-	static inline final GOOD:FlxColor = 0xFF7CF08A;
 	static inline final BAD:FlxColor = 0xFFFF5A5A;
+	/** De no quitar nada a quitar lo que mas. */
+	static final TIERS:Array<FlxColor> = [0xFF7CF08A, 0xFFE6F06E, 0xFFFFC04A, 0xFFFF8A48, BAD];
 	static inline final GOLD:FlxColor = 0xFFFFE14D;
 	static inline final GREY:FlxColor = 0xFFC8C8DC;
 	static inline final DIGIT:Int = 5;
@@ -19,11 +20,14 @@ class ShowHud extends FlxGroup
 	static inline final SHEET_END:Float = 892;
 
 	var total:Int;
-	var cost:Int;
+	/** Los tramos: desde que nota y cuantas quita. */
+	var tiers:Array<Array<Int>>;
+	/** Las que mas quita una hoja. */
+	var worst:Int = 0;
+	var rows:Array<FlxText> = [];
 	var star:FlxSprite;
 	var digits:Array<FlxSprite> = [];
 	var loss:FlxText;
-	var misses:FlxText;
 	var number:FlxText;
 	var cells:Array<FlxSprite> = [];
 	var frame:FlxSprite;
@@ -38,11 +42,12 @@ class ShowHud extends FlxGroup
 	var red:Bool = false;
 	var time:Float = 0;
 
-	public function new(total:Int, cost:Int, need:Int)
+	public function new(total:Int, tiers:Array<Array<Int>>)
 	{
 		super();
 		this.total = total;
-		this.cost = cost;
+		this.tiers = tiers;
+		for (tier in tiers) worst = Std.int(Math.max(worst, tier[1]));
 		add(star = new FlxSprite(34, 52).loadGraphic(Paths.image('star-gamble/PowerStar')));
 		star.setGraphicSize(84);
 		star.updateHitbox();
@@ -57,13 +62,17 @@ class ShowHud extends FlxGroup
 			add(digit);
 		}
 		label(160, 148, 'STAR POWER', 24, GOLD);
-		loss = label(326, 128, '-$cost', 56, BAD, 5);
+		loss = label(326, 128, '', 56, BAD, 5);
 		loss.visible = false;
-		misses = label(180, 674, '', 26, 0xFFFFA0A0, 4);
 		label(1090, 52, 'DRAWING', 28, GREY);
 		number = label(1090, 80, '', 68, FlxColor.WHITE, 5);
-		label(1090, 168, 'NEEDS', 28, GREY);
-		label(1090, 196, '$need%', 68, GOOD, 5);
+		label(1090, 160, backend.GameLines.at('drawing_tiers'), 24, GREY);
+		for (i => tier in tiers) // de un vistazo, lo que cuesta cada nota
+		{
+			var from:String = i < tiers.length - 1 ? backend.GameLines.at('drawing_tiers', 1, ['N' => '${tier[0]}']) : backend.GameLines.at('drawing_tiers', 2, ['N' => '${tiers[i - 1][0]}']);
+			var row:FlxText = label(1090, 188 + i * 20, StringTools.rpad(from, ' ', 11) + StringTools.lpad(tier[1] == 0 ? '0' : '-${tier[1]}', ' ', 3), 20, TIERS[i], 2);
+			rows.push(row);
+		}
 		add(frame = new FlxSprite().makeGraphic(20, 21, GOLD));
 		for (i in 0...total)
 		{
@@ -107,8 +116,6 @@ class ShowHud extends FlxGroup
 			digit.setPosition(x, star.y + (star.height - digit.height) / 2);
 			x += digit.width + 6;
 		}
-		var left:Int = Math.ceil(count / cost);
-		misses.text = left == 1 ? '1 MISS LEFT' : '$left MISSES LEFT';
 	}
 
 	/** Va por ese dibujo (desde 0). */
@@ -116,15 +123,16 @@ class ShowHud extends FlxGroup
 	{
 		number.text = '${i + 1}/$total';
 		frame.setPosition(cells[i].x - 2, cells[i].y - 2);
+		for (row in rows) row.alpha = 1;
 	}
 
-	/** La nota de esa hoja. */
-	public function grade(i:Int, score:Float, good:Bool, blank:Bool)
+	/** La nota de esa hoja, el tramo en que cae y lo que se dice de ella. */
+	public function grade(i:Int, score:Float, tier:Int, said:String)
 	{
-		cells[i].color = good ? GOOD : BAD;
+		cells[i].color = got.color = TIERS[tier];
 		got.text = '$score%';
-		got.color = good ? GOOD : BAD;
-		remark.text = backend.GameLines.at('drawing_grade', blank ? 0 : !good ? 1 : score < 97 ? 2 : 3);
+		remark.text = said;
+		for (k => row in rows) row.alpha = k == tier ? 1 : 0.35;
 		got.visible = remark.visible = true;
 		got.alpha = remark.alpha = 1;
 		got.scale.set(1.5, 1.5);
@@ -132,8 +140,9 @@ class ShowHud extends FlxGroup
 	}
 
 	/** Las que quitan, junto al contador, que se pone en rojo mientras baja. */
-	public function lose()
+	public function lose(count:Int)
 	{
+		loss.text = '-$count';
 		lossTime = 1.4;
 		loss.visible = true;
 	}
@@ -162,7 +171,7 @@ class ShowHud extends FlxGroup
 		lossTime -= elapsed;
 		loss.visible = lossTime > 0;
 		loss.y = 128 - 16 * Math.min(1, 1.4 - Math.max(0, lossTime));
-		var hot:Bool = lossTime > 0 || shown <= cost && Std.int(time * 3) % 2 == 0; // con un fallo por delante, parpadea
+		var hot:Bool = lossTime > 0 || shown <= worst && Std.int(time * 3) % 2 == 0; // si una hoja mala ya acaba con todo, parpadea
 		if (hot == red) return;
 		red = hot;
 		for (digit in digits) digit.color = red ? 0xFFFF5050 : FlxColor.WHITE;

@@ -26,18 +26,19 @@ class YararaExtra extends SongExtra
 		if (!note.isSustainNote && zones != null && SongExtra.within(note.strumTime, zones)) drain(DRAIN, FLOOR);
 }
 
-/** Lore (W13): cada cierto rato hay que dar cuerda al traje de resorte, pulsando ESPACIO varias veces; si no llegas, quita vida. */
+/** Lore (W13): cada cierto rato hay que dar cuerda al traje de resorte, pulsando ESPACIO varias veces; si no llegas, media barra (un cuarto hasta el 30/12). */
 class LoreExtra extends SongExtra
 {
 	var winding:MashPhase;
 
 	override function createPost()
 	{
-		for (sound in ['w13/spring', 'w10/recharge']) Paths.sound(sound);
+		for (sound in ['mech/spring', 'mech/wind_ok']) Paths.sound(sound);
 		winding = new MashPhase(play, SongExtras.times('lore', 'wind'), 'w13/key', 'WIND IT UP!');
+		winding.damage = 1;
 		winding.onDone = function(good:Bool)
 		{
-			FlxG.sound.play(Paths.sound(good ? 'w10/recharge' : 'w13/spring'), good ? 0.6 : 1);
+			FlxG.sound.play(Paths.sound(good ? 'mech/wind_ok' : 'mech/spring'), good ? 0.6 : 1);
 			if (!good && ClientPrefs.data.flashing) camGame.flash(0x99FF0000, 0.4, null, true);
 		};
 	}
@@ -48,7 +49,7 @@ class LoreExtra extends SongExtra
 
 /**
  * Medicine (W13): las notas de siempre no curan. Curan unas pastillas (rojas y blancas, notas suyas), y bastante; otras, moradas y verdes, son malas.
- * Toda la cancion cuenta como un tramo sin cura: la carta naranja deja los fallos en la mitad.
+ * Toda la cancion cuenta como un tramo sin cura: la carta naranja deja los fallos en la mitad. Los fallos quitan el doble (el, 30/12/2026).
  */
 class MedicineExtra extends SongExtra
 {
@@ -59,10 +60,12 @@ class MedicineExtra extends SongExtra
 	override function createPost()
 	{
 		play.noHealing = true;
+		play.pressMissDamage *= 2;
 		var good:Array<Float> = SongExtras.times('medicine', 'pills');
 		for (note in unspawnNotes)
 		{
 			if (!note.mustPress || note.blockColor.length > 0) continue;
+			note.missHealth *= 2;
 			note.hitHealth = 0;
 			if (note.isSustainNote || !good.contains(Math.round(note.strumTime))) continue;
 			note.texture = 'w13/pill';
@@ -74,8 +77,8 @@ class MedicineExtra extends SongExtra
 			pills.push(note);
 		}
 		TrapNotes.add(play, 'Bad Pill', 'w13/pill-bad', SongExtras.notes('medicine', 'traps'));
-		for (sound in ['w13/pill', 'w13/pill-bad']) Paths.sound(sound);
-		var hint:FlxText = new FlxText(24, 330, 430, 'ONLY THE PILLS HEAL\nDon\'t take the purple ones', 26);
+		for (sound in ['mech/pill', 'mech/pill_bad']) Paths.sound(sound);
+		var hint:FlxText = new FlxText(24, 330, 430, backend.GameLines.at('song_prompts', 5), 26);
 		hint.setFormat(Paths.font('vcr.ttf'), 26, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		hint.borderSize = 3;
 		hint.scrollFactor.set();
@@ -85,10 +88,10 @@ class MedicineExtra extends SongExtra
 	}
 
 	override function goodNoteHit(note:Note)
-		if (pills.contains(note)) FlxG.sound.play(Paths.sound('w13/pill'), 0.7);
+		if (pills.contains(note)) FlxG.sound.play(Paths.sound('mech/pill'), 0.7);
 
 	override function noteMiss(note:Note)
-		if (note.noteType == 'Bad Pill') FlxG.sound.play(Paths.sound('w13/pill-bad'), 0.9);
+		if (note.noteType == 'Bad Pill') FlxG.sound.play(Paths.sound('mech/pill_bad'), 0.9);
 }
 
 /** Laughing Fit (W13): Miku se rie a ratos y las flechas tiemblan unos segundos. */
@@ -155,14 +158,15 @@ class LaughingFitExtra extends SongExtra
 }
 
 /**
- * Thermal Shock (W13): el termometro. Cada fallo lo sube y al maximo se pierde; lo bajan unas flechas de hielo (las de Perfect Math) que aqui si hay que
- * pulsar, y dejarlas pasar no cuesta nada. En la fase homicida nada cura, y en dos huecos sin notas sale el corazon.
+ * Thermal Shock (W13): el termometro, como el miedo de Fight or Flight (el, 30/12/2026): sube solo con cada nota del rival y con los fallos, y baja al
+ * acertar; al maximo se pierde. Tocandolo todo no pasa del 34 %; con once fallos llega al 70, y con diecinueve se pierde la mitad de las veces. En la fase
+ * homicida nada cura, y en dos huecos sin notas sale el corazon.
  */
 class ThermalShockExtra extends SongExtra
 {
-	static inline final MISS:Float = 7;
-	static inline final CHILL:Float = 9;
-	static inline final TYPE:String = 'Ice Arrow';
+	static inline final RIVAL:Float = 0.18;
+	static inline final HIT:Float = 0.16;
+	static inline final MISS:Float = 4;
 
 	var meter:SongMeter;
 	var zones:NoHealZones;
@@ -170,28 +174,16 @@ class ThermalShockExtra extends SongExtra
 
 	override function createPost()
 	{
-		var ice:Array<Note> = TrapNotes.add(play, TYPE, 'cirno-funky/HURTNOTE_assets', SongExtras.notes('thermal-shock', 'ice'));
-		for (note in ice)
-		{
-			note.hitCausesMiss = false; // esta es buena, y dejarla pasar no cuesta (ignoreNote)
-			note.lateHitMult = note.earlyHitMult = 1;
-			note.hitHealth = 0.02;
-		}
-		Paths.sound('s3k/ice');
 		zones = healZones(SongExtras.zones('thermal-shock', 'noHeal'));
 		soul = SoulPhase.forSong(play, camOther, 'thermal-shock');
 		meter = new SongMeter(play, 'red', 'shock', false, true);
 		meter.onFull = function() FlxG.sound.play(Paths.sound('s3k/boom'), 0.8);
 	}
 
-	override function goodNoteHit(note:Note)
-	{
-		if (note.noteType != TYPE) return;
-		meter.improve(CHILL);
-		FlxG.sound.play(Paths.sound('s3k/ice'), 0.7);
-	}
-
-	override function noteMiss(note:Note) if (meter != null && note.noteType != TYPE && !play.missSpared) meter.worsen(MISS);
+	override function opponentNoteHit(note:Note) if (meter != null && !note.isSustainNote) meter.climb(RIVAL);
+	override function goodNoteHit(note:Note) if (meter != null && SongExtra.counts(note)) meter.improve(HIT);
+	// las largas de Dustin' avisan trozo a trozo: solo sube lo que cuenta como fallo (la que se deja pasar entera no lo es, el, 24/12/2026)
+	override function noteMiss(note:Note) if (meter != null && !play.ignoredLong(note) && !play.missSpared) meter.worsen(MISS);
 	override function noteMissPress(direction:Int) if (meter != null && !play.missSpared) meter.worsen(MISS);
 
 	override function update(elapsed:Float)
@@ -241,21 +233,21 @@ class BlackenedExtra extends SongExtra
 		add(quote);
 		stamp = hud(new FlxSprite().loadGraphic(Paths.image('w13/objection')));
 		stamp.screenCenter();
-		for (sound in ['w13/lie', 'w13/objection', 'w12/caught']) Paths.sound(sound);
+		for (sound in ['mech/lie', 'mech/objection', 'mech/lie_passed']) Paths.sound(sound);
 
-		cues = new SpaceCues(play, SongExtras.times('blackened', 'lies'), 'TO OBJECT!', 392, true);
+		cues = new SpaceCues(play, SongExtras.times('blackened', 'lies'), 1, 392, true);
 		cues.window = 1.4;
-		cues.damage = 0.4;
+		cues.damage = 0.8; // el, 30/12/2026: un 40 % de la barra; antes, un 20
 		var lies:Array<String> = backend.GameLines.list('blackened_lies');
 		cues.onShow = function(i:Int)
 		{
 			slide = 0;
 			quote.text = '"' + lies[i % lies.length] + '"';
-			FlxG.sound.play(Paths.sound('w13/lie'), 0.8);
+			FlxG.sound.play(Paths.sound('mech/lie'), 0.8);
 		};
 		cues.onSafe = function(_)
 		{
-			FlxG.sound.play(Paths.sound('w13/objection'), 0.9);
+			FlxG.sound.play(Paths.sound('mech/objection'), 0.9);
 			stamp.visible = true;
 			stamp.alpha = 1;
 			FlxTween.cancelTweensOf(stamp);
@@ -266,7 +258,7 @@ class BlackenedExtra extends SongExtra
 		};
 		cues.onFail = function(_)
 		{
-			FlxG.sound.play(Paths.sound('w12/caught'), 0.8);
+			FlxG.sound.play(Paths.sound('mech/lie_passed'), 0.8);
 			if (ClientPrefs.data.flashing) camGame.flash(0x99FF0020, 0.4, null, true);
 		};
 		soul = SoulPhase.forSong(play, camOther, 'blackened');
@@ -315,7 +307,8 @@ class BlackenedExtra extends SongExtra
 
 /**
  * Shotgun Shell (W13): en vez de barra, seis cartuchos. Cada fallo gasta uno, 25 notas seguidas devuelven otro y sin ninguno se pierde. A ratos, un
- * escopetazo: avisa (la carga) y se esquiva con ESPACIO; si da, gasta un cartucho.
+ * escopetazo: avisa con la senal y el sonido de Last Course y se esquiva con ESPACIO, con la animacion de BF, sin saltar (el, 30/12/2026); si da, gasta
+ * un cartucho. El disparo se oye siempre, de o no de.
  */
 class ShotgunShellExtra extends SongExtra
 {
@@ -327,18 +320,20 @@ class ShotgunShellExtra extends SongExtra
 		shells = new SongCounter(play, 'w13/shells', 6, 14, 226, 96, 1, 132, 3);
 		shells.streak = 25;
 		shells.hideBar();
-		shells.onLose = function(_) FlxG.sound.play(Paths.sound('w13/pump'), 0.6);
-		shots = new SpaceAttacks(play, 'w13/shot', SongExtras.times('shotgun-shell', 'shots'), 620);
+		shells.onLose = function(_) FlxG.sound.play(Paths.sound('mech/pump'), 0.6);
+		shots = new SpaceAttacks(play, 'w13/shot', SongExtras.times('shotgun-shell', 'shots'), 480, 2, 0, 'last-course');
+		shots.warns = 3;
+		shots.flight = 760;
+		shots.pose = 'dodge';
 		shots.damage = 0;
 		shots.aim = true;
-		shots.onWarn = function() FlxG.sound.play(Paths.sound('w13/pump'), 0.9);
 		shots.onStrike = function()
 		{
-			FlxG.sound.play(Paths.sound('w13/shot'), 0.7);
+			for (i in 0...2) FlxG.sound.play(Paths.sound('mech/shot'), 0.85); // dos a la vez: con una, la cancion se lo comia
 			camGame.shake(0.012, 0.2);
 		};
 		shots.onHit = function() shells.lose();
-		Paths.sound('w13/shot');
+		Paths.sound('mech/shot');
 	}
 
 	override function goodNoteHit(note:Note) if (shells != null && SongExtra.counts(note)) shells.hit();

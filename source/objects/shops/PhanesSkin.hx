@@ -214,6 +214,7 @@ class PhanesSkin extends ShopSkin
 		if (id == null) return welcome();
 		splat(frame, FRAME_X, FRAME_Y, 250, 206, color, 2);
 		if (picture(frame, id, FRAME_X, FRAME_Y, 144) == null) label(frame, FRAME_X, FRAME_Y, '?', FONT, 120, INK, 'm');
+		rank(frame, id, FRAME_X, FRAME_Y + 92, FONT, 32);
 	}
 
 	function question()

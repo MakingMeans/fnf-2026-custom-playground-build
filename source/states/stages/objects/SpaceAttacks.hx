@@ -14,9 +14,6 @@ import objects.Character;
  *  - Cat Ears: los dos avisos salen medio segundo antes.
  * En botplay se esquivan solos (con -nododge, ninguno).
  *
- * 24/12/2026: con `returns`, ESPACIO no esquiva sino que **devuelve** lo que llega (las bombas de Whitty, W1X y W14): vuelve por donde vino y, al llegar,
- * `onReturn`. `onSave`: al librarse de uno.
- *
  * 24/12/2026 (correcciones suyas): `flight`, para que vuele mas deprisa sin mover ni los avisos ni el golpe; `lean`, para esquivar echandose
  * atras (se aleja y se hace pequeno) en vez de saltar; y **avisos y sonidos propios de cada cancion** (`own`): se buscan en su carpeta y, si no
  * estan, valen los de siempre. Para ponerlos basta con dejar los archivos: `images/<carpeta>/alert.png` (o con su `.xml`, animada) y
@@ -74,13 +71,10 @@ class SpaceAttacks
 	/** Al salir y al dar: sonidos y animaciones del escenario. */
 	public var onThrow:Void->Void;
 	public var onHit:Void->Void;
+	/** Al librarse de uno. */
 	public var onSave:Void->Void;
 	/** El primer aviso. */
 	public var onWarn:Void->Void;
-	public var returns:Bool = false;
-	public var onReturn:Void->Void;
-	/** Lo que tarda en volver, en ms, y lo que dice la ayuda. */
-	static inline final BACK_TIME:Float = 300;
 
 	var play:PlayState;
 	var image:String;
@@ -97,7 +91,7 @@ class SpaceAttacks
 	var leanScale:Array<Float>;
 	var warnSound:String = 'qt/alert';
 	var dodgeSound:String = 'qt/dodge01';
-	var hitSound:String = 'qt/sawbladeHit';
+	var hitSound:String = 'mech/hit';
 	var ownAlert:Bool = false;
 	var alertTime:Float = 0;
 	/** La senal y el aviso de Last Course: crece en cada aviso y se apaga entre medias. */
@@ -111,7 +105,7 @@ class SpaceAttacks
 	static var noDodge:Bool = Sys.args().contains('-nododge');
 
 	/** `times`: los golpes, en ms de cancion. `lead`: cuantos ms antes sale (y suena el segundo aviso); el primero, al doble. `sign`: la senal de Last Course con otro dibujo. */
-	public function new(play:PlayState, image:String, times:Array<Float>, lead:Float, teach:Int = 2, verb:String = 'TO DODGE!', ?own:String, ?sign:String)
+	public function new(play:PlayState, image:String, times:Array<Float>, lead:Float, teach:Int = 2, prompt:Int = 0, ?own:String, ?sign:String)
 	{
 		this.play = play;
 		this.image = image;
@@ -153,7 +147,7 @@ class SpaceAttacks
 		alert.visible = false;
 		play.add(alert);
 
-		help = new FlxText(0, 0, 0, 'PRESS [${InputFormatter.actionName("dodge").toUpperCase()}] $verb', 34);
+		help = new FlxText(0, 0, 0, backend.GameLines.at('song_prompts', prompt, ['KEY' => InputFormatter.actionName('dodge').toUpperCase()]), 34);
 		help.setFormat(Paths.font('vcr.ttf'), 34, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		help.borderSize = 3;
 		help.cameras = [play.camOther];
@@ -170,11 +164,6 @@ class SpaceAttacks
 			dodge();
 		for (shot in shots)
 		{
-			if (shot.stage == 5)
-			{
-				flyBack(shot, pos, elapsed);
-				continue;
-			}
 			if (shot.stage > 3) continue;
 			if (pos > shot.time + 1500 || play.isDead || play.endingSong) // saltados (empezar a mitad de cancion)
 			{
@@ -388,25 +377,7 @@ class SpaceAttacks
 				return;
 			}
 			if (onSave != null) onSave();
-			if (!returns || shot.spr == null) return;
-			shot.stage = 5;
-			shot.time = Conductor.songPosition;
-			shot.x = shot.spr.x + shot.spr.width / 2;
-			shot.y = shot.spr.y + shot.spr.height / 2;
 		});
-	}
-
-	/** Vuelve a quien la tiro. */
-	function flyBack(shot:SpaceShot, pos:Float, elapsed:Float)
-	{
-		var k:Float = Math.min(1, (pos - shot.time) / BACK_TIME);
-		var end:Array<Float> = from != null ? from() : middle(play.dad);
-		var spr:FlxSprite = shot.spr;
-		spr.setPosition(shot.x + (end[0] - shot.x) * k - spr.width / 2, shot.y + (end[1] - shot.y) * k - Math.sin(k * Math.PI) * arc * 0.5 - spr.height / 2);
-		spr.angle -= (spin + 360) * elapsed;
-		if (k < 1 && !play.isDead) return;
-		finish(shot);
-		if (onReturn != null) onReturn();
 	}
 
 	/** Si no le da: esta esquivando, o lo esquivan solos el bloque, la carta cafe o el Task Manager. */
@@ -474,10 +445,11 @@ class SpaceAttacks
 			play.boyfriend.specialAnim = true;
 		}
 		FlxG.sound.play(Paths.sound(dodgeSound), 0.8);
-		new FlxTimer().start(DODGE_TIME, function(_)
+		var longer:Float = DODGE_TIME * (play.spaceMargin() - 1); // Cat Ears: se esquiva mas rato, y se puede volver a pulsar igual de pronto
+		new FlxTimer().start(DODGE_TIME + longer, function(_)
 		{
 			dodging = false;
-			new FlxTimer().start(DODGE_COOLDOWN, function(_) canDodge = true);
+			new FlxTimer().start(Math.max(0.01, DODGE_COOLDOWN - longer), function(_) canDodge = true);
 		});
 	}
 }

@@ -46,7 +46,7 @@ h1{font:bold 34px/1.1 "Comic Sans MS",cursive;color:#ffff00;text-shadow:2px 2px 
 
 /* el menu */
 nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
-nav a{padding:7px 14px;background:#d4d0c8;border:2px outset #fff;color:#000;text-decoration:none;font-weight:bold}
+nav a{padding:7px 6px;font-size:13px;white-space:nowrap;background:#d4d0c8;border:2px outset #fff;color:#000;text-decoration:none;font-weight:bold}
 nav a:hover{background:#ffffcc;color:#000}
 nav a[aria-current]{background:#ffffcc;border-style:inset}
 nav .danger{background:#c00000;color:#fff;margin-left:auto}
@@ -121,9 +121,20 @@ th{background:#000080;color:#fff}
 .tag{display:inline-block;margin:0 6px 6px 0;padding:1px 8px;border:2px outset #fff;background:#c0c0c0;font-size:11px;font-weight:bold}
 .tag.unique{background:#ffd23c}
 .tag.key{background:#cdb4ff}
+.tag.rank0{background:#b4b4be}.tag.rank1{background:#5aa8ff}.tag.rank2{background:#be78ff}.tag.rank3{background:#ffc832}
 .quote{font-style:italic;color:#404040}
 .closed{color:#707070}
 .guide table+p{margin-top:8px}
+/* las mecanicas y los dibujos de MariSAD (30/12/2026): sus datos, tambien del juego (backend/MechanicsGuide y backend/DrawingGallery) */
+.rows{max-height:560px;overflow-y:auto;padding:2px;background:#fff;border:3px inset #fff}
+.rows button{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #fff;background:#e6e3dc;font-weight:normal;text-align:left}
+.rows button:hover,.rows button[aria-pressed=true]{background:#ffffcc}
+.rows button[aria-pressed=true]{font-weight:bold}
+.rows button.dark{background:#d6d6d6;color:#767676}
+.icon.night{background:#141418}
+.icon.night img{width:auto;height:auto;max-width:100px;max-height:100px;image-rendering:auto}
+.tag.arrows{background:#8fd0ff}.tag.meters{background:#ffd23c}.tag.health{background:#ff9d9d}.tag.space{background:#a8f0b8}.tag.map{background:#cdb4ff}.tag.platforms{background:#ffc78a}
+.gallery.art img{height:210px;object-fit:contain;object-position:50% 50%;padding:6px}
 #sheet ul{list-style:square}
 #sheet li+li{margin-top:6px}
 #sheet table{margin-top:6px}
@@ -190,8 +201,10 @@ footer{margin-top:12px;font-size:12px;text-align:center}
       <a href="#home">Home</a>
       <a href="#shop">Key Cards</a>
       <a href="#items" id="toItems"></a>
+      <a href="#mechanics" id="toMechanics"></a>
       <a href="#help">Help</a>
       <a href="#gallery">Fumo gallery</a>
+      <a href="#drawings" id="toDrawings"></a>
       <a href="#guestbook">Guestbook</a>
       <a href="#about">About us</a>
       <a href="#shutdown" class="danger">&#9888; Shut down</a>
@@ -291,6 +304,18 @@ footer{margin-top:12px;font-size:12px;text-align:center}
         </div>
       </section>
 
+      <section class="sheet" id="p-mechanics">
+        <div class="cols guide">
+          <div class="card">
+            <h2 id="mechT"></h2>
+            <p><span id="mechP"></span> <b id="met"></b></p>
+            <div class="pick" id="mechpick"></div>
+            <div class="rows" id="mechrows"></div>
+          </div>
+          <div class="card stack" id="mechSheet" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section class="sheet" id="p-help">
         <div class="cols">
           <div class="card">
@@ -314,6 +339,14 @@ footer{margin-top:12px;font-size:12px;text-align:center}
           <h2>Fumo gallery</h2>
           <p style="margin-bottom:12px">Our entire staff. Click one to look at it. It is already looking at you.</p>
           <div class="gallery" id="wall"></div>
+        </div>
+      </section>
+
+      <section class="sheet" id="p-drawings">
+        <div class="card">
+          <h2 id="artT"></h2>
+          <p style="margin-bottom:12px" id="artP"></p>
+          <div class="gallery art" id="artWall"></div>
         </div>
       </section>
 
@@ -417,6 +450,8 @@ footer{margin-top:12px;font-size:12px;text-align:center}
   // Lo rellena la build. No lleva los datos de la tarjeta ni la key card en claro.
   var CFG = {salt: '{{SALT}}', check: '{{CHECK}}', shutdown: '{{SHUTDOWN}}'};
   var ITEMS = {{ITEMS}}; // la guia de objetos: solo lo que el jugador ha visto, y sus rotulos (backend/ItemGuide)
+  var MECHS = {{MECHANICS}}; // las mecanicas de las canciones, igual (backend/MechanicsGuide)
+  var ART = {{DRAWINGS}}; // los dibujos de MariSAD, terminados: null hasta ganar su teatro (backend/DrawingGallery)
   var LOCKS = '{{LOCKS}}' === 'yes'; // ya hay candados del TASK KILLER: asoma algo raro abajo del todo
   var LATER = document.body.className.indexOf('phase-shutdown') > -1;
   var ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -432,9 +467,11 @@ footer{margin-top:12px;font-size:12px;text-align:center}
   // ------------------------------------------------------------- paginas: cada una es un #, asi que el boton de atras del navegador tambien va
   var PAGES = {home: 'Home', shop: 'Key Cards', help: 'Help', gallery: 'Fumo gallery', guestbook: 'Guestbook', about: 'About us', shutdown: 'Shut down RAYMOND'};
   if (ITEMS.on) PAGES.items = ITEMS.words.title;
+  if (MECHS.on) PAGES.mechanics = MECHS.words.title;
+  if (ART) PAGES.drawings = ART.title;
   var trail = [], at = -1;
   function here(){
-    var p = location.hash.slice(1);
+    var p = location.hash.slice(1).split('-')[0]; // #items-hot_tea: la guia, por ese objeto
     return PAGES[p] && (p !== 'shutdown' || LATER) ? p : LATER ? 'home' : 'shop';
   }
   function show(){
@@ -450,7 +487,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     document.title = $('caption').textContent = 'The Offering Box - ' + PAGES[p];
     document.body.classList.toggle('killing', p === 'shutdown');
     window.scrollTo(0, 0);
-    if (p === 'items' && stale) tell('page shop#items');
+    if (stale && !live && p !== 'shutdown') tell('page shop#' + p); // el juego ha escrito la pagina otra vez: la nueva
     opened(p);
   }
   function go(p){ location.hash = p; }
@@ -471,21 +508,30 @@ footer{margin-top:12px;font-size:12px;text-align:center}
   $('go').addEventListener('click', function(){ $('leaveT').textContent = 'Fine.'; $('leaveP').textContent = 'You can close this tab now. The game is still open. So is she.'; $('go').style.display = 'none'; $('stay').textContent = 'Go back to the shop'; });
 
   // ------------------------------------------------------------- la galeria
-  var shown = 0;
-  function photo(i){
-    shown = (i + STAFF.length) % STAFF.length;
-    $('photoI').src = FUMO[STAFF[shown][0]]; $('photoI').alt = STAFF[shown][1]; $('photoT').textContent = STAFF[shown][1];
+  var shown = 0, album = [];
+  function photo(i, list){
+    if (list) album = list;
+    shown = (i + album.length) % album.length;
+    $('photoI').src = album[shown][0]; $('photoI').alt = $('photoT').textContent = album[shown][1];
     open('photo', true);
   }
-  STAFF.forEach(function(s, i){
-    if (s[0] === 'angry' && !LATER) return;
-    var b = document.createElement('button'), im = document.createElement('img');
-    b.type = 'button'; im.src = FUMO[s[0]]; im.alt = '';
-    b.appendChild(im); b.appendChild(document.createTextNode(s[1]));
-    b.addEventListener('click', function(){ photo(i); });
-    $('wall').appendChild(b);
-  });
+  function hang(list, wall){
+    list.forEach(function(s, i){
+      var b = document.createElement('button'), im = document.createElement('img');
+      b.type = 'button'; im.src = s[0]; im.alt = '';
+      b.appendChild(im); b.appendChild(document.createTextNode(s[1]));
+      b.addEventListener('click', function(){ photo(i, list); });
+      $(wall).appendChild(b);
+    });
+  }
   if (!LATER) STAFF.pop();
+  hang(STAFF.map(function(s){ return [FUMO[s[0]], s[1]]; }), 'wall');
+  if (ART){
+    $('toDrawings').textContent = $('artT').textContent = ART.title;
+    $('artP').textContent = ART.intro;
+    hang(ART.list, 'artWall');
+  }
+  else $('toDrawings').style.display = 'none';
   $('prev').addEventListener('click', function(){ photo(shown - 1); });
   $('next').addEventListener('click', function(){ photo(shown + 1); });
   $('shut').addEventListener('click', function(){ open('photo', false); });
@@ -516,6 +562,11 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     bullets(ITEMS.rules, s);
     put('p', W.click, s);
   }
+  function onItem(){ // el boton GUIDE del inventario la abre por el objeto elegido
+    var id = location.hash.split('-')[1];
+    if (id && here() === 'items') ITEMS.items.forEach(function(x, n){ if (x.u === id) item(n); });
+  }
+  window.addEventListener('hashchange', function(){ if (ITEMS.on) onItem(); });
   function table(head, rows, parent){
     var t = put('table', '', parent), r = put('tr', '', t);
     head.forEach(function(h){ put('th', h, r); });
@@ -533,6 +584,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     side = put('div', '', top);
     put('h2', x.n || '???', side);
     if (!x.n){ put('p', ITEMS.unknown, side); return; }
+    if (x.r) put('span', x.r[1], side, 'tag rank' + x.r[0]);
     put('span', W['tag_' + x.k], side, 'tag ' + x.k);
     if (x.m) put('span', W.tag_map, side, 'tag');
     put('p', x.q, side, 'quote');
@@ -571,8 +623,57 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     shelf('all');
     rules();
     if (ITEMS.items[+(sessionStorage.getItem('item') || -1)]) item(+sessionStorage.getItem('item')); // la que se leia, si la pagina se ha vuelto a cargar
+    onItem();
   }
   else $('toItems').style.display = 'none';
+
+  // ------------------------------------------------------------- las mecanicas de las canciones
+  var M = MECHS.words, shownMech = -1;
+  function mech(n){
+    var x = MECHS.list[n], s = $('mechSheet'), top, side, box;
+    shownMech = n;
+    sessionStorage.setItem('mech', n);
+    all('#mechrows button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-n') === String(n)); });
+    s.textContent = '';
+    top = put('div', '', s, 'top');
+    if (x.i || !x.n){ box = put('div', '', top, 'icon night'); if (x.i) picture(x, box); }
+    side = put('div', '', top);
+    put('h2', x.n || '???', side);
+    if (!x.n){ put('p', M.unknown, side); return; }
+    put('span', M['tag_' + x.k], side, 'tag ' + x.k);
+    if (x.v) put('p', x.v, side, 'quote');
+    box = put('div', '', s); put('h3', M.does, box); put('p', x.d, box);
+    if (x.h && x.h.length || x.x){
+      box = put('div', '', s); put('h3', M.helps, box);
+      (x.h || []).forEach(function(t){ put('p', t, box); });
+      if (x.x) put('p', M.locked, box, 'closed');
+    }
+    if (x.m){ box = put('div', '', s); put('h3', M.met, box); put('p', x.m, box); }
+  }
+  function mechRows(kind){
+    all('#mechpick button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-kind') === kind); });
+    $('mechrows').textContent = '';
+    MECHS.list.forEach(function(x, n){
+      if (kind !== 'all' && x.k !== kind) return;
+      var b = put('button', x.n || '???', $('mechrows'), x.n ? '' : 'dark');
+      b.type = 'button'; b.setAttribute('data-n', n); b.setAttribute('aria-pressed', n === shownMech);
+      b.addEventListener('click', function(){ mech(n); });
+    });
+  }
+  if (MECHS.on){
+    $('toMechanics').textContent = $('mechT').textContent = M.title;
+    $('mechP').textContent = M.intro;
+    $('met').textContent = word(M.seen, {SEEN: MECHS.list.filter(function(x){ return x.n; }).length, ALL: MECHS.list.length});
+    ['all', 'arrows', 'meters', 'health', 'space', 'map', 'platforms'].forEach(function(kind){
+      var b = put('button', M[kind], $('mechpick'));
+      b.type = 'button'; b.setAttribute('data-kind', kind); b.addEventListener('click', function(){ mechRows(kind); });
+    });
+    mechRows('all');
+    var first = +(sessionStorage.getItem('mech') || -1);
+    if (!MECHS.list[first]) MECHS.list.some(function(x, n){ first = n; return x.n; });
+    if (MECHS.list[first]) mech(first);
+  }
+  else $('toMechanics').style.display = 'none';
 
   // ------------------------------------------------------------- la key card
   function part(on, group){ group.forEach(function(id){ $(id).classList.toggle('on', id === on); }); }
@@ -659,6 +760,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     setTimeout(function(){
       part('failed', KILL);
       $('bubble2').textContent = 'Pfft. With a SHOP? Come and do it in my world.';
+      tell('fooled'); // y en el juego sale ella a decirselo (backend/PlayerActs)
     }, 18000);
   }
 
@@ -673,6 +775,8 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     guestbook: 'Don\'t scroll so fast. I\'m still writing.', about: 'All of that is true. I checked. I wrote it.', help: 'Nobody has ever read the help.', shutdown: 'Oh, this one. Go on. I\'ll wait here.'
   } : {gallery: 'You like them. Everybody slows down on this page.', guestbook: 'Don\'t scroll so fast. I\'m still writing.', about: 'All of that is true. I checked. I wrote it.', help: 'Nobody has ever read the help.', home: 'The cards are the other link. I can wait.'};
   if (ITEMS.on) OPENED.items = ITEMS.words.hello;
+  if (MECHS.on) OPENED.mechanics = MECHS.words.hello;
+  if (ART) OPENED.drawings = ART.hello;
   var ALONE = LATER ? ['are you still there? the page says you are', 'i can hear your fan from in here', 'i put a chair next to yours. figuratively', 'i am going to keep writing until you say something', '...', 'you never say anything']
     : ['first customer in a while!! act natural', 'they are reading. they read slowly', 'type the card. type the card. type the card', '...'];
   function say(text){ if (!BOX) return; queue.push(text); type(); }
@@ -695,8 +799,9 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     var i = 0, t = setInterval(function(){ s.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(t); }, 90);
   }
   function opened(p){
-    if (!BOX || seen[p] || !OPENED[p] || live) return;
+    if (!BOX || seen[p] || !OPENED[p] || live || sessionStorage.getItem('said ' + p)) return;
     seen[p] = true;
+    sessionStorage.setItem('said ' + p, 1); // al volver a cargarse la pagina no se repite
     setTimeout(function(){ if (!live) say(OPENED[p]); }, 1100);
   }
   function realShutdown(){
@@ -725,7 +830,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     else if (m === 'code_off') live = false;
     else if (m === 'tasks'){ go('shutdown'); taskList(); }
     else if (m === 'locks') $('odd').classList.add('on');
-    else if (m === 'items'){ stale = true; if (here() === 'items') tell('page shop#items'); } // ha conocido algo nuevo: la pagina ya esta escrita otra vez
+    else if (m === 'items'){ stale = true; if (/^(items|mechanics|drawings)$/.test(here())) tell('page shop#' + here()); } // ha conocido algo nuevo: la pagina ya esta escrita otra vez
   }
   if (BOX){
     document.body.classList.add('boxed');

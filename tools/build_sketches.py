@@ -5,6 +5,7 @@
 Los dibujos son de su Gemini (26/12/2026) y estan en art/raymond/sketch/, sin tocar: lo que ya viene hecho, en negro; lo que hay que dibujar, en
 color. De cada uno sale `assets/shared/images/sketch/<nombre>.png` (se ve tal cual: lo hecho en tinta y lo que falta en rojo claro, para dibujar
 encima) y, en `assets/shared/data/sketches.json`, `done` y `todo`: listas de trazos [x, y, x, y...] en px de la hoja, para puntuar y para el bot.
+Desde el 30/12/2026 no se calca todo lo rojo, sino una parte grande y seguida (`BUDGET`); lo demas ya viene en tinta (el usuario: «bastantes menos lineas rojas»).
 Una imagen con varios dibujos sueltos se parte en `PARTS`, sin tocar la suya.
 Uno nuevo: dejar su .jpg o .png en esa carpeta, ejecutar esto y ponerlo en `song_extras.json` (y en `tools/song_extras.py`).
 Con `--arte`, ademas la hoja y los sonidos (los suyos, de art/raymond/sketch/sonidos/). Con un .png, una lamina con todos para verlos.
@@ -15,6 +16,7 @@ import os
 import random
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -49,6 +51,16 @@ SOURCE = os.path.join(ROOT, 'art', 'raymond', 'sketch')
 AREA = (14, 66, 456, 544)  # donde cae el dibujo en la hoja
 DONE = (58, 54, 66)
 TODO = (240, 112, 112)
+# cuanto se calca de cada uno (30/12/2026, su respuesta A: una parte grande, de unas 16 lineas): px de linea, y el trazo mas corto que vale por si solo
+BUDGET = 1500
+# los que salen en una cancion con poco hueco (9 a 13 s), una parte menor: lo que da tiempo a calcar bien, a unos 95 px por segundo
+SMALL = {850: ('fumo_gohei', 'code_carried_away_4', 'icon_vbuck', 'meme_ciervo_chibi', 'meme_ciervo_saludo'),  # Bake no Hana
+         950: ('fumo_office', 'code_crima_again', 'icon_lol', 'code_carried_away_5', 'meme_number', 'meme_wifi_sakuya'),  # Terminated
+         1200: ('fumo_interview', 'code_best_movie', 'icon_valorant', 'meme_circus', 'meme_tele_abrazo', 'fumo_id_card', 'code_3_forms', 'icon_reimu', 'meme_cirno',
+                'meme_sombrero_ojos')}  # Ievan Polkka BF Mix
+SPECK = 18
+FAR, LEAST = 26, 550  # con LEAST px ya calcados, lo que quede a mas de FAR px de la zona se queda en tinta: nada de trocitos sueltos
+JOIN = 7  # un trocito que une dos trazos rojos tambien es rojo: los cortes salen de los cruces del esqueleto, no del dibujo
 SKIP = ('fumo_angry',)  # no es un dibujo de calcar: es el fumo enfadado de la tienda
 
 
@@ -57,7 +69,7 @@ PARTS = {'icons': {'icon_vbuck': (0, 0, 512, 540), 'icon_reimu': (512, 0, 1024, 
                    'icon_lol': (512, 540, 752, 1024), 'icon_valorant': (752, 540, 1024, 1024)}}
 
 
-def sheet(path, part=None, smooth=False):
+def sheet(path, part=None, smooth=False, budget=BUDGET):
     """La imagen del dibujo (o su trozo) puesta en la hoja (un png del tamano de la hoja) y sus trazos, ya en px de la hoja.
     Con `smooth`, lo que se ve sale de la imagen encogida tal cual y no de los trazos: la letra pequena se lee (los dibujos del 27/12/2026)."""
     image = Image.open(path).convert('RGB')
@@ -94,7 +106,66 @@ def sheet(path, part=None, smooth=False):
         picture = np.dstack([np.array(DONE) * (1 - tint) + np.array(TODO) * tint, np.clip((250 - weak) / 150, 0, 1) * 255]).astype(np.uint8)
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         layer.paste(Image.fromarray(picture, 'RGBA'), (ox, oy))
-    return layer, lines['done'], ordered(lines['todo'])
+    red, rest = part_of(lines['todo'], budget)
+    return inked(layer, red, rest), lines['done'] + rest, ordered(red)
+
+
+def length(line):
+    return sum(math.dist(a, b) for a, b in zip(line, line[1:]))
+
+
+def apart(a, b):
+    """Lo que separa dos trazos."""
+    a, b = np.array(a), np.array(b)
+    return float(np.sqrt(((a[:, None] - b[None]) ** 2).sum(2)).min())
+
+
+def part_of(lines, budget):
+    """La parte que se calca y la que ya viene hecha: desde el trazo mas largo, los que tenga mas cerca hasta llegar a `budget` px."""
+    big = [line for line in sorted(lines, key=length, reverse=True) if length(line) >= SPECK] or lines[:1]
+    left = big[1:]
+    red, total = [big[0]], length(big[0])
+    near = {id(line): apart(line, big[0]) for line in left}
+    while left and total < budget:
+        line = min(left, key=lambda one: near[id(one)] - length(one) * .05)
+        if near[id(line)] > FAR and total >= LEAST:
+            close = [one for one in left if near[id(one)] <= FAR]
+            if not close:
+                break
+            line = min(close, key=lambda one: near[id(one)])
+        left = [one for one in left if one is not line]
+        if total + length(line) > budget * 1.12:
+            continue
+        red.append(line)
+        total += length(line)
+        for one in left:
+            near[id(one)] = min(near[id(one)], apart(one, line))
+    taken = {id(line) for line in red}
+    for line in lines:
+        if id(line) in taken or length(line) >= SPECK:
+            continue
+        ends = [[one for one in red if apart([end], one) <= JOIN] for end in (line[0], line[-1])]
+        if ends[0] and ends[1] and {id(one) for one in ends[0] + ends[1]} != {id(ends[0][0])}:
+            red.append(line)
+            taken.add(id(line))
+    return red, [line for line in lines if id(line) not in taken]
+
+
+def inked(layer, red, rest):
+    """La imagen con en rojo solo lo que se calca: cada px con color es del trazo que tenga mas cerca."""
+    a = np.asarray(layer).astype(float).copy()
+    tint = np.clip((a[..., 0] - a[..., 1] - (DONE[0] - DONE[1])) / (TODO[0] - TODO[1] - (DONE[0] - DONE[1])), 0, 1) * (a[..., 3] > 0)
+    ys, xs = np.nonzero(tint > 0)
+    spots = np.stack([xs + .5, ys + .5], 1)
+
+    def nearest(lines):
+        points = np.array([p for line in lines for p in line] or [(-999, -999)])
+        return np.concatenate([np.sqrt(((chunk[:, None] - points[None]) ** 2).sum(2)).min(1) for chunk in np.array_split(spots, max(1, len(spots) // 2000))])
+    specks = [line for line in rest if length(line) < SPECK and any(apart(line, one) <= JOIN for one in red)]  # un pelo de un trazo rojo: rojo tambien
+    mine, own, other = nearest(red), nearest(specks), nearest([line for line in rest if not any(line is one for one in specks)])
+    off = (np.minimum(mine, own) > other) | ((mine > 9) & (own > 5))
+    a[ys[off], xs[off], :3] = DONE
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
 
 
 def thin(mask):
@@ -187,23 +258,31 @@ def sounds():
                         '-ar', str(RATE), '-ac', '2', '-c:a', 'vorbis', '-strict', '-2', '-q:a', '5', os.path.join(out, name + '.ogg')], check=True)
 
 
+def make(job):
+    key, file, part, smooth = job
+    layer, done, todo = sheet(os.path.join(SOURCE, file), part, smooth, next((px for px, names in SMALL.items() if key in names), BUDGET))
+    layer.save(os.path.join(IMAGES, key + '.png'), optimize=True)
+    flat = lambda lines: [[round(v, 1) for p in s for v in p] for s in lines]
+    return key, layer, {'image': 'sketch/' + key, 'art': True, 'done': flat(done), 'todo': flat(todo)}
+
+
 def main():
     """Los dibujos y sus imagenes en la hoja; con --arte, ademas la hoja y los sonidos; con un .png, una lamina con todos."""
     os.makedirs(IMAGES, exist_ok=True)
     if '--arte' in sys.argv:
         paper()
         sounds()
-    data, layers = {}, {}
-    flat = lambda lines: [[round(v, 1) for p in s for v in p] for s in lines]
+    data, layers, jobs = {}, {}, []
     for file in sorted(os.listdir(SOURCE)):
         name, kind = os.path.splitext(file)
         if name in SKIP or kind.lower() not in ('.jpg', '.png'):
             continue
         for key, part in PARTS.get(name, {name: None}).items():
-            layers[key], done, todo = sheet(os.path.join(SOURCE, file), part, name.startswith('meme_') or key in SHARP)
-            layers[key].save(os.path.join(IMAGES, key + '.png'), optimize=True)
-            data[key] = {'image': 'sketch/' + key, 'art': True, 'done': flat(done), 'todo': flat(todo)}
-            print(key, 'hecho', sum(len(s) // 2 for s in data[key]['done']) * STEP, 'px; por hacer', sum(len(s) // 2 for s in data[key]['todo']) * STEP, 'px')
+            jobs.append((key, file, part, name.startswith('meme_') or key in SHARP))
+    with ProcessPoolExecutor(4) as pool:
+        for key, layer, one in pool.map(make, jobs):
+            layers[key], data[key] = layer, one
+            print('%-24s hecho %6d px; por hacer %3d trazos, %5d px' % (key, sum(len(s) // 2 for s in one['done']) * STEP, len(one['todo']), sum(len(s) // 2 for s in one['todo']) * STEP))
     with open(os.path.join(ROOT, 'assets', 'shared', 'data', 'sketches.json'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('{\n' + ',\n'.join('\t%s: %s' % (json.dumps(k), json.dumps(v, separators=(',', ':'))) for k, v in data.items()) + '\n}\n')
     out = [a for a in sys.argv[1:] if a.endswith('.png')]

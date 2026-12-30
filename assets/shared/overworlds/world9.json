@@ -64,13 +64,13 @@
 				{
 					"type": "bad",
 					"value": 5,
-					"text": "Hit 5 echoes or fewer"
+					"text": "Touch 5 ink notes or fewer"
 				},
 				{
 					"type": "bad",
 					"id": "all",
 					"value": 0,
-					"text": "Don't hit a single echo"
+					"text": "Don't touch a single ink note"
 				}
 			]
 		},
@@ -186,6 +186,7 @@
 			"fps": 0,
 			"name": "Fatality",
 			"song": "fatality",
+			"item": "steam_sale",
 			"week": "fp_sonic_exe",
 			"difficulty": "",
 			"world": "",
@@ -203,9 +204,8 @@
 			"note": "BLUE SCREEN",
 			"missions": [
 				{
-					"type": "gauge",
-					"value": 8,
-					"text": "Never over 8 windows at once"
+					"type": "accuracy",
+					"value": 92
 				},
 				{
 					"type": "nogear"
@@ -276,13 +276,13 @@
 				{
 					"type": "space",
 					"value": 3,
-					"text": "Miss 3 claps or fewer"
+					"text": "Miss 3 middle notes or fewer"
 				},
 				{
 					"type": "space",
 					"id": "all",
 					"value": 0,
-					"text": "Don't miss a single clap"
+					"text": "Don't miss a single middle note"
 				}
 			],
 			"item": "glow_stick"
@@ -320,7 +320,7 @@
 				{
 					"type": "bad",
 					"value": 0,
-					"text": "Don't touch a single spike"
+					"text": "Don't touch a single blue note"
 				},
 				{
 					"type": "combo",

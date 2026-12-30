@@ -1,10 +1,9 @@
 """Dibujos y sonidos propios de las mecanicas de W8 y W9 (23/12/2026). Escribe:
-  assets/shared/images/w8/  door (puerta falsa entreabierta, atlas; Larping the Rooms), nosignal (flechas de estatica, atlas; Static), punch (el
-                            punetazo de Powerscaling) y chop (el golpe de karate de Rempalago)
-  assets/shared/images/w9/  echo (flechas descoloridas, atlas; Looping the Rooms), spike (bola con pinchos, atlas; Konton Boogie), board, board-danger
+  assets/shared/images/w8/  nosignal (flechas de estatica, atlas; Static)
+  assets/shared/images/w9/  spike (bola con pinchos, atlas; Konton Boogie), board, board-danger
                             y row (el tablero de Tetoris y sus filas grises), cursor (el del mando, PadCursor), clap, clap-strum y clap-burst (Fantasy Girl 01),
                             sleep (la oscuridad por los bordes) y eye (el ojo que se cierra, cinco fotogramas; Power Hour)
-  assets/shared/sounds/w8/  door, nosignal    assets/shared/sounds/w9/  echo, spike, row, clear, topout, clap, yawn, wake
+  assets/shared/sounds/w8/  door, nosignal    assets/shared/sounds/w9/  spike, row, clear, topout, clap, yawn, wake
 Uso: python -B tools/build_w8_w9_art.py   (los sonidos, con el ffmpeg de Krita)
 """
 import math
@@ -73,39 +72,6 @@ def arrows():
 
 
 # ---------------------------------------------------------------- W8
-def door():
-    n = 190
-    N = n * S
-    frames = []
-    for f in range(4):
-        img = Image.new('RGBA', (N, N), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        p = lambda x, y: (x * S, y * S)
-        # el marco y lo negro de dentro
-        d.rectangle([*p(30, 14), *p(160, 178)], fill=(118, 98, 40, 255), outline=INK, width=5 * S)
-        d.rectangle([*p(42, 26), *p(148, 178)], fill=(8, 5, 10, 255), outline=INK, width=4 * S)
-        # los ojos, que parpadean (uno de cada cuatro dibujos) y miran a un lado y a otro
-        look = (-3, 0, 3, 0)[f]
-        for x in (112, 134):
-            if f == 3:
-                d.line([p(x - 8, 76), p(x + 8, 76)], fill=(255, 70, 60, 255), width=3 * S)
-                continue
-            d.ellipse([*p(x - 9, 66), *p(x + 9, 86)], fill=(255, 70, 60, 255))
-            d.ellipse([*p(x - 3 + look, 70), *p(x + 3 + look, 82)], fill=(30, 0, 6, 255))
-        teeth = [p(101 + i * 5.6, 104 + (9 if i % 2 else 0)) for i in range(9)]
-        d.line(teeth, fill=(255, 70, 60, 255), width=int(2.6 * S), joint='curve')
-        # la hoja, entreabierta hacia la izquierda
-        leaf = [p(42, 26), p(96, 38), p(96, 172), p(42, 178)]
-        d.polygon(leaf, fill=(232, 196, 84, 255))
-        d.polygon([p(42, 26), p(50, 28), p(50, 177), p(42, 178)], fill=(190, 152, 54, 255))
-        for a, b in ((44, 88), (104, 160)):
-            d.polygon([p(56, a), p(88, a + 5), p(88, b - 2), p(56, b)], fill=(204, 166, 62, 255), outline=(140, 108, 34, 255), width=int(2.6 * S))
-        d.line(leaf + [leaf[0]], fill=INK, width=5 * S, joint='curve')
-        d.ellipse([*p(82, 92), *p(93, 103)], fill=(250, 244, 210, 255), outline=INK, width=int(2.4 * S))
-        frames.append(outline(img.resize((n, n), Image.LANCZOS), (255, 246, 200), 9, (200, 20, 20)))
-    same_for_all('w8/door', frames)
-
-
 def shaped(name, paint, ring, glow, frames=4):
     """Las flechas de siempre rellenas con `paint(w, h, cuadro, color)`, con borde y resplandor."""
     pad = 12
@@ -154,79 +120,7 @@ def nosignal():
     shaped('w8/nosignal', paint, (240, 240, 240), (255, 30, 30))
 
 
-def punch():
-    n, m = 210 * S, 140 * S
-    p = lambda x, y: (x * S, y * S)
-    # el puno amarillo de Bob, hacia la derecha
-    img = Image.new('RGBA', (n, m), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    skin, shade, light = (255, 214, 62, 255), (214, 154, 30, 255), (255, 240, 150, 255)
-    shapes = [((60, 70), (104, 70), 24), ((116, 54), (130, 54), 36), ((116, 84), (130, 84), 36)]
-    knuckles = [(156, 38, 19), (162, 60, 19), (161, 82, 19), (154, 103, 18)]
-    for grow, color in ((5, INK), (0, skin)):
-        for a, b, r in shapes:
-            capsule(d, p(*a), p(*b), (r + grow) * S, color)
-        for x, y, r in knuckles:
-            d.ellipse([*p(x - r - grow, y - r - grow), *p(x + r + grow, y + r + grow)], fill=color)
-    for x, y in ((156, 49), (161, 71), (158, 93)):
-        d.line([p(x - 24, y), p(x + 14, y)], fill=shade, width=int(3.4 * S))
-    capsule(d, p(112, 88), p(140, 74), 13.5 * S, INK)
-    capsule(d, p(112, 88), p(140, 74), 9.5 * S, skin)
-    for x, y in ((162, 30), (169, 53), (168, 75)):
-        d.ellipse([*p(x - 5, y - 4), *p(x + 3, y + 3)], fill=light)
-    # el aura de Fleetway y las rayas de velocidad
-    aura = Image.new('RGBA', (n, m), (255, 120, 20, 0))
-    aura.putalpha(img.getchannel('A').filter(ImageFilter.GaussianBlur(8 * S)).point(lambda v: min(255, int(v * 1.1))))
-    speed = ImageDraw.Draw(aura)
-    for y, x0 in ((44, 14), (62, 4), (80, 10), (98, 20)):
-        capsule(speed, p(x0, y), p(x0 + 34, y), 2.4 * S, (255, 244, 180, 255))
-    aura.alpha_composite(img)
-    save(aura, 'w8/punch.png', (210, 140))
-
-    # el canto de la mano, con su arco blanco
-    n, m = 200 * S, 160 * S
-    arc = Image.new('RGBA', (n, m), (0, 0, 0, 0))
-    a = ImageDraw.Draw(arc)
-    for k in range(26):
-        t = k / 25
-        ang = math.radians(-118 + t * 150)
-        x, y = 74 + math.cos(ang) * 92, 92 + math.sin(ang) * 66
-        r = 3 + 13 * math.sin(t * math.pi) ** 0.8
-        a.ellipse([*p(x - r, y - r), *p(x + r, y + r)], fill=(170, 226, 255, int(40 + 190 * t)))
-    arc = arc.filter(ImageFilter.GaussianBlur(1.5 * S))
-    img = Image.new('RGBA', (n, m), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    skin, shade = (246, 200, 150, 255), (196, 138, 96, 255)
-    fingers = [((86, 82), (146, 74), 11), ((86, 96), (152, 94), 11), ((86, 109), (144, 112), 10)]
-    for grow, color in ((4.6, INK), (0, skin)):
-        capsule(d, p(38, 96), p(80, 95), (15 + grow) * S, color)
-        capsule(d, p(78, 88), p(94, 102), (21 + grow) * S, color)
-        for q, b, r in fingers:
-            capsule(d, p(*q), p(*b), (r + grow) * S, color)
-        capsule(d, p(84, 78), p(108, 60), (8 + grow) * S, color)
-    for y in (86, 103):
-        d.line([p(100, y), p(140, y - 1)], fill=shade, width=int(3 * S))
-    # la muneca del gi, blanca con su cinta
-    d.polygon([p(16, 72), p(54, 76), p(54, 118), p(16, 122)], fill=(244, 246, 250, 255), outline=INK, width=int(4.6 * S))
-    d.line([p(46, 78), p(46, 116)], fill=(200, 40, 44, 255), width=5 * S)
-    arc.alpha_composite(img)
-    save(arc, 'w8/chop.png', (200, 160))
-
-
 # ---------------------------------------------------------------- W9
-def echo():
-    def paint(w, h, f, color):
-        yy, xx = np.mgrid[0:h, 0:w]
-        t = yy / h
-        wave = 0.5 + 0.5 * np.sin((np.hypot(xx - w / 2, yy - h / 2) / 9.0) - f * math.pi / 2)  # ondas que salen del centro
-        a, b = np.array([246, 230, 182]), np.array([196, 160, 96])
-        col = a[None, None] * (1 - t[..., None]) + b[None, None] * t[..., None]
-        col = col * (0.72 + 0.28 * wave[..., None])
-        return Image.fromarray(np.clip(col, 0, 255).astype(np.uint8), 'RGB')
-
-    shaped('w9/echo', paint, (255, 250, 226), (120, 84, 30))
-
-
 def spike():
     n = 190
     N = n * S
@@ -401,10 +295,6 @@ def sounds():
     t = time(0.4)
     gate = 0.55 + 0.45 * np.sign(np.sin(math.tau * 31 * t))
     sound('w8/nosignal.ogg', peak(band(len(t), 4200, 0.9) * gate * np.exp(-t * 6) + 0.25 * np.sign(np.sin(math.tau * 118 * t)) * np.exp(-t * 9), 0.5))
-    # el eco: una nota que se repite cada vez mas floja y desafinada
-    t = time(0.9)
-    x = sum(np.where(t > k * 0.17, np.sin(math.tau * 392 * 0.965 ** k * np.maximum(0, t - k * 0.17)) * np.exp(-np.maximum(0, t - k * 0.17) * 13), 0) * 0.62 ** k for k in range(5))
-    sound('w9/echo.ogg', peak(x, 0.5))
     # el pinchazo
     t = time(0.3)
     sound('w9/spike.ogg', peak(sweep(2600 * np.exp(-t * 22) + 240) * np.exp(-t * 18) + 0.5 * band(len(t), 5200, 0.4) * np.exp(-t * 60), 0.6))
@@ -430,10 +320,7 @@ def sounds():
 
 
 if __name__ == '__main__':
-    door()
     nosignal()
-    punch()
-    echo()
     spike()
     tetoris()
     cursor()

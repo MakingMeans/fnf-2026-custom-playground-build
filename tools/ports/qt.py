@@ -44,6 +44,8 @@ WEEK = 'fp_qt'
 ZOOM = 0.86
 CHARS = {'kb': 'qt-kb', 'kb-404-angry': 'qt-kb-404-angry', 'bf': 'qt-bf', 'bf-404': 'qt-bf-404',
          'gf': 'qt-gf', 'gf-404': 'qt-gf-404'}
+# quien canta (él, 30/12/2026): el BF y la GF de Mario's Madness; los del mod (qt-bf y qt-gf) siguen hechos, pero solo salen sus 404
+SINGERS = {**CHARS, 'bf': 'bf', 'gf': 'gf-mm'}
 ICONS = {'kb': 'qt-kb'}  # bf y gf: los de siempre (iguales)
 # solo las animaciones que usa Termination (las demás, fuera del atlas): BF sin hey, attack, pre-attack ni scared
 # (las del modo historia), GF sin cheer, notas ni pelo; los "404" no mueren (el game over usa qt-bf)
@@ -127,7 +129,7 @@ def convert_events(events):
         for ev in lst:
             name, v1, v2 = ev[0], ev[1], ev[2]
             if name == 'Change Character OPTIONAL':
-                new.append(['Change Character', v1, CHARS.get(v2, v2)])
+                new.append(['Change Character', v1, SINGERS.get(v2, v2)])
             else:
                 new.append([name, v1, v2])
         out.append([time, new])
@@ -140,10 +142,10 @@ def write_chart():
     song = chart['song']
     song['song'] = 'Termination'
     song['stage'] = STAGE
-    song['player1'] = CHARS['bf']
+    song['player1'] = SINGERS['bf']
     song['player2'] = CHARS['kb']
-    song['gfVersion'] = CHARS['gf']
-    song['gameOverChar'] = CHARS['bf']  # su game over usa el BF de la calle (con sus animaciones de muerte)
+    song['gfVersion'] = SINGERS['gf']
+    song['gameOverChar'] = 'bf-mm-dead'  # en el mod, el BF de la calle con sus animaciones de muerte
     song.pop('player3', None)
     song['events'] = convert_events(song.get('events', []))
     cn.write_json(dst('data', 'termination', 'termination-hard.json'), chart)

@@ -55,6 +55,20 @@
 			{"who": "player", "face": "happy", "text": "Then the hat can dodge too, ze!"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "Okay, okay, you win, the meadow is yours, I only work here"},
+			{"who": "player", "face": "neutral", "text": "You said you were a god"},
+			{"who": "boss", "face": "worried", "text": "On weekdays, yes, on weekends I'm mostly a frog"},
+			{"who": "player", "face": "confident", "text": "Then hop along, and leave the puddles where they were"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "Ow, my hat, you hit it right in the feelings"},
+			{"who": "player", "face": "happy", "text": "Told ya the hat should've dodged, ze"},
+			{"who": "boss", "face": "confused", "text": "It was looking at a fly, it does that"},
+			{"who": "player", "face": "worried", "text": "...It eats flies?"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 330, "time": 30, "drift": 60, "every": 3.1, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH_SUWAKO_WEAVE", "SH_SUWAKO_CROAK"]},
 		{"bar": 0, "name": "Earth Sign \"Puddle Jumping Season\"", "hp": 340, "time": 35, "drift": 50, "every": 2.9, "moveAt": 1.0, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH_SUWAKO_HOPPERS", "SH_SUWAKO_DRIZZLE"]},

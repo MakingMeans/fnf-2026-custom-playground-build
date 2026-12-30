@@ -407,18 +407,6 @@
 			"color": "red"
 		}
 	],
-	"powerscaling": [
-		{
-			"time": 88621.6,
-			"lane": 0,
-			"color": "brown"
-		},
-		{
-			"time": 183810.8,
-			"lane": 2,
-			"color": "brown"
-		}
-	],
 	"rempalago": [
 		{
 			"time": 164918.9,
@@ -1050,12 +1038,12 @@
 		{
 			"time": 65447.3,
 			"lane": 1,
-			"color": "brown"
+			"color": "purple"
 		},
 		{
-			"time": 177000.0,
+			"time": 147158.0,
 			"lane": 3,
-			"color": "brown"
+			"color": "purple"
 		}
 	],
 	"triple-trouble": [

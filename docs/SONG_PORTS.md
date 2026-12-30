@@ -12,6 +12,7 @@ actualiza):
 
 ```
 python tools/ports/yararara.py [carpeta del mod]
+python tools/ports/ochame_kinou.py [carpeta del mod]            (Ochame Kinou; necesita Pillow)
 python tools/ports/mario_madness.py [carpeta assets del mod]   (Last Course, Bad Day y Golden Land; necesita Pillow)
 python tools/ports/sonic_exe.py [carpeta sanic] [--only=<canción>]   (chaos, endless-us, endless-jp...; necesita Pillow)
 python tools/ports/world_of_chaos.py [carpeta clubpe]          (World of Chaos; necesita Pillow)
@@ -116,7 +117,8 @@ yararara no tiene pausa propia (su mod no traía ninguna). Capturas: `run_songte
 
 - **Icono de BF**: los jugables que llevaban el icono de siempre usan el de BF de Mario's Madness (`images/icons/icon-bf-mm.png`, `healthicon` «bf-mm»; 48
   personajes). El «bf» de siempre no se ha tocado. Se quedan con «bf» los de **Akage** (su barra dibuja un icono animado propio) y los de **Fatality** (su
-  barra tiene el suyo). `bf-pixel` se queda en las canciones pixel. Pibby y Sonic.exe traen un BF propio para todo su mod (`icon-bf`), que nunca se importó.
+  barra tiene el suyo). `bf-pixel` se queda en las canciones pixel. Pibby trae un BF propio para todo su mod (`icon-bf`), que nunca se importó. El de Sonic.exe es
+  `you-cant-run-bf`: Hellbent y Godspeed, que llevaban «bf-mm», lo usan desde el 30/12/2026, como en el mod.
 - **Sin colores de serie**: ningún personaje se queda con el rojo, el verde (102,255,51) o el gris de Psych salvo que su icono sea de ese color (Fatality,
   Paranoia, Papyrus, Kris). Cada barra lleva el color dominante de su icono; a mano donde quedaba mal (Whitty, más claro que su azul marino; Vamp, el
   blanco de su pelo; Yararara, el carmesí; Mark, sin icono propio, su piel) y donde los dos lados salían iguales (Paracetamol, Pop-a-Corn, Miles de Likes,
@@ -138,7 +140,7 @@ La regla suya: de cada mod, **el chart de hard**. Comparados todos con el origin
 El BF de Mario's Madness trae otras cuatro poses para cantar (COOLLEFT, COOLDOWN, COOLUP y COOLRIGHT). **De vez en cuando canta una frase entera con ellas**: `backend/AltPhrases.hx`, y `data/alt_phrases.json` dice en
 qué canciones y cada cuántas frases (de tres en tres; en Lo-Fight y su Erect, de cuatro en cuatro).
 
-- **Trece canciones**: Flowering Night, Lunadial, Night of Nights, Scarlet, Parasite, Shotgun Shell, Ballistic, Casanova, Lo-Fight, Lo-Fight Erect, Overhead, Vamp y Violent. **Overhead Erect** ya las llevaba en su chart y no cambia. El BF de Vs Sonic.exe también trae las suyas (`-alt`): Yourself, Too Slow y otras las llevan en el chart, y Fate, por esta tabla (27/12/2026).
+- **Catorce canciones**: Ochame Kinou (30/12/2026), Flowering Night, Lunadial, Night of Nights, Scarlet, Parasite, Shotgun Shell, Ballistic, Casanova, Lo-Fight, Lo-Fight Erect, Overhead, Vamp y Violent. **Overhead Erect** ya las llevaba en su chart y no cambia. El BF de Vs Sonic.exe también trae las suyas (`-alt`): Yourself, Too Slow y otras las llevan en el chart, y Fate, por esta tabla (27/12/2026).
 - **Al coger un chart nuevo, ponerlas también si el BF las tiene** (él, 26/12/2026): basta con la línea de `alt_phrases.json`, que las frases salen del chart.
 - Una frase acaba en un silencio de 6 pasos, o a los 64. **Salen siempre en el mismo sitio** (del chart, no del azar).
 - **Solo cambia el dibujo**: ni notas, ni puntos, ni fallos (no hay poses «alt» de fallo: falla como siempre). Si una nota ya pide otra pose, manda la suya; si el personaje no tiene esas poses, canta como siempre.
@@ -156,7 +158,7 @@ qué canciones y cada cuántas frases (de tres en tres; en Lo-Fight y su Erect, 
 - **Glitcher 2026 Ver.**: al cambiar de color se carga otro BF y se quedaba sin la luz del escenario; ahora la lleva (`HexStage.createPost`).
 - **Machine Love**, diez captchas. **Birdbrain**, los pájaros por encima de las flechas. **Retry Now**, las notas escondidas asoman 0,38 s antes y se ven enteras a los 0,26 s.
 - **Overhead y su Erect**: la bomba se esquiva con la pose de BF (no salta) y no vuelve a Whitty; aviso y sonido de Last Course; si da, −65 % (las dos primeras, que enseñan, no matan); fuera la farola y, en su sitio, barras negras arriba y abajo. Mientras cae, la cámara se
-  acerca a BF (`SpaceAttacks.peek`, mío). Ballistic sigue devolviendo las suyas.
+  acerca a BF (`SpaceAttacks.peek`, mío). **Ballistic**, igual desde el 30/12/2026 (él): antes se devolvían, quitaban un 12 % y acortaban la mecha un 18 %; la mecha se queda, solo con los fallos y las rachas.
 
 ## yararara (mundo 1, primer nivel)
 
@@ -302,7 +304,9 @@ Lo que hacía el motor del mod, y sus scripts globales, está en Haxe:
 - 7 notas "emerald" opcionales: cada una vuela hacia BF y se enciende abajo, junto a la barra. Con las
   7, BF se vuelve Super y Fleetway cambia sus frases. **Es la salida secreta del nivel en el mapa**
   (modo de salida secreta "canción": `OverworldState.songSecret`).
-- Láser ("Eat this!"): se esquiva con la tecla de esquivar en el último segundo; si pilla, BF muere.
+- Láser ("Eat this!"): se esquiva con la tecla de esquivar en el último segundo; si pilla, BF muere. **Medido contra el mod el 30/12/2026** (su `chaosEvent.lua` y su vídeo): dos veces, a los 20,21 s y a los 126,32 s; el disparo llega 0,947 s después (tres pulsos),
+  la cara grande de Fleetway solo sale la primera vez, un pulso después de la tecla, y se pone roja justo en el disparo. Aquí, igual, pero con tres arreglos: el disparo va con la posición de la canción y no con un temporizador, la imagen (39 MB de textura) se dibuja una vez al cargar, por si diera un tirón al salir,
+  y **la tecla sale dos pulsos antes que en el mod** (0,63 s; se puede pulsar desde entonces).
 - Game over: BF hecho ceniza y Fleetway dice una de sus 12 frases, con subtítulo; la música baja
   mientras habla. Reintentar: destello rojo.
 
@@ -361,6 +365,7 @@ Cuenta atrás y calificaciones del mod con `"stageUI": "woc"` (`images/wocUI/`);
 salen en el mundo, como en Codename (nodo `ratings` del escenario).
 
 Diferencias con el mod, todas a propósito:
+- Dificultad 5 (él, 29/12/2026; antes, 2) y, desde el 30/12/2026, sin las flechas negras que llevaba en el mapa.
 - Al acabar, la canción vuelve al mapa (o a Freeplay) como las demás; el mod iba al menú principal.
 - "Salir" de la pausa y BACK en el game over también vuelven al mapa.
 - En downscroll Codename volteaba toda la cámara del HUD; aquí solo se mueven la barra, los iconos y
@@ -442,15 +447,20 @@ que se dibujan a 0.1, de 256 MB a 4) con los offsets corregidos (`texture_fit.co
   hacen daño; la colisión de verdad está en Pendientes), diálogos con retratos, tarjetas de hechizo (Lavatein,
   Kagome, Maze of Love, Four of a Kind con 4 clones), siluetas, vídeo (precargado en silencio) y `HakureiGameOver`.
   `objects/HakureiHUD.hx` (estrellas de vida y de bomba, puntuación), `substates/HakureiPauseSubState.hx`.
-- Vida "Lunatic" (decisión del usuario), suavizada el 16/12/2026 tras su revisión: **7 estrellas** al empezar (el mod, 5;
-  `START_STARS`), cada fallo quita una (7 fallos = muerte) y, al perderla, suena el golpe de Touhou (`danmaku/death`, de
+- Vida "Lunatic" (decisión del usuario): **5 estrellas** al empezar, como en el mod (él, 29/12/2026; del 16/12 al 30/12,
+  7; `START_STARS`), cada fallo quita una (5 fallos = muerte) y, al perderla, suena el golpe de Touhou (`danmaku/death`, de
   Touhou 10) y hay **2 s de invulnerabilidad** (`INVULN_TIME`: las estrellas parpadean y los fallos y balas no quitan
   otra). Cartas (`CardLife`): la azul hace que tocar una `danmaku_NOTE` no quite nada y la café salva la última estrella
   una vez; la verde y la roja, por `healthGain`/`healthLoss`. Las notas
   normales no curan; `danmaku_NOTE` hay que evitarla (tocarla quita una estrella), `power_NOTE` da una. Una nota
   larga fallada cuenta una sola vez (el escenario cobra el daño: Psych con "Guitar Hero sustains" no lo hacía).
-- **Bomba con ESPACIO** (acción `dodge`), 3 usos: tarjeta de Reimu y ola blanca, borra las balas, no salen nuevas en
-  3 s y **mientras dura los fallos no quitan vida** (las estrellas laten). Junto a las bombas sale `[SPACE]`.
+- **Bomba con ESPACIO** (acción `dodge`), 3 usos: ola blanca, borra las balas y durante 3 s no salen nuevas ni los fallos
+  quitan vida (las estrellas laten). Desde el 30/12/2026 (él, 29/12):
+  - Entra **como las tarjetas de Flandre**: el dibujo de Reimu, por la izquierda, y el nombre, `Spirit Sign "Fantasy Seal"`
+    (`hakurei_bomb` en `game_lines.json`), en el marco y en el HUD.
+  - Dura 3 s y, al acabar, **5 más hasta poder tirar otra** (`BOMB_TIME`, `BOMB_WAIT`): mientras, las estrellas verdes están apagadas.
+  - **Deathbomb**: tirarla en los 0,3 s de después de perder una estrella la devuelve (`DEATHBOMB`), también la última.
+  - Fuera el `[SPACE]`. Lo explica el cartel de antes de empezar, `HakureiNotice` (`docs/specs/mechanics-notices.md`).
 - Diálogos: el retrato que no habla queda gris y al 0,6 de alfa (16/12/2026). `FlxTween.color` también pone en el sprite
   el alfa del color, y `sprite.color` no lleva alfa: con los dos tweens a la vez el retrato acababa opaco. Ahora el alfa va
   dentro de los colores (`HakureiStage.tintPortrait`, como el `doTweenColor` de Psych). El mismo fallo dejaba opacas las
@@ -503,7 +513,7 @@ Ultra Field era el motor. El mod corre sobre **Codename Engine 0.1.0** (la versi
 | Filas de flechas | Centradas en 1/4 y 3/4 de la pantalla | 4 px a la izquierda | Como el mod |
 
 Distinto a propósito: lo que él decidió (Blue y Orange de Ultra Field quitan el doble; la larga que se deja pasar entera no cuenta, y soltarla es un solo fallo), sin cuenta atrás, y nuestras mecánicas, cartas y objetos encima. El **paso fijo** de flixel
-(cámara lenta si no se llega a los FPS puestos) sigue como en todo el juego: solo se quitó en las diez de Dustin' (él, 27 y 28/12/2026).
+(cámara lenta si no se llega a los FPS puestos) está quitado, como en su mod, desde el 30/12/2026 (él): antes solo en las diez de Dustin' (28/12/2026).
 
 **Vídeos con los que comparar** (YouTube, vídeo = canción + desfase): Ultra Field, `EqrUGBtUUr4` (+2,1); Mondaylovania, `TSkVNf6tYsY` (+2,4); Cat Patella, `xugZQPwHjvE` (+2,55); Cataclysm, `n1vfaio6ZjA` (+0,38).
 
@@ -527,11 +537,15 @@ pero es de otro mod, sigue como estaba (`modFeel`). Ordenado por lo que más se 
 | Golpes de zoom por pulso | Solo si el zoom no pasa de 0,015 sobre el suyo | Hasta 1,35: 182 s de más en Broken Reality, 70 en Kinemorto, 36 en Perseverance, 34 en Heatwave | Como el mod |
 | Vida que quitan las notas del rival (Broken Reality) | 0,12 s de bajada por nota y por trozo de larga; las largas se parten con el BPM **del principio** (120: trozos de 125 ms) aunque a los 16 s pase a 180 | Trozos de 83 ms: 3072 en vez de 2559. No dejaba de bajar en toda la fase, y en el mod para, por ejemplo, de 122 a 130 s (la barra se pone azul) | Como el mod (`modPieces`, `pieceShare`) |
 | Flecha del rival encendida | Medio pulso | Un paso y cuarto | Como el mod |
+| Largas de los que cantan aparte (Undyne en Cornered, los fantasmas de The Uprising...) | Cada trozo vuelve a empezar la pose, como en BF y el rival | Se quedaban en el último dibujo | Como el mod (`singers.repeats`, 30/12/2026) |
+| Pose de fallo | Dura lo mismo que la de una nota (`holdTime`) | Hasta que acababa su animación | Como el mod (`Character.holdMiss`, 30/12/2026) |
 | Velocidad de la cámara al cambiarla | Al instante | Un fotograma tarde: si a la vez cambiaba el foco, la cámara daba un salto con la velocidad vieja (The Uprising a los 36,9, 113,2, 118,2, 128 y 132,9 s; a los 128 se perdía el paneo entero) | Como el mod |
 | Cambio de sentido (Broken Reality) | Las flechas dan un respingo a mitad | Seguido | Como el mod (`tweenNotes`) |
 
 Iguales ya antes, comprobado número a número: velocidad y BPM de los diez charts, tamaño (0,65), separación y altura de las flechas, opacidad de las largas (0,6), asomo de
 la cámara (15 px y 0,3°), suavizado de cámara y de zoom, calificaciones junto a la flecha, voz a cero al fallar y pulsar sin nota (no pasa nada).
+**La vuelta al reposo también** (30/12/2026, leído en `Character.hx` de la etiqueta v1.0.1 y en los XML del mod): en este motor un personaje vuelve en cuanto pasa su `holdTime`, sin esperar al pulso, y baila
+cada dos pulsos. Volver solo en el pulso es de Codename 0.1.0, el de Gorefield; aquí se había dado por hecho que era igual y no lo es.
 
 Distinto a propósito:
 - **Una larga que se deja pasar entera no cuenta** (él, 24/12/2026): en el mod quita vida y suma un fallo por trozo. Y soltarla cuenta un fallo, no uno por trozo: si no, las
@@ -655,14 +669,14 @@ inglés. El símbolo `idle` de Metal se renombra (`idle-symbol`) para que flxani
     además ~50 px más a la derecha, como en el vídeo del mod. Sin ajuste a mano.
   - Lo que no cambia: la bola de Metal que se ve alargada es un fotograma de estiramiento de su `outro` (igual en el mod).
 - **Cámara mirando al suelo en 1:57** (apuntado por el usuario, 28/12/2026): el `cameracenter true` del mod no lleva la
-  cámara al punto de `cameraSettings.json` (900, 760 a 1,2) sino a otro mucho más abierto, **(954, 570) a 0,75**, en sus tres
+  cámara al punto de `cameraSettings.json` (900, 760 a 1,2) sino a otro mucho más abierto, **(950, 570) a 0,75**, en sus tres
   tramos (1:49-2:00, 4:19-4:29 y 5:44-final). Está compilado en el exe: medido en el vídeo con las luces y los tubos del
   fondo. Los `Tweening Camera` de 1:57 parten de ahí; con el punto de `cameraSettings` quedábamos 190 px más abajo. El
   arranque (`MiddleCamera`, 0:00-0:13) sí usa el de `cameraSettings`. `NCDStage.eventCalled` (`WIDE_X/Y/ZOOM`), que
   sustituye al parche del 16/12 (solo el último tramo, a 0,8 y sin mover el centro).
 - **Metal quieto cuando canta Amy** (apuntado por el usuario, 28/12/2026), sin cambios: comparado con el vídeo, el mod hace lo mismo.
 - **Comparada otra vez (28/12/2026)** con `l5huOGmkUqo` (vídeo = canción − 0,1 s): las letras verdes de la tele se salían y tapaban la pared (el atlas lleva una máscara que flxanimate no aplica: va recortado);
-  las calificaciones y los números son los del mod (`SonicRatings`, en todas las de Vs Sonic.exe); el plano abierto, en (942, 566) a 0,755. Tras `sonic_exe.py --only=found-you` hay que
+  las calificaciones y los números son los del mod (`SonicRatings`, en todas las de Vs Sonic.exe); el plano abierto, en (950, 570) a 0,75. Tras `sonic_exe.py --only=found-you` hay que
   pasar `found_you_extras.py`. El rótulo del segundo 13,3 está en el guion de nuestra copia; el vídeo es de otra versión. El tamaño del pixelado final no se puede comparar: depende de la resolución de quien grabó.
 
 ### No Party (Mario's Madness V2)
@@ -1004,6 +1018,9 @@ van por encima del HUD.
   nombra al primer BF, pero `lossSFX` es de `PlayState` y se queda puesto el resto de la canción.
 - Sección de alma invisible (25/12/2026): la del hueco de 347 a 361 s (verde) quedaba debajo del vídeo `cinematic-2`, que está en `camOther`
   y se carga a mitad de canción. `SoulPhase.open` sube ahora la caja por encima de lo que haya (vale para cualquier canción).
+- **Velocidad con tope 3,5** (él, 29/12/2026: «bajar un poco la velocidad, o al menos en las partes más rápidas»). El mod: 3,1, 3,7, 2,7, 3, 3,74, 4,1, 3,4,
+  3,75 y 4,15; aquí: 2,9, 3,3, 2,7, 3, 3,35, 3,5, 3,4, 3,35 y 3,5. Las notas no se tocan. **Reejecutar el port los deja como en el mod.**
+- **Lasañas negras** con el borde claro (`build_mechanics_art.charred`), las de las notas y las que distraen, y el alma roja solo con Gaster Blasters (30/12/2026, él).
 - Probada entera en botplay sin errores (peor segundo 60 FPS), pausa y game over con reintentar. 16/12/2026, con la
   caché en GPU: 144 FPS (peor segundo 127), pico 1.099 MB en uso y 1.663 MB privados.
 
@@ -1062,10 +1079,12 @@ compilado en `VsOurpleGuy.exe` y su código no es público: lo que hacía el exe
 cinco escenarios `ourple-lore`, `ourple-jrs`, `ourple-dismantle`, `ourple-terminated`, `ourple-bite`) a partir de sus
 imágenes y de las cadenas del exe; el resto son los Lua del mod adaptados a Psych 1.0 (`stages/ourple-*.lua` y, los eventos
 y scripts de cada canción, en `data/<canción>/`).
-- **HUD pixel** (`pixelHUD` y `timeBars` del mod): flechas de 14 px a ×8 (`daPixelZoom` 8 mientras dura la canción; las
-  calificaciones se dejan a ×6), barra de tiempo con las cabezas de cada canción y relleno del color del rival, barra de
-  vida pixel con dos pizzas, puntuación con `DIGILF__.TTF` ("Score: X | Misses: Y") y 5 estrellas (más del 50, 60, 70, 80 y
-  90 %). Sin salpicaduras ni cuenta atrás: rótulo con la música de cada canción.
+- **HUD, comparado con el exe desmontado (30/12/2026, él: «las barras de vida de Ourple Guy no son fieles»)**. El mod lleva dos: el pixel (`pixelHUD`), solo si el escenario pide
+  `isPixelStage`, y el normal. **Los cinco escenarios lo llevan a `false`**, así que lo que se ve en el mod es siempre el normal; aquí cuatro canciones salían con el pixel. Ahora (`OurpleStage.styleHud`):
+  contorno a mano de 550×30 con el relleno de los colores de cada uno, una pizza detrás de cada icono, **iconos fijos en las puntas** (no siguen a la vida), cinco estrellas que se encienden según el
+  `starCheck` del exe, «Score:» y el número arriba, y la barra de tiempo de cada canción con su marco encima. Flechas y notas a precisión normal (`images/ourple/NOTE_assets`), con sus chispas
+  (`ourple/noteSplashes`); la calificación sale junto al icono de la derecha, sin números de combo, y es dorada (`ourpleUI/sick100`) mientras todo sean SICK. La cámara se inclina 5 px hacia la nota.
+  Presentación, la de por defecto (`songcard.json`, `jukebox`; él, 30/12/2026), también en Bite.
 - **Eventos del exe**: `tweenZoom` ("zoom,tiempo[,se queda]"), `setNotePosition` (`swap`/`middle`; no con la carta morada),
   `PlayVideoSprite` (precargado y quieto en el segundo 0, encima de todo), `dismantledShader` (`crtmatrix.frag`), mosaico
   (`mosaic.frag`, ligado al sprite `pixel` del Lua) y `beatsPerZoom` (golpe de cámara cada N pulsos; lo cambian los charts
@@ -1101,15 +1120,12 @@ y scripts de cada canción, en `data/<canción>/`).
   mod (su game over falso deja `camGame` a alpha 0).
 - Pendiente de prueba a mano: el ratón de Bite (puertas, luces, nariz, pausa, saltar y sonido).
 - **Revisión del usuario (16/12/2026)**:
-  - Barra de vida pixel: los rellenos de `objects/Bar` se hacían al tamaño de la barra de Psych (601×19) y, escalados al
-    marco del mod, su recorte (en píxeles de la imagen) solo pintaba 2/3; `OurpleStage.styleHud` los rehace al tamaño del
-    marco (vale para Lore, Midnight, Dismantle y Terminated).
+  - Barra de vida: los rellenos de `objects/Bar` se hacían al tamaño de la barra de Psych (601×19) y, escalados al marco del mod, su recorte (en píxeles de la imagen) solo pintaba 2/3;
+    `OurpleStage.styleHud` los rehace a su tamaño.
   - Terminated: mientras canta GF (notas del jugador con `gfNote`: sus secciones y "GF Sing") las flechas del jugador y
     las del rival cambian de lado (0,35 s, desde 0,6 s antes de su primera nota hasta medio camino a la siguiente de BF).
     No con la carta morada ni con middlescroll.
-  - Bite: en el mod no es pixel (`bite.json`, `isPixelStage: false`): `stageUI` "ourple" con las flechas normales del mod
-    (`images/ourple/NOTE_assets`) y sus calificaciones ("YEAH!") y números (`images/ourpleUI/`), a precisión normal.
-    Markiplier va en su propia cámara entre el HUD y camOther (copia la de juego): encima de las flechas y del negro de
+  - Bite: Markiplier va en su propia cámara entre el HUD y camOther (copia la de juego): encima de las flechas y del negro de
     las 6 AM, que ya no lo tapa.
   - Probadas enteras en botplay sin errores: Terminated 63 FPS el peor segundo (al empezar) / 481 MB; Bite 139 / 682 MB.
 
@@ -1148,7 +1164,8 @@ escenario es una clase propia: `PowerscalingStage` (`bikini-bob-cave`), `Paracet
 - **Texturas**: imágenes sueltas recortadas a lo dibujado y reducidas solo hasta la resolución a la que se ven (bikini.json
   "textures"; `BikiniStage.setFitScale` las coloca igual), atlas con `texture_fit.py`.
 - **Powerscaling**: cueva con Bob volando, viñetas de cómic en su cámara, el espacio con capas que se mueven (setSpaceSpeed),
-  pelea final; vídeo `tortilla_de_overdue`. El `FlxTween.quadOut` del mod (no existe) va lineal.
+  pelea final; vídeo `tortilla_de_overdue`. El `FlxTween.quadOut` del mod (no existe) va lineal. **Patricio, el del fondo, se mueve** (él, 30/12/2026: salía quieto en su primer dibujo; su atlas se llama `idle` y no se le estaba dando esa animación).
+  Desde el 30/12/2026 ya no hay puñetazos ni nada con ESPACIO (él): en su lugar, tramos sin cura y tramos en los que la vida baja sola (`docs/specs/songs.md`).
 - **Paracetamol**: bloom al ritmo, Perlita, el portátil rojo, los antibióticos al azar (`antibioticos.json`), letras de
   apendicitis, pilares, pantalla partida, susto, pilares que se mueven con la cámara temblando; 1 de cada 12 veces, si ya
   hay puntuación, "shiny" (shader yellow). Game over: el vídeo de créditos (reintentar lo corta). Diferencias a propósito:
@@ -1346,7 +1363,7 @@ De cada canción, comparando guion y XML:
   Las filas de Shaggy y Mattpants son dos cámaras (`oppCam`, `mttCam`, como `camStrumOpp` y `camStrumMtt`): al cambiar, una sale en 0,25 s mientras la otra entra en 0,5, y las notas del que
   aún no canta no se ven venir. Antes era una sola fila que salía y después volvía, y durante medio segundo no se veía ninguna.
 - **Largas de los personajes extra** (los que cantan con `ExtraSingers`): en Codename cada trozo de una larga, uno por paso, vuelve a empezar la animación. Psych ya lo hace con BF y el rival, pero ellos se quedaban en
-  el último dibujo: a Mattpants (Rempalago) no se le veían el rayo ni el portal. Lo enciende `ExtraSingers.repeats`, en Bikini Horrors (menos los `holdNoteAnim`) y en Gorefield. Las de Friday Night Dustin' siguen sin él.
+  el último dibujo: a Mattpants (Rempalago) no se le veían el rayo ni el portal. Lo enciende `ExtraSingers.repeats`, en Bikini Horrors (menos los `holdNoteAnim`) y en Gorefield; desde el 30/12/2026, también en Friday Night Dustin'.
 - **SteamUnlocked** y **Flintstone**: el fondo lleva el mismo golpe de zoom que la escena; en SteamUnlocked, el zoom por pulso se enciende en los pasos 328, 3077 y 3587, como en su guion.
 - **SteamUnlocked**: el Cristobal grande del sótano (92 a 135 s) salía 775 px del mundo a la derecha y 708 más abajo, y el del epílogo, algo corrido. `setCnScale` daba por hecho que en Codename el
   desplazamiento de `updateHitbox` se queda; `Character.playAnim` lo vuelve a poner en cada animación, así que solo cuenta para la cámara. Los desplazamientos de cada animación crecen ahora con la escala.
@@ -1365,7 +1382,7 @@ Powerscaling 3431,5; Barnacles 3694,3; Pool-Parti 5370,5 y Pop-a-Corn 9601,5. Si
 Los sueltos de Barnacles, Powerscaling, Pop-a-Corn y Pool-Parti son de la V3 (junio): en ella, el agua del final de Pool-Parti era otra (remolinos oscuros) y no tenía subtítulos, y los de Barnacles iban 50 px más arriba. No comparar con fotos hechas con `-rate`: los vídeos, los tweens y los temporizadores van a su velocidad normal y salen tarde. Al comparar con `-at`, empezar antes del cambio de personaje de la fase: al ponerse al día, los pasos van antes que los eventos y los «Camera Zoom»
 multiplicativos se aplican de golpe, y salen sitios y zooms que jugando no se dan.
 
-Distinto a propósito: ventana de esquivar de Trick or Trouble (0,75 s; él, 16/12/2026), la presentación que se puede saltar, el paso fijo (como en Gorefield) y lo que ya se dice en cada canción.
+Distinto a propósito: ventana de esquivar de Trick or Trouble (0,75 s; él, 16/12/2026), la presentación que se puede saltar y lo que ya se dice en cada canción. **El paso fijo, fuera desde el 30/12/2026** (él; también en Gorefield): si el equipo no llega a los FPS puestos, la cámara y los fundidos ya no van a cámara lenta (`CodenameStage.ownClock`).
 
 ### Gorefield (extra): Cat Patella
 
@@ -1393,8 +1410,8 @@ Escenario `gorefield-patella` (`CatPatellaStage.hx`, hereda de `GorefieldStage`)
 
 `python -I tools/ports/sonic_exe_extras.py [--only=you-cant-run,fight-or-flight,fatality]` (lee de dentro de `Vs
 Sonic.exe` como `sonic_exe.py`). Semana `fp_sonic_exe`. Las tres heredan de `SonicStage` (cámaras de cameraSettings.json,
-letras, splashes, pausa de Sonic, HUD con marco) y llevan la pantalla de inicio del mod (`objects/SonicStartScreen.hx`,
-StartScreen.lua tipo slide) en lugar de la cuenta atrás. Personajes con el prefijo de la canción (`ycr-`,
+letras, splashes, pausa de Sonic, HUD con marco). You Can't Run y Fight or Flight llevan la pantalla de inicio del mod
+(`objects/SonicStartScreen.hx`, StartScreen.lua tipo slide); Fatality no, como en el mod. Personajes con el prefijo de la canción (`ycr-`,
 `fight-or-flight-`, `fatality-`) para no chocar con los de chaos/endless.
 - **You Can't Run** (`you-cant-run`, `YouCantRunStage`): rocas normales, parte pixel (pasos 528-800: cueva a ×4, GF
   flotando, flechas `pixelUI/sonic_exe/NOTE_assets`, HUD pixel de sonicHUD.lua) y cristal (desde el 800: el rival se
@@ -1404,6 +1421,9 @@ StartScreen.lua tipo slide) en lugar de la cuenta atrás. Personajes con el pref
   glitch de shaders.hx, FlashCamera. Vídeo YRC la primera vez antes de la canción y Triple Trouble al acabar, los dos
   saltables manteniendo ESPACIO (`HoldToSkip`). Game over
   propio (pixel: CONTINUE con cuenta atrás de 10 s; al llegar a 0 vuelve al menú, el mod cerraba el juego).
+  **La risa de 2:19 es la enfadada** (`laugh-alt`; él, 30/12/2026: «comparar la risa, el dibujo»). En el exe, `Character.playAnim` empieza por `nombre + animSuffix`, y desde 1:25 `dad.animSuffix` vale `-alt`: vale
+  también para el evento «Play Animation» (por eso el chart lo quita justo antes de `grito2` y de `die`). Y las cuatro notas «Alt Animation» que caen con ella piden `singDOWN-alt-alt`, que no existe, y no hacen
+  nada; aquí ponían la pose de abajo y tapaban la risa. Las risas de 0:13 y 0:35 ya eran iguales.
 - **Fight or Flight** (`starved`, `FightOrFlightStage`): plató de Starved con los animales y Tails delante, cuatro
   sombreadores (`shaderTween`), zoom 0.9/0.65 por sección, temblores, segunda fase (negro, rojo, Starved -alt). Barra de
   vida vertical con "Sacrifices" y el miedo de mech.lua (sube con las notas del rival y los fallos, baja al acertar;
@@ -1465,8 +1485,8 @@ GameOverSubstate.hx del mod y en los scripts de sus personajes (`bf_demise.lua`,
 - **Demise** (`demiseport`, `DemiseStage.hx`, hereda de `MarioStage`, con su pausa): `demise-bf` contra `demise-mx`, sin
   GF; 190 BPM y 2.371 notas. Sin cuenta atrás (el mod la empezaba en 0). **Vídeo de entrada** del mod
   (`videos/demise/demise_cutscene.mp4`, 16 s, sin sonido; revisión del usuario, 16/12/2026): la primera vez, sobre todo
-  en `camOther`, mientras la canción ya avanza por debajo como en el mod (sus primeros 16 s son la intro); se salta
-  manteniendo ESPACIO (`HoldToSkip`) y al acabar o saltarlo destella en rojo. No vuelve a salir al reintentar. BF huye y MX le persigue: fondos que se repiten en
+  en `camOther`, mientras la canción ya avanza por debajo como en el mod (sus primeros 16 s son la intro); no se puede
+  saltar (él, 29/12/2026) y al acabar destella en rojo. No vuelve a salir al reintentar. BF huye y MX le persigue: fondos que se repiten en
   horizontal (`FlxBackdrop`) a distintas velocidades, suelo animado a 60 fps y objetos que cruzan por delante al azar
   (startFore del mod). Cielo negro que destella en rojo en cada pulso con el disparador 11 (solo con "Flashing Lights").
 - **Personajes en tres piezas**: cuerpo (el personaje), piernas y brazo derecho del mismo atlas, detrás de los personajes.
@@ -1561,6 +1581,7 @@ YARARARA (ya está, del pack de Teto). Laughing Fit e Ievan Polkka (BF Mix), sin
 - **Rabbit Hole Metal**: su vídeo (otro, la actuación de YABOiMATOi) dura 3,8 s más que la música y no acaba en negro;
   los dos Inst empiezan con ~0,39 s de silencio. Como en el mod: vídeo y canción empiezan juntos y los 3,8 s del final no
   se ven. **Mesmerizer**: el vídeo dura 0,81 s más, pero sus últimos ~2,5 s son negro: empezando juntos va a la par.
+- **Dificultad y corazones rotos de Rabbit Hole** (él, 29/12/2026): 8 y, el Metal, 9 (antes, 9 y 10), y cada corazón roto quita el doble, un 30 % de la barra (`RabbitHoleExtra.DAMAGE`).
 - Diferencias a propósito: el vídeo se precarga y arranca con la música, a la par (en el mod se abría al empezar la
   canción y no se resincronizaba); **se puede pausar** (en el mod el vídeo se abría como cinemática y la pausa quedaba
   bloqueada); al acabar se queda en su último fotograma en vez de volver a empezar (el mod lo ponía en bucle y algunos
@@ -1660,6 +1681,8 @@ Escenario `oeea`, **`OeeaStage`**. Sin "Lulu's Scoring Systems" (el `pack.json` 
   suavizado; las notas la copian) y temblor de las flechas (cada 1/60 s, las notas no tiemblan), y `reset`.
 - **ControlHUD** (lo que usa el chart): salto del HUD en cada pulso (seco o suave), zoom del HUD en cada pulso, golpe de
   zoom suelto (`flashBop`), vaivén del HUD (estilo "bop", 1 pulso) y `reset`.
+- **Mecánica: las flechas que se apagan** (`ArrowsControl`, del mod): a ratos se quedan invisibles, enteras o de una en una, y hay que darle de oído o de memoria a las notas, que se apagan con ellas.
+  Con la carta o el bloque **verdes** no se apagan (`PlayState.distractionsHidden`), y las moradas no hacen nada aquí. Su ficha es *Vanishing arrows* desde el 30/12/2026 (antes, *Invisible arrows*). Dificultad 6 (él; antes, 8).
 - Diferencias a propósito: el vídeo se recoloca si se va de la música (el del mod solo se ponía en su sitio al empezar).
 - Sin "sick" ni números de combo: su estilo de nota los apunta a `no.png`, transparente (revisión del 18/12 por la tarde).
   Probado hasta 0:21 (375 MB): sin valoración ni combo.
@@ -2094,11 +2117,13 @@ Nights y Scarlet. Escenario `touhou-mansion` (la `mansion` del mod), **`TouhouSt
     - **Coloca cuatro cuchillos** alrededor de BF: son las cuatro siguientes flechas normales y sueltas, desde 2,2 s después, con 0,17 s o más entre dos. Se ven ya como cuchillos al bajar y cada uno sale hacia BF al llegar su nota.
       Quitan lo mismo que los del chart y cuentan para «Don't miss a single knife».
     - **Los cuchillos se ven (él, 28/12/2026)**: con cada `Knife Note` de BF, Sakuya hace el gesto de lanzar (`singRIGHT`, el más parecido) y le tira un cuchillo, que pasa de largo cuando esquiva. En las tres canciones que las
-      llevan (Scarlet no tiene, y Night of Nights (classic) solo relojes).
+      llevan (Scarlet no tiene; Night of Nights (Classic), desde el 30/12/2026).
     - Las flechas siguen a ×0,6 hasta que se le da a otro reloj, como en el mod. Darle a uno con el tiempo parado lo echa a andar.
     - Con la carta roja, los relojes no hacen nada. Sin destellos en Opciones, pasa al gris sin invertir los colores; sin shaders, el escenario solo se oscurece.
   - **El dibujo del reloj**: desde el 26/12/2026, el de Trick or Trouble (Bikini Horrors), que eligió el usuario (`tools/clock_note.py`; el azul del mod, en su carpeta).
   - **Flandre**: no tocarla. Si se toca, cuenta un fallo, quita 700 puntos y 0,85 de vida, y destello rojo.
+- **Night of Nights** (él, 29/12/2026): velocidad 3,3 (el mod, 3,6); destello largo, de 0,9 s, cuando entra Flandre (1:28, rojo y con temblor) y cuando vuelve Sakuya (1:46,8, blanco); y barras negras con el escenario casi en gris (`CinemaBars`)
+  en los tres tramos tranquilos: 0:48 a 1:04, 1:49 a 2:00 y 2:12 a 2:20 (`TouhouStage.CINEMA`, en pulsos, ajustados con el volumen de la canción).
 - **Evento Invert** (Flowering Night y Night of Nights): los tres personajes en modo ADD y BF congelado (su idle pasa a
   `idle-frozen`, que no existe) hasta el siguiente. El destello del mod es `fffff` (5 cifras), que Psych 0.5 leía como
   0x0FFFFFFF: casi transparente; se deja igual.
@@ -2257,7 +2282,9 @@ Nightmare Vision (en el exe, el paquete `modchart.modifiers`); la referencia par
   vida y las sierras recibidas; nunca mata).
 - **Entrada y salida**: las flechas empiezan escondidas y entran una a una con temblor (TerminationIntro); al final se
   van (TerminationOutro). GF asustada de 190 a 225 s (gfScared).
-- **Game over** (`TerminationGameOver`): el de BF; al empezar el bucle la cámara se aleja (0,86) y sale el motivo
+- **BF y GF, los de Mario's Madness** (él, 30/12/2026): `bf` tiene todo lo que pide la canción (esquivar, golpe y fallos). `gf-mm` no tiene susto: está triste el medio segundo de antes y de después del pantallazo
+  azul; dentro siguen `qt-bf-404` y `qt-gf-404`, con sus poses. Muere la calavera, con su música (`GameOverCustom.skullSounds`). `qt-bf` y `qt-gf` ya no los usa ninguna canción.
+- **Game over** (`TerminationGameOver`): al empezar el bucle la cámara se aleja (0,86) y sale el motivo
   ("Died due to missing a sawblade. (Press Space to dodge!)", con la tecla que tenga; "Died to a hurt note. (Health)";
   "Died to missing a note. (Health)") y, si fue la sierra, la sierra clavada a la izquierda.
 - Diferencias a propósito y supuestos:
@@ -2304,8 +2331,10 @@ Poems n' Thorns y Your Demise. Escenarios `ddto-school` (su `school`) y `ddto-sc
   Las del rival no hacen cantar a Monika (en el mod solo cuentan en modo espejo).
 - **Revisión contra el mod (18/12 por la tarde)**: Monika va donde la pone el código del mod al colocar al rival (pixel
   +150/+10, grande +15/+10 y, en la versión 1 del colegio maldito, +300/−69 más); la precisión del HUD es la del mod
-  (1 / 0,9 / 0,7 / 0,4 por rating y −1 por fallo, no la de Psych). Dudosos sin tocar: Poems n' Thorns empieza ~0,87 s
-  más tarde que en el mod (el mod salta ese trozo al empezar); el sitio y tamaño del rating y el combo.
+  (1 / 0,9 / 0,7 / 0,4 por rating y −1 por fallo, no la de Psych).
+- **Comparada otra vez con su código (30/12/2026)**: la cámara **no mira a nadie hasta el primer paso**; está desde antes de la cuenta atrás en el centro de la escena (`moveCamera('centered')` y `focusOn` en su
+  `create`). Aquí empezaba en el sitio de GF y viajaba hasta su punto: él lo vio en Epiphany (`DDTOStage.centerCamera`; vale para todas). La calificación sale donde en el mod ((569, 540), y (519 + 45·i, 640) los
+  números, que no salen por debajo de 2 y se van a la vez) y Poems n' Thorns se salta media sección al empezar, como allí.
   Probado tras la revisión (bot y capturas, 18/12 por la tarde): High School Conflict (379 MB) y Your Demise entera
   (414), sin errores.
 - **HUD** (`objects/DDTOHUD.hx`): su barra de vida (marco opaco debajo del relleno), "Score | Breaks | Rating" con sus
@@ -2316,7 +2345,7 @@ Poems n' Thorns y Your Demise. Escenarios `ddto-school` (su `school`) y `ddto-sc
 - **Pausa** (`DDTOPauseSubState`): el dibujo de la canción entra por la derecha, el panel y el logo del mod por la
   izquierda con rebote, música `disco`, nombre y "Blue balled" ("Pastad" si juega Senpai) en Aller, opciones en Riffic
   con borde rosa. Sin los textos de desfase por canción (el juego no lo tiene).
-- **Game over**: el BF pixel muerto del mod o Senpai (Your Reality), con sus sonidos y su música (`-pixel` con Senpai).
+- **Game over**: el BF pixel muerto del mod o Senpai (Your Reality), con sus sonidos y su música (`-pixel` con Senpai). Con Senpai la cámara va 50 px más abajo y se aleja 0,15 en 0,35 s (`SenpaiGameOver`, 30/12/2026).
 - Fuera: diálogos (solo de historia), costumes y el huevo de pascua de O+P (fondo viejo del espacio).
 - Pruebas: las cuatro con el bot, 144 FPS (peor segundo 141) y sin saltos de cámara. Picos: High School Conflict 311 MB en
   uso, Your Demise 354, Poems n' Thorns 389 (con la pausa), Your Reality 393 (con game over y reintentar); muerte y
@@ -2369,11 +2398,12 @@ con vestido, las voces con letra y la letra en pantalla). Escenario `ddto-epipha
   20, y Monika sale perdiendo); se van el icono y las flechas de Monika (788); fundido
   a negro (790).
 - **Letra** (Lyrics): `lyrics.txt` del mod ("paso::frase") en HK Grotesk, en el HUD a 0,72 de la altura.
-- **Markov**: 248 en la normal (las del jugador) y 114 del rival; 27 del rival en la versión con letra. Las del rival
+- **Markov**: 248 en la normal (las del jugador) y 114 del rival; 27 del rival en la versión con letra, y desde el 30/12/2026 (él) también las 248 del jugador, en los mismos segundos y carriles
+  (`tools/epiphany_markov.py`): ninguna cae encima de una nota suya, y la más cercana está a 57 ms, como en la normal. Las del rival
   no hacen cantar a Monika (el mod solo las usa en modo espejo). Sus
   flechas markov normales: `ddto/NOTE_assets-markov` (sus fotogramas "markov ..." con el nombre de los normales).
 - **Game over** (`EpiphanyGameOver`, un `GameOverCustom`): muere Monika grande (la de su game over o, en la de la letra,
-  ella misma) donde estaba, sin voltear ni mover la cámara, con su sonido y sin bloom. El susto del 5 % al tocar una
+  ella misma) donde estaba (la normal, en (190, −135), como en el mod: 30/12/2026), sin voltear ni mover la cámara, con su sonido y sin bloom. El susto del 5 % al tocar una
   markov: su animación y `JarringMonikaSound`; el mod cerraba el juego después, **aquí vuelve al menú** (a propósito).
 - Fuera: los diálogos, y el final distinto de cuando ya la habías ganado (el encogimiento de hombros).
 - Pruebas: las dos con el bot, 144 FPS (peor segundo 128 al empezar) y sin saltos de cámara. Picos: Epiphany 528 MB en uso
@@ -2436,6 +2466,9 @@ seguimiento de cámara de `camMovement` pisa los "Camera Follow Pos" en cuanto e
   sombreador y la pelea), 13 segundos por debajo de 60; sin saltos de cámara y sin cierre al acabar. Muerte y reintentar,
   519 MB. Capturas de la intro, el HUD, las franjas, la pelea sobre negro, el grito y las siluetas.
 - Con abajo (18/12, `-Downscroll`, una captura): Suffering Siblings a 45 s (la barra de iconos arriba y la puntuación debajo), bien; sin errores.
+- **BF pegado en los disparos y las espadas (30/12/2026, duda suya; también en la V3)**: `pibby-bf-sword` no tiene animaciones de cantar, solo disparo, esquive, reposo y fallo, pero con la espada en la mano solo hay notas de disparo y
+  de espada, así que no se queda. Donde se veía mal era en los cambios de BF (2:52,6, 2:58,3, 2:58,7 y 3:14,7): el que vuelve salía con la postura con la que se fue. `PibbyStage.freshBf` lo pone en reposo y `unstickBf` suelta cualquier postura de
+  disparo o de espada ya acabada (en debug lo escribe en la traza: «BF pegado en…»).
 - **Finn a bloques en sus «Glitch Note» (mirado el 28/12/2026)**: de 3:34 al final canta tantas seguidas que casi siempre está distorsionado. No es del reempaquetado: con la hoja original del mod sale igual, y la
   posición coincide con el vídeo. En el vídeo del mod se nota mucho menos; suavizarlo sería decisión suya.
 - **Revisión contra el mod (18/12, de día)**: las franjas de cine (`Move1`/`Move2`) iban encima de las flechas, los
@@ -2734,8 +2767,9 @@ código de todos los programadores del mod. Se usa `unbeatable.json` (el `-oldch
 - Con abajo (18/12, `-Downscroll`, una captura): Triple Trouble a 40 s (barra y anillos arriba), bien; sin errores.
 - **Revisión contra el mod (18/12 por la tarde)**: sin diferencias claras (327 secciones, 4.000 notas y 302 eventos
   idénticos; fondos, fases, anillos, notas Ring/Static/Phantom, sombreadores, barra y game over, contra los scripts del
-  exe). Dudosos: la primera vez, hasta 1,6 s, la cámara del mod quizá empieza en el centro (su `cutscene.lua` acaba en
-  890, 900 y `cameraSettings.json` trae `MiddleCamera`); con `cameracenter false` quizá vuelve al zoom 0,6.
+  exe). La duda de la cámara, resuelta el 30/12/2026: empieza en el centro (`MiddleCamera`) hasta su primer `cameracenter false`, a 1,64 s.
+- **30/12/2026**: el título sale antes de la entrada de BF y no después (`postOnlySongs` de StartScreen.lua), y el último Xeno va sin ondas de calor
+  (`shaders.lua` las enciende y el `flashbackstt` de su escenario las apaga justo después).
 
 ### Vs Sonic.exe: Godspeed, Vanilla Milk y Chocolate Milk (19/12/2026)
 
@@ -2782,7 +2816,7 @@ MeDicenKay, más una lista de bromas).
 - **Eventos** (`sunkyEvent`): `graphShit`, `crazy`/`stopcrazy` (sacudida y fondo blanco), `ahh` y `bestday` (vídeos en la tele; el
   segundo en bucle), `fadeday`/`destroyday`, `gato`, `disk` (el disco gigante, `diskbye`, `diskdestroy`), `sans` (ocho Sans con el
   filtro blanco y negro), `majin` (Majin canta todas las notas), `jumpscare`, `zoomtotv` (zoom 30 a la tele) y `arin`/`arinbye`
-  (el vídeo del final, en `camOther`, que cubre los 720 de alto).
+  (el vídeo del final, en `camOther`, estrechado a 960x720).
 - **Game over** (`SunkyGameOver`): BF bailando en medio con la música `sunky/gameOver`; reintentar, destello rojo y `gameOverEnd`.
   Miniatura de pausa `vanilla-milk-1` (cambia a `-2` mientras dura `crazy`: **suposición**).
 - **Pruebas** (bot, 19/12): entera 144 FPS (peor segundo 71), pico 582 MB en uso (855 privados), sin errores; 24 capturas de todos
@@ -2933,12 +2967,16 @@ sus pasos). Semana `fp_crossed_out`, color gris oscuro, icono de Cuphead pesadil
   (el Cuphead normal no: lo sigue usando el rival escondido del chart).
 - Fiel al fork aunque parezca raro: en el paso 1792 el velo de Cuphead se mueve en x hasta "su y + 1000" (se va por la
   derecha).
-- **En el mapa lleva mecánicas** (29/12/2026, él: «ahí ponerla las notas naranjas y azules de Sans, las distracciones de Bendy, y batallas de alma de todos los colores»); en Freeplay, a donde se llega con el código CHOMASTERED, va
-  como en su mod. Está en `ChomaMechanics` (`states/stages/extras/`), con dibujos y sonidos de Crossed Out, que es el mismo mod. Dónde cae cada cosa: `data/choma_mechanics.json`, de `tools/choma_mechanics.py`.
+- **Lleva mecánicas que su mod no tiene** (29/12/2026, él: «ahí ponerla las notas naranjas y azules de Sans, las distracciones de Bendy, y batallas de alma de todos los colores»); primero solo en el mapa y, desde el 30/12/2026, también en Freeplay (él: «Sí, también ahí»).
+  Está en `ChomaMechanics` (`states/stages/extras/`), con dibujos y sonidos de Crossed Out, que es el mismo mod. Dónde cae cada cosa: `data/choma_mechanics.json`, de `tools/choma_mechanics.py`.
   - **Huesos de Sans**, desde que entra (paso 1024): 51 azules, que no se tocan (un cuarto de la barra), y 34 notas de BF que pasan a naranjas y no se fallan (un quinto). El chart no cambia.
-  - **Tinta de Bendy**, desde que entra (paso 2304): 53 notas que manchan la pantalla cada vez más; cinco en 2 s matan. Y sus recortes saltan delante ocho veces, con su sonido.
-  - **Ocho batallas de alma** en turnos del rival (`ChomaSoul`, hija de `SoulPhase`): amarilla, verde, roja, azul, celeste, naranja, morada y otra roja en la pesadilla.
-  - La primera vez, un aviso con el dibujo de cada nota antes de que lleguen (`choma_notes` y `choma_souls` en `game_lines.json`).
+  - **Tinta de Bendy** (`objects/InkSplats`), desde que entra (paso 2304): 53 notas que manchan la pantalla cada vez más; la quinta sin dejar que se limpie (2 s) mata.
+  - **Carteles de Bendy**, seis: solo en tus descansos, tapando la caja al abrirse; los ataques empiezan cuando se van, 1 s después (él, 30/12/2026: antes caían sobre las notas y no daba tiempo a leerlas). Duran 1,1 s: se les quita el trozo de en medio.
+  - **Dieciséis batallas de alma** (`ChomaSoul`, hija de `SoulPhase`), con las cinco almas de Undertale: seis en los turnos del rival y, desde que están los tres (3:41), **una en cada descanso**, diez (él, 30/12/2026). Fuera la celeste y la naranja, que eran nuestras.
+  - **Los golpes que venían de la nada** (él, 30/12/2026) eran las estrellas de Cuphead: **no se pintaban nunca**, solo al romperse. `SoulPhase.add` esconde lo que se mueve hasta su primer recorte, y a ellas, que no se recortan (`clips = false`), no les llegaba. Y aun pintadas habrían salido corridas: su hoja lleva el recorrido dibujado
+    (un cuadro de 922 px por el que la estrella va de un lado a otro, hasta 150 px lejos de donde hace daño), y al hadoken le pasaba con la cabeza de la bola. Ahora se ven, y salen de una hoja centrada (`SoulStar`, `tools/choma_mechanics.py --estrella`). Además, lo que da se pone rojo un momento, la vida se ve debajo de la caja (en Choma la barra está escondida) y la regla de los colores se recuerda en cada roja.
+  - **La amarilla explica qué hacer cada vez** (`choma_yellow`): disparar dejando ESPACIO pulsado, una fila entera de estrellas, sin sitio claro para pasar hasta que se rompe alguna, una línea por donde sale el disparo y la franja azul de la que hay que salir.
+  - La primera vez, un aviso con el dibujo de cada nota antes de que lleguen (`choma_notes` en `game_lines.json`); el de la tinta, debajo de la primera batalla de los tres.
 - **Chispazos en su sitio** (29/12/2026): los `.txt` de `splashes/` llevaban los desplazamientos de otro tamaño y en las cuatro cajas salían corridos. Medidos en `wt9ozQC6ZNo`.
 - Supuestos: en el 2304 el BF con guitarra se esconde (el fork solo enseña el normal); sin el aura (`doTheAura`) ni la
   viñeta (`vigShit`), que el modo de cajas no parece usar.
@@ -2968,6 +3006,8 @@ Miles de Likes, Pop-a-Corn, Sorry Missclick y Flintstone, en la sección de Biki
 - **Future Sound** (3:25, 570 notas, 180 BPM): Miku de espaldas ante el público; canta solo el jugador, sin barra de vida ni iconos
   y con las flechas a la izquierda (con middlescroll o la carta morada, en el centro). Tres pantallas con Miku entran en el HUD por
   los lados (19,5 s; de 86 a 100 s; de 128 a 150 s). No trae voces aparte.
+- **Las palmas de Future Sound, en la caja** (él, 29/12/2026: «colocar mejor los aplausos, así como en Fantasy Girl»): una por compás en los cuatro estribillos (`backbeat` en `tools/song_extras.py`), en el cuarto pulso, y medio antes en el último compás de cada cuatro,
+  que lleva redoble. Medido en el audio: de las 39 de antes, cada 2 s, 20 caían donde no suena la caja; de las 55 de ahora, ninguna. Dificultad 4 (antes, 3).
 - Flechas y chispazos: desde el 25/12/2026, los de siempre (antes, los M1KU del mod, los mismos del pack Vocaloid).
 
 Diferencias a propósito: el game over de Future Sound usa `pf-miku-fs` (la que canta, que sí tiene animaciones de "Retry");
@@ -3026,6 +3066,9 @@ Nights de Touhou Funkin' (otra mezcla, otro chart): por eso «(Classic)», que s
 
 - **Relojes de Sakuya** (26/12/2026, pedidos por el usuario; en el mod no los hay): diez de sus flechas sueltas son ahora `Clock Note` (las elige `copy_paste.put_clocks`: a 12 s o más, fuera de las siluetas negras; mismo número de
   notas), con la parada del tiempo de las otras tres (más arriba, en Touhou Funkin'). Aquí un cuchillo quita 0,4 y acertarlo da 0,08, porque la vida ya anda baja por lo que quita ella. Las rocas también se paran.
+
+- **Cuchillos** (30/12/2026, él): en las partes fuertes, una de cada ocho notas sueltas del jugador es un `Knife Note` (38 de 664; `python tools/classic_knives.py`, que se puede repetir). Nunca una larga, ni en acorde, ni pegado a un reloj.
+- **GF** es la de Mario's Madness (`gf-mm`), también suyo.
 
 Pruebas (bot, `-mute`): entera, 144 FPS, menos de 440 MB en uso, sin errores. 13 capturas: el rótulo, las siluetas, las barras de cine,
 el HUD que vuelve al final y el combo. Game over (el esqueleto, centrado) y flechas abajo, bien.
@@ -3108,6 +3151,17 @@ Cinco canciones más, solo en Freeplay: **Cutie Mew Mew Magic** (`cutie-mew-mew-
   cambiadas de dueño (tipo `Mew Swap`) y el modchart cruza los dos campos (`cross`); un «You» con una flecha dice dónde. Maddie tiene un
   tercer carril pequeño encima de ella que se toca solo (`data/cutie-mew-mew-magic/maddie.json`). Con middlescroll se cambia de
   flechas pero no de sitio (los del rival están partidos a los lados), y con la carta morada no hay cambio ni «You» (23/12/2026).
+- **Las notas que se encienden** (`sudden`), con la cuenta del mod desde el 30/12/2026 (él: «llegan muy tarde»). Se encienden entre 480 y 360 px de su flecha, más 360 por cada `suddenOffset`, y a medio camino ya se ven del todo. Aquí iba al revés, y a más `suddenOffset`, más tarde:
+
+  | Tramo (pasos) | Antes | El mod | Ahora |
+  |---|---|---|---|
+  | Mew 4 Mew, 540 a 800 | 93 ms | 817 ms | 817 ms |
+  | Mew 4 Mew, 928 a 1184 | 57 ms | 946 ms | 946 ms |
+  | Meaner Mix, 152 a 316 | 194 ms | 417 ms | 500 ms |
+  | Meaner Mix, 572 a 824 | 177 ms | 479 ms | 500 ms |
+  | Meaner Mix, 1216 a 1344 | 174 ms | 492 ms | 500 ms |
+
+  Es lo que falta para darles cuando ya se ven enteras, sin contar `boost`. En Mew 4 Mew están encendidas desde que entran en pantalla, como en el mod. En Meaner Mix, nunca menos de medio segundo (`MewMods.SEEN`), algo más que en el mod.
 - El mod pone las flechas al fondo (`transformZ -0.35`): `MewMods` encoge todo el campo hacia el centro (×0,74). Se hace también
   con la carta morada, porque sin eso el borde tapa las de fuera.
 - **No portado:** el selector de personaje (se juega con Maddie/Kris como en el original por defecto), el menú de pausa propio, el
@@ -3123,7 +3177,8 @@ Clases `TooSlowStage` (`tooslow`) y `HellbentStage` (`hellbent`), las dos sobre 
   zoom vuelve al del plano (`SonicStage.restZoom`, para todas las de Sonic.exe). El sol del vídeo del infierno salía arriba a la izquierda y un
   tercio más grande: ahora, a escala 3 y con el centro en (340, 560), que es donde lo dibuja el mod aunque su script diga (-3500, -1600).
 - Hellbent: tres escenas, vídeo de fondo en bucle, plataformas que flotan, flechas del rival dentro del escenario (no con la carta
-  morada ni en calidad baja) y un tramo en que el juego toca solo.
+  morada ni en calidad baja) y un tramo en que el juego toca solo. Hasta el infierno esas flechas **no se ven**: van detrás de la escalera, como en
+  el mod (30/12/2026; hasta entonces se veían encima).
 
 ### Gotta Go, Fate y Yourself (Vs Sonic.exe, 27/12/2026)
 
@@ -3186,6 +3241,24 @@ Autores: Gotta Go, MeDicenKay; Fate, Juno, Vania y MarStarBro; Yourself, Rogtary
   mod: `SonicStage.updatePost` da un segundo paso igual al de `PlayState`, y `zoomDecay` sirve para las cámaras propias (la pantalla partida de Too Slow).
 - **Desfases de sus vídeos** (segundo del vídeo = segundo de la canción + desfase): Chaos `PyZU0t_egEQ` +6,47; Endless US `vCsHsW4-l-Q` +0,4; Found You `l5huOGmkUqo` −0,1; Godspeed `vCpxAfAQwlQ` 0. En Chaos, el vídeo lleva
   las siete esmeraldas: para comparar, empezar la canción desde el principio.
+- **Las diecisiete, repasadas otra vez contra su mod (30/12/2026, pedido 284)**: guion a guion y evento a evento, con sus vídeos delante donde los hay (de Chocolate Milk no hay). Lo que estaba distinto y ya no:
+  - **El plano del principio** (`SonicStage.useStartPlan`, ahora desde `createPost` y para todas): Too Slow va centrada hasta 85,8 s, You Can't Run hasta 13,7 y Triple Trouble hasta 1,64.
+  - **Al reintentar**, ni título ni cuenta atrás en las que llevan pantalla de inicio (`StartScreen.lua`, `seenCutscene`). Yourself y Prey no tienen espera nunca.
+  - **Capas**: en el mod, lo que un guion añade sin `true` va detrás de los personajes y, si es del HUD, detrás de la barra, las flechas y las notas; y con `true` o con `game.add`, por delante de todo lo que ya
+    hay. Así van ahora el velo rojo de Too Slow (tiñe el fondo, no a los personajes, y también con la pantalla partida), la estática de sus Static Note y la de Triple Trouble, la viñeta de Fight or Flight (delante de
+    la barra), la barra de Godspeed (delante de las notas), los suelos y la barandilla de Prey (delante de los pies de Sonic), y los telones y la niebla de Fate (delante de la barra).
+  - **Too Slow**: hasta 109,9 s las flechas solo suben y bajan, la barra aparece en 0,5 s y fallar una Static Note solo tiembla en el juego.
+  - **You Can't Run**: a 15,4 s la cámara suelta el 1,2 y vuelve a 0,65 (faltaba un «Set Property» de su `events.json`); con el cristal descansa en 0,7, y la Phantom Note suena a 0,35.
+  - **Hellbent**: la estática se corta con su dibujo (se acumulaban 36 ruidos de 16 s), Lord X sentado se mueve al compás (`fixedidle.lua`) y en el infierno sus notas son opacas y pasan por detrás de la barra.
+  - **Fate**: el NOW es el pulso en que se lee, no el siguiente (pulsar justo en él contaba como demasiado pronto); a 188,5 s las flechas vuelven sin dar otra vuelta; el «GO!» y la barra espaciadora, en su sitio; sin temblor al
+    fallar el esquive.
+  - **Yourself**: con las franjas de los focos el letrero y el combo bajan 80 px (`comboBarInset`; la franja tapaba el número), las flechas de BF suben y bajan en 0,45 s y hay una aberración de color de 0,05 en toda la canción.
+  - **Gotta Go**: las flechas caen opacas sobre el pantallazo azul. **Vanilla Milk**: el baile de Arin, entero y estrechado a 960x720. **Prey**: los golpes de zoom vuelven al doble de velocidad, como en las demás.
+  - **Fight or Flight**: en la parte de «fight», Starved se queda en la última pose al dejar de cantar. **Found You**: sin segundo destello al reintentar pronto. **Chaos**: el zoom del plano, tras la entrada.
+  - **El letrero de acierto en las de 4:3** (Fatality y las dos Milk) baja 100 px, como dice su `cleanResolution.hx`; iba a 80 y 90.
+  - **Sin más diferencias**: Fatality y Chocolate Milk. **Ninguna**: Endless US y Endless JP.
+  - **Distinto a sabiendas**: en Gotta Go se puede pausar durante la letra (136,8 a 175,2 s; el mod no deja) y, al morir, no se quedan las notas del rival congeladas en azul detrás del anillo (no hay vídeo con que
+    comprobarlo). El reposo de Xeno en You Can't Run desde 1:25 quizá se queda quieto en el mod: su último fotograma es casi el mismo.
 - **La fila de esmeraldas de Chaos (29/12/2026)**: se queda puesta hasta el final. Su script (`emeralds.hx`, dentro del exe) la apaga al coger la séptima si no se ha fallado ninguna, pero en el juego no ocurre: en su vídeo
   sigue ahí con las siete cogidas.
 - **El vídeo de la ruptura de Yourself (29/12/2026)**: no salía nunca. A los 59 s el guion pone a 0 la transparencia de su cámara, y se tomaba por el final del vídeo; ahora solo lo quita si ya había empezado (`YourselfStage`).
@@ -3346,3 +3419,27 @@ canciones del mod no se traen.
   - **La nieve de las teles**: el cristal va en modo «superponer», que flxanimate no pinta, y se veía gris. Va horneado sobre los dibujos de la nieve (`animania.tv_noise`).
 - **La muerte de Winter Horrorland** (`WinterGameOver`), comparada con `6EWMrOeWak8` (muere en 174,3 s; reintenta en 181,05): BF conserva el filtro de color del escenario (sin él, el humo salía verde puro y la olla, verdosa), y el
   fundido empieza a los dos segundos de reintentar, no a los 0,7. La cámara baja el doble de deprisa que la de Psych, y al reintentar ya no sale una mancha negra sobre la olla (una máscara del atlas). De la muerte de Dad Battle no hay ningún vídeo: no se puede comparar.
+
+## Ochame Kinou (pack de Teto, 30/12/2026)
+
+Origen: `qsych-teto-pack/mods/Ochame-Kinou` (Psych 1.0.4, el mismo motor que Yararara). La pidió para el nodo de World Is Mine: **dificultad 3, sin misiones ni mecánicas**, y con el Super Mushroom. `tools/ports/ochame_kinou.py`; escenario, `OchameKinouStage`.
+
+- Chart del mod tal cual (150 BPM, 790 notas tuyas y 652 de Teto; 4:11), con sus 445 eventos. BF, el de siempre, con sus otras poses en una frase de cada tres; Teto, `ochame-teto`; GF, la invisible del pack (`yararara-gf`), que solo sirve para que la cámara mire al centro.
+- El fondo rosa de Tetos y panes corre a 160 px por segundo hacia la izquierda, quieto respecto a la cámara. Encima, el marco de tele 4:3, y las flechas 75 px más adentro.
+- La cámara se asoma 20 px hacia la nota de quien tiene la sección, y se queda asomada; con `cameraSetTarget` y 'true', fija en el centro.
+- El HUD entra en el paso 50; en el 192 todo se va a negro cuatro pasos; en el 219 vuelven los dos, más cerca. Barras negras y estela blanca de BF en la última vuelta (2:40 a 3:11) y negro final en el paso 2460.
+- Comparada con un vídeo del mod (youtu.be/95q4zHBNcU0, que empieza 5,6 s antes que la canción) en 24 momentos: iguales el fondo, los cortes, la cámara, las barras y las poses. La estela va por el reloj, una copia cada 0,05 s: `FlxTrail` cuenta fotogramas.
+- Al probarla con `-start` pasado el 2:35, la cámara y el HUD se quedan cerca: hasta que Teto canta (3:11) el juego no los devuelve. Jugándola desde el principio no pasa.
+- **No está en el mod aunque lo parezca**: `Shader2.lua` (gris, rayas, espejo, brillo) pide `scripts/shader`, que el pack no trae, así que allí no se ve nada de eso. Tampoco se trae.
+
+## Los game over, contra sus mods (30/12/2026)
+
+Pedidos 94, 123 y 236: comparadas 55 canciones (Bikini Horrors, Doki Doki, Mario's Madness, Ourple Guy y las que salían con el de por defecto). Lo que cambió:
+- **Las que salían con el esqueleto de siempre mueren con la calavera de Mario's Madness**, con su música y su cuchillo: Silly Billy, Su Vecindad, Daisuki, las dos Mew 4 Mew (con sus frases encima) y Godrays y Promenade, estas dos con la música de su mod
+  (`GameOverSubstate.resetVariables` la pone siempre que la canción no traiga la suya), y OEEA, Gospel, Parish, Worship, Zavodila y Termination (en su `gameOverChar`). `mfm-bf-dead` y `mfm-bf-car-dead` ya no los usa nadie.
+- **Happy Ending**, con los vídeos de Miku y de Teto, como Ghost Train (`VocaloidGameOver.BOTH`).
+- **Bikini Horrors sin vídeo** (Powerscaling, Sorry Missclick y Rempalago): la música entra a los 2,40 s, la cámara va a 0,04 y el fundido dura 4,23 s (`BikiniGameOver`), como en su motor.
+- **Unbeatable**: la cámara da un golpe de zoom (1,1 a 1 en 0,4 s) cada dos segundos (`NesBeatGameOver`, su `coolStartDeath`).
+- **Epiphany y Your Reality**: sus sitios y su cámara (arriba, en Doki Doki).
+- **Launch Sequence** espera los dos audios de su mod (`gameOver-pico.ogg` y `gameOverEnd-pico.ogg`), que no están en la carpeta: hasta entonces, como estaba. Al dejarlos en `D:/fnf-mods/`, `python -I tools/ports/evil_bk.py --musica` los pone sin tocar nada más.
+- Iguales ya antes: las de Ourple Guy, las demás de Mario's Madness y las de Bikini Horrors con vídeo. Beathoven, Crucify, Glitcher e It's Complicated se quedan con la papelera (él).

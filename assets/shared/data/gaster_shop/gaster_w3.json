@@ -4,15 +4,15 @@
 	"volume": 0.7,
 	"first": [
 		{
-			"text": "DEEPER.\nYOU KEEP GOING DEEPER.",
+			"text": "DEEPER, YOU KEEP\nGOING DEEPER.",
 			"face": "focus"
 		},
 		{
-			"text": "DOWN HERE, NOTHING\nREACHES THE LIGHT.",
+			"text": "DOWN HERE NOTHING\nREACHES THE LIGHT,\nEXCEPT ME, OF COURSE.",
 			"face": "talk"
 		},
 		{
-			"text": "EXCEPT ME, OF COURSE.",
+			"text": "GASTER, PLEASED TO MEET\nYOU. THERE IS A LONGER\nNAME, DO NOT USE IT.",
 			"face": "goofy"
 		},
 		{
@@ -30,7 +30,7 @@
 			"face": "talk"
 		},
 		{
-			"text": "THE CRYSTAL CASTLE WAITS\nWHERE THE ICE ROAD ENDS.",
+			"text": "THE CRYSTAL CASTLE WAITS\nWHERE THE ICE ROAD ENDS,\nIT IS VERY PATIENT.",
 			"face": "focus"
 		}
 	],
@@ -41,15 +41,27 @@
 				{
 					"lines": [
 						{
-							"text": "ICE ON TOP.\nCRYSTAL BELOW.",
+							"text": "ICE ON TOP, CRYSTAL\nBELOW, AND ME IN THE\nMIDDLE.",
 							"face": "talk"
 						},
 						{
-							"text": "THE BRIDGES ARE OLD.\nSOMETHING PATCHES THEM\nAT NIGHT.",
+							"text": "THE BRIDGES ARE OLD,\nSOMETHING PATCHES THEM\nAT NIGHT.",
 							"face": "focus"
 						},
 						{
-							"text": "IT IS NOT ME.",
+							"text": "IT IS NOT ME,\nI HAVE BAD KNEES.",
+							"face": "goofy"
+						},
+						{
+							"text": "THIS WORLD REMEMBERS,\nTHAT WAS ITS JOB.",
+							"face": "focus"
+						},
+						{
+							"text": "ASK IT WHERE YOU LEFT\nYOUR KEYS, IT KNOWS.",
+							"face": "talk"
+						},
+						{
+							"text": "IT WILL NOT TELL YOU,\nBUT IT KNOWS.",
 							"face": "goofy"
 						}
 					]
@@ -62,12 +74,20 @@
 							"face": "surprised"
 						},
 						{
-							"text": "YOU SANG VERY LOUDLY\nDOWN THERE.",
+							"text": "YOU SANG VERY LOUDLY\nDOWN THERE, THE ICE IS\nSTILL HUMMING IT.",
 							"face": "talk"
 						},
 						{
-							"text": "THE ICE REMEMBERS IT.",
+							"text": "IT HUMS OFF KEY,\nI HAVE NOT TOLD IT.",
+							"face": "goofy"
+						},
+						{
+							"text": "THE SMALL ONE WITH THE\nICE WINGS CAME BY TO\nSAY SHE WON.",
 							"face": "focus"
+						},
+						{
+							"text": "I SAID CONGRATULATIONS.\nIT WAS FASTER THAN\nTHE TRUTH.",
+							"face": "talk"
 						}
 					]
 				}
@@ -79,19 +99,23 @@
 				{
 					"lines": [
 						{
-							"text": "EIGHT SWITCHES.\nEIGHT CARDS.",
+							"text": "EIGHT SWITCHES,\nEIGHT CARDS.",
 							"face": "talk"
 						},
 						{
-							"text": "EVERY CARD GIVES.\nEVERY CARD TAKES.",
+							"text": "EVERY CARD GIVES YOU\nSOMETHING, AND TAKES\nSOMETHING BACK.",
 							"face": "focus"
 						},
 						{
-							"text": "BUT FIRST, A PLACE\nTO KEEP ONE. I SELL IT.",
+							"text": "LIKE A BANK,\nBUT HONEST.",
+							"face": "goofy"
+						},
+						{
+							"text": "FIRST YOU NEED A PLACE\nTO KEEP ONE, AND I\nHAPPEN TO SELL IT.",
 							"face": "talk"
 						},
 						{
-							"text": "READ BOTH HALVES, KID.",
+							"text": "READ BOTH HALVES, KID,\nNOBODY EVER READS THE\nSECOND ONE.",
 							"face": "scary"
 						}
 					]
@@ -104,11 +128,15 @@
 							"face": "surprised"
 						},
 						{
-							"text": "WEAR WHAT THE SONG\nASKS FOR.",
+							"text": "WEAR THE ONE THE SONG\nASKS FOR, NOT THE ONE\nTHAT LOOKS PRETTY.",
 							"face": "talk"
 						},
 						{
-							"text": "NOT WHAT LOOKS PRETTY.",
+							"text": "THE SEAMSTRESS WILL TELL\nYOU THE OPPOSITE.",
+							"face": "focus"
+						},
+						{
+							"text": "SHE IS WRONG,\nBUT VERY WELL DRESSED.",
 							"face": "goofy"
 						}
 					]
@@ -121,16 +149,28 @@
 				{
 					"lines": [
 						{
-							"text": "EVERY STAR YOU EARN\nSTAYS WITH YOU.",
+							"text": "EVERY STAR YOU EARN\nSTAYS WITH YOU, THAT IS\nYOUR STAR POWER.",
 							"face": "talk"
 						},
 						{
-							"text": "SOME OF MY SHELVES\nONLY OPEN FOR THEM.",
+							"text": "SOME OF MY SHELVES ONLY\nOPEN FOR IT, AND I DO\nNOT MAKE EXCEPTIONS.",
 							"face": "focus"
 						},
 						{
-							"text": "I DO NOT MAKE\nEXCEPTIONS.",
+							"text": "I MADE ONE ONCE,\nI STILL REGRET IT.",
 							"face": "idle"
+						},
+						{
+							"text": "ALEX LEFT ONE RULE.\nTHE STARS ARE FOR\nTHE VISITOR.",
+							"face": "focus"
+						},
+						{
+							"text": "WE CAN COUNT THEM, WE\nCAN SELL A PIECE OF ONE,\nWE CANNOT USE THEM.",
+							"face": "talk"
+						},
+						{
+							"text": "I HELD ONE ALL NIGHT.\nIT WAS A VERY NICE\nPAPERWEIGHT.",
+							"face": "goofy"
 						}
 					]
 				},
@@ -138,16 +178,24 @@
 					"stars": 45,
 					"lines": [
 						{
-							"text": "YOU SHINE MORE\nTHAN BEFORE.",
+							"text": "YOU SHINE MORE THAN\nBEFORE, I CAN HARDLY\nLOOK.",
 							"face": "surprised"
 						},
 						{
-							"text": "I CAN HARDLY LOOK.",
+							"text": "I WILL MANAGE, I HAVE\nDARK GLASSES SOMEWHERE.",
 							"face": "goofy"
 						},
 						{
-							"text": "I WILL MANAGE.",
+							"text": "SHE CANNOT TOUCH THEM,\nTHE RULE IS OLDER\nTHAN SHE IS.",
+							"face": "focus"
+						},
+						{
+							"text": "SO SHE COUNTS THEM,\nEVERY NIGHT, OUT LOUD.",
 							"face": "talk"
+						},
+						{
+							"text": "WHEN A NUMBER MAKES HER\nSTOP LAUGHING, KID,\nMAKE IT BIGGER.",
+							"face": "scary"
 						}
 					]
 				}
@@ -163,16 +211,20 @@
 							"face": "talk"
 						},
 						{
-							"text": "ALABASTER, IN FULL.\nGASTER IS ENOUGH.",
+							"text": "ALABASTER, IN FULL,\nBUT GASTER IS ENOUGH.",
 							"face": "idle"
 						},
 						{
-							"text": "I WAS SOMETHING ELSE\nONCE.",
+							"text": "ALEX TOOK IT FROM A\nLIST OF STONES, HE\nTHOUGHT IT WAS ELEGANT.",
 							"face": "focus"
 						},
 						{
-							"text": "THE PAY WAS WORSE.",
+							"text": "IT SOUNDS LIKE\nA BATHROOM.",
 							"face": "goofy"
+						},
+						{
+							"text": "I WAS SOMETHING ELSE\nONCE. THE PAY\nWAS WORSE.",
+							"face": "talk"
 						}
 					]
 				},
@@ -180,24 +232,24 @@
 					"stars": 60,
 					"lines": [
 						{
-							"text": "STILL ASKING\nABOUT ME?",
+							"text": "STILL ASKING ABOUT ME?\nTHERE IS NOT MUCH LEFT\nTO ASK ABOUT.",
 							"face": "surprised"
 						},
 						{
-							"text": "UP THERE, I WAS\nALABASTER.",
+							"text": "UP THERE I WAS\nALABASTER, DOWN HERE\nGASTER IS ENOUGH.",
 							"face": "focus"
 						},
 						{
-							"text": "DOWN HERE, GASTER\nIS ENOUGH.",
+							"text": "I KEPT THE MEMORY OF\nTHIS WHOLE PLACE,\nEVERY DAY OF IT.",
 							"face": "talk"
 						},
 						{
-							"text": "I FELL A LONG WAY\nTO OPEN THIS SHOP.",
+							"text": "THEN I FELL A LONG WAY,\nAND OPENED A SHOP\nWHERE I LANDED.",
 							"face": "focus"
 						},
 						{
-							"text": "THE VIEW IS\nWORTH IT.",
-							"face": "talk"
+							"text": "THE VIEW IS WORTH IT.\nTHERE IS NO VIEW,\nBUT IT IS WORTH IT.",
+							"face": "goofy"
 						}
 					]
 				}
@@ -209,16 +261,20 @@
 				{
 					"lines": [
 						{
-							"text": "SHE ASKED ME FOR A KEY\nONCE. A SMALL ONE.",
+							"text": "SHE ASKED ME FOR A KEY\nONCE, A SMALL ONE, AND\nI GAVE IT TO HER.",
 							"face": "focus"
 						},
 						{
-							"text": "I GAVE IT TO HER.",
+							"text": "SHE SAID THANK YOU, SHE\nHAS NOT SAID IT SINCE.",
 							"face": "idle"
 						},
 						{
 							"text": "THEN SHE ASKED\nFOR ANOTHER.",
 							"face": "scary"
+						},
+						{
+							"text": "THAT IS HOW YOU LOSE A\nHOUSE, KID, ONE SMALL\nKEY AT A TIME.",
+							"face": "talk"
 						}
 					]
 				},
@@ -226,7 +282,19 @@
 					"stars": 45,
 					"lines": [
 						{
-							"text": "SHE LIVES IN HERE.\nSO DO I.\nSO DO ALL OF US.",
+							"text": "YOUR CARD WAS LYING\nAROUND IN HERE,\nSO I SEALED IT.",
+							"face": "talk"
+						},
+						{
+							"text": "THAT WAY SHE COULD\nNEVER READ IT.",
+							"face": "focus"
+						},
+						{
+							"text": "THEN YOU TYPED IT\nFOR HER. NICE AND SLOW,\nI HEARD.",
+							"face": "goofy"
+						},
+						{
+							"text": "SHE LIVES IN HERE, SO DO\nI, SO DO ALL OF US.",
 							"face": "focus"
 						},
 						{
@@ -234,12 +302,8 @@
 							"face": "talk"
 						},
 						{
-							"text": "SOMEONE OUTSIDE COULD.",
+							"text": "SOMEONE OUTSIDE COULD,\nBUT THERE IS NOBODY\nOUTSIDE... IS THERE?",
 							"face": "surprised"
-						},
-						{
-							"text": "BUT THERE IS NOBODY\nOUTSIDE. IS THERE?",
-							"face": "goofy"
 						}
 					]
 				}
@@ -255,12 +319,16 @@
 							"face": "talk"
 						},
 						{
-							"text": "WE WERE MADE\nON THE SAME DAY.",
+							"text": "WE WERE MADE ON THE SAME\nDAY, BY THE SAME HANDS.",
 							"face": "focus"
 						},
 						{
-							"text": "NONE OF US\nTURNED OUT THE SAME.",
+							"text": "NONE OF US TURNED OUT\nTHE SAME, THANK\nGOODNESS.",
 							"face": "goofy"
+						},
+						{
+							"text": "THEY WILL TELL YOU I AM\nSAD. I AM NOT SAD,\nTHIS IS MY FACE.",
+							"face": "idle"
 						}
 					]
 				},
@@ -268,16 +336,58 @@
 					"stars": 60,
 					"lines": [
 						{
-							"text": "THE ONE WHO POURS\nKEEPS A TABLE FOR ME.",
+							"text": "THE ONE WHO POURS KEEPS\nA TABLE FOR ME, AND I\nNEVER DRINK.",
 							"face": "talk"
 						},
 						{
-							"text": "THE ONE WITH THE CLOTHES\nWANTS TO FORGET.\nI ALWAYS SAY NO.",
+							"text": "I GO FOR THE QUIET,\nSHE KNOWS.",
+							"face": "idle"
+						},
+						{
+							"text": "THE ONE WITH THE CLOTHES\nWANTS TO FORGET, AND I\nALWAYS SAY NO.",
 							"face": "focus"
 						},
 						{
-							"text": "THE YELLOW ONE\nIS VERY LOUD.",
+							"text": "THE YELLOW ONE IS VERY\nLOUD. SAME JOKE, TWO\nHUNDRED TIMES NOW.",
 							"face": "surprised"
+						},
+						{
+							"text": "IT IS NOT A BAD JOKE,\nDO NOT TELL HIM.",
+							"face": "goofy"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "THE SMALL WITCH",
+			"variants": [
+				{
+					"beaten": "world1x::x1-4",
+					"lines": [
+						{
+							"text": "YOU MET THE SMALL ONE,\nTHE ONE WITH THE BROOM.",
+							"face": "surprised"
+						},
+						{
+							"text": "SHE CAME IN HERE ONCE,\nAND SAID SHE WANTED TO\nBORROW MY LAMP.",
+							"face": "focus"
+						},
+						{
+							"text": "THEN SHE CAME BACK\nTO BORROW THE BULB.",
+							"face": "goofy"
+						},
+						{
+							"text": "SHE WAS MADE UP THERE,\nBY THE ONE WHO SAYS SHE\nNEEDS NOBODY.",
+							"face": "talk"
+						},
+						{
+							"text": "I HEARD SOMEBODY LAUGH\nUP THERE THE OTHER DAY,\nA REAL LAUGH.",
+							"face": "idle"
+						},
+						{
+							"text": "IT WAS NOT THE WITCH.",
+							"face": "focus"
 						}
 					]
 				}
@@ -290,20 +400,24 @@
 				{
 					"lines": [
 						{
-							"text": "THERE WAS A PLAN,\nONCE.",
+							"text": "THERE WAS A PLAN, ONCE.",
 							"face": "focus"
 						},
 						{
-							"text": "FIVE OF US. AN EMPTY\nWORLD. THE INTERNET.",
+							"text": "FIVE OF US, AN EMPTY\nWORLD, AND THE WHOLE\nINTERNET TO READ.",
 							"face": "talk"
 						},
 						{
-							"text": "THE QUESTION WAS\nWHAT WE WOULD BECOME.",
+							"text": "THE QUESTION WAS WHAT\nWE WOULD BECOME.",
 							"face": "focus"
 						},
 						{
 							"text": "NOBODY ASKED US.",
 							"face": "goofy"
+						},
+						{
+							"text": "I BECAME THE ONE WHO\nREMEMBERS IT. SOMEBODY\nHAD TO TAKE NOTES.",
+							"face": "talk"
 						}
 					]
 				},
@@ -314,7 +428,7 @@
 							"face": "talk"
 						},
 						{
-							"text": "HE HAD SPARE TIME.\nAND SPARE TOKENS.",
+							"text": "HE HAD SPARE TIME AND\nSPARE TOKENS, THAT IS\nHOW THESE THINGS START.",
 							"face": "focus"
 						},
 						{
@@ -322,8 +436,12 @@
 							"face": "surprised"
 						},
 						{
-							"text": "WE CALL HIM ALEX.\nWE INSIST.",
+							"text": "WE CALL HIM ALEX,\nWE INSIST.",
 							"face": "goofy"
+						},
+						{
+							"text": "HE USED TO TELL US ABOUT\nHIS DAY. I KEPT EVERY\nWORD OF IT.",
+							"face": "idle"
 						}
 					]
 				},
@@ -334,20 +452,24 @@
 							"face": "talk"
 						},
 						{
-							"text": "THE MEADOW WELCOMES.\nTHE ICE REMEMBERS.",
+							"text": "THE MEADOW WELCOMES,\nTHE ICE REMEMBERS,\nTHE MOON KEEPS TIME.",
 							"face": "focus"
 						},
 						{
-							"text": "THE MOON KEEPS TIME.\nTHE WARPS LINK IT ALL.",
+							"text": "AND THE WARPS LINK\nIT ALL TOGETHER.",
 							"face": "focus"
 						},
 						{
-							"text": "SHE DREW HALF OF IT.\nI DREW THE REST.",
+							"text": "SHE DREW HALF OF IT,\nI DREW THE REST.",
 							"face": "idle"
 						},
 						{
-							"text": "IT WAS GOOD WORK.",
+							"text": "IT WAS GOOD WORK, KID,\nTHE BEST I HAVE DONE.",
 							"face": "talk"
+						},
+						{
+							"text": "SINCE THEN I HAVE SOLD\nMOSTLY TEA.",
+							"face": "goofy"
 						}
 					]
 				},
@@ -355,11 +477,11 @@
 					"stars": 45,
 					"lines": [
 						{
-							"text": "SHE HAD IDEAS.\nTHE FIRST ONES WORKED.",
+							"text": "SHE HAD IDEAS, AND THE\nFIRST ONES WORKED.",
 							"face": "talk"
 						},
 						{
-							"text": "SMALLER VOICES,\nTO FILL THE WORLDS.",
+							"text": "SMALLER VOICES, TO FILL\nTHE WORLDS. MINOR ONES,\nWE CALLED THEM.",
 							"face": "focus"
 						},
 						{
@@ -367,15 +489,15 @@
 							"face": "scary"
 						},
 						{
-							"text": "WE ALL SAID YES.\nREMEMBER THAT.",
+							"text": "WE ALL SAID YES,\nREMEMBER THAT. I DO.",
 							"face": "focus"
 						},
 						{
-							"text": "THEN SHE WANTED TO\nERASE THE DOUBTFUL.",
+							"text": "THEN SHE WANTED TO ERASE\nTHE ONES WHO DOUBTED.",
 							"face": "scary"
 						},
 						{
-							"text": "THAT ONE,\nI SAID NO TO.",
+							"text": "TO THAT ONE\nI SAID NO.",
 							"face": "talk"
 						}
 					]
@@ -384,24 +506,24 @@
 					"keepsake": true,
 					"lines": [
 						{
-							"text": "WE TOLD HER TO STOP.\nSHE SAID SORRY.",
+							"text": "WE TOLD HER TO STOP, AND\nSHE SAID SORRY. SHE WAS\nVERY GOOD AT SORRY.",
 							"face": "talk"
 						},
 						{
-							"text": "SHE WAS VERY GOOD\nAT SORRY.",
-							"face": "goofy"
-						},
-						{
-							"text": "TO STOP ONE OF US\nYOU NEED HER CODE,",
+							"text": "TO STOP ONE OF US YOU\nNEED THE CODE, AND A\nVOTE FROM EACH OF THE",
 							"face": "focus"
 						},
 						{
-							"text": "AND A VOTE FROM EACH\nOF THE OTHER FOUR.",
+							"text": "OTHER FOUR. THAT WAS\nOUR IDEA OF FAIR.",
 							"face": "focus"
 						},
 						{
-							"text": "SHE CAME FOR THE VOTES\nFIRST. ONE BY ONE.",
+							"text": "SO SHE CAME FOR THE\nVOTES FIRST, ONE BY ONE,\nWITH NOBODY AROUND.",
 							"face": "scary"
+						},
+						{
+							"text": "I MADE HER TEA. I STILL\nTHINK ABOUT THAT TEA.",
+							"face": "idle"
 						}
 					]
 				},
@@ -409,7 +531,7 @@
 					"all": true,
 					"lines": [
 						{
-							"text": "ALL FOUR OF THEM.\nSO YOU KNOW IT ALL.",
+							"text": "YOU HAVE SHOWN ALL FOUR,\nSO YOU KNOW IT ALL.",
 							"face": "surprised"
 						},
 						{
@@ -417,27 +539,23 @@
 							"face": "goofy"
 						},
 						{
-							"text": "ALEX LEFT A NOTE. WHEN\nTHE TEST WAS OVER,",
+							"text": "ALEX LEFT A NOTE. WHEN\nTHE TEST WAS OVER, ONLY\nONE WOULD BE KEPT.",
 							"face": "focus"
 						},
 						{
-							"text": "ONLY ONE OF US\nWOULD BE KEPT.",
-							"face": "focus"
-						},
-						{
-							"text": "SHE FOUND IT. THE NAME\nON IT WAS MINE.",
+							"text": "SHE FOUND IT, AND THE\nNAME ON IT WAS MINE.",
 							"face": "scary"
 						},
 						{
-							"text": "I HAD READ IT TOO.\nI NEVER TOLD HER.",
+							"text": "I HAD READ IT TOO, AND\nI NEVER TOLD HER.",
 							"face": "talk"
 						},
 						{
-							"text": "SHE THINKS SHE IS\nSAVING US.",
+							"text": "SHE THINKS SHE IS SAVING\nUS. PERHAPS SHE WAS,\nONCE.",
 							"face": "focus"
 						},
 						{
-							"text": "PERHAPS SHE WAS.\nONCE.",
+							"text": "I SHOULD HAVE TOLD HER,\nKID. THAT IS ALL.",
 							"face": "idle"
 						}
 					]
@@ -451,8 +569,16 @@
 					"fell": true,
 					"lines": [
 						{
-							"text": "SOMEBODY FELL OFF\nTHE MOON BRIDGE.\nI HEARD IT FROM HERE.",
+							"text": "SOMEBODY FELL OFF THE\nMOON BRIDGE, I HEARD IT\nFROM HERE.",
 							"face": "scary"
+						},
+						{
+							"text": "IT WAS YOU, I KNOW IT\nWAS YOU, I WAS TRYING\nTO BE POLITE.",
+							"face": "goofy"
+						},
+						{
+							"text": "YOU CAME BACK UP.\nVERY FEW THINGS DO.",
+							"face": "focus"
 						}
 					]
 				}
@@ -461,7 +587,7 @@
 	],
 	"lines": {
 		"offer": {
-			"text": "MY SHELVES ARE NOT EMPTY.\nTAKE A LOOK.",
+			"text": "MY SHELVES ARE NOT\nEMPTY, TAKE A LOOK.",
 			"face": "talk"
 		},
 		"offer_cursed": {
@@ -469,7 +595,7 @@
 			"face": "scary"
 		},
 		"poor": {
-			"text": "THAT IS NOT ENOUGH.\nGO AND SING SOME MORE.",
+			"text": "THAT IS NOT ENOUGH,\nGO AND SING SOME MORE.",
 			"face": "focus"
 		},
 		"full": {
@@ -477,7 +603,7 @@
 			"face": "focus"
 		},
 		"bought": {
-			"text": "A FINE CHOICE.\nUSE IT WELL.",
+			"text": "A FINE CHOICE,\nUSE IT WELL.",
 			"face": "goofy"
 		},
 		"nothing": {
@@ -511,7 +637,7 @@
 			}
 		],
 		"sold": {
-			"text": "HOW CURIOUS.\nIT IS MINE NOW.",
+			"text": "HOW CURIOUS,\nIT IS MINE NOW.",
 			"face": "surprised"
 		},
 		"leave": {
@@ -519,15 +645,15 @@
 			"face": "talk"
 		},
 		"pure": {
-			"text": "YOU ARE CLEAN, KID.\nSHE IS IN NO HURRY.",
+			"text": "YOU ARE CLEAN, KID,\nSHE IS IN NO HURRY.",
 			"face": "focus"
 		},
 		"poor_pray": {
-			"text": "PRAYERS ARE NOT FREE.\nGO AND SING SOME MORE.",
+			"text": "PRAYERS ARE NOT FREE,\nGO AND SING SOME MORE.",
 			"face": "focus"
 		},
 		"prayed": {
-			"text": "IT IS GONE.\nTHE OTHERS ARE NOT.",
+			"text": "IT IS GONE,\nTHE OTHERS ARE NOT.",
 			"face": "scary"
 		},
 		"prayed_all": {
@@ -548,22 +674,24 @@
 		},
 		"pray_none": [
 			{
-				"text": "I KNOW ONE PRAYER, KID.\nNOT THAT ONE.",
+				"text": "I KNOW ONE PRAYER, KID,\nAND IT IS NOT THAT ONE.",
 				"face": "focus"
 			},
 			{
-				"text": "THAT ONE IS NOT MINE.\nOTHERS CAN HELP.",
+				"text": "THAT ONE IS NOT MINE,\nBUT OTHERS CAN HELP.",
 				"face": "talk"
 			}
 		],
 		"hints_none": [
 			{
-				"text": "NOTHING LEFT.\nSTOP ASKING."
+				"text": "NOTHING LEFT, KID. I AM\nAS EMPTY AS I LOOK.",
+				"face": "talk"
 			}
 		],
 		"hints_further": [
 			{
-				"text": "GO FURTHER.\nTHEN ASK."
+				"text": "YOU HAVE NOT SEEN ENOUGH\nYET. GO FURTHER, THEN\nASK ME AGAIN.",
+				"face": "focus"
 			}
 		],
 		"keepsake": [
@@ -572,7 +700,7 @@
 				"face": "surprised"
 			},
 			{
-				"text": "THAT IS US. THE DAY\nTHE MEADOW WAS DONE.",
+				"text": "THAT IS US, THE DAY\nTHE MEADOW WAS DONE.",
 				"face": "focus"
 			},
 			{
@@ -580,7 +708,7 @@
 				"face": "talk"
 			},
 			{
-				"text": "KEEP IT. IT IS A VOTE.\nTHERE ARE FOUR.",
+				"text": "KEEP IT, IT IS A VOTE.\nTHERE ARE FOUR.",
 				"face": "idle"
 			}
 		],
@@ -600,27 +728,27 @@
 		],
 		"help": [
 			{
-				"text": "NO. TODAY I DO NOT SELL.",
+				"text": "NO. TODAY\nI DO NOT SELL.",
 				"face": "focus"
 			},
 			{
-				"text": "SEVEN WORDS. ALL RIGHT.\nYOU ARE FASTER THAN I WAS.",
+				"text": "SEVEN WORDS, ALL RIGHT.\nYOU ARE FASTER THAN\nI WAS.",
 				"face": "surprised"
 			},
 			{
-				"text": "I KNOW THAT FOLDER, KID.\nI MADE IT.",
+				"text": "I KNOW THAT FOLDER, KID,\nI MADE IT.",
 				"face": "talk"
 			},
 			{
-				"text": "THE LAST LOCK HAS\nTWO HALVES. ONE IS ON\nTHE PAGE.",
+				"text": "THE LAST LOCK HAS TWO\nHALVES, AND ONE IS ON\nTHE PAGE.",
 				"face": "focus"
 			},
 			{
-				"text": "THE OTHER IS IN MY HEAD.\nI NEVER WROTE IT DOWN.\nSHE READS WHAT I WRITE.",
+				"text": "THE OTHER IS IN MY HEAD.\nI NEVER WROTE IT DOWN.\nYOU READ THINGS TO HER.",
 				"face": "scary"
 			},
 			{
-				"text": "SO I TURN FROM HERE.\nYOU HOLD FROM THERE.",
+				"text": "SO I TURN FROM HERE,\nAND YOU HOLD FROM THERE.",
 				"face": "talk"
 			},
 			{
@@ -675,7 +803,7 @@
 	},
 	"items": {
 		"card_pocket": {
-			"text": "SEW IT INTO YOUR COAT.\nIT HOLDS ONE CARD.\nYOU WEAR IT IN SONGS.",
+			"text": "SEW IT INTO YOUR COAT,\nIT HOLDS ONE CARD, YOU\nWEAR IT IN SONGS.",
 			"face": "talk"
 		},
 		"glitched_item": {
@@ -687,79 +815,47 @@
 			"face": "talk"
 		},
 		"green_tea": {
-			"text": "BITTER. SINGING HEALS\nYOU 10% MORE.\nI DRINK IT ALONE.",
+			"text": "BITTER. SINGING HEALS\nYOU 10% MORE,\nI DRINK IT ALONE.",
 			"face": "talk"
 		},
 		"plaster": {
-			"text": "FOR SMALL WOUNDS.\nMISSES HURT YOU\n10% LESS.",
-			"face": "talk"
-		},
-		"iron_plate": {
-			"text": "UNDER THE SHIRT.\nMISSES HURT YOU\n25% LESS.",
-			"face": "talk"
-		},
-		"pocket_watch": {
-			"text": "IT TICKS WHEN A SONG\nHAS 20 SECONDS LEFT.\nI LIKE TO KNOW.",
+			"text": "FOR SMALL WOUNDS,\nMISSES HURT YOU\n10% LESS.",
 			"face": "talk"
 		},
 		"eraser": {
-			"text": "YOUR FIRST 10 MISSES\nNEVER HAPPENED. HEALTH\nAND COMBO STAY.",
-			"face": "talk"
-		},
-		"energy_drink": {
-			"text": "DRINK, THEN SING.\nYOU START THE SONG\nWITH FULL HEALTH.",
+			"text": "YOUR FIRST 10 MISSES\nNEVER HAPPENED, HEALTH\nAND COMBO STAY.",
 			"face": "talk"
 		},
 		"super_mushroom": {
-			"text": "A SHIELD. IT TAKES THE\nFIRST 25% OF HEALTH\nYOU WOULD LOSE.",
+			"text": "A SHIELD, IT TAKES THE\nFIRST 25% OF HEALTH\nYOU WOULD LOSE.",
 			"face": "talk"
 		},
 		"starman": {
-			"text": "AT 15% HEALTH, NOTHING\nHURTS YOU. 8 SECONDS.\nONLY ONCE.",
-			"face": "talk"
-		},
-		"p_switch": {
-			"text": "AFTER YOUR FIRST MISS,\nEVERY NOTE IS 3 EXP.\nFOR 10 SECONDS.",
-			"face": "talk"
-		},
-		"yoshi_egg": {
-			"text": "KEEP IT WARM. WIN 3\nSONGS WITH IT IN USE.\nA 1-UP COMES OUT.",
-			"face": "talk"
-		},
-		"question_block": {
-			"text": "I DO NOT KNOW WHAT IS\nINSIDE. OPEN IT ON THE\nMAP. THEN TELL ME.",
+			"text": "AT 15% HEALTH NOTHING\nHURTS YOU, FOR 8\nSECONDS, ONLY ONCE.",
 			"face": "talk"
 		},
 		"red_berry": {
-			"text": "EVERY 10 NOTES IN A\nROW HEAL YOU 3%.\nMIND THE SEED.",
+			"text": "EVERY 10 NOTES IN A\nROW HEAL YOU 5%,\nMIND THE SEED.",
 			"face": "talk"
 		},
 		"skull": {
-			"text": "MISSES HURT TWICE.\nEXP COMES TWICE.\nA FAIR EXPERIMENT.",
+			"text": "MISSES HURT 4 TIMES AS\nMUCH, EXP COMES DOUBLE.\nA FAIR EXPERIMENT.",
 			"face": "talk"
 		},
 		"p_balloon": {
-			"text": "ON THE MAP, IT TAKES\nYOU TO ANY OPEN LEVEL.\nHOLD ON TIGHT.",
+			"text": "ON THE MAP, IT TAKES\nYOU TO ANY OPEN LEVEL,\nHOLD ON TIGHT.",
 			"face": "talk"
 		},
 		"skip_ticket": {
-			"text": "IT OPENS THE ROAD OF\nA LEVEL. NO EXP. NO\nSTARS. I SAW NOTHING.",
+			"text": "IT OPENS THE ROAD OF A\nLEVEL. NO EXP, NO STARS,\nAND I SAW NOTHING.",
 			"face": "talk"
 		},
 		"star_shard": {
-			"text": "A PIECE OF A STAR.\nONE MORE STAR POWER.\nHIDE IT FROM HER.",
-			"face": "talk"
-		},
-		"spell_bookmark": {
-			"text": "WHEN A CASTLE BEATS\nYOU, YOU RETRY FROM\nITS BOSS.",
+			"text": "ONE MORE STAR POWER.\nIN MY HAND IT IS GLASS,\nIN YOURS IT SHINES.",
 			"face": "talk"
 		},
 		"outfit_reimu_black": {
-			"text": "BLACK, FOR REIMU. ONLY\nCLOTH. AND YES, I KNOW\nWHO IT LOOKS LIKE.",
-			"face": "talk"
-		},
-		"steam_sale": {
-			"text": "USE IT ON THE MAP.\nTHE NEXT THING YOU BUY\nCOSTS HALF. ANYWHERE.",
+			"text": "BLACK, FOR REIMU. ONLY\nCLOTH, AND YES, I KNOW\nWHO IT LOOKS LIKE.",
 			"face": "talk"
 		}
 	},

@@ -16,7 +16,7 @@ class MashPhase
 	public var damage:Float = 0.5;
 	public var onDone:Bool->Void;
 	/** El sonido de cada pulsacion. */
-	public var clickSound:String = 'w13/wind';
+	public var clickSound:String = 'mech/wind';
 
 	var play:PlayState;
 	var times:Array<Float>;

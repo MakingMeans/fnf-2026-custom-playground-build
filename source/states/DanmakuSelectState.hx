@@ -210,7 +210,7 @@ class DanmakuSelectState extends MusicBeatState
 		// Reimu, hasta vencer el primer castillo
 		lockPart.add(UndertaleUI.picture(738, 480, 'items/lock', 4));
 		lockPart.add(DmMenu.text(812, 486, 'Locked', 32, DmMenu.GOLD));
-		lockPart.add(DmMenu.text(812, 524, 'Beat your first castle', 26, FlxColor.WHITE));
+		lockPart.add(DmMenu.text(812, 524, backend.GameLines.at('danmaku_select'), 26, FlxColor.WHITE));
 		playerPart.add(lockPart);
 		var soft:FlxColor = FlxColor.interpolate(color, FlxColor.WHITE, 0.5);
 		playerPart.add(DmMenu.text(1250, 34, DanmakuData.str(data, 'castle', ''), 26, soft, RIGHT));
@@ -269,7 +269,7 @@ class DanmakuSelectState extends MusicBeatState
 		}
 		soldText = DmMenu.text(690, 544, ' ', 32, DmMenu.GOLD);
 		soldPart.add(soldText);
-		soldPart.add(DmMenu.text(690, 582, 'Buy it in the shop to wear it', 26, DmMenu.LABEL));
+		soldPart.add(DmMenu.text(690, 582, backend.GameLines.at('danmaku_select', 4), 26, DmMenu.LABEL));
 		outfitPart.add(soldPart);
 		onCamera(outfitPart, camSide);
 		for (id in DanmakuData.CHARACTERS) views.set(id, new ShotView(this, id, levelId));
@@ -307,7 +307,7 @@ class DanmakuSelectState extends MusicBeatState
 		soldPart.visible = step == 1 && !open;
 		if (step == 1)
 		{
-			viewText.text = open ? 'Shot preview' : 'Not yours yet';
+			viewText.text = backend.GameLines.at('danmaku_select', open ? 1 : 2);
 			DmMenu.put(viewText, ShotView.X + ShotView.W, 460, CENTER);
 			views.get(who).player.wear(outfit);
 			if (views.get(who).player.kind != shot) views.get(who).player.arm(shot);
@@ -315,7 +315,7 @@ class DanmakuSelectState extends MusicBeatState
 			{
 				var world:Int = DanmakuData.outfitWorld(who, outfit);
 				var where:String = world == 3 && backend.TaskKiller.moved() ? ' in the Warp Zone' : world > 0 ? ' in World $world' : ''; // Gaster se ha mudado
-				soldText.text = 'Sold by ' + backend.Shops.ownerOf('gaster_w$world').name + where;
+				soldText.text = backend.GameLines.at('danmaku_select', 3, ['WHO' => backend.Shops.ownerOf('gaster_w$world').name + where]);
 			}
 			var verb:String = open ? 'Fight' : 'Locked';
 			if (legends[1].items[2][1] != verb) legends[1].items = fitKeys(verb);

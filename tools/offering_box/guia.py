@@ -79,7 +79,7 @@ def niveles():
 
 
 def numero(x):
-    return re.sub(r'\.?0+$', '', f'{x:.2f}')
+    return re.sub(r'(\.\d*?)0+$', r'\1', f'{x:.2f}').rstrip('.')
 
 
 def comprobaciones(n):
@@ -87,18 +87,17 @@ def comprobaciones(n):
     por = lambda x: numero(x * 100) + '%'
     vida = lambda x: numero(x * 50) + '%'  # la barra va de 0 a 2
     return {
-        'one_up': ['50%'], 'sunky_cereal': [vida(n['CEREAL_HEAL'])], 'tarnished_oil': [por(n['OIL_GAIN'])], 'paracetamol': [vida(n['PARA_HEALTH']), vida(n['PARA_TO'])],
-        'butcher_knife': [f'{numero(n["KNIFE_MISSES"])} misses', vida(n['KNIFE_HEALTH']), f'{numero(n["KNIFE_SAVES"])} times'], 'ham_sandwich': [vida(n['SANDWICH_HEAL'])],
+        'one_up': ['50%'], 'sunky_cereal': [vida(n['CEREAL_HEAL'])], 'tarnished_oil': [por(n['OIL_GAIN']), por(n['OIL_WINDOW'] - 1)], 'paracetamol': [vida(n['PARA_HEALTH']), vida(n['PARA_TO'])],
         'rosary': [vida(n['ROSARY_FLOOR'])], 'old_ring': [numero(n['RING_NOTES']) + ' notes', 'up to ' + numero(n['MAX_RINGS'])], 'task_manager': [f'first {numero(n["TASKS"])} SPACE'],
-        'cold_lasagna': [numero(100 + n['LASAGNA_EXTRA'] * 50) + '%'], 'dark_emerald': [f'reaches {numero(n["EMERALD_COMBO"])}', f'{numero(n["EMERALD_SECONDS"])} seconds'],
-        'security_badge': [f'{numero(n["BADGE_SECONDS"])} seconds'], 'stale_popcorn': [vida(n['POPCORN_HEALTH']), por(n['POPCORN_EXP'] - 1)], 'glow_stick': [por(n['GLOW_GAIN']), f'from {numero(n["GLOW_COMBO"])} on'],
-        'real_like': [vida(n['LIKE_HIT'])], 'papyrus_spaghetti': [vida(n['SPAGHETTI_HEAL'])], 'cirno_9': [f'first {numero(n["CIRNO_NOTES"])} bad'], 'moon_dial': [por(n['DIAL_WINDOW'] - 1)],
+        'cold_lasagna': [numero(100 + n['LASAGNA_EXTRA'] * 50) + '%'], 'dark_emerald': [f'reaches {numero(n["EMERALD_COMBO"])}', por(n['EMERALD_ACCURACY'])],
+        'stale_popcorn': [vida(n['POPCORN_HEALTH']), por(n['POPCORN_EXP'] - 1)], 'glow_stick': [por(n['GLOW_GAIN']), f'from {numero(n["GLOW_COMBO"])} on'],
+        'real_like': [vida(n['LIKE_HIT'])], 'cirno_9': [f'first {numero(n["CIRNO_NOTES"])} bad', por(n['CIRNO_ACCURACY'])], 'moon_dial': [por(n['DIAL_WINDOW'] - 1)],
         'return_by_death': [f'{numero(n["RETURN_SECONDS"])} seconds'], 'wind_up_key': [por(n['WIND_SHARE'])], 'green_tea': [por(n['GREEN_TEA_GAIN'])], 'hot_tea': [por(n['HOT_TEA_GAIN'])],
         'plaster': [por(n['PLASTER_CUT'])], 'iron_plate': [por(n['IRON_PLATE_CUT'])], 'lucky_penny': [por(n['LUCKY_PENNY_EXP'])], 'gold_coin': [por(n['GOLD_COIN_EXP'])],
         'pocket_watch': [f'{numero(n["WATCH_SECONDS"])} seconds'], 'eraser': [f'first {numero(n["ERASER_MISSES"])} misses'], 'super_mushroom': [vida(n['MUSHROOM_SHIELD'])],
         'starman': [vida(n['STAR_HEALTH']), f'{numero(n["STAR_SECONDS"])} seconds'], 'p_switch': [f'{numero(n["P_SWITCH_SECONDS"])} seconds', f'{numero(n["P_SWITCH_EXP"])} EXP'],
-        'yoshi_egg': [f'after {numero(n["EGG_WINS"])} '], 'red_berry': [f'{numero(n["RED_BERRY_COMBO"])} notes', vida(n['RED_BERRY_HEAL'])], 'pink_berry': [f'{numero(n["PINK_BERRY_COMBO"])} notes'],
-        'green_berry': [f'{numero(n["GREEN_BERRY_EXP"])} EXP'], 'gray_p_switch': [f'{numero(n["GRAY_EXP"])} EXP', f'{numero(n["GRAY_SECONDS"])} seconds'],
+        'yoshi_egg': [f'after {numero(n["EGG_WINS"])} '], 'red_berry': [f'{numero(n["RED_BERRY_COMBO"])} notes', vida(n['RED_BERRY_HEAL'])], 'pink_berry': [por(n['PINK_BERRY_ACCURACY'])],
+        'green_berry': [f'first {numero(n["GREEN_BERRY_NOTES"])} BAD'], 'skull': [f'{numero(n["SKULL_DAMAGE"])} times'], 'gray_p_switch': [f'{numero(n["GRAY_EXP"])} EXP', f'{numero(n["GRAY_SECONDS"])} seconds'],
         'plan_c': [f'{numero(n["PLAN_SECONDS"])} seconds'], 'twitter_old': [f'{numero(n["TWEET_EXP"])} EXP', f'{numero(n["TWEET_NOTES"])} notes'],
     }
 

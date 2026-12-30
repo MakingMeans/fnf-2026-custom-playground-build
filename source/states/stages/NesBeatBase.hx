@@ -513,7 +513,7 @@ class NesBeatBase extends MarioStage
 
 	override function noteMissPress(direction:Int) missKills();
 
-	/** Entre el 142,7 y el 173,6 s (disparadores 9 y 10) cualquier fallo mata. La carta cafe salva el primero. */
+	/** Entre el 142,7 y el 173,6 s (disparadores 9 y 10) cualquier fallo mata. El Real Like salva el primero. */
 	function missKills()
 	{
 		if (!nomiss || play.cpuControlled || play.missSpared || play.cardSavesLife()) return; // Eraser: ese fallo no cuenta

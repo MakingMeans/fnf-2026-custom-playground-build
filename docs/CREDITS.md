@@ -74,6 +74,7 @@ Rutas de origen: la carpeta de mods es `D:/fnf-mods/` (hasta el 17/12/2026,
 | Pop-a-Corn | *Bikini Horrors* | ChezzarCat, Meiart | Meiart | Arte de Meiart; código de ChezzarCat; parodia de *The Amazing Digital Circus* (Glitch Productions) |
 | Sorry Missclick | *Bikini Horrors* | ShashiCandy, Ug32t | Ug32t | Arte de Super_Cherrygal, Amula, Meiart y Silly_The_Sponge; código de Ug32t y Umbra; parodia de *Among Us* (Innersloth) |
 | Flintstone | *Bikini Horrors* | ChezzarCat, Ug32t | ShashiCandy, Ug32t | Arte de ChezzarCat, Alhambrito119 y Kaarin_owo; código de Ug32t y ChezzarCat |
+| Ochame Kinou | Paquete de Teto (*Qsych Engine*, Psych 1.0.4; mod `Ochame-Kinou`) | *Ochame Kinou*, de ラマーズP (Lamaze-P) feat. 重音テト (Kasane Teto) | no consta | Kasane Teto (TWINDRILL). El mod no dice quién hizo los sprites, el fondo ni la portada; las franjas «Cinematics» son de RamenDominoes |
 | Vocaloid Pack (43) | *Vocaloid pack V10* (port a Psych 1.0 que sigue el del V6 de Shradrow; scripts de vídeo de Shradrow y Gemini, según su `pack.json`) | la de cada canción (campo `artist` de su chart: DECO*27, FLAVOR FOLEY, NAKISO, iyowa, ryo, wowaka, 32ki, Alstroemeria Records y ZUN...) | Kairo (todas) | Vídeos (MV) de cada canción, de sus autores (*deducido*); Hatsune Miku, Kagamine Rin y Len (Crypton Future Media), Kasane Teto (TWINDRILL) y demás voces de sus dueños (*deducido*); Bad Apple!! de ZUN (Touhou Project); HUD (barra de vida) del mod *Hatsune Miku: Project Funkin* del paquete *Qsych Engine* (`teto1`), sin créditos propios |
 | OEEA | *Vs OEEA Cat* (Psych; su `credits.txt` viene vacío) | no consta | no consta | El gato que gira ("OIIAI"), meme de internet (*deducido*); eventos Lua del mod (StrumControl, DadStrumTransform, StrumBounce...) sin autor |
 | Ghost Train | *Ghost Train / Hatsune Miku・Kasane Teto* de _JNG_ (V-Slice 0.8.6; licencia CC BY 4.0 y MIT) | TRAP CHICK (según los metadatos del chart) | _JNG_ | Notas de Miku y Teto, vídeo y eventos ControlHUD/ArrowsControl del mod (_JNG_); Hatsune Miku (Crypton Future Media) y Kasane Teto (TWINDRILL) (*deducido*) |
@@ -559,7 +560,7 @@ de otros: *Touhou*, *Re:Zero*, *Frieren*, *Gumball*, FNF...).
 
 - **Muro de fuego**: *Sonic the Hedgehog 3* (SEGA / Sonic Team), el de Angel Island; hoja recortada por **Paraemon**. La mandó el usuario.
 - **Sonidos del fuego** (prende, ruge, crepita y se va): *Sonic 3 & Knuckles* (SEGA), extraídos por **Mr Lange**. Los mandó el usuario.
-- **Otros sonidos de *Sonic 3 & Knuckles*** (SEGA; extraídos por **Mr Lange**): los doce de `sounds/s3k/`, el checkpoint y la aparición de Raymond en plataformas. Los mandó y los eligió el usuario.
+- **Otros sonidos de *Sonic 3 & Knuckles*** (SEGA; extraídos por **Mr Lange**): los doce de `sounds/s3k/`, los de `sounds/mech/` (menos `blackout_thunder`, que es de *Super Mario World*), el checkpoint y la aparición de Raymond en plataformas. Los mandó y los eligió el usuario.
 
 ## Iconos de Miku y Teto en la lista de niveles (27/12/2026)
 

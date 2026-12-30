@@ -132,7 +132,7 @@ class TerminationStage extends BaseStage
 	override function createPost()
 	{
 		play.attackHits = 0; // las sierras (mision 'dodge')
-		GameOverSubstate.characterName = 'qt-bf'; // el mod muere siempre con el BF normal
+		GameOverSubstate.characterName = 'bf-mm-dead'; // muere el BF de Mario's Madness, que es el que canta (su pedido 281); el mod, siempre con el BF normal
 		GameOverSubstate.custom = new TerminationGameOver(this);
 
 		// "Very Hard": +28,8 % de vida perdida y +5,1 % ganada (los eventos lo cambian luego)
@@ -276,7 +276,8 @@ class TerminationStage extends BaseStage
 			// su beatHit: con gfScared, GF no baila (si no, el baile pisa el susto cada pulso)
 			play.gf.skipDance = true;
 			gfHeld = true;
-			if (curStep % 2 == 0) play.gf.playAnim('scared', true);
+			// la GF de Mario's Madness no tiene susto: triste el medio segundo de antes y de despues del pantallazo azul (dentro es la 404, con el suyo)
+			if (curStep % 2 == 0) play.gf.playAnim(play.gf.hasAnimation('scared') ? 'scared' : 'sad', play.gf.hasAnimation('scared'));
 		}
 		else if (gfHeld)
 		{
@@ -469,6 +470,7 @@ class TerminationStage extends BaseStage
 		{
 			cause = 'sawblade';
 			play.health -= 404;
+			if (play.health > floor) sawHits--; // Real Like: esa sierra no ha dado
 			return;
 		}
 		play.health -= SAW_DAMAGE;
@@ -530,13 +532,14 @@ class TerminationStage extends BaseStage
 		lockFrame = 0;
 		FlxG.sound.play(Paths.sound('$IMG/dodge01'));
 		if (dodgeTimer != null) dodgeTimer.cancel(); // dos sierras seguidas (carta, bloque o botplay): que el final de la primera esquiva no corte la segunda
-		dodgeTimer = new FlxTimer().start(DODGE_TIME, function(_)
+		var longer:Float = DODGE_TIME * (play.spaceMargin() - 1); // Cat Ears: se esquiva mas rato, y se puede volver a pulsar igual de pronto
+		dodgeTimer = new FlxTimer().start(DODGE_TIME + longer, function(_)
 		{
 			dodging = false;
 			if (lockAnim == 'dodge') lockAnim = bf.stunned ? 'hurt' : null;
 			bf.specialAnim = false;
 			bf.dance();
-			new FlxTimer().start(DODGE_COOLDOWN, function(_) canDodge = true);
+			new FlxTimer().start(Math.max(0.01, DODGE_COOLDOWN - longer), function(_) canDodge = true);
 		});
 	}
 
@@ -773,6 +776,7 @@ class TerminationGameOver extends GameOverCustom
 	{
 		super();
 		this.stage = stage;
+		skullSounds = true;
 	}
 
 	override function create()
@@ -804,12 +808,14 @@ class TerminationGameOver extends GameOverCustom
 		if (sawKill != null) sawKill.animation.play('animate');
 		FlxTween.tween(FlxG.camera, {zoom: 0.86}, 2.2, {ease: FlxEase.quadInOut}); // para leer el texto
 		var text:FlxText;
+		// en el mod iba encima de la cabeza de BF. Con la calavera de Mario's Madness ahi estan el cuchillo y el "Retry?": va encima de ellos y centrado
+		var textX:Float = bf.x - bf.positionArray[0] + 303, textY:Float = bf.y - bf.positionArray[1] + 74;
 		if (stage.cause == 'sawblade')
 		{
 			var keys = ClientPrefs.keyBinds.get('dodge');
 			var key:String = InputFormatter.getKeyName(keys[0]);
 			if (key == '---' && keys.length > 1) key = InputFormatter.getKeyName(keys[1]);
-			text = new FlxText(bf.x - 48, bf.y - 56, 0, 'Died due to missing a sawblade. (Press $key to dodge!)', 28);
+			text = new FlxText(textX, textY, 0, 'Died due to missing a sawblade. (Press $key to dodge!)', 28);
 			text.setFormat(Paths.font('vcr.ttf'), 28, FlxColor.WHITE, CENTER);
 		}
 		else
@@ -820,9 +826,10 @@ class TerminationGameOver extends GameOverCustom
 				case 'reset': 'Reset button pressed.';
 				default: 'Died to missing a note. (Health)';
 			}
-			text = new FlxText(bf.x, bf.y - 56, 0, reason, 32);
+			text = new FlxText(textX, textY, 0, reason, 32);
 			text.setFormat(Paths.font('vcr.ttf'), 32, FlxColor.WHITE, CENTER);
 		}
+		text.x -= text.width / 2;
 		text.alpha = 0;
 		sub.add(text);
 		FlxTween.tween(text, {alpha: 1}, 1, {ease: FlxEase.sineOut});

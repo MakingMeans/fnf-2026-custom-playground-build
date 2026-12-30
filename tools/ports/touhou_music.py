@@ -101,6 +101,7 @@ TRACKS = [
     (TH07, 'th07_13.wav', 'danmaku/castle11_boss', 'No.13  Bloom Nobly, Ink-Black Cherry Blossom ~ Border of Life'),
     (TH08, 'th08_13.wav', 'danmaku/castle12_stage', 'No.13  Voyage 1969'),
     (TH08, 'th08_15.wav', 'danmaku/castle12_boss', 'No.15  Flight of the Bamboo Cutter ~ Lunatic Princess'),
+    (TH08, 'th08_13b.wav', 'danmaku/castle12_last', 'No.16  Voyage 1970'),  # la ultima carta de Kaguya, como en su juego (el, 29/12/2026)
     (TH11, 'th11_14.wav', 'danmaku/castle13_stage', 'No.12  Hellfire Mantle'),
     (TH11, 'th11_16.wav', 'danmaku/castle13_boss', 'No.13  Solar Sect of Mystic Wisdom ~ Nuclear Fusion'),
     (TH06, 'th06_12.wav', 'danmaku/castle14_stage', 'No.12  The Young Descendant of Tepes'),

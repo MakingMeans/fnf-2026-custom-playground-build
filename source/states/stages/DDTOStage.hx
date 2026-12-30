@@ -1,5 +1,6 @@
 package states.stages;
 
+import states.stages.objects.HitPopup;
 import flixel.addons.display.FlxBackdrop;
 import openfl.filters.ShaderFilter;
 import shaders.DDTOBloomShader;
@@ -105,6 +106,7 @@ class DDTOStage extends BaseStage
 	var lyricsText:FlxText;
 	var lyricData:Array<Array<Dynamic>>;
 	public var crashDeath:Bool;
+	var deathSound:String;
 
 	override function create()
 	{
@@ -406,6 +408,7 @@ class DDTOStage extends BaseStage
 	override function createPost()
 	{
 		play.songCard = false; // el rotulo es el del mod (DDTOHUD)
+		if (PlayState.SONG.player1 == 'ddto-senpai') GameOverSubstate.custom = new SenpaiGameOver();
 		if (!epiphany) GameOverSubstate.centeredZoom = 0.9; // en el centro desde el principio (el usuario, 27/12/2026); en Epiphany, Monika se coloca sola
 		play.isCameraOnForcedPos = true; // la camara la lleva updateCamera
 		play.pressMissDamage = 0.04;
@@ -431,7 +434,12 @@ class DDTOStage extends BaseStage
 			if (stageName == 'ddto-glitcher') convertSwapNotes();
 		}
 
-		if (epiphany) setupEpiphany();
+		if (epiphany)
+		{
+			setupEpiphany();
+			drainFrom = Math.POSITIVE_INFINITY;
+			for (note in play.unspawnNotes) if (note.mustPress && !note.ignoreNote && note.noteType != 'DDTO Markov') drainFrom = Math.min(drainFrom, note.strumTime);
+		}
 
 		for (note in play.unspawnNotes)
 		{
@@ -453,7 +461,9 @@ class DDTOStage extends BaseStage
 			blackScreen.alpha = 0.0001;
 			add(blackScreen);
 		}
-		updateCamera();
+		// create del mod: moveCamera('centered') y la camara ya puesta ahi; no sigue a nadie hasta el primer paso de la cancion
+		centerCamera();
+		camGame.snapToTarget();
 		if (songId == 'glitcher-(monika-mix)') buildGlitcherMods();
 		if (songId == 'your-demise') eraser = new ArrowEraser(play, ERASED);
 		if (songId == 'crucify-(yuri-mix)')
@@ -561,7 +571,7 @@ class DDTOStage extends BaseStage
 
 	function addCupcakes()
 	{
-		Paths.sound('w6/burnt');
+		Paths.sound('mech/burnt');
 		for (data in CUPCAKES)
 		{
 			var note:Note = new Note(data[0], data[1], null);
@@ -605,15 +615,17 @@ class DDTOStage extends BaseStage
 	// ------------------------------------------------------------------ vida
 	/**
 	 * Poems n' Thorns (24/12/2026, peticion del usuario; el mod no lo tiene): cada nota del rival quita vida, sin bajar de un 10 % de la barra. Es la
-	 * facil de W1: quita menos que Vamp y siempre bastante menos de lo que cura una nota buena (0,1).
+	 * facil de W1: quita menos que Vamp y siempre bastante menos de lo que cura una nota buena (0,1). Las dos Epiphany, igual desde el 30/12/2026 (el), pero
+	 * a partir de tu primera nota: antes hay 18 del rival seguidas, y ya se bajaba del 25 % de su mision sin haber tocado nada.
 	 */
 	static inline final DRAIN:Float = 0.028;
 	static inline final DRAIN_FLOOR:Float = 0.2;
+	var drainFrom:Float = 0;
 
 	override function opponentNoteHit(note:Note)
 	{
 		super.opponentNoteHit(note);
-		if (songId != 'poems-n-thorns' || note.isSustainNote || play.health <= DRAIN_FLOOR) return;
+		if (songId != 'poems-n-thorns' && !epiphany || note.isSustainNote || play.health <= DRAIN_FLOOR || note.strumTime < drainFrom) return;
 		// por drainHealth: la carta azul lo quita y su bloque lo da la vuelta. El Plaster y la Iron Plate lo bajan (healthLoss); la Skull no lo dobla
 		play.drainHealth(Math.min(DRAIN * play.healthLoss / backend.Items.skullDamage(), play.health - DRAIN_FLOOR));
 	}
@@ -623,7 +635,7 @@ class DDTOStage extends BaseStage
 		randomizeSplashes();
 		if (note.noteType == CUPCAKE)
 		{
-			FlxG.sound.play(Paths.sound('w6/burnt'), 0.7);
+			FlxG.sound.play(Paths.sound('mech/burnt'), 0.7);
 			camHUD.shake(0.006, 0.18);
 			return;
 		}
@@ -633,12 +645,19 @@ class DDTOStage extends BaseStage
 			if (epiphany && !play.practiceMode && FlxG.random.bool(5))
 			{
 				crashDeath = true;
+				deathSound = GameOverSubstate.deathSoundName;
 				GameOverSubstate.deathSoundName = '';
 			}
 			play.health -= 100; // popUpScore del mod: case 2 -> health -= 100
+			if (play.health > 0 && crashDeath) // lo ha parado un objeto: la proxima muerte, normal
+			{
+				crashDeath = false;
+				GameOverSubstate.deathSoundName = deathSound;
+			}
 			return;
 		}
 		if (note.isSustainNote) return;
+		placePopup();
 		// precision del mod (noteAccuracy): Doki 1, Good 0,9, Ok 0,7, No 0,4
 		hud.addAccuracy(switch (note.rating)
 		{
@@ -656,6 +675,29 @@ class DDTOStage extends BaseStage
 			default: 0;
 		}
 		play.health += gain * (gain > 0 ? play.healthGain * play.noteHeal(note) : play.healthLoss);
+	}
+
+	/** popUpScore del mod: la calificacion, abajo en el centro (569, 540); los numeros, 100 px mas abajo y solo desde 2 seguidas. */
+	function placePopup()
+	{
+		var popup:Array<FlxSprite> = HitPopup.take(play);
+		if (popup.length == 0) return;
+		var offsets:Array<Int> = ClientPrefs.data.comboOffset;
+		var rate:Float = play.playbackRate;
+		var rating:FlxSprite = popup.shift();
+		if (PlayState.isPixelStage) // Psych las deja a 0,85
+		{
+			rating.setGraphicSize(Std.int(rating.frameWidth * PlayState.daPixelZoom * 0.7));
+			rating.updateHitbox();
+		}
+		rating.setPosition(569 + offsets[0], 540 - offsets[1]);
+		FlxTween.cancelTweensOf(rating); // se va a la vez que los numeros
+		FlxTween.tween(rating, {alpha: 0}, 0.2 / rate, {startDelay: Conductor.crochet * 0.002 / rate});
+		for (i => num in popup)
+		{
+			num.setPosition(569 + 45 * i - 50 + offsets[2], 640 - offsets[3]);
+			if (play.combo < 2) num.visible = false;
+		}
 	}
 
 	/** noteMiss / noteMissPress del mod: totalNotesHit -= 1 y una jugada mas. */
@@ -690,6 +732,8 @@ class DDTOStage extends BaseStage
 
 	override function startSong()
 	{
+		// el mod salta el principio en silencio ("empty start that only exists for camera syncing"): media seccion
+		if (songId == 'poems-n-thorns' && Conductor.songPosition < Conductor.crochet * 2) play.setSongTime(Conductor.crochet * 2);
 		if (metaSteps != null) return;
 		hud.metadataIn();
 		if (metaOutTimer == null) scheduleMetaOut();
@@ -973,20 +1017,7 @@ class DDTOStage extends BaseStage
 		var follow = camFollow;
 		if (Reflect.field(sec, 'centeredcamera') == true)
 		{
-			switch (stageName)
-			{
-				case 'ddto-school-evil':
-					if (stageVER == 1) follow.setPosition(714, 604) else follow.setPosition(645, 542);
-				case 'ddto-school':
-					follow.setPosition(642, 571);
-				case 'ddto-festival' | 'ddto-glitcher':
-					var zoom:Float = defaultCamZoom;
-					if (zoom == 1) follow.setPosition(584, 434);
-					else if (zoom >= 1.05 && zoom <= 1.2) follow.setPosition(664, 434);
-					else follow.setPosition(664, 454);
-				default:
-					follow.setPosition(640, 360);
-			}
+			centerCamera();
 			return;
 		}
 		if (!sec.mustHitSection)
@@ -1039,6 +1070,27 @@ class DDTOStage extends BaseStage
 		}
 	}
 
+	/** moveCamera("centered") del mod. */
+	function centerCamera()
+	{
+		switch (stageName)
+		{
+			case 'ddto-epiphany':
+				camFollow.setPosition(600, 300);
+			case 'ddto-school-evil':
+				if (stageVER == 1) camFollow.setPosition(714, 604) else camFollow.setPosition(645, 542);
+			case 'ddto-school':
+				camFollow.setPosition(642, 571);
+			case 'ddto-festival' | 'ddto-glitcher':
+				var zoom:Float = defaultCamZoom;
+				if (zoom == 1) camFollow.setPosition(584, 434);
+				else if (zoom >= 1.05 && zoom <= 1.2) camFollow.setPosition(664, 434);
+				else camFollow.setPosition(664, 454);
+			default:
+				camFollow.setPosition(640, 360);
+		}
+	}
+
 	override function updatePost(elapsed:Float)
 	{
 		if (hud != null) hud.update();
@@ -1076,6 +1128,17 @@ class DDTOStage extends BaseStage
 	}
 }
 
+/** Your Reality: al morir Senpai, la camara se aleja 0,15 y se va 50 px mas abajo (GameOverSubstate del mod, case 'playablesenpai'). */
+@:access(substates.GameOverSubstate)
+private class SenpaiGameOver extends substates.GameOverCustom
+{
+	override function create()
+	{
+		sub.camFollow.y += 50;
+		FlxTween.tween(FlxG.camera, {zoom: FlxG.camera.zoom - 0.15}, 0.35, {ease: FlxEase.quadOut});
+	}
+}
+
 /**
  * Game over de Epiphany (GameOverSubstate del mod): muere Monika grande (la de su game over o, en la de la letra, ella
  * misma con vestido) en el sitio de la pantalla donde estaba, sin voltear y sin que la camara se mueva; el bloom fuera.
@@ -1098,9 +1161,13 @@ private class EpiphanyGameOver extends substates.GameOverCustom
 		var monika = sub.boyfriend;
 		var dad = PlayState.instance.dad;
 		monika.flipX = false;
-		var pos = dad.getScreenPosition();
-		monika.setPosition(pos.x, pos.y);
-		pos.put();
+		if (stage.lyricsVersion)
+		{
+			var pos = dad.getScreenPosition();
+			monika.setPosition(pos.x, pos.y);
+			pos.put();
+		}
+		else monika.setPosition(190, -135); // el mod la pone en el sitio de BF en esa sala, que es justo encima de la viva
 		FlxG.camera.target = null;
 		FlxG.camera.scroll.set();
 		FlxG.camera.filters = null;

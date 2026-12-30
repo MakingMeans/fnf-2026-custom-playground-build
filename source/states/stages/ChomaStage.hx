@@ -22,7 +22,7 @@ import states.stages.objects.BackgroundImageLoader;
  *  - Los BF y rival de Psych (los del chart) estan escondidos, como en el fork: los de las cajas son del escenario.
  *  - Los personajes de cada fase se cargan en otro hilo (BackgroundImageLoader) antes de hacer falta y los que ya no
  *    salen se sueltan.
- *  - En el mapa lleva mecanicas nuestras hechas con cosas del mismo mod (ChomaMechanics, 29/12/2026); en Freeplay, como en el mod.
+ *  - Lleva mecanicas nuestras hechas con cosas del mismo mod (ChomaMechanics, 29/12/2026); desde el 30/12/2026, en el mapa y en Freeplay.
  * Fuera (ver la spec): el modo "Stage based" (chomaStageType 1), la version Nightmare y el aura (doTheAura).
  */
 @:access(states.PlayState)
@@ -74,7 +74,7 @@ class ChomaStage extends BaseStage
 	var bfG:Character;
 
 	var loader:BackgroundImageLoader;
-	/** Huesos, tinta y almas: solo en el mapa. */
+	/** Huesos, tinta, carteles y almas. */
 	var mechanics:ChomaMechanics;
 	var stepMs:Float = 0;
 	var lastStep:Int = 0;
@@ -150,7 +150,7 @@ class ChomaStage extends BaseStage
 		}
 		noteTimes.sort(function(a, b) return a < b ? -1 : (a > b ? 1 : 0));
 		buildHud();
-		if (ChomaMechanics.wanted()) mechanics = new ChomaMechanics(play, loader);
+		mechanics = new ChomaMechanics(play, loader);
 
 		// el golpe de camara es el de bumprates.json (setBumpRate), no el de cada seccion de Psych
 		play.camZoomingMult = 0;

@@ -24,13 +24,13 @@ typedef ShopOwner =
 class Shops
 {
 	public static final OWNERS:Array<ShopOwner> = [
-		{id: 'gaster', name: 'Gaster', keepsake: 'heart_locket', heals: ['blind'], cheap: ['p_switch', 'pocket_watch', 'eraser', 'skull'], dear: ['yoshi_egg', 'p_balloon'],
+		{id: 'gaster', name: 'Gaster', keepsake: 'heart_locket', heals: ['blind', 'robbed'], cheap: ['p_switch', 'pocket_watch', 'eraser', 'skull'], dear: ['yoshi_egg', 'p_balloon'],
 			wants: [Items.RETURN, Items.DARK_EMERALD, Items.MOON_DIAL, Items.TASK_MANAGER], dislikes: [Items.CEREAL, Items.CUPCAKE, Items.SANDWICH, Items.LASAGNA, Items.POPCORN, Items.SPAGHETTI, Items.LEMON, Items.LEEK]},
-		{id: 'femme', name: 'Infemme', keepsake: 'love_letter', heals: ['sick', 'hasty', 'injured', 'indebted', 'robbed'], cheap: ['green_tea', 'hot_tea', 'energy_drink', 'two_faced_coin', 'lucky_penny'],
+		{id: 'femme', name: 'Infemme', keepsake: 'love_letter', heals: ['sick', 'hasty', 'injured'], cheap: ['green_tea', 'hot_tea', 'energy_drink', 'two_faced_coin', 'lucky_penny'],
 			dear: ['one_up', 'super_mushroom'], wants: [Items.LEMON, Items.POPCORN, Items.LASAGNA], dislikes: [Items.BIBLE, Items.ROSARY], song: 'swings-hell-tequilla'},
 		{id: 'tetoling', name: 'Tetoling', keepsake: 'yin_yang_orb', heals: ['beggar', 'deaf'], cheap: ['outfit_reimu_blue', 'outfit_marisa_blue', 'outfit_marisa_green', 'red_berry', 'green_berry', 'pink_berry', 'question_block'],
 			dear: ['skull'], wants: [Items.CAT_EARS, Items.GLOW_STICK, Items.CUPCAKE, Items.PET_ROCK], dislikes: [Items.LEEK, Items.KNIFE]},
-		{id: 'phanes', name: 'Spongephanes', keepsake: 'garfields_plush', heals: ['wicked'], cheap: ['gold_coin', 'cape_feather', 'p_balloon', 'starman'], dear: ['skip_ticket'],
+		{id: 'phanes', name: 'Spongephanes', keepsake: 'garfields_plush', heals: ['wicked', 'indebted'], cheap: ['gold_coin', 'cape_feather', 'p_balloon', 'starman'], dear: ['skip_ticket'],
 			wants: [Items.SANDWICH, Items.CEREAL, Items.REAL_LIKE], dislikes: ['eraser', 'pocket_watch'], song: 'pool-parti'}
 	];
 
@@ -123,7 +123,7 @@ class Shops
 		save('shopWon', id, true);
 
 	// ------------------------------------------------------------------ la historia (25/12/2026, docs/HISTORIA.md)
-	/** Se lleva su key item y aun no lo ha visto: lo reconoce al entrar, una sola vez. */
+	/** Se lleva su key item y aun no lo ha visto: lo reconoce al entrar, una sola vez, y su tienda sale marcada en el mapa de la M. */
 	public static function recognises(who:ShopOwner):Bool
 		return Items.hasKey(who.keepsake) && !recognised(who.id);
 
@@ -133,6 +133,17 @@ class Shops
 
 	public static function recognise(id:String)
 		save('shopKeepsake', id, true);
+
+	/** El key item que se acaba de ensenar a su dueno: al volver al mapa se dice lo que hace desde ahora (OverworldState). */
+	public static var woken:String = null;
+
+	/** A quien llevar un key item que aun no ha visto su dueno: con su nombre si ya se conoce su tienda (el usuario, 29/12/2026). */
+	public static function keyHint(id:String):String
+	{
+		var who:ShopOwner = Lambda.find(OWNERS, owner -> owner.keepsake == id);
+		if (who == null || recognised(who.id)) return '';
+		return !knows(who) ? GameLines.at('key_owner', 2) : GameLines.at('key_owner', who.id == 'femme' || who.id == 'tetoling' ? 1 : 0, ['WHO' => who.name]);
+	}
 
 	/**
 	 * Que capitulos de ese tema ha contado ya (su sitio en `variants`): los temas `chapters` cuentan uno cada vez que se pregunta, el primero de los que

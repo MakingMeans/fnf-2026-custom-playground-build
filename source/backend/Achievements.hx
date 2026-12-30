@@ -62,63 +62,63 @@ class Achievements {
 		own('first_switch');
 		own('first_item');
 		own('first_secret');
-		// cada mundo: world<N>_castle, _complete, _nohit y _nobomb (los dos ultimos, del danmaku de su castillo)
+		// cada mundo: world<N>_castle, _complete, _nohit y _spells (los dos ultimos, del danmaku de su castillo: sin que te den y todas sus cartas capturadas, en las partidas que hagan falta)
 		own('world1_castle');
 		own('world1_complete');
 		own('world1_nohit');
-		own('world1_nobomb');
+		own('world1_spells');
 		own('world2_castle');
 		own('world2_complete');
 		own('world2_nohit');
-		own('world2_nobomb');
+		own('world2_spells');
 		own('world3_castle');
 		own('world3_complete');
 		own('world3_nohit');
-		own('world3_nobomb');
+		own('world3_spells');
 		own('world4_castle');
 		own('world4_complete');
 		own('world4_nohit');
-		own('world4_nobomb');
+		own('world4_spells');
 		own('world5_castle');
 		own('world5_complete');
 		own('world5_nohit');
-		own('world5_nobomb');
+		own('world5_spells');
 		own('world6_castle');
 		own('world6_complete');
 		own('world6_nohit');
-		own('world6_nobomb');
+		own('world6_spells');
 		own('world7_castle');
 		own('world7_complete');
 		own('world7_nohit');
-		own('world7_nobomb');
+		own('world7_spells');
 		own('world8_castle');
 		own('world8_complete');
 		own('world8_nohit');
-		own('world8_nobomb');
+		own('world8_spells');
 		own('world9_castle');
 		own('world9_complete');
 		own('world9_nohit');
-		own('world9_nobomb');
+		own('world9_spells');
 		own('world10_castle');
 		own('world10_complete');
 		own('world10_nohit');
-		own('world10_nobomb');
+		own('world10_spells');
 		own('world11_castle');
 		own('world11_complete');
 		own('world11_nohit');
-		own('world11_nobomb');
+		own('world11_spells');
 		own('world12_castle');
 		own('world12_complete');
 		own('world12_nohit');
-		own('world12_nobomb');
+		own('world12_spells');
 		own('world13_castle');
 		own('world13_complete');
 		own('world13_nohit');
-		own('world13_nobomb');
+		own('world13_spells');
 		own('world14_castle');
 		own('world14_complete');
 		own('world14_nohit');
-		own('world14_nobomb');
+		own('world14_spells');
 		own('world1x_complete');
 		own('world2x_castle');
 		own('world2x_complete');
@@ -136,7 +136,7 @@ class Achievements {
 		own('star_power_120');
 		own('star_power_200');
 		own('star_power_350');
-		own('star_power_436');
+		own('star_power_432');
 		// muertes en canciones (del mapa y de Freeplay; no las del danmaku): PlayState.countDeath
 		own('death_1');
 		own('death_10', false, 10);
@@ -160,7 +160,7 @@ class Achievements {
 		return Std.int(Math.max(1, substates.VocaloidGameOver.list(who).length));
 
 	/** Los escalones de star power con logro (`star_power_<n>`); los mira OverworldState.checkAchievements. */
-	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120, 200, 350, 436];
+	public static final STAR_POWER_STEPS:Array<Int> = [1, 8, 30, 50, 67, 70, 120, 200, 350, 432];
 
 	public static var achievements:Map<String, Achievement> = new Map<String, Achievement>();
 	public static var variables:Map<String, Float> = [];

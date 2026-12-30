@@ -45,6 +45,14 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 			BOOL);
 		addOption(option);
 
+		// (el usuario, 30/12/2026) backend/MechanicsGuide
+		var option:Option = new Option('Mechanic Notices:',
+			"When to explain a song's mechanics before it starts.\nAlways: every time you pick the song. First Time: only the mechanics you haven't seen yet.",
+			'mechanicNotices',
+			STRING,
+			['Always', 'First Time']);
+		addOption(option);
+
 		var option:Option = new Option('Sustains as One Note',
 			"If checked, Hold Notes can't be pressed if you miss,\nand count as a single Hit/Miss.\nUncheck this if you prefer the old Input System.",
 			'guitarHeroSustains',

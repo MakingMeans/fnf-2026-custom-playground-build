@@ -25,7 +25,7 @@ class CardLife
 	/** Lo que se gana de verdad al ganar `count` (carta verde: la mitad, acumulando lo que sobra). */
 	public function gain(count:Int):Int
 	{
-		if (count <= 0 || !Cards.on('green') || Items.freeCards()) return count;
+		if (count <= 0 || !Cards.pays('green')) return count;
 		gained += count * Cards.GREEN_HEAL;
 		var kept:Int = Math.floor(gained + 0.0001);
 		gained -= kept;
@@ -61,7 +61,7 @@ class CardLife
 			FlxG.sound.play(Paths.sound('danmaku/graze'), 0.5);
 			return 0;
 		}
-		if (dice < Cards.YELLOW_FREE + Cards.YELLOW_DOUBLE && !Items.freeCards())
+		if (dice < Cards.YELLOW_FREE + Cards.YELLOW_DOUBLE && Cards.pays('yellow'))
 		{
 			used('yellow');
 			FlxG.sound.play(Paths.sound('danmaku/boss_hit_low'), 0.5);

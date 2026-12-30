@@ -18,6 +18,8 @@ import objects.UndertaleUI;
 class ItemGetSubState extends MusicBeatSubstate
 {
 	public static inline final KEY:String = 'key_item';
+	/** Un KEY ITEM que su dueno acaba de reconocer: lo que hace desde ahora (30/12/2026). */
+	public static inline final WOKE:String = 'key_woke';
 	static inline final WIDTH:Int = 720;
 	static inline final HEIGHT:Int = 190;
 	// la cuadricula de la bolsa llena: cinco columnas, la fila de arriba termina con el premio
@@ -73,14 +75,22 @@ class ItemGetSubState extends MusicBeatSubstate
 	function buildSimple()
 	{
 		var x:Float = (FlxG.width - WIDTH) / 2;
-		var y:Float = 262;
-		add(UndertaleUI.box(x, y, WIDTH, HEIGHT));
+		// los cuatro del secreto dicen ademas a quien llevarlos
+		var clue:String = from == KEY ? backend.Shops.keyHint(item) : '';
+		var height:Int = HEIGHT + (clue.length > 0 ? 70 : 0);
+		var y:Float = 262 - (height - HEIGHT) / 2;
+		add(UndertaleUI.box(x, y, WIDTH, height));
 		var info:ItemInfo = Items.info(item);
 		var said:String = 'got_note';
 		var name:String = item;
 		if (from == KEY)
 		{
 			said = 'got_key';
+			name = Items.keyInfo(item).name;
+		}
+		else if (from == WOKE)
+		{
+			said = 'key_woke';
 			name = Items.keyInfo(item).name;
 		}
 		else if (!note)
@@ -95,11 +105,15 @@ class ItemGetSubState extends MusicBeatSubstate
 		}
 		var holes:Map<String, String> = ['ITEM' => name, 'LOUD' => name.toUpperCase()];
 		var title:String = '* ' + backend.GameLines.at(said, 0, holes);
-		var body:String = backend.GameLines.boxed(said, 1, holes);
+		var body:String = from == WOKE ? '  ' + Items.keyEffect(item).split('\n').join('\n  ') : backend.GameLines.boxed(said, 1, holes);
+		if (clue.length > 0) add(UndertaleUI.text(x + 144, y + 136, 560, '  ' + clue.split('\n').join('\n  '), 0xFFFFC832));
 		add(UndertaleUI.item(x + 34, y + 58, note ? 'note' : item, 5));
 		add(UndertaleUI.text(x + 144, y + 26, 560, title, UndertaleUI.YELLOW));
 		add(UndertaleUI.text(x + 144, y + 66, 560, body));
-		add(arrow = UndertaleUI.arrow(x + WIDTH - 46, y + HEIGHT - 36));
+		var rank:FlxText = UndertaleUI.text(x + 4, y + 148, 140, '', FlxColor.WHITE, CENTER, 16, UndertaleUI.HUD_FONT); // debajo del dibujo
+		if (!note && got) backend.Ranks.write(rank, item);
+		add(rank);
+		add(arrow = UndertaleUI.arrow(x + WIDTH - 46, y + height - 36));
 		FlxG.sound.play(Paths.sound(got ? 'gaster_shop/levelup' : 'overworld/wrong'));
 	}
 

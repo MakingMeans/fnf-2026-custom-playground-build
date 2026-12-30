@@ -263,15 +263,57 @@ class PlayerActs
 			lastAt = haxe.Timer.stamp();
 			words = 'raymond was a robot';
 			missing = 3;
-			return lines(Sys.args()[at + 1]);
+			var name:String = Sys.args()[at + 1];
+			marksRoad = name.startsWith('code_page');
+			if (marksRoad) RaymondFinale.markRoad();
+			return lines(name);
 		}
 		#end
-		if (!on() || Raymond.phase != Raymond.DONE || haxe.Timer.stamp() - lastAt < GAP) return null;
+		if (!on() || Raymond.phase != Raymond.DONE) return null;
+		var page:String = codePage();
+		marksRoad = page != null;
+		if (marksRoad) return lines(page);
+		if (haxe.Timer.stamp() - lastAt < GAP) return null;
 		var what:String = null;
 		try what = look() catch (e:Dynamic) trace('PlayerActs.look: $e');
 		if (what == null) return null;
 		lastAt = haxe.Timer.stamp();
 		return lines(what);
+	}
+
+	/** Lo que se deja leer la pagina antes de que salga ella. */
+	static inline final READ:Float = 5;
+	static var fooledAt:Float = -READ;
+	/** Lo ultimo que ha dicho acaba marcando el camino a su castillo: el mapa se abre despues, con el puesto. */
+	public static var marksRoad(default, null):Bool = false;
+
+	/**
+	 * Ha probado el codigo bueno en la pagina de la tienda y ha visto fallar la barra (el usuario, 30/12/2026: «que salga Raymond explicando que esa pagina no
+	 * sirve para hacerle shutdown, que lo engaño, y le marca en el mapa el camino al castillo»). Lo avisa OfferingBox. Se guarda: si esta en una cancion o
+	 * cierra el juego, ella sale al volver al mapa.
+	 */
+	public static function fooled()
+	{
+		if (!on() || Raymond.phase != Raymond.DONE || RaymondFinale.ended) return; // visto el final bueno, la pagina es solo un recuerdo
+		fooledAt = haxe.Timer.stamp();
+		mark('raymondFooled');
+	}
+
+	/** Esa escena, si esta esperando; una vez antes de sobrevivirle en Broken Reality y otra despues. Su camino queda marcado en el mapa. */
+	static function codePage():String
+	{
+		if (!was('raymondFooled') || haxe.Timer.stamp() - fooledAt < READ) return null;
+		FlxG.save.data.raymondFooled = null;
+		var name:String = RaymondFinale.hasSurvived() ? 'code_page_late' : 'code_page';
+		if (RaymondFinale.ended || was('${name}_said'))
+		{
+			FlxG.save.flush();
+			return null;
+		}
+		RaymondFinale.markRoad();
+		mark('${name}_said');
+		OfferingBox.close(); // la cierra ella: lo que viene se ve en el juego
+		return name;
 	}
 
 	static inline function was(field:String):Bool

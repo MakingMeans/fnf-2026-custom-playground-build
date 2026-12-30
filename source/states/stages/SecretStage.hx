@@ -187,13 +187,12 @@ class SecretStage extends MarioStage
 
 	/**
 	 * La bala alcanza a BF. En el mod (bulletTimer) quitaba 1 de vida en 0,2 s; revision del usuario (16/12/2026): mata de
-	 * un golpe. La carta cafe salva la primera de la cancion (y la bala no hace nada).
+	 * un golpe. El Real Like para la primera de la cancion (y la bala no hace nada).
 	 */
 	function bulletHit()
 	{
 		FlxG.sound.play(Paths.sound('dictator/SHbulletmiss'), 0.5);
-		if (play.cardSavesLife()) return;
-		// carta roja (24/12/2026): la bala que se escapa no mata, es un fallo normal; un bloque rojo la gasta (una de sus cinco)
+		// carta roja (24/12/2026): la bala que se escapa no mata, es un fallo normal; un bloque rojo la gasta (una de sus tres)
 		if (backend.Cards.on('red'))
 		{
 			if (play.cardHud != null) play.cardHud.use('red');
@@ -204,6 +203,7 @@ class SecretStage extends MarioStage
 			play.redBlocks--;
 			return;
 		}
+		if (play.cardSavesLife()) return;
 		if (!play.practiceMode)
 		{
 			play.health = 0;

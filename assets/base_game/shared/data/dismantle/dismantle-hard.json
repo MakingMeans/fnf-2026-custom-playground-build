@@ -11235,6 +11235,7 @@
 		"player2": "ourple-dismantleguy",
 		"song": "Dismantle",
 		"arrowSkin": "ourple/NOTE_assets",
+		"splashSkin": "ourple/noteSplashes",
 		"needsVoices": true,
 		"validScore": true,
 		"stage": "ourple-dismantle",

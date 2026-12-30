@@ -18,6 +18,9 @@ import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
  * Las imagenes estan recortadas y reducidas por tools/ports/bikini_horrors.py (ver BikiniStage.setFitScale). Los sprites
  * del mod llevan antialiasing="false". Ni "Alt Animation Toggle", "Play Animation", "Lyrics" ni los "Change Character"
  * (sin precarga, LazyCharacters) necesitan nada propio.
+ *
+ * Nuestro: sin cura mientras arde (W8) y, desde el 30/12/2026 (el), los **ojos** de Monitoring, varios y del color de los tentaculos: seis veces, en tus descansos,
+ * hay que esconderse con ESPACIO (`PeepingEyes`).
  */
 @:access(states.PlayState)
 class BarnaclesStage extends BikiniStage
@@ -31,6 +34,13 @@ class BarnaclesStage extends BikiniStage
 	static inline final FLAMES_INTENSITY:Float = 6;
 	/** Sin cura mientras arde (W8, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): del paso 3469 al final, en ms de cancion. */
 	static final NO_HEALING:Array<Array<Float>> = [[277777, 304503]];
+	/** Cuando se asoman los ojos (ms), algo mas de un segundo despues de tu ultima nota: 0:41, 1:46, 2:25, 2:48, 3:38 y 4:18 (medido en el chart). */
+	static final EYES:Array<Float> = [42700, 107900, 147200, 169400, 219600, 259500];
+	/** Los ojos: el centro (x, y), el tamano y el giro de cada uno. */
+	static final EYE_PLACES:Array<Array<Float>> = [
+		[190, 330, 1, -6], [1090, 330, 1, 6], [120, 130, 0.55, 14], [1165, 120, 0.6, -12], [330, 545, 0.5, 10], [960, 555, 0.55, -10], [400, 190, 0.42, -16],
+		[890, 185, 0.4, 16]
+	];
 
 	var gacha:FlxSprite;
 	var bg1:FlxSprite;
@@ -43,6 +53,7 @@ class BarnaclesStage extends BikiniStage
 	var blackOverlay:FlxSprite;
 	var endStarted:Bool;
 	var zones:states.stages.objects.NoHealZones;
+	var eyes:states.stages.objects.PeepingEyes;
 
 	override function create()
 	{
@@ -90,12 +101,14 @@ class BarnaclesStage extends BikiniStage
 		setEndCallback(endCutscene);
 		zones = new states.stages.objects.NoHealZones(play, NO_HEALING, 24, 300, play.healthBar.x + play.healthBar.width + 44,
 			play.healthBar.y + play.healthBar.height / 2);
+		eyes = new states.stages.objects.PeepingEyes(play, EYES, 'w8/eye-tentacle', EYE_PLACES, 430);
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 		if (zones != null) zones.update(elapsed);
+		if (eyes != null) eyes.update(elapsed);
 		if (flames != null && flamesOn)
 		{
 			flamesTime += elapsed;

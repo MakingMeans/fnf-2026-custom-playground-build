@@ -22,7 +22,7 @@ LIST = {
     'recharge': ('41', 'w10/recharge', None),    # Hito Mania, la bateria se recarga
     'shutdown': ('85', 'w10/shutdown', None),    # Hito Mania, el movil se apaga
     'bolt': ('79', 'w7/powercut', None),         # Midnight, se va la luz
-    'ice': ('80', 'w13/chill', None),            # Thermal Shock, la nota de hielo
+
     'boom': ('4E', 'w1x/boom', None),            # las bombas de Whitty y el medidor de Thermal Shock
     'bumper': ('AA', 'w1x/return', None),        # devolver una bomba
     'quake': ('CB_sus', 'events/rumble', 3.6),   # W10, tiembla el pantano (el temblor dura 3,4 s)

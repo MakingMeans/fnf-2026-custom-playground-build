@@ -52,9 +52,29 @@ class ThermalShockStage extends DustinStage
 	var floating2:Bool;
 	var floatOrigin:FlxPoint;
 
+	/**
+	 * La llave escondida (30/12/2026, el usuario; mision `key` de su nodo): la de la ira, de Friday Night Dustin'. Se suelta del nucleo al acabar la fase
+	 * homicida (paso 1248), se queda colgando del cable mas largo y sigue ahi hasta el video (174,9 s). Se coge con un clic, como las otras tres.
+	 */
+	public static inline final KEY_ID:String = 'world13_key';
+	static inline final KEY_SCALE:Float = 1.1;
+	/** El fondo del bucle de ese cable, en pixeles de `core.png` (guardada reducida: su sitio sale en `dropKey`): de ahi cuelga, por el hueco del mango. */
+	static final KEY_CABLE:Array<Float> = [1806, 850];
+	/** Ese mismo punto, en el escenario. */
+	var keyHook:Array<Float> = [0, 0];
+	/** Segundos que tarda en caer. */
+	static inline final KEY_FALL:Float = 0.55;
+	var key:FlxSprite;
+	var keyTime:Float = -1;
+	var keyTaken:Bool = false;
+	var keyCursor:states.stages.objects.PadCursor;
+
 	override function create()
 	{
 		super.create();
+		key = null;
+		keyTime = -1;
+		keyTaken = false;
 		playerLine = 1; // Papyrus
 		opponentLine = 0; // Chara
 		cameraTarget = 0;
@@ -208,7 +228,9 @@ class ThermalShockStage extends DustinStage
 				floatAngle = 0;
 				floating = true;
 				FlxTween.tween(boyfriend, {alpha: 0.7}, 1, {ease: FlxEase.quadOut});
+				dropKey();
 			case 1718:
+				loseKey();
 				floating = false;
 				setSlot(boyfriend, floatOrigin.x, floatOrigin.y);
 				boyfriend.alpha = 1;
@@ -286,11 +308,73 @@ class ThermalShockStage extends DustinStage
 		}
 	}
 
+	// ------------------------------------------------------------------ la llave
+	function dropKey()
+	{
+		if (key != null || keyTaken) return;
+		key = new FlxSprite().loadGraphic(Paths.image('gaster_shop/keys/wrath'));
+		key.antialiasing = ClientPrefs.data.antialiasing;
+		key.scale.set(KEY_SCALE, KEY_SCALE);
+		key.updateHitbox();
+		var core:FlxSprite = layers.get('core');
+		var grown:Float = scaleFor(PATH + 'core', 1);
+		keyHook = [core.x + KEY_CABLE[0] * grown, core.y + KEY_CABLE[1] * grown];
+		key.scrollFactor.copyFrom(core.scrollFactor); // el del cable, o se separan al subir o bajar la camara
+		insert(members.indexOf(core) + 1, key);
+		if (keyCursor == null) keyCursor = new states.stages.objects.PadCursor(play, camOther, 2);
+		keyTime = 0;
+		FlxG.sound.play(Paths.sound('gaster_shop/key_get'), 0.35);
+	}
+
+	/** Cae del nucleo, se engancha en el cable y se queda meciendose; cada poco brilla. */
+	function updateKey(elapsed:Float)
+	{
+		if (key == null || keyTaken) return;
+		keyTime += elapsed;
+		var seen:Bool = !play.endingSong && !play.isDead;
+		keyCursor.enabled = seen;
+		keyCursor.update(elapsed);
+		var fall:Float = Math.min(1, keyTime / KEY_FALL);
+		var swing:Float = fall < 1 ? 0 : 5 * Math.sin(keyTime * 2.1) + 26 * Math.exp(-(keyTime - KEY_FALL) * 1.3) * Math.sin((keyTime - KEY_FALL) * 5.2);
+		// el dibujo va en diagonal, con el mango arriba a la derecha: girado 45 grados a la izquierda cuelga recto
+		var tilt:Float = swing - 45;
+		var down:Float = 78 * KEY_SCALE, rad:Float = swing * Math.PI / 180;
+		var hang:Float = keyHook[1] - 900 * (1 - fall * fall);
+		key.angle = tilt - 200 * (1 - fall);
+		key.setPosition(keyHook[0] - Math.sin(rad) * down - key.width / 2, hang + Math.cos(rad) * down - key.height / 2);
+		var beat:Float = keyTime % 1.7;
+		var glow:Int = beat < 0.36 ? Std.int(150 * (1 - beat / 0.36)) : 0;
+		key.setColorTransform(1, 1, 1, 1, glow, glow, glow, 0);
+		#if debug
+		keyCursor.testTarget = key;
+		keyCursor.testCamera = camGame;
+		#end
+		var taken:Bool = seen && keyCursor.justPressed && keyCursor.overlaps(key, camGame);
+		#if debug if (seen && fall >= 1 && Sys.args().contains('-takekey')) taken = true; #end // pruebas: se coge sola
+		if (!taken) return;
+		keyTaken = true;
+		keyCursor.enabled = false;
+		if (!states.OverworldState.songKeys.contains(KEY_ID)) states.OverworldState.songKeys.push(KEY_ID);
+		FlxG.sound.play(Paths.sound('gaster_shop/key_get'), 1);
+		var taking:FlxSprite = key;
+		FlxTween.tween(taking.scale, {x: KEY_SCALE * 1.07, y: KEY_SCALE * 1.07}, 0.5, {ease: FlxEase.quadOut});
+		FlxTween.tween(taking, {alpha: 0, y: taking.y - 80, angle: taking.angle + 25}, 0.6, {ease: FlxEase.quadIn, onComplete: function(_) taking.kill()});
+	}
+
+	/** Con el video se va el nucleo entero, y con el, la llave. */
+	function loseKey()
+	{
+		if (keyCursor != null) keyCursor.enabled = false;
+		if (key != null && !keyTaken) key.kill();
+		keyTaken = true;
+	}
+
 	// ------------------------------------------------------------------ bucle
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 		totalTime += elapsed;
+		updateKey(elapsed);
 		if (heat != null) heat.setFloat('time', totalTime);
 		if (tape != null) tape.setFloat('time', totalTime);
 
@@ -313,6 +397,7 @@ class ThermalShockStage extends DustinStage
 	override function destroy()
 	{
 		if (floatOrigin != null) floatOrigin.put();
+		if (keyCursor != null) keyCursor.destroy();
 		super.destroy();
 	}
 }

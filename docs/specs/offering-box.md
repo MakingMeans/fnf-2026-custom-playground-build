@@ -1,6 +1,6 @@
 # El programa de Raymond (`OfferingBox.exe`)
 
-> Estado: programado, pendiente de la prueba del usuario · Última revisión: 29/12/2026
+> Estado: programado, pendiente de la prueba del usuario · Última revisión: 30/12/2026
 
 Un exe de verdad que el juego deja en `VERY_IMPORTANT_STUFF`: la tienda de Raymond, los ocho candados del TASK KILLER y la página de apagarla, en una sola ventana (decisión suya). Desde el 29/12/2026, también la **guía de objetos** del juego.
 
@@ -32,11 +32,22 @@ A la izquierda, todos los objetos; a la derecha, el que se pulse: dibujo, si es 
 - La página se reescribe al cambiar de pantalla si se ha conocido algo nuevo, y si está abierta se le avisa (`items`).
 - Ella lo cuenta una vez en el mapa (`item_guide` en `acts.json`), cuando ya se conocen tres objetos.
 
+- **Se abre también desde el inventario** (él, 30/12/2026): el botón GUIDE, en ITEMS (al lado de USE y DROP, y lleva a la ficha de ese objeto: `shop#items-<id>`), en KEY ITEMS y en HELP. Solo desde que la guía existe.
+
+## Mechanics (él, 30/12/2026)
+
+La página de las mecánicas de las canciones, al lado de *Item guide*: `mechanics-notices.md`.
+
+## Los dibujos de MariSAD (él, 30/12/2026)
+
+La página *MariSAD's drawings* (`shop.html#drawings`), con los 38 dibujos del teatro ya terminados y su título. Existe **solo después de ganar el teatro de W14**; hasta entonces ni el botón ni las imágenes llegan a la página (`DrawingGallery.on`).
+Las imágenes, en `data/raymond/drawings.json`, las hace `python tools/offering_box/dibujos.py` con las hojas de `images/sketch/`: **volver a ejecutarlo si cambia o se añade un dibujo**. Los títulos, en `game_lines.json` (`gallery_titles`), en el mismo orden.
+
 ## Cómo hablan
 
 - Dos archivos en `VERY_IMPORTANT_STUFF/offering_box/`: `in.txt` (del juego a la página) y `out.txt` (al revés), un mensaje por línea.
 - Del juego: `page <página>`, `front`, `quit` y, para la página, `code_on`, `code_bad`, `code_off`, `tasks`, `help`, `stop`, `items`, `open <seis números>`.
-- De la página: `typing <lo escrito>`, `code <código>`, `held <n>`, `cut`, `opened`, `closed`, `nowebview`.
+- De la página: `typing <lo escrito>`, `code <código>`, `held <n>`, `cut`, `opened`, `closed`, `nowebview`, `fooled` (el escaneo del código ha fallado: `raymond.md`, «Su página no la apaga»).
 - El juego sabe si está abierto por un mutex. Mientras lo está va en **ventana** (`ScreenGrip.release('box')`) y no se para al perder el foco.
 - **El orden al abrirlo, siempre** (él, 26/12/2026; antes a veces se abría con el juego a pantalla completa): `OfferingBox.open` sale de la pantalla completa, `ScreenGrip.inWindow` comprueba que la ventana ya tiene su barra de título (dos fotogramas; como mucho 3 s) y entonces `launch` lo abre. Vale también para ponerlo delante si ya estaba. Si la pantalla no era aún de Raymond, al cerrarlo vuelve a como estaba. La ventana que se mira es la de SDL (`Native.getHandle`): antes era la primera del proceso, que podía ser un indicador de Windows, y entonces nunca tenía barra de título. Con `-grip`, las pruebas sin `-box` hacen todo eso y lo apuntan en el `.txt` de `-selfshots` sin abrir nada.
 
@@ -81,6 +92,7 @@ El orden de la pantalla: `-raymond code -raymond-phase 9 -grip -mute` y `-press`
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | Páginas *Mechanics* y *MariSAD's drawings*; la guía se abre desde el inventario; al fallar el código, avisa al juego |
 | 29/12/2026 | Guía de objetos, y el programa se puede abrir a mano con el juego abierto desde que acaba la primera sesión |
 | 26/12/2026 | Solo existe mientras hace falta y, mientras se le espera, no se deja cerrar; se cierra solo con la key card buena y antes de la intro (antes se cerraba siempre con Alt+F4 y se podía abrir a mano cuando fuera) |
 | 26/12/2026 | Se abre siempre fuera de la pantalla completa y con la ventana ya comprobada |

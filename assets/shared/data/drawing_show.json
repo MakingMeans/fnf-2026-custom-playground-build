@@ -1,53 +1,52 @@
 {
-	"cost": 40,
-	"pass": 90,
+	"tiers": [[90, 0], [80, 10], [70, 20], [60, 30], [0, 40]],
 	"pad": 1.5,
 	"acts": [
 		[
 			["meme_ciervo_chibi", 8],
-			["icon_vbuck", 8],
-			["fumo_id_card", 9],
-			["icon_lol", 9],
+			["code_carried_away_4", 9],
 			["fumo_interview", 10],
 			["meme_number", 10],
-			["code_carried_away_4", 11],
+			["code_best_movie", 10],
 			["meme_wifi_sakuya", 11],
-			["fumo_office", 12],
-			["icon_valorant", 12]
+			["meme_ciervo_saludo", 11],
+			["meme_tele_abrazo", 11],
+			["meme_circus", 11],
+			["icon_vbuck", 12]
 		],
 		[
-			["icon_reimu", 14],
-			["meme_ciervo_saludo", 14],
-			["code_3_forms", 15],
-			["code_carried_away_5", 15],
+			["icon_valorant", 12],
+			["code_carried_away_3", 13],
+			["code_3_forms", 14],
+			["fumo_gohei", 14],
+			["fumo_id_card", 15],
+			["fumo_office", 15],
 			["code_crima_again", 15],
-			["fumo_gohei", 16],
-			["meme_sombrero_ojos", 16],
-			["meme_tele_abrazo", 16],
-			["meme_terraria", 16],
-			["meme_cirno", 17]
+			["meme_sombrero_ojos", 15],
+			["code_carried_away_2", 15],
+			["icon_lol", 16]
 		],
 		[
-			["code_best_movie", 18],
-			["code_carried_away_3", 19],
-			["fumo_classic", 19],
-			["code_fatherson", 20],
-			["fumo_standing", 20],
-			["code_happy_crima", 21],
+			["icon_reimu", 16],
+			["meme_cirno", 17],
+			["code_carried_away_5", 18],
+			["fumo_kart", 19],
+			["code_fatherson", 21],
+			["code_carried_away_1", 21],
 			["icon_troll", 22],
-			["meme_circus", 22],
-			["meme_evolution", 24]
+			["code_happy_crima", 23],
+			["code_fernfern", 23]
 		],
 		[
-			["fumo_kart", 25],
-			["code_carried_away_2", 31],
-			["meme_platino_undertale", 31],
-			["code_carried_away_1", 32],
-			["meme_kitasan", 35],
-			["code_good_end", 37],
-			["code_fernfern", 38],
-			["meme_fusion", 40],
-			["meme_abuela", 52]
+			["fumo_standing", 24],
+			["meme_terraria", 26],
+			["code_good_end", 26],
+			["meme_fusion", 26],
+			["fumo_classic", 28],
+			["meme_evolution", 28],
+			["meme_platino_undertale", 29],
+			["meme_kitasan", 33],
+			["meme_abuela", 21]
 		]
 	]
 }

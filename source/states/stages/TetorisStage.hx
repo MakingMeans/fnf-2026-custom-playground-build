@@ -80,7 +80,7 @@ class TetorisStage extends VocaloidVideoStage
 		label = text(x, under + 14, CELL * COLUMNS, 17, LEFT);
 		count = text(x, y - INNER - 30, CELL * COLUMNS, 22, CENTER);
 		add(flash);
-		for (name in ['w9/row', 'w9/clear', 'w9/topout']) Paths.sound(name);
+		for (name in ['mech/row', 'mech/clear', 'mech/topout']) Paths.sound(name);
 		refresh();
 		for (spr in all()) spr.visible = !Curses.hudHidden();
 	}
@@ -123,7 +123,7 @@ class TetorisStage extends VocaloidVideoStage
 		insert(members.indexOf(board) + 1, spr);
 		rows.unshift({spr: spr, hole: hole});
 		shake = 1;
-		FlxG.sound.play(Paths.sound('w9/row'), 0.7);
+		FlxG.sound.play(Paths.sound('mech/row'), 0.7);
 		play.trackGauge(rows.length);
 		if (rows.length >= ROWS) topOut();
 		refresh();
@@ -139,7 +139,7 @@ class TetorisStage extends VocaloidVideoStage
 			return;
 		}
 		lost = true;
-		FlxG.sound.play(Paths.sound('w9/topout'), 0.9);
+		FlxG.sound.play(Paths.sound('mech/topout'), 0.9);
 	}
 
 	function clearRows(n:Int)
@@ -156,7 +156,7 @@ class TetorisStage extends VocaloidVideoStage
 		flash.updateHitbox();
 		flash.setPosition(board.x + INNER, rowY(n - 1));
 		flash.alpha = 0.9;
-		FlxG.sound.play(Paths.sound('w9/clear'), 0.6);
+		FlxG.sound.play(Paths.sound('mech/clear'), 0.6);
 		refresh();
 	}
 

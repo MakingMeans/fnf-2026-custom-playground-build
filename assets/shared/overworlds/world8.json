@@ -70,6 +70,11 @@
 				{
 					"type": "health",
 					"value": 50
+				},
+				{
+					"type": "dodge",
+					"value": 0,
+					"text": "Never get caught by the eyes"
 				}
 			]
 		},
@@ -150,7 +155,7 @@
 				{
 					"type": "bad",
 					"value": 0,
-					"text": "Don't open a single fake door"
+					"text": "Don't touch a single ink note"
 				},
 				{
 					"type": "nogear"
@@ -173,8 +178,7 @@
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"castillo-final",
-				"w8-2"
+				"castillo-final"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [],
@@ -187,11 +191,6 @@
 				{
 					"type": "with",
 					"key": "skull"
-				},
-				{
-					"type": "dodge",
-					"value": 3,
-					"text": "Take 3 punches or fewer"
 				}
 			]
 		},
@@ -236,7 +235,8 @@
 			"unlocked": false,
 			"unlocks": [
 				"w8-4",
-				"tuberia"
+				"tuberia",
+				"w8-2"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [],
@@ -253,7 +253,7 @@
 				{
 					"type": "dodge",
 					"value": 0,
-					"text": "Dodge every karate chop"
+					"text": "Break every lock in time"
 				},
 				{
 					"type": "accuracy",
@@ -374,10 +374,6 @@
 					"type": "bad",
 					"value": 0,
 					"text": "Don't touch a single dead-signal note"
-				},
-				{
-					"type": "misses",
-					"value": 40
 				}
 			]
 		}
@@ -798,7 +794,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w8-1",
 			"secret": false,
 			"road": true,
 			"move": "swim"
@@ -834,7 +830,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w8-2",
 			"secret": false,
 			"road": true,
 			"move": "walk"

@@ -205,7 +205,7 @@ def main(args):
     wrong = [k for k in red if (k[0], k[1] + SECRET) not in game.secrets]
     print('%d nodos rojos, %s' % (len(red), 'todos con su salida secreta' if not wrong else 'SIN SALIDA SECRETA: %s' % wrong))
     print('Se llega a todo desde %s de %s: %s' % (START[1], code(START[0]), 'si' if not missing else 'NO, falta %s' % sorted(missing)))
-    rng = random.Random(1)
+    rng = random.Random(int(args[args.index('--semilla') + 1]) if '--semilla' in args else 1)  # con otra, otras partidas: se reparten entre procesos
     many = int(args[args.index('--partidas') + 1]) if '--partidas' in args else 300
     for _ in range(many):
         steps, reached = game.random_play(rng)

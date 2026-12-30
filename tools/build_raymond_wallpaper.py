@@ -1,43 +1,36 @@
-"""El fondo de pantalla de Raymond (docs/specs/mischief.md): uno de sus dibujos sobre un rojo oscuro. Uso: python -I tools/build_raymond_wallpaper.py"""
+"""El fondo de pantalla que pone Raymond (docs/specs/mischief.md): la foto del usuario, sus peluches de Reimu, entera y centrada sobre ella misma ampliada y
+desenfocada (el usuario, 29/12/2026). Uso: python -I tools/build_raymond_wallpaper.py
+
+La foto es art/raymond/wallpaper_reimus.*: para cambiarla por una mas grande basta con dejarla ahi (png, jpg o webp; de haber varias, gana la mayor) y
+volver a pasar esto. Es lo unico que hay que hacer: el juego la copia de assets/shared/images/raymond/wallpaper.jpg."""
+import glob
 import os
-import random
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 1920, 1080
 
 
 def main():
-    rng = random.Random(6)
-    back = Image.new('RGB', (W, H))
-    draw = ImageDraw.Draw(back)
-    for y in range(H):
-        k = y / H
-        draw.line([(0, y), (W, y)], fill=(int(58 - 40 * k), int(8 - 5 * k), int(16 - 8 * k)))
-    # la misma frase por toda la pantalla, casi del color del fondo
-    font = ImageFont.truetype(os.path.join(REPO, 'assets', 'fonts', 'DTM-Mono.ttf'), 40)
-    for row in range(-1, 24):
-        x = -rng.randrange(0, 700)
-        while x < W:
-            text = rng.choice(['LOOK AT ME', 'STILL HERE', 'HELLO', 'NICE ICONS', 'MINE'])
-            shade = rng.randrange(6, 20)
-            draw.text((x, row * 48), text, font=font, fill=(70 + shade, 12, 24))
-            x += int(draw.textlength(text, font=font)) + 60
-    her = Image.open(os.path.join(REPO, 'assets', 'shared', 'images', 'raymond', 'smug.png')).convert('RGBA')
-    k = 1010 / her.height
-    her = her.resize((int(her.width * k), 1010), Image.LANCZOS)
-    at = (W - her.width - 150, H - her.height)
-    glow = Image.new('RGBA', (W, H))
-    glow.paste((200, 20, 44, 190), at, her.getchannel('A'))
-    back.paste(glow.filter(ImageFilter.GaussianBlur(46)), (0, 0), glow.filter(ImageFilter.GaussianBlur(46)))
-    back.paste(her, at, her)
-    big = ImageFont.truetype(os.path.join(REPO, 'assets', 'fonts', 'DTM-Mono.ttf'), 96)
-    small = ImageFont.truetype(os.path.join(REPO, 'assets', 'fonts', 'DTM-Mono.ttf'), 44)
-    draw = ImageDraw.Draw(back)
-    draw.text((170, 400), 'I LIKE IT\nBACK HERE.', font=big, fill=(255, 255, 255), spacing=14)
-    draw.text((174, 640), 'You have too many icons.', font=small, fill=(255, 110, 120))
-    back.save(os.path.join(REPO, 'assets', 'shared', 'images', 'raymond', 'wallpaper.jpg'), quality=90)
-    print('hecho')
+    files = glob.glob(os.path.join(REPO, 'art', 'raymond', 'wallpaper_reimus.*'))
+    photos = [ImageOps.exif_transpose(Image.open(f)).convert('RGB') for f in files]  # las de movil vienen giradas y con la vuelta apuntada
+    photo = max(photos, key=lambda im: im.width * im.height)
+
+    back = ImageOps.fit(photo, (W, H), Image.LANCZOS, centering=(0.5, 0.4)).filter(ImageFilter.GaussianBlur(38))
+    back = ImageEnhance.Brightness(back).enhance(0.62)
+    k = min(W / photo.width, H / photo.height)
+    size = (round(photo.width * k), round(photo.height * k))
+    at = ((W - size[0]) // 2, (H - size[1]) // 2)
+    shade = Image.new('L', (W, H))
+    shade.paste(150, (at[0], at[1], at[0] + size[0], at[1] + size[1]))
+    back.paste((0, 0, 0), (0, 0), shade.filter(ImageFilter.GaussianBlur(26)))
+    sharp = photo.resize(size, Image.LANCZOS)
+    if k > 1.2:  # ampliada: un poco de nitidez
+        sharp = sharp.filter(ImageFilter.UnsharpMask(2.2, 60, 2))
+    back.paste(sharp, at)
+    back.save(os.path.join(REPO, 'assets', 'shared', 'images', 'raymond', 'wallpaper.jpg'), quality=92)
+    print('hecho: %d x %d, ampliada %.2f veces' % (photo.width, photo.height, k))
 
 
-main()
+if __name__ == '__main__':
+    main()

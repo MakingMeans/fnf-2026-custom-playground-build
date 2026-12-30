@@ -40,8 +40,8 @@ class BetaTester
 	static final MINUTES:Float = number('-beta-minutes', 40);
 	/** Tras tantas muertes seguidas en una cancion la deja y prueba otra cosa. */
 	static final GIVE_UP:Int = Std.int(number('-beta-giveup', 4));
-	/** Notas que se pueden dejar pasar pero son buenas: las esmeraldas de Chaos, el hielo de Thermal Shock y las estrellas de Star Gamble. */
-	static final WORTH:Array<String> = ['emerald', 'Ice Arrow', 'SG Star'];
+	/** Notas que se pueden dejar pasar pero son buenas: las esmeraldas de Chaos y las estrellas de Star Gamble. */
+	static final WORTH:Array<String> = ['emerald', 'SG Star'];
 	/** Y tras tantas en total se le da por superada, para poder seguir: es lo que hay que mirar. */
 	static final CUT:Bool = Sys.args().contains('-beta-cut');
 	static final HOPELESS:Int = Std.int(number('-beta-hopeless', 9));

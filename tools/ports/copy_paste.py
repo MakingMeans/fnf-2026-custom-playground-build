@@ -164,7 +164,7 @@ def write_song():
     song = chart['song']
     twin = cn.read_json(os.path.join(folder, 'events.json'))
     assert twin.get('song', twin)['events'] == song['events'], 'events.json ya no es igual que los del chart'
-    song.update(song=TITLE, stage=STAGE, player1='bf-copypaste', player2='sakuya-classic', gfVersion='gf-copypaste',
+    song.update(song=TITLE, stage=STAGE, player1='bf-copypaste', player2='sakuya-classic', gfVersion='gf-mm',  # la GF de Mario's Madness (el, 29/12/2026); los cuchillos, tools/classic_knives.py
                 needsVoices=False, gameOverChar='bf-copypaste-dead')
     print('relojes:', put_clocks(song))
     cn.write_json(dst('data', SONG, SONG + '-hard.json'), chart)

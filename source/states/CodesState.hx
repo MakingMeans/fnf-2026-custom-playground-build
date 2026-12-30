@@ -203,11 +203,11 @@ class CodesState extends MusicBeatState
 		return list != null ? list : [];
 	}
 
-	/** Los codigos de las notas encontradas en el mapa, en orden. */
+	/** Los codigos de las notas encontradas en el mapa, en orden. La de Scarlet cambio de codigo el 30/12/2026: quien ya la tenia, tiene la nueva. */
 	public static function notes():Array<String>
 	{
 		var list:Dynamic = FlxG.save.data.codeNotes;
-		return list != null && Std.isOfType(list, Array) ? (list : Array<String>) : [];
+		return list != null && Std.isOfType(list, Array) ? [for (code in (list : Array<String>)) code == 'CHOMASTERED' ? 'NUMBER ONE' : code] : [];
 	}
 
 	/** Se encuentra la nota con ese codigo: queda apuntado en la hoja. */

@@ -135,7 +135,8 @@ GROUPS = [
         ('laughing-fit', VOC), ('ievan-polkka-bf-mix', VOC),
         ('perfect-math', "Cirno's Funky Rappin'"),
         # sin grupo propio en la lista del usuario: mods de una sola canción
-        ('yararara', 'Teto (YARARARA)'), ('world-of-chaos', 'ClubP Literature'), ('happy-ending', 'Vocaloid Cover')]),
+        ('yararara', 'Teto (YARARARA)'), ('ochame-kinou', 'Teto (Ochame Kinou)'), ('world-of-chaos', 'ClubP Literature'),
+        ('happy-ending', 'Vocaloid Cover')]),
 ]
 
 # Canciones de la base o de pruebas que Freeplay no debe enseñar nunca (Test, desde que se quitó su código, 19/12/2026).
@@ -166,7 +167,7 @@ TRAMPA = {'Bad Poison', 'Phantom Note', 'Ring Note', 'Glitch', 'GlitchAltSing', 
 # («saltar el vídeo con ESPACIO», decorados, filtros...).
 # ---------------------------------------------------------------------------------------------------------------
 MECANICAS = {
-    'star-gamble': [('Dodge with SPACE', 1), ('Star power drain', 1.2), ('Moving arrows', 0.5)],
+    'star-gamble': [('Dodge with SPACE', 1), ('STAR POWER drain', 1.2), ('Moving arrows', 0.5)],
     'dad-battle': [('Moving arrows', 0.5), ('Health drain', 0.3)],
     'winter-horrorland': [('Dodge with SPACE', 1), ('Half health', 0.6), ('Hidden enemy arrows', 0.1)],
     'pool-parti': [('Four phases', 0.6), ('Moving arrows', 0.5), ('Videos', 0)],
@@ -186,14 +187,15 @@ MECANICAS = {
     'scarlet': [('Middlescroll', 0.3), ("Don't hit Flandre", 0.5)],
     'ursed': [('Heart health', 0.4)],
     'your-demise': [('Deadly Markov notes', 0.8)],
-    'epiphany': [('Deadly Markov notes', 1.0), ('Jump scares', 0.2)],
+    'epiphany': [('Deadly Markov notes', 1.0), ('Health drain', 0.2), ('Jump scares', 0.2)],
+    'epiphany-(lyrics)': [('Deadly Markov notes', 1.0), ('Health drain', 0.2)],
     'suffering-siblings': [('Sword notes', 0.8), ('Health drain', 0.4)],
     'no-hero-remix': [('Sword notes', 0.8), ('Glitch notes', 0.5), ('Health drain', 0.3)],
     'suffering-siblings-v3': [('Sword notes', 0.8), ('Health drain', 0.4), ('Dark sections', 0.4)],
     'paranoia': [('Mirrored screen', 0.5), ('Flashing lights', 0.0)],
     'triple-trouble': [('Phantom notes', 0.6), ('Ring notes: SPACE', 0.5), ('Health drain', 0.4)],
-    'violent': [('SPACE notes', 0.5)],
-    'vivacious': [('SPACE notes', 0.5)],
+    'violent': [('Middle notes', 0.5)],
+    'vivacious': [('Middle notes', 0.5)],
     'gospel': [('Health drain', 0.3)],
     'akage-reimagined': [('Health hits', 0.6), ('Health frozen', 0.4)],
     'let-there-be-light': [('Dodge with SPACE', 0.8), ('Swapped sides', 0.2), ('Middlescroll phase', 0.2)],
@@ -240,7 +242,7 @@ MECANICAS = {
 # Las que ha decidido el usuario (W1, 19/12/2026): mandan sobre la cuenta.
 DECIDIDAS = {
     'lo-fight': 1, 'lo-fight-erect': 3, 'parish': 2, 'poems-n-thorns': 2, 'miku': 1, 'chocolate-milk': 2, 'vanilla-milk': 4,
-    'world-is-mine': 2, 'let-there-be-light': 6, 'ursed': 4, 'bad-day': 5, 'high-school-conflict': 2, 'red-terror': 4,
+    'world-is-mine': 2, 'ochame-kinou': 3, 'let-there-be-light': 6, 'ursed': 4, 'bad-day': 5, 'high-school-conflict': 2, 'red-terror': 4,
 }  # el 20/12/2026 subió Let There Be Light (3 → 6), Ursed y Red Terror (3 → 4)
 # W2 y W3 (21/12/2026, sus correcciones: PLAN_CORRECCIONES_W1_W3.md, puntos 7 y 10-16)
 DECIDIDAS.update({
@@ -276,6 +278,8 @@ DECIDIDAS.update({'red-terror': 5, 'no-party': 5, 'high-school-conflict': 3})
 # (28/12/2026) suyas, de sus pruebas de la release (docs/PLAN_NOCHE_2026-12-28.md)
 DECIDIDAS.update({'flowering-night': 10, 'winter-horrorland': 5, 'yourself': 4, 'mario-sing-and-game-rythm-9': 5,
                   'launch-sequence': 5, 'cornered': 6, 'found-you': 8, 'fate': 6})
+# (29 y 30/12/2026) suyas, de W14 (docs/PLAN_SUPER_2026-12-29.md)
+DECIDIDAS.update({'epiphany': 9, 'epiphany-(lyrics)': 9, 'mesmerizer': 7, 'akage-reimagined': 7, 'toxic-gossip-train': 7, 'termination': 10})
 MECANICAS['paranoia'] = [('Closing darkness', 0.0), ('Jump shells: SPACE', 0.0), ('Mirrored screen', 0.5)]
 MECANICAS['glitcher-(monika-mix)'] = [('Swapping sides', 0.0), ('Pixel flips', 0.0)]
 MECANICAS['cutie-mew-mew-magic'] = [('Moving arrows', 0.0), ('Swapped sides', 0.2)]
@@ -283,7 +287,7 @@ for _s, _tags in {
     # el drenaje de VS VAMP lo pidió él (21/12/2026); estaba puesto a mano en el JSON y al regenerarlo se perdía
     'vamp': ['Health drain'], 'violent': ['Health drain'], 'vivacious': ['Health drain'],
     'atrocity': ['Dodge bones: SPACE'], 'your-demise': ['Vanishing arrows'], 'teto-the-31st': ['Only holds heal'],
-    'execution-clap': ['SPACE claps'], 'crucify-(yuri-mix)': ['Ghost notes', 'Empty presses hurt'],
+    'execution-clap': ['Middle notes'], 'crucify-(yuri-mix)': ['Ghost notes', 'Empty presses hurt'],
     'rot-for-clout': ['Pop-up notices', 'Followers counter'], 'bite': ['Power drain'], 'gospel': ['Burning screen'],
     'kyu-kurarin': ['Beating arrows'], 'kyu-kurarin-sekai': ['Beating arrows'], 'launch-sequence': ['Overheating'],
     'split-dance': ['Split arrows', 'Mirrored arrows', 'Heavy holds'], 'found-you': ['No healing'],
@@ -307,18 +311,18 @@ for _s, _tags in {
     'dismantle': ['Moving arrows'],
     'silly-billy': ['No healing at the end'],
     # W8 y W9 (23/12/2026)
-    'barnacles': ['No healing at the end'],
-    'larping-the-rooms': ['Fake doors'],
-    'powerscaling': ['Dodge punches'],
-    'rempalago': ['Dodge karate chops'],
+    'barnacles': ['Hide with SPACE', 'No healing at the end'],
+    'larping-the-rooms': ['Ink notes'],
+    'powerscaling': ['No healing in parts', 'Health drain in parts'],
+    'rempalago': ['Locked arrows: SPACE'],
     'static': ['Dead-signal notes'],
-    'looping-the-rooms': ['Echo notes'],
+    'looping-the-rooms': ['Ink notes'],
     'sorry-missclick': ['No-heal sabotage'],
     'tetoris': ['Rising board'],
-    'zavodila': ['Health drain'],
-    'fantasy-girl-01': ['SPACE claps'],
-    'konton-boogie': ['Spiked notes'],
-    'konton-boogie-sekai': ['Spiked notes'],
+    'zavodila': ['Health drain', 'Ghost notes', 'Empty presses hurt'],
+    'fantasy-girl-01': ['Middle notes'],
+    'konton-boogie': ['Blue and Orange notes', 'Misses x2'],
+    'konton-boogie-sekai': ['Blue and Orange notes', 'Misses x2'],
     'power-hour': ['Falling asleep'],
     'terminated': ['No healing in fire'],
 }.items():
@@ -342,29 +346,31 @@ DECIDIDAS.update({
     'glitcher-(monika-mix)': 4, 'overhead': 5, 'overhead-erect': 8, 'night-of-nights-(classic)': 5, 'su-vecindad': 5,
     'cutie-mew-mew-magic': 6,
 })
+# (30/12/2026) suyas, del superplan (docs/PLAN_SUPER_2026-12-29.md): las demás canciones
+DECIDIDAS.update({'chaos': 6, 'silly-billy': 7, 'the-uprising': 6, 'tetoris': 6, 'zavodila': 4, 'konton-boogie': 4, 'konton-boogie-sekai': 4})
 # Segundos puestos a mano; las demás, los de su Inst.ogg
 LARGOS = {'pool-parti': 528}
 # La lista entera de etiquetas, tal cual sale en Freeplay (puede llevar cuatro). El castigo de cada canción no cambia.
 for _s, _tags in {
-    'ballistic': ['Burning fuse', 'Return bombs'],
-    'baumkuchen-end-credits': ['No healing in the rain'],
+    'ballistic': ['Burning fuse', 'Dodge bombs: SPACE'],
+    'baumkuchen-end-credits': ['No healing in the rain', 'Misses x2'],
     'blackened': ['Object with SPACE', 'Soul battle'],
     'cataclysm': ['Moving arrows', 'Health drain', 'Bad lasagna', 'Soul battle'],
     'cornered': ['Misses x2', 'Spinning notes', 'Health drain', 'Soul battle'],
-    'demise': ['Dodge with SPACE'],
+    'demise': ['Stomps flip arrows'],
     'ego-renegade-boy': ['Ego meter'],
-    'future-sound': ['Applause', 'SPACE claps'],
+    'future-sound': ['Applause', 'Middle notes'],
     'golden-land': ['No healing'],
     'hellbent': ['Forced botplay', 'Health drain', 'No healing'],
     'hito-mania': ['Phone battery'],
-    'ievan-polkka': ['SPACE leeks', 'Circling arrows'],
-    'ievan-polkka-bf-mix': ['SPACE leeks', 'Circling arrows', 'Tracing pages'],
+    'ievan-polkka': ['Middle notes', 'Circling arrows'],
+    'ievan-polkka-bf-mix': ['Middle notes', 'Circling arrows', 'Tracing pages'],
     'its-complicated-(sayori-mix)': ['Rain clouds'],
     'kinemorto': ['Misses x2', 'Bouncing arrows', 'Stolen notes', 'Soul battle'],
     'laughing-fit': ['Shaking arrows'],
     'lore': ['Wind up with SPACE'],
     'markov': ['Markov notes', 'Covering eyes'],
-    'medicine': ['Only the pills heal'],
+    'medicine': ['Only the pills heal', 'Double miss damage'],
     'mesmerizer': ['Hypnosis', 'Quiz Time'],
     'monitoring': ['Hide with SPACE'],
     'monitoring-best-friend-remix': ['Hide with SPACE'],

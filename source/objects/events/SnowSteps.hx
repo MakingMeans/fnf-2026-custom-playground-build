@@ -145,10 +145,17 @@ class SnowSteps extends MapEvent
 			zoomTo(1 - MapEvent.ease(t / 0.5));
 			blink.visible = t > 0.7 && t < 0.95;
 		}, () -> focus = null);
+		// quien anduvo por ahi antes: lo cuenta Gaster, con su cuadro (el usuario, 29/12/2026)
 		then(function()
 		{
 			zoomTo(0);
 			blink.visible = false;
+		});
+		var speech:EventSpeech = new EventSpeech('gaster', map.camHUD);
+		map.eventsHud.add(speech);
+		for (text in backend.GameLines.list('event_snow')) line(speech, text);
+		then(function()
+		{
 			OverworldMusic.duck(1, 1.2);
 			trail = walkingOn = true;
 		});

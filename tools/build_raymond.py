@@ -9,8 +9,7 @@ risa que dio el usuario (`.claude/maquetas-raymond/sonidos/`). La pagina, de art
   images/raymond/orb.png        el yin-yang de Reimu de Touhou 11, para «Girls are now playing...» (de images/danmaku/sprites; antes, ella de espaldas)
   (images/raymond/slash.png no sale de aqui: los seis spr_strike de Undertale en fila, de Giaxeri/Determination-Battle-Simulator)
   images/raymond/stake_*.png    los dibujos de los carteles de las dos apuestas
-  images/raymond/icon_*.png     el icono de la ventana, antes y despues
-  data/raymond/icon_*.ico       el icono del .exe, antes y despues (backend/Raymond lo cambia)
+  data/raymond/icon_*.ico       el icono del .exe y de la ventana (backend/Raymond lo cambia): `before`, BF, y sus seis caras, de art/icons/raymond/
   data/raymond/shop.html        «The Offering Box»: art/raymond/shop.html con los fumos de art/raymond/fumos/ dentro
   sounds/raymond/*.ogg          su voz (subida 8 dB), su risa, el golpe del susto y los sonidos de Undertale de sus menus (snd_*, del repositorio del tajo)
 """
@@ -264,17 +263,24 @@ def ico(path, pictures):
         f.write(out + b''.join(blobs))
 
 
+MOODS = ('neutral', 'happy', 'angry', 'scared', 'crazy', 'ko')
+ICON_SIZES = (16, 24, 32, 48, 64, 128, 256)
+
+
 def icons():
-    sys.path.insert(0, os.path.join(REPO, 'tools'))
-    from build_exe_icon import icon
-    ico(os.path.join(DATA, 'icon_after.ico'), [icon(n) for n in (16, 24, 32, 48, 64, 128, 256)])
-    icon(64).save(os.path.join(IMAGES, 'icon_after.png'))
+    """Los .ico de la partida: el de BF (hasta el susto) y las seis caras de Raymond (30/12/2026, art/icons/raymond/, aprobadas: no se retocan). Hasta
+    32 px, del dibujo simplificado (`_small`). Native.exeHasIcon los distingue por su primer dibujo, el de 16: tienen que ser todos distintos."""
     folder = os.path.join(REPO, 'art', 'icons')
     own = {n: Image.open(os.path.join(folder, 'icon%d.png' % n)).convert('RGBA') for n in (16, 32, 64)}
     big = Image.open(os.path.join(folder, 'iconOG.png')).convert('RGBA')
-    ico(os.path.join(DATA, 'icon_before.ico'),
-        [own[n].resize((n, n), Image.LANCZOS) if n in own else big.resize((n, n), Image.LANCZOS) for n in (16, 24, 32, 48, 64, 128, 256)])
-    big.resize((64, 64), Image.LANCZOS).save(os.path.join(IMAGES, 'icon_before.png'))
+    all_icons = {'before': [own[n].resize((n, n), Image.LANCZOS) if n in own else big.resize((n, n), Image.LANCZOS) for n in ICON_SIZES]}
+    for mood in MOODS:
+        large, small = (Image.open(os.path.join(folder, 'raymond', mood + end + '.png')).convert('RGBA') for end in ('', '_small'))
+        all_icons[mood] = [(small if n <= 32 else large).resize((n, n), Image.LANCZOS) for n in ICON_SIZES]
+    firsts = [pictures[0].tobytes() for pictures in all_icons.values()]
+    assert len(set(firsts)) == len(firsts), 'dos iconos iguales a 16 px'
+    for name, pictures in all_icons.items():
+        ico(os.path.join(DATA, 'icon_%s.ico' % name), pictures)
 
 
 # ------------------------------------------------------------------ sonidos y pagina
@@ -352,8 +358,11 @@ STEPS = {'nota': note, 'dibujos': drawings, 'susto': scare, 'iconos': icons, 'so
 if __name__ == '__main__':
     for folder in (IMAGES, DATA, SOUNDS):
         os.makedirs(folder, exist_ok=True)
-    for step in sys.argv[1:] or STEPS:
+    steps = sys.argv[1:] or list(STEPS)
+    for step in steps:
         STEPS[step]()
         print('hecho', step)
-    import apply_remaster  # los objetos redibujados por GPT, encima de los de aqui
-    apply_remaster.main()
+    if 'dibujos' in steps:
+        sys.path.insert(0, os.path.join(REPO, 'tools'))
+        import apply_remaster  # los objetos redibujados por GPT, encima de los de aqui (los carteles de la apuesta)
+        apply_remaster.main()

@@ -158,7 +158,7 @@ class SixKeys
 		if (ms < from) warning.text = '6 KEYS IN ${Math.ceil((from - ms) / 1000)}...';
 		else warning.text = '6 KEYS!';
 		// lejos de las flechas, que con Curse of the Wicked estan al otro lado
-		var bottom:Bool = ClientPrefs.data.downScroll != (play.curses != null && play.curses.turnShare >= 0.5);
+		var bottom:Bool = ClientPrefs.data.downScroll != (play.arrowTurn >= 0.5);
 		warning.y = bottom ? 150 : FlxG.height - 230;
 		var tall:Float = play.playerStrums.members[0].height; // el mismo para todas
 		for (lane => label in labels)
@@ -168,7 +168,7 @@ class SixKeys
 			// antes del cambio, donde va a estar cada una
 			var x:Float = strum.x + (1 - spread) * offset(lane);
 			label.setPosition(x + strum.width / 2 - label.width / 2, ClientPrefs.data.downScroll ? strum.y - label.height - 6 : strum.y + tall + 6);
-			if (play.curses != null && play.curses.turnShare >= 0.5) label.y = FlxG.height - label.y - label.height; // Curse of the Wicked: las flechas estan al otro lado
+			if (play.arrowTurn >= 0.5) label.y = FlxG.height - label.y - label.height; // Curse of the Wicked: las flechas estan al otro lado
 		}
 		if (labelTime < (WARNING + 3500) / 1000) return;
 		labelTime = -1;
@@ -229,7 +229,7 @@ class SixKeys
 			labels.push(label(InputFormatter.actionName(RempalagoStage.KEYS_6K[lane]), pad ? 22 : 34, pad ? 112 : 100));
 		}
 		labelTime = 0;
-		FlxG.sound.play(Paths.sound('cards/equip'), 0.7);
+		FlxG.sound.play(Paths.sound('mech/six_keys'), 0.7);
 	}
 
 	function label(text:String, size:Int, width:Float):FlxText

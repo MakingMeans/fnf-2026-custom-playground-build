@@ -80,6 +80,9 @@ class SoulAttack
 	/** Lo que le queda por asomar a un pincho escondido: el bot, que mira por delante, lo cuenta ya fuera. */
 	public var outX:Float = 0;
 	public var outY:Float = 0;
+	/** Lo que le falta por ensanchar a cada lado a un rayo que crece: el bot lo cuenta ya entero (30/12/2026; se arrimaba y le daba). */
+	public var growX:Float = 0;
+	public var growY:Float = 0;
 
 	/** Dentro de `later` segundos (0, ahora), ese cuadrado del alma lo toca, moviendose o no. */
 	public function hits(left:Float, top:Float, size:Float, moving:Bool, later:Float, box:flixel.math.FlxRect):Bool
@@ -93,6 +96,13 @@ class SoulAttack
 			y += outY;
 		}
 		var l:Float = x + ix, r:Float = x + spr.width - ix, t:Float = y + iy, b:Float = y + spr.height - iy;
+		if (later > 0)
+		{
+			l -= growX;
+			r += growX;
+			t -= growY;
+			b += growY;
+		}
 		if (clips)
 		{
 			l = Math.max(l, box.x);

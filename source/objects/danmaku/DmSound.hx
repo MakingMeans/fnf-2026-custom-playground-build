@@ -11,6 +11,7 @@ import openfl.media.Sound;
  * Los efectos del danmaku con las reglas de Touhou 11 (decision del usuario, 23/12/2026; `docs/ANALISIS_AUDIO_DANMAKU.md`): un canal por efecto, que vuelve a
  * empezar si se repite (nunca se suma consigo mismo), una vez por fotograma aunque lo pidan cincuenta balas, y repartido entre los altavoces segun donde pasa.
  * Los volumenes salen de la tabla de `th11.exe`, 5 dB mas bajos (nuestra musica va 5 dB por debajo de la suya; los que van repartidos suenan 3 dB menos en el centro).
+ * Desde el 30/12/2026, todos 2 dB mas altos (`BOOST`; el usuario: «subir un poco el volumen, pero un poquito»).
  * Desde el 25/12/2026 **todos** son de Touhou 11 (pedido por el usuario): los que quedaban de Tales of Danmaku, cambiados con `tools/ports/touhou_sounds.py`.
  */
 class DmSound extends FlxBasic
@@ -26,6 +27,9 @@ class DmSound extends FlxBasic
 	/** Los que suenan en un sitio del campo: van en mono, que es lo unico que OpenAL sabe repartir entre los altavoces. */
 	static final PLACED:Array<String> = ['shot', 'bullet', 'bullet_ring', 'bullet_small', 'graze', 'item', 'kill', 'damage', 'boss_hit_low', 'death', 'boss_die', 'beam', 'beam_sweep',
 		'cannon_shot', 'sprout', 'seal_go', 'turn', 'break'];
+
+	/** Lo que suben todos por igual, sobre la tabla de arriba: 1,25 son 2 dB. */
+	static inline final BOOST:Float = 1.25;
 
 	/** En el borde del campo, unos 9 dB menos en el altavoz del otro lado. */
 	static inline final MAX_PAN:Float = 0.3;
@@ -48,7 +52,7 @@ class DmSound extends FlxBasic
 			var mono:Bool = PLACED.contains(name) && toMono(file);
 			var s:FlxSound = new FlxSound().loadEmbedded(file);
 			FlxG.sound.list.add(s); // el volumen general, la pausa al perder el foco y soltarlo al cambiar de pantalla
-			channels.set(name, {sound: s, gain: gain * (mono ? MONO_GAIN : 1), mono: mono});
+			channels.set(name, {sound: s, gain: gain * BOOST * (mono ? MONO_GAIN : 1), mono: mono});
 		}
 		#if debug
 		var bad:Array<String> = [for (n in PLACED) if (!channels.exists(n) || !channels.get(n).mono) n];

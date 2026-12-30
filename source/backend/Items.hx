@@ -8,6 +8,7 @@ typedef ItemInfo =
 	var text:String;     // lo que hace, en ingles (lo lee el jugador)
 	var sell:Int;        // lo que paga Gaster (lo que cuestan los que vende, en data/gaster_shop/items.json)
 	@:optional var unique:Bool; // sale de las estrellas de un nodo y no vuelve a salir
+	@:optional var rank:Int;    // 0 comun, 1 raro, 2 epico, 3 legendario (backend/Ranks)
 	@:optional var onMap:Bool;  // se usa en el mapa en el momento (Skip Ticket, P-Balloon, ? Block, Diplopia, Steam Sale), no en la siguiente cancion
 }
 
@@ -37,7 +38,7 @@ class Items
 	/** Los BAD y los SHIT cuentan como GOOD (hasta el 23/12/2026, las Safety Goggles, que no daba ningun nivel). */
 	public static inline final CUPCAKE:String = 'tsundere_cupcake';
 	static inline final OLD_GOGGLES:String = 'safety_goggles';
-	/** El de Butcher Vanity (W3, casa; 21/12/2026): cada 10 fallos, la vida se rellena hasta la mitad. */
+	/** El de Butcher Vanity (W3, casa; 21/12/2026). Desde el 30/12/2026, lo bueno de la verde y de la amarilla (LENDS). */
 	public static inline final KNIFE:String = 'butcher_knife';
 	// los especiales de W4 en adelante (23/12/2026; efectos en docs/specs/items.md). Cada uno sale de un nodo, una vez
 	public static inline final SANDWICH:String = 'ham_sandwich';
@@ -91,73 +92,76 @@ class Items
 	public static inline final SKULL:String = 'skull';
 	public static inline final GRAY_P_SWITCH:String = 'gray_p_switch';
 	public static inline final P_BALLOON:String = 'p_balloon';
-	// los cinco del 29/12/2026 (dibujos de GPT y efectos aprobados por el): corrientes, los venden las tiendas
+	// los cinco del 29/12/2026 (dibujos de GPT y efectos aprobados por el). Desde el 30/12, cuatro son unicos y los da un nivel; el Old Twitter se vende
 	public static inline final R_KEY:String = 'r_key';
 	public static inline final DIPLOPIA:String = 'diplopia';
 	public static inline final PLAN_C:String = 'plan_c';
 	public static inline final STEAM_SALE:String = 'steam_sale';
 	public static inline final OLD_TWITTER:String = 'twitter_old';
 
-	/** `sell`, lo que paga Gaster por uno: la sexta parte de lo que cuesta en su tienda (data/gaster_shop/items.json). */
-	static final TABLE:Array<{id:String, sell:Int, ?unique:Bool, ?onMap:Bool}> = [
-		{id: ONE_UP, sell: 75},
-		{id: CEREAL, sell: 540, unique: true},
-		{id: OIL, sell: 390, unique: true},
-		{id: PARACETAMOL, sell: 516, unique: true},
-		{id: CUPCAKE, sell: 218, unique: true},
-		{id: KNIFE, sell: 326, unique: true},
-		{id: SANDWICH, sell: 370, unique: true},
-		{id: BIBLE, sell: 348, unique: true},
-		{id: ROSARY, sell: 308, unique: true},
-		{id: OLD_RING, sell: 350, unique: true},
-		{id: TASK_MANAGER, sell: 352, unique: true},
-		{id: LASAGNA, sell: 328, unique: true},
-		{id: DARK_EMERALD, sell: 426, unique: true},
-		{id: BADGE, sell: 442, unique: true},
-		{id: POPCORN, sell: 446, unique: true},
-		{id: GLOW_STICK, sell: 354, unique: true},
-		{id: REAL_LIKE, sell: 672, unique: true},
-		{id: SPAGHETTI, sell: 386, unique: true},
-		{id: CIRNO_9, sell: 188, unique: true},
-		{id: MOON_DIAL, sell: 456, unique: true},
-		{id: PET_ROCK, sell: 1788, unique: true},
-		{id: LEEK, sell: 616, unique: true},
-		{id: CATNIP, sell: 320, unique: true},
-		{id: CAT_EARS, sell: 630, unique: true},
-		{id: RETURN, sell: 884, unique: true},
-		{id: WIND_KEY, sell: 470, unique: true},
-		{id: ICE_FLOWER, sell: 650, unique: true},
-		{id: LEMON, sell: 436, unique: true},
-		{id: GREEN_TEA, sell: 50},
-		{id: HOT_TEA, sell: 100},
-		{id: PLASTER, sell: 50},
-		{id: IRON_PLATE, sell: 100},
-		{id: LUCKY_PENNY, sell: 41},
-		{id: GOLD_COIN, sell: 83},
-		{id: POCKET_WATCH, sell: 16},
-		{id: ERASER, sell: 66},
-		{id: ENERGY_DRINK, sell: 58},
-		{id: SKIP_TICKET, sell: 250, onMap: true},
-		{id: TWO_FACED_COIN, sell: 50},
-		{id: SUPER_MUSHROOM, sell: 66},
-		{id: FIRE_FLOWER, sell: 58},
-		{id: CAPE_FEATHER, sell: 50},
-		{id: STARMAN, sell: 83},
-		{id: P_SWITCH, sell: 41},
-		{id: NOTE_BLOCK, sell: 41},
-		{id: YOSHI_EGG, sell: 50},
-		{id: QUESTION_BLOCK, sell: 33, onMap: true},
-		{id: RED_BERRY, sell: 20},
-		{id: PINK_BERRY, sell: 20},
-		{id: GREEN_BERRY, sell: 25},
-		{id: SKULL, sell: 50},
-		{id: GRAY_P_SWITCH, sell: 83},
-		{id: P_BALLOON, sell: 50, onMap: true},
-		{id: R_KEY, sell: 100},
-		{id: DIPLOPIA, sell: 133, onMap: true},
-		{id: PLAN_C, sell: 66},
-		{id: STEAM_SALE, sell: 83, onMap: true},
-		{id: OLD_TWITTER, sell: 41}
+	/**
+	 * `sell`, lo que paga Gaster por uno: la sexta parte de lo que cuesta en su tienda (data/gaster_shop/items.json); de los unicos, el doble de la EXP de su
+	 * nivel. `rank`, su rango (el usuario, 29/12/2026; docs/specs/items.md, «Rangos»): 0 comun, 1 raro, 2 epico, 3 legendario.
+	 */
+	static final TABLE:Array<{id:String, sell:Int, rank:Int, ?unique:Bool, ?onMap:Bool}> = [
+		{id: ONE_UP, sell: 83, rank: 1},
+		{id: CEREAL, sell: 540, rank: 1, unique: true},
+		{id: OIL, sell: 390, rank: 2, unique: true},
+		{id: PARACETAMOL, sell: 516, rank: 2, unique: true},
+		{id: CUPCAKE, sell: 218, rank: 2, unique: true},
+		{id: KNIFE, sell: 326, rank: 2, unique: true},
+		{id: SANDWICH, sell: 370, rank: 1, unique: true},
+		{id: BIBLE, sell: 348, rank: 2, unique: true},
+		{id: ROSARY, sell: 308, rank: 2, unique: true},
+		{id: OLD_RING, sell: 350, rank: 2, unique: true},
+		{id: TASK_MANAGER, sell: 352, rank: 2, unique: true},
+		{id: LASAGNA, sell: 328, rank: 2, unique: true},
+		{id: DARK_EMERALD, sell: 426, rank: 2, unique: true},
+		{id: BADGE, sell: 442, rank: 2, unique: true},
+		{id: POPCORN, sell: 446, rank: 1, unique: true},
+		{id: GLOW_STICK, sell: 354, rank: 1, unique: true},
+		{id: REAL_LIKE, sell: 672, rank: 2, unique: true},
+		{id: SPAGHETTI, sell: 386, rank: 1, unique: true},
+		{id: CIRNO_9, sell: 188, rank: 1, unique: true},
+		{id: MOON_DIAL, sell: 456, rank: 2, unique: true},
+		{id: PET_ROCK, sell: 1788, rank: 0, unique: true},
+		{id: LEEK, sell: 616, rank: 1, unique: true},
+		{id: CATNIP, sell: 320, rank: 0, unique: true},
+		{id: CAT_EARS, sell: 630, rank: 1, unique: true},
+		{id: RETURN, sell: 884, rank: 3, unique: true},
+		{id: WIND_KEY, sell: 470, rank: 1, unique: true},
+		{id: ICE_FLOWER, sell: 650, rank: 1, unique: true},
+		{id: LEMON, sell: 436, rank: 0, unique: true},
+		{id: GREEN_TEA, sell: 50, rank: 0},
+		{id: HOT_TEA, sell: 100, rank: 1},
+		{id: PLASTER, sell: 50, rank: 0},
+		{id: IRON_PLATE, sell: 100, rank: 1},
+		{id: LUCKY_PENNY, sell: 29, rank: 0},
+		{id: GOLD_COIN, sell: 47, rank: 1},
+		{id: POCKET_WATCH, sell: 16, rank: 0},
+		{id: ERASER, sell: 66, rank: 1},
+		{id: ENERGY_DRINK, sell: 46, rank: 0},
+		{id: SKIP_TICKET, sell: 250, rank: 2, onMap: true},
+		{id: TWO_FACED_COIN, sell: 33, rank: 0},
+		{id: SUPER_MUSHROOM, sell: 66, rank: 1},
+		{id: FIRE_FLOWER, sell: 45, rank: 0},
+		{id: CAPE_FEATHER, sell: 58, rank: 0},
+		{id: STARMAN, sell: 83, rank: 1},
+		{id: P_SWITCH, sell: 58, rank: 1},
+		{id: NOTE_BLOCK, sell: 55, rank: 0},
+		{id: YOSHI_EGG, sell: 50, rank: 1},
+		{id: QUESTION_BLOCK, sell: 83, rank: 1, onMap: true},
+		{id: RED_BERRY, sell: 20, rank: 0},
+		{id: PINK_BERRY, sell: 133, rank: 2},
+		{id: GREEN_BERRY, sell: 91, rank: 1},
+		{id: SKULL, sell: 33, rank: 0},
+		{id: GRAY_P_SWITCH, sell: 83, rank: 1},
+		{id: P_BALLOON, sell: 41, rank: 0, onMap: true},
+		{id: R_KEY, sell: 810, rank: 3, unique: true},
+		{id: DIPLOPIA, sell: 324, rank: 3, unique: true, onMap: true},
+		{id: PLAN_C, sell: 230, rank: 3, unique: true},
+		{id: STEAM_SALE, sell: 394, rank: 2, unique: true, onMap: true},
+		{id: OLD_TWITTER, sell: 41, rank: 0}
 	];
 
 	/** Todos, en su orden. El nombre y lo que hacen, en data/descriptions.json (Descriptions). */
@@ -165,7 +169,7 @@ class Items
 	static var all:Array<ItemInfo> = null;
 
 	static function get_ALL():Array<ItemInfo>
-		return all ??= [for (row in TABLE) {id: row.id, name: Descriptions.name('items', row.id), text: Descriptions.text('items', row.id), sell: row.sell, unique: row.unique, onMap: row.onMap}];
+		return all ??= [for (row in TABLE) {id: row.id, name: Descriptions.name('items', row.id), text: Descriptions.text('items', row.id), sell: row.sell, rank: row.rank, unique: row.unique, onMap: row.onMap}];
 
 	/**
 	 * Lo que hay que saber antes de ponerse uno (25/12/2026): que no va a servir con la carta que se lleva, o cuanto dolera cada fallo con
@@ -183,20 +187,42 @@ class Items
 			var times:Int = Std.int(Math.pow(SKULL_DAMAGE, skulls)) * (card == 'red' && !free ? 3 : 1);
 			return GameLines.at('item_warning', 0, ['TIMES' => '$times']);
 		}
+		// lo que presta un objeto, si ya lo da la carta que se lleva (de los que no hacen nada mas)
+		if ([SANDWICH, SPAGHETTI, BADGE].contains(id) && LENDS.get(id)[0] == card) return GameLines.at('item_warning', 6, ['CARD' => Shops.title(Cards.info(card).name)]);
 		return switch (id)
 		{
 			case ENERGY_DRINK | LASAGNA | POPCORN if (card == 'purple' && !free): GameLines.at('item_warning', 1);
 			case PARACETAMOL if (card == 'purple' && !free): GameLines.at('item_warning', 2);
+			case ENERGY_DRINK if (keyWorks('love_letter')): GameLines.at('item_warning', 7);
 			case TASK_MANAGER if (card == 'brown'): GameLines.at('item_warning', 3);
-			case CIRNO_9 if (card == 'red'): GameLines.at('item_warning', 4);
-			case ROSARY if (card == 'blue'): GameLines.at('item_warning', 5);
+
+			case ROSARY if (card == 'blue' && Curses.mine().length < 1): GameLines.at('item_warning', 5);
 			default: null;
 		}
 	}
 
+	/**
+	 * Los objetos que hacen lo bueno de una carta, sin su pega y sin ensuciar las estrellas (el usuario, 29/12/2026): el cuchillo, dos juntas. La Wind-up Key
+	 * guarda ademas su 25 % a favor, y la Ice Flower sigue curando la mitad donde nada cura.
+	 */
+	public static final LENDS:Map<String, Array<String>> = [
+		KNIFE => ['green', 'yellow'],
+		SANDWICH => ['red'],
+		SPAGHETTI => ['blue'],
+		ICE_FLOWER => ['orange'],
+		BADGE => ['purple'],
+		WIND_KEY => ['yellow']
+	];
+
+	/** El objeto en uso que presta esa carta en esta cancion, o null. */
+	public static function lender(card:String):String
+		return Lambda.find(active, id -> LENDS.exists(id) && LENDS.get(id).contains(card));
+
 	/** Lo que puede salir de un ? Block: los genericos de Gaster de la lista del usuario (no la Star Shard). */
 	public static final BLOCK_POOL:Array<String> = [GREEN_TEA, HOT_TEA, PLASTER, IRON_PLATE, LUCKY_PENNY, GOLD_COIN, POCKET_WATCH, ERASER,
 		ENERGY_DRINK, SKIP_TICKET, TWO_FACED_COIN];
+	/** Lo que pesa cada rango al abrirlo: lo comun sale mas a menudo (el usuario, 29/12/2026). */
+	static final BLOCK_WEIGHTS:Array<Float> = [6, 3, 1, 0.5];
 
 	/** Lo que hace cada generico: cuanto cura de mas cada nota, cuanto quitan de menos los fallos, cuanta EXP de mas. */
 	public static inline final GREEN_TEA_GAIN:Float = 0.10;
@@ -216,57 +242,66 @@ class Items
 	public static inline final STAR_HEALTH:Float = 0.3;
 	public static inline final STAR_SECONDS:Float = 8;
 	/** P-Switch: los segundos tras el primer fallo y la EXP de cada nota. Gray P-Switch: los ultimos segundos y la EXP de cada SICK!. */
-	public static inline final P_SWITCH_SECONDS:Float = 10;
-	public static inline final P_SWITCH_EXP:Int = 3;
+	public static inline final P_SWITCH_SECONDS:Float = 15;
+	public static inline final P_SWITCH_EXP:Int = 10;
 	public static inline final GRAY_SECONDS:Float = 30;
-	public static inline final GRAY_EXP:Int = 5;
+	public static inline final GRAY_EXP:Int = 10;
 	/** Yoshi Egg: las canciones ganadas para que salga el 1-Up. */
 	public static inline final EGG_WINS:Int = 3;
-	/** Red Berry: cada cuantas notas seguidas y cuanto cura. Pink Berry: cada cuantas notas del mejor combo da 1 EXP. Green Berry: su EXP. */
+	/** Red Berry: cada cuantas notas seguidas y cuanto cura (un 5 % de la barra, que es 2). */
 	public static inline final RED_BERRY_COMBO:Int = 10;
-	public static inline final RED_BERRY_HEAL:Float = 0.06;
-	public static inline final PINK_BERRY_COMBO:Int = 20;
-	public static inline final GREEN_BERRY_EXP:Int = 20;
+	public static inline final RED_BERRY_HEAL:Float = 0.1;
+	/** Pink Berry: lo que suma cada una a la precision (un 2 %). Green Berry: los primeros BAD y SHIT que pasan a SICK! (el usuario, 29/12/2026). */
+	public static inline final PINK_BERRY_ACCURACY:Float = 0.02;
+	public static inline final GREEN_BERRY_NOTES:Int = 15;
 	/** Skull: cuanto mas quitan los fallos y cuanta mas EXP. */
-	public static inline final SKULL_DAMAGE:Float = 2;
+	public static inline final SKULL_DAMAGE:Float = 4;
 	public static inline final SKULL_EXP:Float = 2;
 
-	/** Plan C: los segundos sin poder perder. Old Twitter: cada cuantas notas (los 140 caracteres de un tuit) y la EXP que da. Steam Sale: lo que se paga. */
+	/** Plan C: los segundos sin poder perder. Old Twitter: cada cuantas notas y la EXP que da. Steam Sale: lo que se paga. */
 	public static inline final PLAN_SECONDS:Float = 30;
-	public static inline final TWEET_NOTES:Int = 140;
+	public static inline final TWEET_NOTES:Int = 100;
 	public static inline final TWEET_EXP:Int = 20;
 	public static inline final SALE_PRICE:Float = 0.5;
 
-	/** Butcher's Knife: cada cuantos fallos actua y hasta donde sube la vida (la mitad de la barra, que va de 0 a 2). */
-	public static inline final KNIFE_MISSES:Int = 10;
-	public static inline final KNIFE_HEALTH:Float = 1.0;
-	/** Lo mas que salva en una cancion (decision del usuario, 25/12/2026). */
-	public static inline final KNIFE_SAVES:Int = 3;
-
 	/** Los especiales de W4 en adelante. La vida va de 0 a 2: un 1 % son 0,02. */
-	public static inline final SANDWICH_HEAL:Float = 0.06;
 	public static inline final ROSARY_FLOOR:Float = 0.8;
-	public static inline final RING_NOTES:Int = 50;
+	public static inline final RING_NOTES:Int = 41;
 	public static inline final MAX_RINGS:Int = 3;
-	public static inline final TASKS:Int = 3;
+	public static inline final TASKS:Int = 5;
 	public static inline final LASAGNA_EXTRA:Float = 0.5;
-	public static inline final EMERALD_COMBO:Int = 100;
-	public static inline final EMERALD_SECONDS:Float = 10;
-	public static inline final BADGE_SECONDS:Float = 20;
+	/** Dark Emerald: el combo que hay que alcanzar y lo que suma entonces a la precision (un 5 %). */
+	public static inline final EMERALD_COMBO:Int = 200;
+	public static inline final EMERALD_ACCURACY:Float = 0.05;
 	public static inline final POPCORN_HEALTH:Float = 1.8;
 	public static inline final POPCORN_EXP:Float = 1.5;
 	public static inline final GLOW_GAIN:Float = 0.5;
 	public static inline final GLOW_COMBO:Int = 200;
 	public static inline final LIKE_HIT:Float = 0.4;
-	public static inline final SPAGHETTI_HEAL:Float = 0.06;
+	/** Cirno's 9: las notas malas que anula y lo que suma cada una a la precision (un 0,1 %). */
 	public static inline final CIRNO_NOTES:Int = 9;
-	public static inline final DIAL_WINDOW:Float = 1.2;
+	public static inline final CIRNO_ACCURACY:Float = 0.001;
+	/** Cuanto se ensanchan los tiempos de SICK!, GOOD y BAD: Moon Dial y Tarnished Oil (`hitWindow`). */
+	static inline final DIAL_WINDOW:Float = 1.2;
+	static inline final OIL_WINDOW:Float = 1.1;
 	public static inline final LEEK_HEAL:Float = 2;
+	/** Donde nada cura: lo que cura cada nota con la Ice Flower y con el Leek, en partes de lo normal (`coldHeal`). */
+	static inline final ICE_HEAL:Float = 0.5;
+	static inline final LEEK_COLD:Float = 0.25;
+	/** Cat Ears: cuanto antes suena el aviso y cuanto mas margen hay para pulsar ESPACIO. */
 	public static inline final EARS_SECONDS:Float = 0.5;
-	/** Return by Death Syringe: cuantos segundos vuelve atras la cancion. Wind-up Key: que parte de lo malo de un contador se come. Ice Flower: lo que cura. */
+	public static inline final EARS_MARGIN:Float = 1.5;
+	/** Return by Death Syringe: cuantos segundos vuelve atras la cancion. Wind-up Key: que parte de lo malo de un contador se come. */
 	public static inline final RETURN_SECONDS:Float = 15;
 	public static inline final WIND_SHARE:Float = 0.25;
-	public static inline final ICE_HEAL:Float = 0.5;
+
+	/** Por cuanto se multiplican los tiempos de cada calificacion. Tambien en las canciones con los de su propio motor (CodenameFeel, MarioStage, DustinStage). */
+	public static function hitWindow():Float
+		return (count(MOON_DIAL) > 0 ? DIAL_WINDOW : 1) * (count(OIL) > 0 ? OIL_WINDOW : 1);
+
+	/** Donde nada cura, la parte de lo normal que cura cada nota (0: nada). */
+	public static inline function coldHeal():Float
+		return ICE_HEAL * count(ICE_FLOWER) + LEEK_COLD * count(LEEK);
 
 	/** Wind-up Key: lo que se come la llave de lo primero que suba un contador de 0 a 100 (calor, miedo, sueño, bateria...). */
 	public static inline function windReserve():Float
@@ -276,20 +311,30 @@ class Items
 	static final WIND_SONGS:Array<String> = ['hito-mania', 'thermal-shock', 'shotgun-shell', 'toxic-gossip-train', 'ballistic', 'overhead', 'overhead-erect', 'ego-renegade-boy', 'so-sorry',
 		'future-sound', 'fight-or-flight', 'launch-sequence', 'power-hour'];
 
-	/** Uno en uso que en esa cancion no hace nada: la llave donde no hay contador y la R Key sin nada que recuperar. */
+	static var cardSongs:Dynamic = null;
+
+	/** Si lo bueno de esa carta quita algo de esa cancion (data/card_songs.json, que saca tools/card_use.py --json). Sin el archivo, si. */
+	static function cardHelps(card:String, song:String):Bool
+	{
+		if (cardSongs == null)
+		{
+			try cardSongs = haxe.Json.parse(Paths.getTextFromFile('data/card_songs.json')) catch (e:Dynamic) cardSongs = {};
+		}
+		var list:Array<String> = Reflect.field(cardSongs, card);
+		return list == null || list.contains(Paths.formatToSongPath(song));
+	}
+
+	/** Uno en uso que en esa cancion no hace nada: el que presta una carta que alli no sirve, la llave donde no hay contador y la R Key sin nada que recuperar. */
 	public static function idle(id:String, song:String):Bool
 	{
 		return switch (id)
 		{
-			case WIND_KEY: !WIND_SONGS.contains(Paths.formatToSongPath(song));
+			case WIND_KEY: !WIND_SONGS.contains(Paths.formatToSongPath(song)) && !cardHelps('yellow', song);
 			case R_KEY: !Lambda.exists(inUse(), other -> other != R_KEY && other != YOSHI_EGG); // el huevo no se gasta: cuenta la victoria
-			default: false;
+			case ENERGY_DRINK: keyWorks('love_letter');
+			default: LENDS.exists(id) && !Lambda.exists(LENDS.get(id), card -> cardHelps(card, song));
 		}
 	}
-
-	/** Las cartas puestas no cobran nada, solo hacen su parte buena: con la Bible, o en Freeplay si se ha elegido sin pegas (Cards.free). */
-	public static inline function freeCards():Bool
-		return count(BIBLE) > 0 || Cards.free;
 
 	/** Cuantos caben y cuantos pueden estar en uso a la vez. */
 	public static inline final SIZE:Int = 8;
@@ -366,7 +411,8 @@ class Items
 	{
 		var list:Array<BagItem> = bag();
 		if (index < 0 || index >= list.length || list[index].id != QUESTION_BLOCK) return null;
-		var id:String = FlxG.random.getObject(blockPool());
+		var pool:Array<String> = blockPool();
+		var id:String = FlxG.random.getObject(pool, [for (item in pool) BLOCK_WEIGHTS[info(item).rank]]);
 		list[index] = {id: id, on: false};
 		save(list);
 		return id;
@@ -401,11 +447,11 @@ class Items
 	}
 
 	// ------------------------------------------------------------------ Diplopia y Steam Sale (29/12/2026): se usan en el mapa
-	/** Diplopia: los huecos de la bolsa que puede copiar. Lo unico no, ni otra Diplopia (se quedaria igual). */
+	/** Diplopia: los huecos de la bolsa que puede copiar: todos, tambien lo unico (el usuario, 29/12/2026), menos otra Diplopia. */
 	public static function copyable():Array<Int>
 	{
 		var list:Array<BagItem> = bag();
-		return [for (i in 0...list.length) if (info(list[i].id).unique != true && list[i].id != DIPLOPIA) i];
+		return [for (i in 0...list.length) if (list[i].id != DIPLOPIA) i];
 	}
 
 	/** La Diplopia del hueco `from` pasa a ser otro objeto como el del hueco `slot`, sin poner en uso: siempre cabe. Devuelve cual, o null si no se puede. */
@@ -545,15 +591,60 @@ class Items
 		return true;
 	}
 
+	/**
+	 * Los cuatro del secreto hacen algo mas desde que su dueno los reconoce en su tienda (el usuario, 29/12/2026), para siempre y sin gastarse:
+	 *  - `love_letter` (Infemme): todas las canciones empiezan con la vida llena (`fullStart`).
+	 *  - `heart_locket` (Gaster): el menu previo deja jugar en 4 teclas las canciones de 5 y 6 (backend/FourKeys).
+	 *  - `yin_yang_orb` (Tetoling): un P-Balloon que no se gasta (InventorySubState).
+	 *  - `garfields_plush` (Spongephanes): repetir una cancion ganada da el 40 % de su EXP y no el 20 (SongRewards.repeatPercent).
+	 */
+	public static function keyWorks(id:String):Bool
+	{
+		#if debug
+		// -key-on <id,id>: como si ya se los hubiera llevado a su dueno
+		var at:Int = Sys.args().indexOf('-key-on');
+		if (at > -1 && at + 1 < Sys.args().length && Sys.args()[at + 1].split(',').contains(id)) return true;
+		#end
+		var who = Lambda.find(Shops.OWNERS, owner -> owner.keepsake == id);
+		return who != null && hasKey(id) && Shops.recognised(who.id);
+	}
+
+	/** Lo que hace uno de esos cuatro, para el inventario, Freeplay y su tienda (game_lines, `key_effects`). */
+	public static inline function keyEffect(id:String):String
+		return GameLines.at('key_effects', SECRET_KEYS.indexOf(id));
+
+	/** Los que hacen algo en una cancion de Freeplay y se ponen y se quitan alli (el usuario, 29/12/2026). De serie, la carta puesta y las 4 teclas no. */
+	public static final FREEPLAY_KEYS:Array<String> = ['love_letter', 'heart_locket'];
+
+	/** Si ese key item va puesto en Freeplay. */
+	public static function freeplayKey(id:String):Bool
+	{
+		if (!FREEPLAY_KEYS.contains(id) || !keyWorks(id)) return false;
+		var saved:Dynamic = FlxG.save.data.freeplayKeys;
+		var on:Null<Bool> = saved == null ? null : Reflect.field(saved, id);
+		return on == null ? id == 'love_letter' : on;
+	}
+
+	public static function toggleFreeplayKey(id:String):Bool
+	{
+		if (!FREEPLAY_KEYS.contains(id) || !keyWorks(id)) return false;
+		var on:Bool = !freeplayKey(id);
+		if (FlxG.save.data.freeplayKeys == null) FlxG.save.data.freeplayKeys = {};
+		Reflect.setField(FlxG.save.data.freeplayKeys, id, on);
+		FlxG.save.flush();
+		return true;
+	}
+
 	// ------------------------------------------------------------------ en la cancion
 	/** Los que valen en la cancion que se esta jugando: se apuntan al empezarla. */
 	public static var active:Array<String> = [];
 	/** Cuantos 1-Up han salvado ya en esta cancion. */
 	public static var livesUsed:Int = 0;
-	/** La EXP fija de esta cancion que dan los objetos (la apunta PlayState): las notas del P-Switch, los SICK! del final y el mejor combo. */
+	/** La EXP fija de esta cancion que dan los objetos (la apunta PlayState): las notas del P-Switch y los SICK! del final. */
 	public static var switchXP:Int = 0;
 	public static var lateSicks:Int = 0;
-	public static var bestCombo:Int = 0;
+	/** Love Letter: la cancion empieza con la vida llena. */
+	public static var fullStart:Bool = false;
 	/** Old Twitter: las notas acertadas de esta cancion. */
 	public static var tweetNotes:Int = 0;
 	/** La vida al acabar la cancion (la apunta PlayState al ganar): las palomitas dan mas EXP con el 90 % o mas. */
@@ -566,13 +657,17 @@ class Items
 	{
 		active = fromMap && !Curses.on('beggar') ? inUse() : []; // maldicion del mendigo: ni se usan ni se gastan
 		livesUsed = 0;
-		switchXP = lateSicks = bestCombo = tweetNotes = 0;
+		switchXP = lateSicks = tweetNotes = 0;
 		endHealth = 0;
+		if (fromMap) states.OverworldState.carryItems(); // la segunda de dos canciones seguidas
+		fullStart = fromMap ? keyWorks('love_letter') : Cards.fromFreeplay && freeplayKey('love_letter');
 		#if debug
 		// -item <objeto,objeto>: como si estuvieran en uso en esta cancion (para probarlos con -song; no toca la partida)
 		var at:Int = Sys.args().indexOf('-item');
 		if (at > -1 && at + 1 < Sys.args().length) active = Sys.args()[at + 1].split(',');
+		if (Sys.args().contains('-key-on')) fullStart = keyWorks('love_letter');
 		#end
+		Cards.lent = [for (id in active) if (LENDS.exists(id)) for (card in LENDS.get(id)) card];
 	}
 
 	/** Cuantos iguales hay en uso en esta cancion. */
@@ -583,11 +678,11 @@ class Items
 	public static function healMultiplier():Float
 		return (1 + OIL_GAIN * count(OIL)) * Math.pow(1 + GREEN_TEA_GAIN, count(GREEN_TEA)) * Math.pow(1 + HOT_TEA_GAIN, count(HOT_TEA));
 
-	/** Lo que dobla la calavera (1 sin ella; 2 con una). Va dentro de `damageMultiplier`; esta es para quitarla donde no toca. */
+	/** Lo que multiplica la calavera (1 sin ella; 4 con una). Va dentro de `damageMultiplier`; esta es para quitarla donde no toca. */
 	public static inline function skullDamage():Float
 		return Math.pow(SKULL_DAMAGE, count(SKULL));
 
-	/** Las canciones sin barra de vida cuentan golpes (corazones, anillos): con la calavera, cada uno cuesta el doble (el, 26/12/2026). */
+	/** Las canciones sin barra de vida cuentan golpes (corazones, anillos): con la calavera, cada uno cuesta el cuadruple (el, 26/12 y 29/12/2026). */
 	public static inline function skullHits(count:Int):Int
 		return Std.int(count * skullDamage());
 
@@ -615,10 +710,16 @@ class Items
 		return mult;
 	}
 
-	/** La EXP fija que dan los objetos en la cancion ganada: P-Switch, Gray P-Switch, las bayas rosa y verde y Old Twitter. */
-	public static function bonusXP():Int
-		return switchXP + GRAY_EXP * count(GRAY_P_SWITCH) * lateSicks + count(PINK_BERRY) * Std.int(bestCombo / PINK_BERRY_COMBO)
-			+ GREEN_BERRY_EXP * count(GREEN_BERRY) + TWEET_EXP * count(OLD_TWITTER) * Std.int(tweetNotes / TWEET_NOTES);
+	/**
+	 * La EXP fija que dan los objetos en la cancion ganada: P-Switch, Gray P-Switch y Old Twitter. La de los dos interruptores baja al repetir una cancion lo
+	 * mismo que la de la cancion (el usuario, 29/12/2026): se pregunta antes de dar la suya (`OverworldData.awardLevelXP`).
+	 */
+	public static function bonusXP(song:String):Int
+	{
+		var switches:Float = switchXP + GRAY_EXP * count(GRAY_P_SWITCH) * lateSicks;
+		if (OverworldData.gaveXP(song)) switches *= SongRewards.repeatPercent() / 100;
+		return Math.round(switches) + TWEET_EXP * count(OLD_TWITTER) * Std.int(tweetNotes / TWEET_NOTES);
+	}
 
 	/** Se gasta un 1-Up de los que quedan (solo en esta cancion: de la partida sale al ganar). false si no queda ninguno. */
 	public static function spendLife():Bool

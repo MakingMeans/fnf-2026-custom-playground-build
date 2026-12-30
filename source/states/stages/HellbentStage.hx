@@ -44,6 +44,7 @@ class HellbentStage extends SonicStage
 	var blackOther:FlxSprite;
 	var staticSprite:FlxSprite;
 	var staticTimer:FlxTimer;
+	var staticSound:flixel.sound.FlxSound;
 
 	var hell:Bool;
 	var floatTime:Float;
@@ -55,6 +56,7 @@ class HellbentStage extends SonicStage
 	var strumY:Array<Float>;
 	var assist:Bool;
 	var wasBot:Bool;
+	var firstPlay:Bool;
 
 	var bloom:ErrorHandledRuntimeShader;
 	var adjust:ErrorHandledRuntimeShader;
@@ -65,6 +67,8 @@ class HellbentStage extends SonicStage
 		splashStyle = states.stages.objects.SonicSplashes.blood();
 		hudFrame = 'hellbent/hud';
 		play.songCard = false;
+		firstPlay = !PlayState.seenCutscene;
+		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: al reintentar, ni titulo ni espera
 		hell = false;
 		floatTime = 0;
 		worldStrums = false;
@@ -226,7 +230,7 @@ class HellbentStage extends SonicStage
 		play.addCharacterToList('hellbent-bf', 0);
 		Paths.sound('hellbent/staticSound');
 		SonicStartScreen.precache('hellbent/StartScreen');
-		setStartScreen();
+		if (firstPlay && !play.replaying) SonicStartScreen.slide(play, 'hellbent/StartScreen');
 
 		if (ClientPrefs.data.shaders)
 		{
@@ -238,9 +242,6 @@ class HellbentStage extends SonicStage
 			camHUD.filters = [new ShaderFilter(adjust)];
 		}
 	}
-
-	function setStartScreen()
-		SonicStartScreen.slide(play, 'hellbent/StartScreen');
 
 	function screenBlock(cam:FlxCamera, alpha:Float):FlxSprite
 	{
@@ -298,9 +299,9 @@ class HellbentStage extends SonicStage
 			strum.scrollFactor.set(1, 1);
 		}
 		for (i => strum in play.playerStrums.members) strum.x = PLAYER_X[i];
-		// los receptores y las notas del rival, detras de los personajes (lo del HUD se sigue viendo encima)
+		// los receptores y las notas del rival, detras de la escalera, que los tapa (setObjectOrder('noteGroup', 3)); en el video no se ven
 		play.remove(play.noteGroup, true);
-		play.insert(play.members.indexOf(play.dadGroup), play.noteGroup);
+		play.insert(play.members.indexOf(night[1]), play.noteGroup);
 	}
 
 	override function updatePost(elapsed:Float)
@@ -331,6 +332,15 @@ class HellbentStage extends SonicStage
 		}
 	}
 
+	/** fixedidle.lua: sentado, su vaiven empieza de nuevo en cada compas y va mas deprisa cuando la cancion acelera. */
+	override function sectionHit()
+	{
+		super.sectionHit();
+		if (hell || dad.getAnimationName() != 'idle' || dad.animation.curAnim == null) return;
+		dad.animation.curAnim.frameRate = Math.floor(26 * Conductor.bpm / PlayState.SONG.bpm);
+		dad.playAnim('idle', true);
+	}
+
 	function updateEyes()
 	{
 		if (eyes == null) return;
@@ -357,9 +367,15 @@ class HellbentStage extends SonicStage
 			case 'static':
 				if (!ClientPrefs.data.flashing) return;
 				staticSprite.visible = true;
-				FlxG.sound.play(Paths.sound('hellbent/staticSound'), 0.05);
+				// static.lua: un solo ruido a la vez, que se corta con la estatica (dura 16 s y hay 36 eventos seguidos)
+				if (staticSound == null) staticSound = FlxG.sound.play(Paths.sound('hellbent/staticSound'), 0.05);
 				if (staticTimer != null) staticTimer.cancel();
-				staticTimer = new FlxTimer().start(0.15, function(_) staticSprite.visible = false);
+				staticTimer = new FlxTimer().start(0.15, function(_)
+				{
+					staticSprite.visible = false;
+					if (staticSound != null) staticSound.stop();
+					staticSound = null;
+				});
 
 			case 'Set customCamera Position':
 				var pos:Array<String> = value2.split(',');
@@ -426,6 +442,11 @@ class HellbentStage extends SonicStage
 				play.defaultCamZoom = camGame.zoom = ogZoom = 0.25;
 				for (spr in night) spr.visible = false;
 				for (spr in white) spr.visible = true;
+				if (worldStrums) // detras de la escalera nueva (setObjectOrder('noteGroup', 7))
+				{
+					play.remove(play.noteGroup, true);
+					play.insert(play.members.indexOf(white[1]), play.noteGroup);
+				}
 				// los muros de fuego, mas arriba y mas juntos, entre la capa de delante y las demas
 				for (i => fire in fires)
 				{
@@ -533,7 +554,7 @@ class HellbentStage extends SonicStage
 		camGame.targetOffset.set(350, 80);
 	}
 
-	/** El rival deja el mundo: sus flechas vuelven al HUD, pequenas, palidas y fuera de la pantalla. */
+	/** El rival deja el mundo: sus flechas vuelven al HUD, pequenas y fuera de la pantalla (entran con "noteposs"), por detras de la barra. */
 	function backToHUD()
 	{
 		worldStrums = false;
@@ -552,8 +573,7 @@ class HellbentStage extends SonicStage
 		{
 			if (note.mustPress) return;
 			note.multSpeed = 1;
-			note.copyX = true;
-			note.alpha = note.multAlpha = 0.35;
+			note.copyX = note.copyAlpha = true; // el 0,35 de su modchart.lua lo pisa el motor: en el video son opacas
 			note.color = FlxColor.WHITE;
 			note.angle = 0;
 			note.flipY = note.isSustainNote && ClientPrefs.data.downScroll;
@@ -566,13 +586,19 @@ class HellbentStage extends SonicStage
 		for (note in play.unspawnNotes) fix(note);
 		play.notes.forEachAlive(fix);
 		play.remove(play.noteGroup, true);
-		play.insert(play.members.indexOf(blackHUD), play.noteGroup);
+		play.insert(play.members.indexOf(play.dadGroup), play.noteGroup);
 	}
 
 	// ---------------------------------------------------------------- pausa y final
 	override function openSubState(SubState:flixel.FlxSubState)
 	{
-		if (Std.isOfType(SubState, GameOverSubstate)) camGame.filters = []; // el bloom de la cancion no sigue en la muerte
+		if (Std.isOfType(SubState, GameOverSubstate))
+		{
+			camGame.filters = []; // el bloom de la cancion no sigue en la muerte
+			if (staticSound != null) staticSound.stop(); // ni el ruido: su temporizador se queda parado
+			staticSound = null;
+		}
+		if (staticSound != null) staticSound.pause(); // en la pausa tampoco
 		#if VIDEOS_ALLOWED
 		if (video != null && video.visible && hell)
 		{
@@ -588,6 +614,7 @@ class HellbentStage extends SonicStage
 
 	override function closeSubState()
 	{
+		if (staticSound != null) staticSound.resume();
 		#if VIDEOS_ALLOWED
 		if (video != null && video.visible && hell) video.resume();
 		#end

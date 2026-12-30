@@ -423,7 +423,7 @@ class SomariStage extends MarioStage
 		if (rings == 0)
 		{
 			// la carta amarilla tambien vale sin anillos (W5, 23/12/2026): la mitad de las veces ese golpe no mata
-			if (!play.practiceMode && CardLife.roll() > 0) play.health = 0;
+			if (!play.practiceMode && CardLife.roll() > 0 && !play.cardSavesLife()) play.health = 0;
 		}
 		else
 		{

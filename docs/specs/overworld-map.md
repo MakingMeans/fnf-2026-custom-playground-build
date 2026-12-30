@@ -81,7 +81,7 @@ Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (
 - **Música entre mundos** (13/12/2026, petición del usuario): la que suena se apaga en 0,9 s y la nueva entra en 1,2 s, sin
   corte (`OverworldMusic.play`). Al cruzar andando se funden a la vez; si la pantalla se cierra (tubería, estrella, salida
   con iris) la vieja se apaga mientras (`leaveFor`) y la nueva entra al llegar. Con la misma música en los dos, sigue.
-- **Al abrirse una tienda** suena `overworld/shop_open`, el de Mario's Madness al abrir Golden Land, y **al cumplir una misión**, `overworld/star`, el de entrar en un cuadro de *Super Mario 64* (el archivo lo dio él; dura 2,4 s y, si se llenan varias estrellas seguidas, cada una corta el de la anterior) (27/12/2026).
+- **Al abrirse una tienda** suena `overworld/shop_open`, el de Mario's Madness al abrir Golden Land (desde el 30/12, solo su último golpe, 2,4 s y más fuerte, y también en la tienda de Gaster de W0; entero, en `art/sounds/`), y **al cumplir una misión**, `overworld/star`, el de entrar en un cuadro de *Super Mario 64* (el archivo lo dio él; dura 2,4 s y, si se llenan varias estrellas seguidas, cada una corta el de la anterior) (27/12/2026).
 - Las tuberías no suenan (07/12/2026, el usuario quitó su sonido); la estrella, con el de la pluma de SMW.
 - Tiendas sin `key`: se ven como las de llave (blanco → `unlock` → `open` al verse su camino).
 

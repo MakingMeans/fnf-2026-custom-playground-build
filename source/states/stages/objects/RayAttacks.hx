@@ -91,7 +91,7 @@ class RayAttacks
 			actions.push({step: shot, fire: true, double: false, teach: i < TEACH, first: false});
 		}
 
-		for (sound in ['qt/alert', 'qt/alertDouble', 'qt/dodge01', 'qt/sawbladeHit', 'crossedout/shared/laser']) Paths.sound(sound);
+		for (sound in ['qt/alert', 'qt/alertDouble', 'qt/dodge01', 'mech/hit', 'crossedout/shared/laser']) Paths.sound(sound);
 
 		var graphic = beamGraphic();
 		glow = beamSprite(graphic, 0xFFFF9A20);
@@ -106,7 +106,7 @@ class RayAttacks
 		alert.visible = false;
 		play.add(alert);
 
-		help = new FlxText(0, 0, 0, 'PRESS [${InputFormatter.actionName("dodge").toUpperCase()}] TO DODGE!', 34);
+		help = new FlxText(0, 0, 0, backend.GameLines.at('song_prompts', 0, ['KEY' => InputFormatter.actionName('dodge').toUpperCase()]), 34);
 		help.setFormat(Paths.font('vcr.ttf'), 34, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		help.borderSize = 3;
 		help.cameras = [play.camHUD];
@@ -258,7 +258,7 @@ class RayAttacks
 	{
 		if (play.isDead || play.endingSong) return;
 		play.attackHits++;
-		FlxG.sound.play(Paths.sound('qt/sawbladeHit'));
+		FlxG.sound.play(Paths.sound('mech/hit'));
 		if (onHit != null) onHit();
 		play.health = teach ? Math.max(Math.min(play.health, TEACH_FLOOR), play.health - DAMAGE) : play.health - DAMAGE;
 	}
@@ -270,10 +270,11 @@ class RayAttacks
 		moveTime = 0;
 		moveSide = -moveSide;
 		FlxG.sound.play(Paths.sound('qt/dodge01'));
-		new FlxTimer().start(DODGE_TIME, function(_)
+		var longer:Float = DODGE_TIME * (play.spaceMargin() - 1); // Cat Ears: se esquiva mas rato, y se puede volver a pulsar igual de pronto
+		new FlxTimer().start(DODGE_TIME + longer, function(_)
 		{
 			dodging = false;
-			new FlxTimer().start(DODGE_COOLDOWN, function(_) canDodge = true);
+			new FlxTimer().start(Math.max(0.01, DODGE_COOLDOWN - longer), function(_) canDodge = true);
 		});
 	}
 

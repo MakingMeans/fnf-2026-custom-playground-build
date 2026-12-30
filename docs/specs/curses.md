@@ -1,6 +1,6 @@
 # Las maldiciones de Raymond, los rezos y el hueco de carta
 
-> Estado: hecho, pendiente de la prueba del usuario (**lo de Raymond lo va a revisar él**) · Última revisión: 29/12/2026
+> Estado: hecho, pendiente de la prueba del usuario (**lo de Raymond lo va a revisar él**) · Última revisión: 30/12/2026
 > Detalle de sus charlas: `raymond.md` · Cartas: `cards.md` · Tienda: `shops.md`
 
 Desde el cuarto encuentro con Raymond, cada charla de castillo deja una maldición, **siempre** (él, 29/12/2026). Se acumulan. Cada una se quita de dos maneras: **ofreciendo un objeto** en el inventario (uno corriente falla el 20 % de las veces; uno único, nunca) o pagando un rezo a quien sepa quitarla (cada dueño de tienda quita solo las suyas, `shops.md`). El séptimo encuentro es aparte: susto,
@@ -22,7 +22,7 @@ pantallazo negro y la carta más usada bajo llave.
 ## Datos
 
 - Partida: `curses` (ids), `curseLast` (la última que cayó), `offeringTold` (ya vio la hoja del tutorial con la ofrenda), `cursedCard` (la carta bajo llave; el campo se queda, en `null`, al quitarla: así se sabe que el robo ya pasó, `Curses.everRobbed`), `cardUses` (canciones con cada carta), `raymondCursedAt` (mundo de la última charla que dejó una: no se repite).
-- El hueco de carta es el objeto `card_pocket` de la tienda (`Cards.POCKET`), 600 EXP. **No es `card_slot`**, que `Cards.refundSlot` borra al abrir el juego y devuelve.
+- El hueco de carta es el objeto `card_pocket` de la tienda (`Cards.POCKET`), 1000 EXP (600 hasta el 30/12/2026). **No es `card_slot`**, que `Cards.refundSlot` borra al abrir el juego y devuelve.
 - Las frases, en `assets/shared/data/raymond/script.json` y en el archivo de cada tienda (`assets/shared/data/gaster_shop/gaster_wN.json`).
 
 ## Comportamiento
@@ -35,7 +35,7 @@ pantallazo negro y la carta más usada bajo llave.
 | Curse of the Hasty | Las notas bajan un 15 % más rápido |
 | Curse of the Beggar | Los objetos no se usan ni hacen nada |
 | Curse of the Injured | El tajo de TR-BK una vez por canción, entre el 30 y el 80 % y en un hueco sin notas: deja la vida al mínimo, sin matar, con 1,5 s de respiro. El menú previo avisa en las misiones de «no bajar de X %» |
-| Curse of the Indebted | 5 EXP por fallo. Nunca baja de cero |
+| Curse of the Indebted | 10 EXP por fallo (`MISS_PRICE`; eran 5 hasta el 30/12/2026). Nunca baja de cero |
 | Curse of the Wicked | A mitad de la canción (35 a 65 %), las flechas pasan de arriba abajo o al revés, con aviso y en un hueco |
 | Curse of the Deaf | No se oyen las voces. En las canciones que no las llevan aparte (36 del mapa), la música suena como tras una pared (`CurseEffects.muffle`) |
 
@@ -49,7 +49,7 @@ pantallazo negro y la carta más usada bajo llave.
 - Si se llega con alguna maldición encima, Raymond lo comenta.
 - **Nunca la misma dos veces seguidas** (26/12/2026; `curseLast` en la partida), salvo que sea la única que falte.
 - La maldición cae con la primera frase de `curse_<id>`, sea cual sea: hasta el 29/12/2026 dependía de una marca (`curse`) que una de las tres de Blind no llevaba, y a veces la anunciaba y no caía nada.
-- PRAY: 400 EXP cada rezo, una a una y con pregunta. **Quién quita cada una** (decisión del usuario, 24/12/2026): Gaster, Blind; Infemme, Sick, Hasty, Injured, Indebted y Robbed; Tetoling, Beggar y Deaf; Spongephanes, Wicked. La opción no sale hasta la primera maldición. Todos menos Gaster piden ganarse su ayuda antes (duelo o quiz).
+- PRAY: 400 EXP cada rezo, una a una y con pregunta. **Quién quita cada una** (decisión del usuario; `Shops.OWNERS`, `heals`): desde el 30/12/2026, Gaster, Blind y Robbed; Infemme, Sick, Hasty e Injured; Tetoling, Beggar y Deaf; Spongephanes, Wicked e Indebted. La opción no sale hasta la primera maldición. Todos menos Gaster piden ganarse su ayuda antes (duelo o quiz).
 - **La ofrenda** (decisión del usuario, 26/12/2026; `Curses.offer`). En la página CURSES del inventario, elegir una maldición abre la lista de lo que se puede ofrecer:
   - **Todos los objetos** (él, 28/12/2026; antes, los únicos no salían). Los únicos (`unique`) van con marco azul y «ONE OF A KIND», y su pregunta avisa en azul de que no vuelven. Los que están en uso, también, con el aviso «You're using it right now.».
   - **El objeto se pierde siempre.** Con uno corriente, el 80 % de las veces la maldición se va y el 20 % se queda (`OFFER_FAIL`; era el 15 %), y se puede ofrecer otro, las veces que haga falta. **Con uno único se va siempre.**
@@ -58,6 +58,7 @@ pantallazo negro y la carta más usada bajo llave.
   - Antes (25/12/2026) se iban solas al ganar tres canciones: quitado, por decisión suya. La pantalla de la EXP ya no habla de maldiciones.
 - **Dónde se le explica al jugador**: el cartel de Raymond al caer («Offer it an item to lift it.»), la hoja del tutorial del mapa (sale con la primera maldición, y una vez más a quien ya la hubiera visto sin la ofrenda), el pie de
   la página CURSES y la propia pregunta, con los dos porcentajes.
+- **Con el Rosary en uso no hacen nada** (él, 29/12/2026; `Curses.quiet`, `works`): ninguna, tampoco la del mendigo ni la del robo. Siguen encima y vuelven cuando se gasta. Como con la del mendigo no se podía usar nada, el Rosary es el único objeto que deja poner.
 - Valen en las canciones jugadas desde el mapa. Ni Freeplay, ni danmaku, ni las canciones de la historia de Raymond.
 - El inventario tiene la página CURSES, y el menú previo a la canción enseña las que se llevan. Al pie dice quién la quita solo si ya se le conoce (`Shops.liftHint`): sin conocerlo, «Someone out there can lift it.»;
   sin haberse ganado su ayuda, «<nombre> could lift it. Not for a stranger.».
@@ -66,7 +67,7 @@ pantallazo negro y la carta más usada bajo llave.
 - El tajo y la vuelta de las flechas esperan si hay un alma o una hoja de dibujo en pantalla (`PlayState.phase`).
 - **Con la jeringa de Return by Death o un punto de control** (25/12/2026): el tajo que ya cayó no vuelve a caer, las flechas se giran a la misma hora que antes (o empiezan giradas si ya lo estaban) y los fallos
   rebobinados no se cobran (`RewindSubState.curse`). La carta más usada se cuenta al ganar una canción del mapa o un duelo (`Curses.songWon`).
-- Curse of the Wicked: lo que se mueve igual que las flechas sin ser de su grupo (las notas de ESPACIO) va en `PlayState.mirrored`; lo que no cambia de lado, en `stays`.
+- Curse of the Wicked: la vuelta la da `objects/ArrowTurn` desde `PlayState.draw` (la misma pieza que los pisotones de Demise; con los dos a la vez, uno deshace el otro: `PlayState.arrowTurn`, que es lo que hay que mirar para saber de qué lado están). Lo que se mueve igual que las flechas sin ser de su grupo (las notas de ESPACIO) va en `PlayState.mirrored`; lo que no cambia de lado, en `stays`.
 - Al girarse las flechas, las barras de los contadores (`RageBar`) se quedan donde están: van en un lateral y por piezas (`PlayState.stays`).
 - Curse of the Deaf también calla las voces aparte de Pico (The Uprising) y Papyrus (Avulsion).
 
@@ -86,6 +87,7 @@ A mano y con sonido, `tools/bat/raymond-escenas.bat`: `m1` a `m9`, `j1` a `j9`, 
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | Robbed la quita Gaster e Indebted, Spongephanes; Indebted cobra 10 EXP por fallo; con el Rosary en uso no hacen nada; el hueco de carta, a 1000 EXP |
 | 29/12/2026 | Una maldición en cada castillo desde el cuarto y el robo en el séptimo, siempre, sin mirar las tiendas; el robo atrasado, en el siguiente; arreglada la que se anunciaba y no caía |
 | 28/12/2026 | Se pueden ofrecer los objetos únicos, que no fallan nunca; con los corrientes, el fallo sube del 15 al 20 % |
 | 26/12/2026 | Se quitan ofreciendo un objeto corriente, con un 15 % de fallo; ya no por ganar tres canciones |

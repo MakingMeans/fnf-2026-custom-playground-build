@@ -6,15 +6,15 @@ import shaders.TVStaticShader;
  * Menu de pausa de Mario's Madness V2 (su `source/PauseSubState.hx`, version normal, no la "retro"): a la
  * izquierda un panel con estatica de TV y los botones de Mario; a la derecha el modo, la cancion, su autor,
  * los creditos y la descripcion (`data/<cancion>/desc.txt` del mod: linea 1 descripcion, linea 2 creditos).
- * Musica breakfast 1-3 al azar. Como en el mod: sin "Options", y "Botplay" solo fuera del modo historia
- * (aqui: solo si no se viene del mapa). Lo abren Last Course y Bad Day (MarioStage).
+ * Musica breakfast 1-3 al azar. Como en el mod, sin "Options"; y sin su "Botplay" en ningun sitio (el usuario,
+ * 29/12/2026: en las pausas, nada que pase la cancion solo). Lo abren Last Course y Bad Day (MarioStage).
  */
 class MarioPauseSubState extends MusicBeatSubstate
 {
 	static final TEXT_X:Float = 566;
 
 	var author:String;
-	var items:Array<String>;
+	var items:Array<String> = ['resume', 'restart', 'exit'];
 	var buttons:Array<FlxSprite> = [];
 	var curSelected:Int = 0;
 	var selected:Bool = false;
@@ -24,7 +24,7 @@ class MarioPauseSubState extends MusicBeatSubstate
 	var staticShader:TVStaticShader;
 	var texts:Array<FlxSprite> = [];
 	var descAll:FlxText;
-	var botplayText:FlxText;
+
 	var pauseMusic:FlxSound;
 	var tweens:Array<FlxTween> = [];
 
@@ -37,8 +37,6 @@ class MarioPauseSubState extends MusicBeatSubstate
 	override function create()
 	{
 		super.create();
-		// Botplay solo en Freeplay: en el mapa contaria como superar el nivel sin jugarlo
-		items = states.OverworldState.fromOverworld ? ['resume', 'restart', 'exit'] : ['resume', 'restart', 'botplay', 'exit'];
 
 		pauseMusic = new FlxSound().loadEmbedded(Paths.music('mario_madness/breakfast' + FlxG.random.int(1, 3)), true, true);
 		pauseMusic.volume = 0;
@@ -65,12 +63,6 @@ class MarioPauseSubState extends MusicBeatSubstate
 		addFaded(line2, 0.6);
 		descAll = addText(descTitle.y + 40, 700, lines.length > 0 ? lines[0] : '', 17, 0.6);
 
-		botplayText = new FlxText(20, FlxG.height - 40, 0, 'BOTPLAY', 32);
-		botplayText.setFormat(Paths.font('vcr.ttf'), 32);
-		botplayText.x = FlxG.width - (botplayText.width + 20);
-		botplayText.scrollFactor.set();
-		botplayText.visible = PlayState.instance.cpuControlled;
-		add(botplayText);
 
 		// el panel de la izquierda entra deslizandose, con su estatica
 		panel = new FlxSprite(-550).loadGraphic(Paths.image('mario_madness/pause/momichi'));
@@ -83,14 +75,14 @@ class MarioPauseSubState extends MusicBeatSubstate
 		tweens.push(FlxTween.tween(bg, {alpha: 0.7}, 0.4, {ease: FlxEase.quartOut}));
 
 		// cada boton es un atlas con dos animaciones; el mod las llamaba por nombres de otro menu
-		var spacing:Float = items.length > 3 ? 150 : 215;
+		var spacing:Float = 215;
 		for (i => item in items)
 		{
 			var anim:String = switch (item)
 			{
 				case 'resume': 'credits';
 				case 'restart': 'freeplay';
-				case 'botplay': 'options';
+
 				default: 'Exit';
 			}
 			var button:FlxSprite = new FlxSprite(0, 88 + i * spacing);
@@ -150,14 +142,7 @@ class MarioPauseSubState extends MusicBeatSubstate
 		{
 			case 'resume':
 				close();
-			case 'botplay':
-				var play:PlayState = PlayState.instance;
-				play.cpuControlled = !play.cpuControlled;
-				PlayState.changedDifficulty = true;
-				play.botplayTxt.visible = play.cpuControlled;
-				play.botplayTxt.alpha = 1;
-				play.botplaySine = 0;
-				botplayText.visible = play.cpuControlled;
+
 			case 'restart':
 				selected = true;
 				hideAll();

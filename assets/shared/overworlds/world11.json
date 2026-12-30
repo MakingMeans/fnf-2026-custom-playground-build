@@ -64,10 +64,6 @@
 				{
 					"type": "health",
 					"value": 60
-				},
-				{
-					"type": "misses",
-					"value": 10
 				}
 			]
 		},
@@ -123,8 +119,7 @@
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"castillo",
-				"w11-2"
+				"castillo"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [
@@ -198,12 +193,9 @@
 			"shop": "",
 			"missions": [
 				{
-					"type": "accuracy",
-					"value": 92
-				},
-				{
 					"type": "misses",
-					"value": 8
+					"value": 3,
+					"text": "Finish with 2 misses or fewer"
 				}
 			]
 		},
@@ -275,10 +267,6 @@
 					"type": "bad",
 					"value": 0,
 					"text": "Don't touch a single crossed-out note"
-				},
-				{
-					"type": "combo",
-					"value": 300
 				}
 			]
 		},
@@ -842,7 +830,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w11-1",
 			"secret": false,
 			"road": true,
 			"move": "walk"
@@ -875,7 +863,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w11-2",
 			"secret": false,
 			"road": true,
 			"move": "walk"

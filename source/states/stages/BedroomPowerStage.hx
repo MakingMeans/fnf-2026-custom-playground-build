@@ -15,7 +15,8 @@ import states.stages.objects.Drowsiness;
  *  - Cam Boom Speed, el de esta parte del pack: si la camara ya esta muy cerca, golpea igual.
  * Sin el bote de las flechas de noteMoveOnPress.lua: en el mod, su duracion sale negativa y no se llega a ver.
  *
- * Nuestro (W9, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): **quedarse dormido** (Drowsiness): cada 18 s, mas o menos, la pantalla y el audio se apagan
+ * Nuestro: la pared sigue hacia arriba (`moreWall`), que en el mod asomaba el negro por encima del techo.
+ * Y (W9, 23/12/2026; docs/PLAN_W4_EN_ADELANTE.md): **quedarse dormido** (Drowsiness): cada 18 s, mas o menos, la pantalla y el audio se apagan
  * y se despierta machacando ESPACIO. Con la carta morada (o su bloque) el HUD, y con el las flechas, ni se ladea ni bota.
  */
 @:access(states.PlayState)
@@ -47,13 +48,31 @@ class BedroomPowerStage extends CopyPasteStage
 		side = 1;
 		restAngle = 0;
 		force = 3;
-		add(sprite('bedroom/room', -567, -152));
+		var room:FlxSprite = sprite('bedroom/room', -567, -152);
+		add(room);
+		add(moreWall(room));
 		add(sprite('bedroom/bed', 27, 570));
 		add(stars = animated('bedroom/stars', 'stars', 950, 250, 24, false));
 		veil = hudBox(0, 0, FlxG.width, FlxG.height, 0xFFAB8E6C);
 		veil.blend = ADD;
 		veil.alpha = 0;
 	}
+
+	/** La pared, mas alta: con los golpes del Kaboom la camara sube hasta el techo del dibujo y por arriba asomaba el negro (el usuario, 30/12/2026).
+		Son las mismas rayas: una fila de la habitacion, estirada. */
+	function moreWall(room:FlxSprite):FlxSprite
+	{
+		var row:Int = 9; // la primera ya sin el borde
+		var wall:FlxSprite = new FlxSprite();
+		wall.frames = flixel.graphics.frames.FlxImageFrame.fromGraphic(room.graphic, flixel.math.FlxRect.get(0, row, room.frameWidth, 1));
+		wall.scale.set(room.scale.x, WALL);
+		wall.updateHitbox();
+		wall.setPosition(room.x, room.y + row - WALL);
+		wall.scrollFactor.copyFrom(room.scrollFactor);
+		return wall;
+	}
+
+	static inline final WALL:Int = 420;
 
 	override function createPost()
 	{

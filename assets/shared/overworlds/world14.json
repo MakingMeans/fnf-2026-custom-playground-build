@@ -63,7 +63,7 @@
 			"missions": [
 				{
 					"type": "misses",
-					"value": 28
+					"value": 18
 				},
 				{
 					"type": "nogear"
@@ -135,8 +135,8 @@
 			"missions": [
 				{
 					"type": "gauge",
-					"value": 50,
-					"text": "Never go over 15 rumors"
+					"value": 67,
+					"text": "Keep the rumors at 67% or less"
 				},
 				{
 					"type": "combo",
@@ -172,12 +172,12 @@
 			"missions": [
 				{
 					"type": "bad",
-					"value": 3,
-					"text": "Touch 3 Phantom Notes or fewer"
+					"value": 0,
+					"text": "Don't touch a single Phantom Note"
 				},
 				{
 					"type": "misses",
-					"value": 30
+					"value": 11
 				}
 			]
 		},
@@ -214,7 +214,7 @@
 				},
 				{
 					"type": "misses",
-					"value": 40
+					"value": 15
 				}
 			]
 		},
@@ -251,7 +251,7 @@
 				},
 				{
 					"type": "misses",
-					"value": 80
+					"value": 50
 				}
 			],
 			"item": "return_by_death"
@@ -285,7 +285,7 @@
 				{
 					"type": "dodge",
 					"value": 0,
-					"text": "Send every bomb back"
+					"text": "Dodge every bomb"
 				},
 				{
 					"type": "accuracy",
@@ -340,8 +340,8 @@
 			"anim": "idle",
 			"animDone": "",
 			"fps": 0,
-			"name": "Epiphany (Lyrics)",
-			"song": "epiphany-(lyrics)",
+			"name": "Epiphany",
+			"song": "epiphany",
 			"week": "fp_ddto",
 			"difficulty": "",
 			"world": "",
@@ -356,14 +356,17 @@
 			"secretAccuracy": 95,
 			"key": "",
 			"shop": "",
-			"remix": "epiphany",
+			"remix": "epiphany-(lyrics)",
 			"missions": [
 				{
 					"type": "remix"
 				},
 				{
-					"type": "misses",
-					"value": 45
+					"type": "fc"
+				},
+				{
+					"type": "steady",
+					"value": 25
 				}
 			]
 		},
@@ -418,9 +421,8 @@
 			"shop": "",
 			"missions": [
 				{
-					"type": "dodge",
-					"value": 0,
-					"text": "Dodge every stomp"
+					"type": "misses",
+					"value": 26
 				},
 				{
 					"type": "accuracy",
@@ -762,7 +764,7 @@
 		{"image": "overworld/world14/tiles", "anim": "t0023", "fps": 0, "x": 168, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world14/tiles", "anim": "t0023", "fps": 0, "x": 176, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world14/tiles", "anim": "t0023", "fps": 0, "x": 184, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world14/tiles", "anim": "t0033", "fps": 0, "x": 192, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/world14/tiles", "anim": "t0023", "fps": 0, "x": 192, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world14/tiles", "anim": "t0025", "fps": 0, "x": 200, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world14/tiles", "anim": "t0017", "fps": 0, "x": 208, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world14/tiles", "anim": "t0038", "fps": 0, "x": 216, "y": 96, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
@@ -968,7 +970,14 @@
 		{"image": "overworld/world14/tiles", "anim": "t0052", "fps": 0, "x": 192, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world14/tiles", "anim": "t0007", "fps": 0, "x": 200, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
 		{"image": "overworld/world14/tiles", "anim": "t0055", "fps": 0, "x": 208, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
-		{"image": "overworld/world14/tiles", "anim": "t0052", "fps": 0, "x": 216, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false}
+		{"image": "overworld/world14/tiles", "anim": "t0052", "fps": 0, "x": 216, "y": 160, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false},
+		{"image": "overworld/raymond_statue", "anim": "raymond_blue", "fps": 6, "x": 126, "y": 48, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_blue", "fps": 6, "x": 161, "y": 48, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_blue", "fps": 6, "x": 21, "y": 65, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_blue", "fps": 6, "x": 56, "y": 65, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_blue", "fps": 6, "x": 190, "y": 86, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_blue", "fps": 6, "x": 104, "y": 111, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"},
+		{"image": "overworld/raymond_statue", "anim": "raymond_blue", "fps": 6, "x": 96, "y": 140, "flipX": false, "flipY": false, "scale": 1, "alpha": 1, "front": false, "depth": "ysort"}
 	],
 	"paths": [
 		{

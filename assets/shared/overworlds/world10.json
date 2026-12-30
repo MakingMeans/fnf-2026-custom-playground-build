@@ -267,6 +267,7 @@
 			"fps": 0,
 			"name": "SteamUnlocked",
 			"song": "steamunlocked",
+			"item": "r_key",
 			"week": "fp_bikini_horrors",
 			"difficulty": "",
 			"world": "",

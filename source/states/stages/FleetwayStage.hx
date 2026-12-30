@@ -17,8 +17,9 @@ import substates.GameOverSubstate;
  *    "por defecto" mas: dentro se ve el escenario entero desde su encuadre, no solo a Fleetway.
  *  - 7 notas "emerald" opcionales: cada una que se coge vuela hacia BF y se ilumina abajo en el
  *    HUD. Con las 7, BF se transforma en Super (paso 1008) y Fleetway cambia sus frases.
- *  - Laser ("eatthis"): hay que pulsar la tecla de esquivar (ESPACIO por defecto) en el ultimo
- *    segundo antes del disparo, o BF muere.
+ *  - Laser ("eatthis"): hay que pulsar la tecla de esquivar (ESPACIO por defecto) antes del disparo, o BF muere. El disparo
+ *    y la cara roja de Fleetway caen donde en el mod (0,947 s despues del evento); la tecla sale dos pulsos antes que alli
+ *    (30/12/2026: con los 0,947 s de alli, la primera vez no daba tiempo a verla).
  * Cambios a proposito (decisiones del usuario):
  *  - Sin las 7 esmeraldas la cancion se puede pasar (el mod mataba a BF en el paso 1999 y en el laser
  *    despues del pulso 252) y Fleetway hace lo mismo que con ellas (frases, animaciones, letras, zoom
@@ -84,8 +85,11 @@ class FleetwayStage extends SonicStage
 	var attackBeats:Int;
 	var firstAttack:Bool;
 	var dodgeHold:Float;
-	/** Cat Ears: cuando llega cada laser (ms). */
-	var earsTimes:Array<Float>;
+	/** Cuando empieza cada laser (ms) y cuando dispara el de ahora. */
+	var laserTimes:Array<Float>;
+	var fireAt:Float;
+	/** Pulsos que la tecla sale antes que en el mod. */
+	static inline final EARLY:Float = 2;
 	#if debug
 	static var noDodge:Bool = Sys.args().contains('-nododge');
 	#else
@@ -242,7 +246,7 @@ class FleetwayStage extends SonicStage
 	override function createPost()
 	{
 		super.createPost();
-		earsTimes = [for (event in play.eventNotes) if (event.event == 'chaosEvent' && event.value1 == 'eatthis') event.strumTime];
+		laserTimes = [for (event in play.eventNotes) if (event.event == 'chaosEvent' && event.value1 == 'eatthis') event.strumTime];
 
 		// capas de delante (despues de los personajes)
 		for (spr in bgTop) add(spr);
@@ -425,6 +429,7 @@ class FleetwayStage extends SonicStage
 				new FlxTimer().start(4, function(_)
 				{
 					cameraCenter = false; // y la camara pasa a seguir a quien canta
+					restZoom();
 					startCountdown();
 					FlxG.sound.play(Paths.sound('chaos/beam'), 0.6);
 					camGame.flash(0xFFFFFFBB, 1, null, true);
@@ -642,7 +647,8 @@ class FleetwayStage extends SonicStage
 		eatThis.scale.set(1.3, 1.3);
 		eatThis.updateHitbox();
 		eatThis.screenCenter();
-		eatThis.visible = false;
+		eatThis.animation.play('idle');
+		eatThis.alpha = 0.00001; // pesa: se dibuja una vez, sin que se vea, para que no de un tiron cuando toca
 		add(eatThis);
 
 		spacebar = new FlxSprite(0, FlxG.height * (ClientPrefs.data.downScroll ? 0.6 : 0.2));
@@ -659,14 +665,19 @@ class FleetwayStage extends SonicStage
 		for (sound in ['laser_moment', 'emerald', 'SUPERBF', 'beam', 'robot', 'sonicscream']) Paths.sound('chaos/' + sound);
 	}
 
-	function startLaser()
+	/** Lo que tarda en disparar, con el reloj de la cancion y no con un temporizador: siempre en el mismo sitio de la musica. */
+	function startLaser(time:Float)
 	{
 		attacking = true;
 		attackBeats = 0;
 		play.canPause = false;
-		spacebar.visible = true;
-		new FlxTimer().start(Conductor.crochet / (1000 / 3) / play.playbackRate, function(_) fireLaser());
+		if (dodgeHold <= 0) spacebar.visible = true; // ya pulsada: no vuelve a salir
+		fireAt = time + Conductor.crochet * 3;
 	}
+
+	/** De mas, sobre el segundo que protege la tecla en el mod: lo que sale antes (y las Cat Ears). */
+	inline function early():Float
+		return EARLY * Conductor.crochet / 1000 + play.warnAhead();
 
 	function fireLaser()
 	{
@@ -704,22 +715,24 @@ class FleetwayStage extends SonicStage
 		if (emeralds.length > 0) updateEmeralds(elapsed);
 		if (muteOpponentVocals) play.opponentVocals.volume = 0;
 
-		// Cat Ears: la tecla sale medio segundo antes, y pulsarla entonces protege ese rato de mas
-		if (earsTimes != null)
-			while (earsTimes.length > 0 && Conductor.songPosition >= earsTimes[0] - play.warnAhead() * 1000)
-				if (Conductor.songPosition < earsTimes.shift() && play.warnAhead() > 0)
+		// la tecla sale dos pulsos antes (con las Cat Ears, medio segundo mas), y pulsarla entonces protege ese rato de mas
+		if (laserTimes != null)
+			while (laserTimes.length > 0 && Conductor.songPosition >= laserTimes[0] - early() * 1000)
+				if (Conductor.songPosition < laserTimes.shift())
 				{
 					play.earsCue();
 					spacebar.visible = true;
+					spacebar.animation.play('idle', true);
 				}
 
 		// esquivar: la tecla da 1 s de proteccion (el mod la tenia fija en ESPACIO)
-		if (dodgeHold > 0) dodgeHold -= elapsed;
+		if (dodgeHold > 0) dodgeHold -= elapsed * play.playbackRate;
 		if (Controls.instance.justPressed('dodge') && !play.cpuControlled)
 		{
-			dodgeHold = 1 + play.warnAhead();
+			dodgeHold = 1 + early();
 			spacebar.visible = false;
 		}
+		if (attacking && Conductor.songPosition >= fireAt) fireLaser();
 		if (eatThis.visible && eatThis.animation.finished) eatThis.visible = false;
 
 		// Fleetway (y el Super BF) flotan
@@ -750,9 +763,9 @@ class FleetwayStage extends SonicStage
 		super.beatHit();
 		if (curBeat % 2 == 0) porker.animation.play('Porker Lewis', true);
 
+		if (spacebar.visible) spacebar.animation.play('idle', true);
 		if (attacking)
 		{
-			spacebar.animation.play('idle', true);
 			attackBeats++;
 			// el mod pedia 'eat', pero Fleetway no tiene esa animacion: alli no hacia nada
 			if (attackBeats == 3 && firstAttack && dad.hasAnimation('eat'))
@@ -763,6 +776,7 @@ class FleetwayStage extends SonicStage
 			if (attackBeats == 2 && !firstAttack && ClientPrefs.data.flashing)
 			{
 				firstAttack = true;
+				eatThis.alpha = 1;
 				eatThis.visible = true;
 				eatThis.animation.play('idle', true);
 			}
@@ -874,7 +888,7 @@ class FleetwayStage extends SonicStage
 						FlxTween.tween(dad, {x: dadHome.x}, 1 / play.playbackRate, {ease: FlxEase.smoothStepInOut, onComplete: function(_) dadFloat = true});
 						FlxTween.tween(dad, {y: dadHome.y}, 1 / play.playbackRate, {ease: FlxEase.cubeInOut});
 					case 'eatthis':
-						startLaser();
+						startLaser(strumTime);
 					case 'superanim':
 						if (canTransform) playAnimOn(boyfriend, 'super');
 					case 'bftransform':

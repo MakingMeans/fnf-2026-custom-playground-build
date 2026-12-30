@@ -1,7 +1,9 @@
 package substates;
 
 import backend.Cards;
+import backend.GameLines;
 import backend.InputFormatter;
+import backend.Items;
 import backend.MapHints;
 import backend.MapRoute;
 import backend.OverworldData;
@@ -207,13 +209,43 @@ class WorldMapSubState extends MusicBeatSubstate
 			if (target != null)
 			{
 				node = target;
-				ask();
+				if (args.contains('-map-look')) refresh(); // solo el nivel y su ficha, sin ruta
+				else ask();
 			}
 			if (args.contains('-map-out')) inside = false;
 		}
 		#end
+		if (steps == null) herRoad();
 		look();
 		clock('dibujar la carta');
+	}
+
+	/** La ruta es la que ha marcado Raymond, y si se corta en una puerta a un mundo en el que no se ha estado. */
+	var hers:Bool = false;
+	var beyond:Bool = false;
+
+	/**
+	 * El camino al castillo de Raymond, que marca ella cuando el jugador cae en la pagina de su tienda (el usuario, 30/12/2026): sale puesto cada vez que se
+	 * abre el mapa hasta llegar o quitarlo. Lo que pasa por mundos en los que no se ha estado no se ensena: se corta en su puerta.
+	 */
+	function herRoad()
+	{
+		var mark = backend.RaymondFinale.road();
+		if (mark == null) return;
+		var way:Array<RouteStep> = MapRoute.find(hereWorld, hereNode, mark.world, mark.node.id, true);
+		if (way == null) return;
+		if (way.length < 1)
+		{
+			backend.RaymondFinale.dropRoad(); // ya ha llegado
+			return;
+		}
+		var known:Int = 0;
+		while (known < way.length && visited.contains(way[known].world)) known++;
+		beyond = known < way.length || !visited.contains(mark.world);
+		steps = way.slice(0, known);
+		goalWorld = mark.world;
+		goal = mark.node;
+		hers = true;
 	}
 
 	static final painted:Map<String, {state:String, picture:WorldPicture}> = [];
@@ -433,10 +465,21 @@ class WorldMapSubState extends MusicBeatSubstate
 	static inline function isCastle(of:OverworldNodeFile):Bool
 		return of.type == 'level' && of.image != null && of.image.toLowerCase().indexOf('castle') > -1;
 
+	/** Los globos de las marcas («?» y «!»): se dibujan los ultimos, para que el aro del nivel elegido no los parta. */
+	var bubbles:Array<Void->Void> = [];
+
+	/** Un globo en el borde de su aro. Por dentro, fuera tambien del aro de elegir, que es mayor. `side`: 1, a la derecha; -1, a la izquierda. */
+	function bubble(canvas:BitmapData, shape:String, color:FlxColor, x:Float, y:Float, radius:Float, side:Int = 1)
+	{
+		var out:Float = inside ? Math.max(radius, 11 * Math.max(2, zoom)) : radius;
+		bubbles.push(() -> MapMarks.put(canvas, shape, color, inside ? 3 : 1, x + side * (inside ? 0.85 : 0.75) * out, y - (inside ? 0.9 : 0.8) * out));
+	}
+
 	/** Las marcas, los rotulos y el texto: todo lo que cambia con el cursor. */
 	function refresh()
 	{
 		var canvas:BitmapData = marks.pixels;
+		bubbles = [];
 		canvas.lock();
 		canvas.fillRect(canvas.rect, 0);
 		for (group in [labels, words])
@@ -453,6 +496,7 @@ class WorldMapSubState extends MusicBeatSubstate
 		for (name in (inside ? [world] : visited)) places(canvas, name);
 		if (steps != null) drawRoute(canvas);
 		for (hint in MapHints.pins()) if (!inside || hint.world == world) drawPin(canvas, hint);
+		drawKeyShops(canvas);
 		drawFlag(canvas);
 		if (!inside || hereWorld == world) drawHere(canvas);
 		if (inside && node != null)
@@ -460,6 +504,7 @@ class WorldMapSubState extends MusicBeatSubstate
 			var at:Array<Float> = nodeSpot(world, node);
 			MapMarks.ring(canvas, at[0], at[1] - 3 * zoom, 11 * Math.max(2, zoom), route.reached(world, node) ? UndertaleUI.YELLOW : RED, 4);
 		}
+		for (one in bubbles) one();
 		canvas.unlock();
 		marks.dirty = true;
 		writeAll();
@@ -550,21 +595,60 @@ class WorldMapSubState extends MusicBeatSubstate
 		big.dispose();
 	}
 
-	/** La chincheta de un tendero en el nivel que dice, y a que lleva. */
+	/** La marca de un tendero en el nivel que dice: un aro de su color y un «?» (maqueta del usuario, 29/12/2026); si es un camino secreto, tambien a que lleva. */
 	function drawPin(canvas:BitmapData, hint:MapHint)
 	{
 		var file:OverworldFile = OverworldData.loadCached(hint.world);
 		var from:Array<Float> = nodeSpot(hint.world, OverworldData.findNode(file, hint.node));
-		var to:OverworldNodeFile = OverworldData.findNode(file, hint.to);
-		var target:Array<Float> = nodeSpot(hint.world, to);
 		var color:FlxColor = OWNERS.get(hint.owner);
-		if (inside) MapMarks.road(canvas, [from, target], color, 10, 6, 4, 2);
-		else MapMarks.dash(canvas, [from, target], color, 3, 4, 2);
-		var card:String = OverworldData.switchCard(to);
-		if (card != null) MapMarks.put(canvas, 'switch', Cards.info(card).color, inside ? 4 : 2, target[0], target[1]);
-		else MapMarks.put(canvas, 'star', STAR, inside ? 4 : 2, target[0], target[1]);
-		var beside:Bool = !inside && FlxMath.distanceToPoint(new FlxSprite(from[0], from[1]), FlxPoint.weak(target[0], target[1])) < 24;
-		MapMarks.put(canvas, 'pin', color, inside ? 4 : 2, from[0] - (beside ? 14 : 0), from[1] - (inside ? 34 : (beside ? 0 : 9)));
+		if (hint.to != null)
+		{
+			var to:OverworldNodeFile = OverworldData.findNode(file, hint.to);
+			var target:Array<Float> = nodeSpot(hint.world, to);
+			if (inside) MapMarks.road(canvas, [from, target], color, 10, 6, 4, 2);
+			else MapMarks.dash(canvas, [from, target], color, 3, 4, 2);
+			var card:String = OverworldData.switchCard(to);
+			if (card != null) MapMarks.put(canvas, 'switch', Cards.info(card).color, inside ? 4 : 2, target[0], target[1]);
+			else MapMarks.put(canvas, 'star', STAR, inside ? 4 : 2, target[0], target[1]);
+		}
+		// dos marcas en el mismo nivel: la segunda, por fuera y con el «?» al otro lado
+		var before:Int = 0;
+		for (one in MapHints.pins())
+		{
+			if (one == hint) break;
+			if (one.world == hint.world && one.node == hint.node) before++;
+		}
+		var radius:Float = inside ? 9 * zoom + 7 * before : 9 + 3 * before;
+		var y:Float = from[1] - (inside ? 3 * zoom : 0);
+		if (inside) MapMarks.ring(canvas, from[0], y, radius, FlxColor.BLACK, 8);
+		MapMarks.ring(canvas, from[0], y, radius, color, inside ? 4 : 2);
+		bubble(canvas, color.lightness > 0.8 ? 'ask_dark' : 'ask', color, from[0], y, radius, before % 2 == 0 ? 1 : -1);
+	}
+
+	/** La tienda de quien aun no ha visto el key item suyo que se lleva: un aro dorado y un «!» (el usuario, 29/12/2026). */
+	function drawKeyShops(canvas:BitmapData)
+	{
+		for (name in (inside ? [world] : visited))
+			for (one in OverworldData.loadCached(name).nodes)
+			{
+				if (keyFor(name, one) == null) continue;
+				var at:Array<Float> = nodeSpot(name, one);
+				var radius:Float = inside ? 9 * zoom : 10;
+				var y:Float = at[1] - (inside ? 3 * zoom : 0);
+				if (inside) MapMarks.ring(canvas, at[0], y, radius, FlxColor.BLACK, 8);
+				MapMarks.ring(canvas, at[0], y, radius, KEY_COLOR, inside ? 4 : 2);
+				bubble(canvas, 'call', KEY_COLOR, at[0], y, radius);
+			}
+	}
+
+	static inline final KEY_COLOR:FlxColor = 0xFFFFC832;
+
+	/** El key item que hay que llevar a esa tienda (ya abierta y conocida), o null. */
+	function keyFor(name:String, one:OverworldNodeFile):String
+	{
+		if (one.type != 'shop' || one.shop == null || backend.TaskKiller.left(one.shop) || !route.reached(name, one)) return null;
+		var who = Shops.ownerOf(one.shop);
+		return Shops.visited(who.id) && Shops.recognises(who) ? who.keepsake : null;
 	}
 
 	/** Donde esta la banderita: {world, node}, o null. */
@@ -622,7 +706,7 @@ class WorldMapSubState extends MusicBeatSubstate
 				for (point in points) line.push(spot(step.world, point[0], point[1]));
 				continue;
 			}
-			if (inside)
+			if (inside || !pictures.exists(step.next))
 			{
 				flush();
 				continue;
@@ -793,30 +877,82 @@ class WorldMapSubState extends MusicBeatSubstate
 			if (!card && !marked && OverworldData.hasSecret(OverworldData.loadCached(world), node) && !OverworldData.isSecretCompleted(world, node.id))
 				write(OverworldData.secretOpenAlready(world, node) ? 'You have only used its secret road from the other side. All its stars open it here.' : 'All its stars open a secret road.', 24, 12);
 		}
-		for (hint in MapHints.pins())
+		var wanted:String = keyFor(world, node);
+		if (wanted != null)
 		{
-			if (hint.world != world || hint.node != node.id) continue;
-			var owner:String = Shops.owner(hint.owner).name.toUpperCase();
-			var file:OverworldFile = OverworldData.loadCached(world);
-			var to:OverworldNodeFile = OverworldData.findNode(file, hint.to);
-			var card:String = OverworldData.switchCard(to);
-			var pth:OverworldPathFile = Lambda.find(file.paths, one -> (one.a == node.id && one.b == to.id) || (one.b == node.id && one.a == to.id));
-			var stars:Bool = pth == null || MapRoute.lockOf(world, file, pth, node, to).kind == 'stars';
 			rule(12);
-			write(owner + (owner.endsWith('S') ? "' MARK" : "'S MARK"), owner.length > 9 ? 24 : 32, 8, OWNERS.get(hint.owner));
-			write('"' + hint.lines.join(' ').split('\n').join(' ') + '"', 24, 12);
-			rule(12);
-			write('OPENS', 24, 6, PALE);
-			write(card != null ? '${card.charAt(0).toUpperCase()}${card.substr(1)} Switch road' : 'A secret road', 24, 10);
-			write('NEEDS', 24, 6, PALE);
-			write((stars ? 'All the stars of ' : 'Beat ') + MapRoute.nameOf(node), 24, 6);
-			if (stars) write('${key('ow_levels')}: see its stars', 24, 12, UndertaleUI.GRAY);
+			var icon:FlxSprite = UndertaleUI.item(986, writeY, wanted, 3);
+			words.add(icon);
+			writeY += Std.int(icon.height) + 10;
+			write(GameLines.at('key_shop', 0, ['ITEM' => Items.keyInfo(wanted).name]), 24, 10, KEY_COLOR);
 		}
+		var here:Array<MapHint> = MapHints.pins().filter(hint -> hint.world == world && hint.node == node.id);
 		var put = flag();
-		if (put != null && put.world == world && put.node == node.id)
+		var flagged:Bool = put != null && put.world == world && put.node == node.id;
+		// si no cabe en la columna, primero sin los rotulos; si aun asi no, sin sus frases, de la ultima a la primera: queda lo que hay y lo que pide
+		var had:Int = words.members.length;
+		var top:Float = writeY;
+		var quoted:Int = here.length;
+		var tight:Bool = here.length > 1;
+		writeHints(here, quoted, tight);
+		while (quoted > 0 && writeY > (flagged ? 580 : 634))
+		{
+			while (words.members.length > had)
+			{
+				var spr:FlxSprite = cast words.members[words.members.length - 1];
+				words.remove(spr, true);
+				spr.destroy();
+			}
+			writeY = top;
+			if (tight) quoted--;
+			tight = true;
+			writeHints(here, quoted, tight);
+		}
+		if (flagged)
 		{
 			rule(12);
 			write('YOUR FLAG', 32, 6, 0xFFFF5A3C);
+		}
+	}
+
+	/** Las pistas del nodo elegido; de las `quoted` primeras, tambien lo que dijo el tendero. `tight`: sin rotulos, lo que hay y lo que pide seguidos. */
+	function writeHints(here:Array<MapHint>, quoted:Int, tight:Bool)
+	{
+		for (i => hint in here)
+		{
+			var owner:String = Shops.owner(hint.owner).name.toUpperCase();
+			var file:OverworldFile = OverworldData.loadCached(world);
+			var stars:Bool = hint.item != null && node.keyItem == hint.item;
+			var opens:String = '';
+			if (hint.to != null)
+			{
+				var to:OverworldNodeFile = OverworldData.findNode(file, hint.to);
+				var card:String = OverworldData.switchCard(to);
+				var pth:OverworldPathFile = Lambda.find(file.paths, one -> (one.a == node.id && one.b == to.id) || (one.b == node.id && one.a == to.id));
+				stars = pth == null || MapRoute.lockOf(world, file, pth, node, to).kind == 'stars';
+				opens = card != null ? '${card.charAt(0).toUpperCase()}${card.substr(1)} Switch road' : 'A secret road';
+			}
+			rule(12);
+			write(GameLines.at('map_hint', 0, ['OWNER' => owner]), 24, 8, OWNERS.get(hint.owner));
+			if (i < quoted) write('"' + hint.lines.join(' ').split('\n').join(' ') + '"', 24, 10);
+			if (hint.item != null)
+			{
+				var icon:FlxSprite = UndertaleUI.item(986, writeY, hint.item, 2);
+				words.add(icon);
+				var name:String = node.keyItem == hint.item ? Items.keyInfo(hint.item).name : Items.info(hint.item).name;
+				var label:FlxText = UndertaleUI.text(994 + icon.width, writeY + 4, 248 - icon.width, name, PALE, LEFT, 24);
+				words.add(label);
+				writeY += Std.int(Math.max(icon.height, label.textField.textHeight + 4)) + 10;
+			}
+			else if (tight) write(opens, 24, 6, PALE);
+			else
+			{
+				write('OPENS', 24, 6, PALE);
+				write(opens, 24, 10);
+			}
+			if (!tight) write('NEEDS', 24, 6, PALE);
+			write((stars ? 'All the stars of ' : 'Beat ') + MapRoute.nameOf(node), 24, 6);
+			if (stars && !tight) write('${key('ow_levels')}: see its stars', 24, 12, UndertaleUI.GRAY);
 		}
 	}
 
@@ -845,7 +981,16 @@ class WorldMapSubState extends MusicBeatSubstate
 			return;
 		}
 		write('HOW TO GET THERE', 24, 8, PALE);
-		for (i => text in MapRoute.describe(steps, titleOf(goalWorld, goal))) write('${i + 1}. $text', 24, 6);
+		var said:Array<String> = MapRoute.describe(steps, titleOf(goalWorld, goal));
+		if (beyond)
+		{
+			// de donde no se ha estado no se dice ni el nombre
+			var next:String = steps[steps.length - 1].next;
+			said.pop();
+			if (next != null && said.length > 0) said[said.length - 1] = said[said.length - 1].replace('to ${MapRoute.worldName(next)}', 'to ???');
+		}
+		for (i => text in said) write('${i + 1}. $text', 24, 6);
+		if (beyond) write(backend.GameLines.at('map_road'), 24, 6, PALE);
 		if (!Lambda.exists(steps, step -> step.lock != null)) return;
 		writeY += 6;
 		rule(12);
@@ -884,6 +1029,7 @@ class WorldMapSubState extends MusicBeatSubstate
 		steps = MapRoute.find(hereWorld, hereNode, world, node.id);
 		goalWorld = world;
 		goal = node;
+		hers = beyond = false;
 	}
 
 	/** Lo mas cercano en esa direccion, mejor cuanto mas de frente. */
@@ -971,7 +1117,7 @@ class WorldMapSubState extends MusicBeatSubstate
 			look();
 			return;
 		}
-		if (steps != null && node == goal) steps = null;
+		if (steps != null && node == goal) dropRoute();
 		else
 		{
 			ask();
@@ -999,8 +1145,16 @@ class WorldMapSubState extends MusicBeatSubstate
 			look();
 			return;
 		}
-		steps = null;
+		dropRoute();
 		refresh();
+	}
+
+	/** Se quita la ruta; la de Raymond, para siempre. */
+	function dropRoute()
+	{
+		steps = null;
+		if (hers) backend.RaymondFinale.dropRoad();
+		hers = beyond = false;
 	}
 
 	function leave()

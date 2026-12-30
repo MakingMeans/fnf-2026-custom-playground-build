@@ -43,7 +43,7 @@
 			{"who": "player", "face": "angry", "text": "...People pay for hot springs, don't they?"},
 			{"who": "boss", "face": "happy", "text": "You already have a slogan. It is not bad."},
 			{"who": "player", "face": "surprised", "text": "Don't read the slogan!"},
-			{"who": "boss", "face": "neutral", "text": "The one on the road was easier. She only thinks of lunch."},
+			{"who": "boss", "face": "neutral", "text": "It is hard not to. You think it very loudly."},
 			{"who": "player", "face": "determined", "text": "Then read this one. It's short."},
 			{"who": "boss", "face": "worried", "text": "\"Exterminate.\" Yes. I hear that one often."}
 		],
@@ -56,6 +56,19 @@
 			{"who": "player", "face": "confident", "text": "Ya tell me. You're the mind reader."},
 			{"who": "boss", "face": "worried", "text": "...I looked. I wish I had not."},
 			{"who": "player", "face": "determined", "text": "Then shut all three eyes, 'cause here I come!"}
+		]
+	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "I read every move you were going to make, and you made none of them"},
+			{"who": "player", "face": "happy", "text": "I wasn't thinking at all, I was hungry"},
+			{"who": "boss", "face": "worried", "text": "That explains the noodles, there were so many noodles"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "Fine, take the slipper, it has been a long day"},
+			{"who": "player", "face": "surprised", "text": "Wait, for real? Just like that?"},
+			{"who": "boss", "face": "confident", "text": "I also read what you plan to do with it, so please wash it after"},
+			{"who": "player", "face": "worried", "text": "...I was gonna keep snacks in it, ze"}
 		]
 	},
 	"phases": [

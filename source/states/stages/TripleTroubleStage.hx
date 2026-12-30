@@ -160,6 +160,7 @@ class TripleTroubleStage extends SonicStage
 
 	// ringstrum.lua
 	var ringStrum:FlxSprite;
+	var ringSplash:states.stages.objects.RingSplash;
 	var ringCounter:FlxSprite;
 	var ringText:FlxText;
 	var rings:Int;
@@ -361,14 +362,14 @@ class TripleTroubleStage extends SonicStage
 		staticOverlay.cameras = [camHUD];
 		staticOverlay.alpha = 0.6;
 		staticOverlay.visible = false;
-		add(staticOverlay);
+		insert(0, staticOverlay); // detras de la barra, las flechas y las notas (addLuaSprite sin "true")
 		hitStatic = new FlxSprite();
 		hitStatic.frames = Paths.getSparrowAtlas('triple-trouble/hitStatic');
 		hitStatic.animation.addByPrefix('static', 'staticANIMATION', 24, true);
 		hitStatic.animation.play('static', true);
 		hitStatic.cameras = [camHUD];
 		hitStatic.visible = false;
-		add(hitStatic);
+		insert(0, hitStatic);
 		jumpscare = new FlxSprite().loadGraphic(Paths.image('triple-trouble/jump/Tails'));
 		jumpscare.cameras = [camOther];
 		jumpscare.scale.set(1.25, 1.25);
@@ -566,6 +567,8 @@ class TripleTroubleStage extends SonicStage
 	// ---------------------------------------------------------------- inicio (cutscene.lua y StartScreen.lua)
 	function startIntro()
 	{
+		// StartScreen.lua ("postOnlySongs"): su titulo va antes de la entrada de BF, y se funde cuando el empieza a moverse
+		if (firstPlay) SonicStartScreen.slide(play, 'triple-trouble/StartScreen');
 		// cutscene.lua: BF quieto en su entrada hasta que empiece (sin su animacion o empezando a mitad, empieza ya)
 		if (!firstPlay || PlayState.startOnTime > 0 || !boyfriend.hasAnimation('ttintro'))
 		{
@@ -593,7 +596,6 @@ class TripleTroubleStage extends SonicStage
 		introHold = introPlaying = false;
 		if (firstPlay)
 		{
-			SonicStartScreen.slide(play, 'triple-trouble/StartScreen');
 			FlxTween.tween(camHUD, {alpha: 1}, 1);
 			boyfriend.dance();
 			dad.dance();
@@ -631,6 +633,8 @@ class TripleTroubleStage extends SonicStage
 			ringStrum.alpha = 0;
 			FlxTween.tween(ringStrum, {alpha: 1}, 1, {ease: FlxEase.circOut});
 		}
+		ringSplash = new states.stages.objects.RingSplash(ringStrum); // el de las demas canciones con tecla del medio (30/12/2026)
+		play.noteGroup.add(ringSplash);
 	}
 
 	inline function playerHomeX(i:Int):Float return strumHome[4 + i].x;
@@ -676,8 +680,9 @@ class TripleTroubleStage extends SonicStage
 			i--;
 			if (note == null || !note.alive || note.noteType != 'Ring Note') continue;
 			note.x = ringStrum.x;
-			if (note.active && note.strumTime - Conductor.safeZoneOffset * (bot ? 0 : 0.7) <= Conductor.songPosition && (pressed || bot))
+			if (note.active && note.strumTime - Conductor.safeZoneOffset * (bot ? 0 : 0.7 * play.spaceMargin()) <= Conductor.songPosition && (pressed || bot))
 			{
+				ringSplash.splash();
 				ringAnim('confirm', bot ? Conductor.stepCrochet * 1.25 / 1000 / play.playbackRate : 0);
 				ringHeld = true;
 				FlxG.sound.play(Paths.sound('triple-trouble/Ringer'), 0.5);
@@ -881,20 +886,18 @@ class TripleTroubleStage extends SonicStage
 	{
 		super.noteMiss(note);
 		if (play.ignoredLong(note) || play.missSpared) return; // no es un fallo (o se lo ha comido un objeto): ni gasta anillo ni hay vida que devolver
+		var cost:Int = note.isSustainNote ? 0 : backend.CardLife.roll(); // carta amarilla: los anillos son un contador en pantalla
+		// Static Note.lua va antes: gasta otro anillo (con uno solo, el fallo ya quita vida) y, si no hay, sale la estatica
+		var staticHit:Bool = !note.isSustainNote && note.noteType == 'Static Note';
+		var noRings:Bool = rings < 1;
+		if (staticHit && !noRings) setRings(rings - cost);
 		// ringstrum.lua: con anillos el fallo no quita vida (devuelve lo que quito el motor del mod) y gasta un anillo
 		if (rings > 0) play.health += 0.1 * play.healthLoss;
-		if (note.isSustainNote) return;
-		var cost:Int = backend.CardLife.roll(); // carta amarilla: los anillos son un contador en pantalla
 		if (cost < 1) return;
 		setRings(rings - cost);
-		// Static Note.lua (despues): otro anillo, o sin anillos la estatica
-		if (note.noteType == 'Static Note')
+		if (staticHit)
 		{
-			if (rings > 0)
-			{
-				setRings(rings - cost);
-				return;
-			}
+			if (!noRings) return;
 			if (play.distractionsHidden()) return; // carta verde
 			hitStatic.visible = true;
 			hitStaticTime = 0.35;
@@ -1148,7 +1151,7 @@ class TripleTroubleStage extends SonicStage
 				boyfriend.setPosition(1200, 950);
 				setGameOver('you-cant-run-bf-dead', 'fnf_loss_sfx', 'xeno');
 				pauseMini = 'triple-trouble-7';
-				heatOn = chromOn = true;
+				// sin ondas de calor: shaders.lua las enciende aqui, pero el "flashbackstt" de su escenario las apaga justo despues
 
 			case 'egg':
 				vgSpr.visible = false;

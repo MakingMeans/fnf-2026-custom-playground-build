@@ -20,13 +20,14 @@ enum abstract ShowMode(Int)
 
 /**
  * El encuentro de W14 (28/12/2026, pedido por el usuario; docs/PLAN_DIBUJO_MARISAD.md): BF despierta en una capsula, en un teatro, y tiene que acabar los 38 dibujos de la mecanica
- * con un 90 % o mas. Cada uno por debajo quita 40 estrellas del contador (backend/DrawingShow, que tambien dice a donde se va despues): salen de la capsula y Buggy se las bebe.
+ * sin quedarse sin estrellas. Con un 90 % o mas no se pierde ninguna; por debajo, cada diez puntos cuestan diez mas, hasta 40 (el usuario, 30/12/2026: ya no es 90 o nada). Son del
+ * contador (backend/DrawingShow, que tambien dice a donde se va despues): salen de la capsula y Buggy se las bebe.
  *
  * Los dibujos van seguidos, en cuatro actos; entre acto y acto hablan ellas. La hoja y la nota son las de las canciones (`SketchSheet`), con su propio tiempo por hoja y sin vida.
  * Los relojes son suyos (`tweens`, `timers`): en la pausa se paran con todo lo demas.
  *
  * Pruebas: `-raymond show`, con `-show-stars <n>`, `-show-tries <n>`, `-show-from <hoja>` (sin presentacion), `-show-win` (como si ya estuvieran todos), `-show-auto` (se juega solo)
- * y, con el, `-show-fail <1,5,9|all>` (esas hojas, a medias) y `-show-fast` (dibuja en un segundo).
+ * y, con el, `-show-fail <1,5:85,9|all>` (esas hojas, a medias o hasta esa parte) y `-show-fast` (dibuja en un segundo).
  */
 class DrawingShowState extends MusicBeatState
 {
@@ -36,6 +37,9 @@ class DrawingShowState extends MusicBeatState
 	/** Lo que sube la vista mientras hablan, en pixeles de la sala: que el cuadro no las tape. */
 	static inline final LIFT:Float = 50;
 	static inline final ZOOM:Float = 3;
+	/** Las estrellas de cada trago de Buggy, y hasta cuantas se pierden sin que ellas digan nada (por poco no llega a 90). */
+	static inline final SIP:Int = 5;
+	static inline final LITTLE:Int = 10;
 	static final ACT_LIGHTS:Array<String> = ['blue', 'purple', 'yellow', 'pink'];
 
 	var stage:ShowStage;
@@ -55,8 +59,8 @@ class DrawingShowState extends MusicBeatState
 
 	/** Todas, seguidas: dibujo, segundos y acto. */
 	var pages:Array<{name:String, seconds:Float, act:Int}> = [];
-	var cost:Int = 40;
-	var need:Float = 90;
+	/** Los tramos de la nota, de arriba abajo: desde que porcentaje y cuantas estrellas quita. */
+	var tiers:Array<Array<Int>>;
 	/** Lo que se alarga cada hoja con mando. */
 	var padTime:Float = 1.5;
 	var stars:Int;
@@ -101,7 +105,7 @@ class DrawingShowState extends MusicBeatState
 		tries = DrawingShow.tries() + 1;
 		add(stage = new ShowStage());
 		sheet = new SketchSheet(camHUD, spr -> add(spr));
-		add(hud = new ShowHud(pages.length, cost, Std.int(need))); // la nota sale encima de la hoja
+		add(hud = new ShowHud(pages.length, tiers)); // la nota sale encima de la hoja
 		hud.cameras = [camHUD];
 		hud.visible = false;
 		hud.stars(stars);
@@ -129,8 +133,7 @@ class DrawingShowState extends MusicBeatState
 	function read()
 	{
 		var data:Dynamic = haxe.Json.parse(Paths.getTextFromFile('data/drawing_show.json'));
-		cost = data.cost;
-		need = data.pass;
+		tiers = data.tiers;
 		padTime = data.pad;
 		for (act => list in (data.acts : Array<Array<Array<Dynamic>>>))
 			for (page in list) pages.push({name: page[0], seconds: page[1], act: act});
@@ -447,7 +450,9 @@ class DrawingShowState extends MusicBeatState
 		var bot:Bool = #if debug auto #else false #end;
 		if (!bot) sheet.draw(elapsed);
 		#if debug
-		var end:Float = sheet.botTotal * (fails.contains('all') || fails.contains('${current + 1}') ? 0.55 : 1);
+		var part:Float = fails.contains('all') || fails.contains('${current + 1}') ? 55 : 100;
+		for (one in fails) if (one.startsWith('${current + 1}:')) part = Std.parseFloat(one.split(':')[1]);
+		var end:Float = sheet.botTotal * part / 100;
 		if (bot && spent > 0.2) sheet.follow(elapsed, sheet.botTotal / (fast ? 1 : whole * 0.75), end);
 		#end
 		sheet.after(elapsed, bot);
@@ -459,14 +464,16 @@ class DrawingShowState extends MusicBeatState
 		mode = WAIT;
 		sheet.finish();
 		var got:Float = Math.round(sheet.score() * 100) / 100;
-		var good:Bool = got >= need;
-		#if debug trace('TEATRO ${current + 1} ${pages[current].name}: $got%, ${good ? 'bien' : 'mal'}, ${Math.round(Math.max(0, spent) * 10) / 10} de ${pages[current].seconds} s, estrellas ${good ? stars : stars - cost}'); #end
-		hud.grade(current, got, good, sheet.blank);
+		var tier:Int = 0;
+		while (tier < tiers.length - 1 && got < tiers[tier][0]) tier++;
+		var loss:Int = tiers[tier][1];
+		#if debug trace('TEATRO ${current + 1} ${pages[current].name}: $got%, quita $loss, ${Math.round(Math.max(0, spent) * 10) / 10} de ${pages[current].seconds} s, estrellas ${stars - loss}'); #end
+		hud.grade(current, got, tier, sheet.remark(got));
 		tween(sheet.paper, {y: FlxG.height + 60, angle: 14}, 0.7, {ease: FlxEase.quadIn, startDelay: 0.45, onUpdate: _ -> sheet.place(), onComplete: _ -> sheet.hide()});
-		if (!good && stars <= cost) endMusic(2); // sin estrellas: la musica se para mientras Buggy bebe, y el remate es su risa
+		if (loss > 0 && stars <= loss) endMusic(2); // sin estrellas: la musica se para mientras Buggy bebe, y el remate es su risa
 		else if (current + 1 >= pages.length) endMusic(0);
-		if (good) passed();
-		else failed();
+		if (loss < 1) passed();
+		else failed(loss);
 	}
 
 	function passed()
@@ -483,23 +490,24 @@ class DrawingShowState extends MusicBeatState
 		delay(1.25, advance);
 	}
 
-	function failed()
+	/** Le quita `loss` estrellas: Buggy se bebe una por cada cinco. */
+	function failed(loss:Int)
 	{
-		sound('sketch/bad', 0.7);
+		sound(loss <= LITTLE ? 'sketch/good' : 'sketch/bad', 0.7);
 		stage.light('pink');
 		stage.crowd.cheer(0.9);
 		stage.bf.look('bf_oh');
 		stage.her.look('gasp');
-		stage.her.hop(6, 2);
+		if (loss > LITTLE) stage.her.hop(6, 2);
 		stage.raymond.look('raymond_front');
-		hud.lose();
+		hud.lose(loss);
 		var before:Int = stars;
-		stars = Std.int(Math.max(0, stars - cost));
-		var sips:Int = 0;
-		stage.drain(function()
+		stars = Std.int(Math.max(0, stars - loss));
+		var all:Int = Std.int(Math.max(1, loss / SIP)), sips:Int = 0;
+		stage.drain(all, function()
 		{
 			sips++;
-			shownStars = Math.max(stars, before - (before - stars) * sips / 8);
+			shownStars = Math.max(stars, before - (before - stars) * sips / all);
 			hud.stars(Math.ceil(shownStars));
 			sound('raymond/show/gulp', 0.5, 0.9 + sips * 0.04);
 		}, function()
@@ -518,8 +526,9 @@ class DrawingShowState extends MusicBeatState
 			});
 		});
 		if (stars < 1) return;
-		if (Math.ceil(stars / cost) == 1) quip('quip_last');
-		else if (FlxG.random.bool(60)) quip('quip_bad');
+		var worst:Int = tiers[tiers.length - 1][1];
+		if (stars <= worst && before > worst) quip('quip_last'); // la hoja siguiente ya puede ser la ultima
+		else if (loss > LITTLE && FlxG.random.bool(60)) quip('quip_bad');
 	}
 
 	/** Buggy se rie cada vez que se bebe algo: la risa de Star Gamble. */

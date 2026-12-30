@@ -7,6 +7,8 @@ import states.OverworldState;
  * W1, de vuelta de la cueva (W3X) a la casa azul: la luz de casa. Atardece de golpe, se enciende la ventana y habla Raymond: ni
  * dibujo ni nombre, solo el color de su letra y su voz (el usuario, 25/12/2026; antes hablaba GF). Ha vuelto al principio y esto se acaba: uno
  * de los dos acabara con el otro. Lo que dice, `house_light` en data/raymond/script.json. La ventana se queda encendida para siempre.
+ * Con la carta negra cuenta ademas en que canciones hay un alma y flechas negras (`house_souls`; el usuario, 29/12/2026). Quien la consigue despues
+ * de ver la luz lo oye al volver a pasar (`souls`, el evento `w1-souls`): atardece otra vez y dice solo eso.
  */
 @:access(states.OverworldState)
 class HouseLight extends MapEvent
@@ -24,6 +26,14 @@ class HouseLight extends MapEvent
 	/** Los de la noche, por encima de lo oscuro. */
 	var bright:FlxSprite;
 	var flicker:Float = 0;
+	/** Solo lo de las almas: la luz ya se ha visto. */
+	var souls:Bool;
+
+	public function new(souls:Bool = false)
+	{
+		super();
+		this.souls = souls;
+	}
 
 	override function stopAt():Float return length * 0.42;
 
@@ -90,13 +100,17 @@ class HouseLight extends MapEvent
 		{
 			bright.visible = glow.visible = t < 0.07 || t > 0.2;
 		}, () -> sound('events/tick', 0.8, 0.7));
-		for (line in backend.Raymond.lines('house_light'))
+		var lines = souls ? [] : backend.Raymond.lines('house_light');
+		var tells:Bool = backend.Cards.has('black');
+		if (tells) lines = lines.concat(backend.Raymond.lines('house_souls'));
+		for (line in lines)
 			steps.push({
 				seconds: 0,
 				each: t -> glow.alpha = 0.9 + 0.1 * Math.sin(time * 2.4),
 				start: () -> talk.say(backend.Raymond.fill(line.text), line.tone),
 				until: () -> passed(talk.finished, talk.finish, () -> talk.visible = false)
 			});
+		if (tells && !Main.isTestRun()) then(() -> backend.MapEvents.add(backend.MapEvents.HOUSE_SOULS)); // oido entero: si se cierra a mitad, otra vez
 		during(1.4, function(t:Float)
 		{
 			dim(1 - t / 1.2);
@@ -116,7 +130,7 @@ class HouseLight extends MapEvent
 
 	override public function remains()
 	{
-		if (panes != null) return;
+		if (panes != null || souls) return;
 		var key:Float = HOUSE_Y + 1 + OverworldState.NODE_BIAS;
 		halo = buildHalo();
 		halo.alpha = 0.4;

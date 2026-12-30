@@ -22,6 +22,7 @@ VIDEO = os.path.join(ROOT, 'assets', 'videos', 'star-gamble', 'intro.mp4')
 LAUGH = os.path.join(ROOT, 'assets', 'base_game', 'shared', 'sounds', 'star-gamble', 'laugh.ogg')
 START, END = 24.84, 50.35
 LAUGH_START, LAUGH_LENGTH = 29.95, 3.9
+LOUDER = 'volume=7dB,alimiter=limit=0.95:level=disabled'  # mas fuerte en todas partes (el, 29/12/2026)
 
 
 def main():
@@ -29,10 +30,10 @@ def main():
     length = END - START
     os.makedirs(os.path.dirname(VIDEO), exist_ok=True)
     subprocess.run([x264, '-v', 'error', '-y', '-ss', str(START), '-i', SRC, '-t', f'{length:.2f}', '-vf', 'scale=1280:720:flags=lanczos,fade=t=in:d=0.12',
-                    '-af', f'afade=t=in:d=0.05,afade=t=out:st={length - 0.2:.2f}:d=0.2', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '4M', '-bufsize', '8M', '-pix_fmt', 'yuv420p',
+                    '-af', f'afade=t=in:d=0.05,afade=t=out:st={length - 0.2:.2f}:d=0.2,{LOUDER}', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '4M', '-bufsize', '8M', '-pix_fmt', 'yuv420p',
                     '-c:a', 'aac', '-b:a', '192k', '-map_metadata', '-1', '-movflags', '+faststart', VIDEO], check=True)
     subprocess.run([cn.FFMPEG, '-v', 'error', '-y', '-ss', str(LAUGH_START), '-i', SRC, '-t', str(LAUGH_LENGTH), '-vn', '-ac', '2',
-                    '-af', f'afade=t=in:d=0.04,afade=t=out:st={LAUGH_LENGTH - 0.35:.2f}:d=0.35', '-c:a', 'vorbis', '-strict', '-2', '-q:a', '6', '-map_metadata', '-1', LAUGH], check=True)
+                    '-af', f'afade=t=in:d=0.04,afade=t=out:st={LAUGH_LENGTH - 0.35:.2f}:d=0.35,{LOUDER}', '-c:a', 'vorbis', '-strict', '-2', '-q:a', '6', '-map_metadata', '-1', LAUGH], check=True)
     for file in (VIDEO, LAUGH):
         print(os.path.relpath(file, ROOT), f'{os.path.getsize(file) / 1e6:.2f} MB')
 

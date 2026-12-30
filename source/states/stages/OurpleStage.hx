@@ -1,5 +1,6 @@
 package states.stages;
 
+import states.stages.objects.HitPopup;
 import backend.Cards;
 import flixel.FlxBasic;
 import flixel.FlxObject;
@@ -18,10 +19,12 @@ import hxvlc.flixel.FlxVideoSprite;
  * Lo común de las canciones de Vs Ourple Guy (Lore, Midnight, Dismantle, Terminated y Bite; port de
  * tools/ports/ourple.py). El mod iba en su propio exe sobre Psych 0.6 (VsOurpleGuy.exe, código no público):
  * la lógica de cada escenario es su Lua (stages/ourple-*.lua), y aquí va lo que estaba compilado en el exe,
- * reconstruido con sus imágenes y los nombres que se leen en el exe:
- *  - HUD pixel (pixelHUD/timeBars del mod): barra de tiempo con los personajes de la canción encima, barra de
- *    vida pixel entre dos pizzas, puntuación en la fuente digital del mod y cinco estrellas según la precisión
- *    (`pixelStars`), flechas pixel de 14 px a x8 (las de Psych a x6 son 17 px: mismo ancho de 112 px).
+ * sacado de sus imágenes y, el HUD, de su propio código (30/12/2026, medidas leídas en el exe):
+ *  - HUD: pizzas con los iconos quietos en las puntas de una barra fina, cinco estrellas debajo según la precisión (dan botes de
+ *    colores mientras no haya fallos), "Score:" en dos líneas arriba, barra de tiempo con los personajes encima, "YEAH!" junto al
+ *    icono de la derecha, sin números del combo. Ninguna de las cinco es pixel (`isPixelStage: false`): hasta el 30/12 cuatro
+ *    llevaban, por error, el HUD pixel del mod, que es de otras canciones.
+ *  - La cámara se asoma 5 px hacia la nota que canta quien tiene la sección (`leanCamera`).
  *  - Eventos: `tweenZoom` ("zoom,segundos,quedarse?" + ease), `setNotePosition` ("", "middle" o "swap"),
  *    `PlayVideoSprite` (vídeo encima de todo), `dismantledShader` (pantalla de matriz CRT, conmuta) y `snapZoom`.
  *  - `beatsPerZoom` (la cámara bota cada tantos pulsos; el evento Set Property lo cambia): sustituye el bote por
@@ -29,26 +32,29 @@ import hxvlc.flixel.FlxVideoSprite;
  *  - El mosaico de Dismantle: si el escenario tiene un sprite Lua `pixel`, su x es el tamaño del píxel.
  *  - Las flechas de Dismantle se mueven un poco (`danceDismantle`; de la casa, 29/12/2026: el mod solo cambiaba de lado las filas).
  *  - Música de game over del mod (los Lua de cada escenario cambian personaje y sonidos).
- *  - Bite no es pixel en el mod (stageUI "ourple": flechas y calificaciones normales del mod) y Markiplier va en su
- *    propia cámara encima del HUD; en Terminated las flechas cambian de lado mientras canta GF (16/12/2026).
+ *  - En Bite, Markiplier va en su propia cámara encima del HUD; en Terminated las flechas cambian de lado mientras canta GF (16/12/2026).
  * Nada de campos con valor inicial: create() se llama desde el constructor de BaseStage.
  */
 @:access(states.PlayState)
 class OurpleStage extends BaseStage
 {
-	/** Las flechas del mod miden 14 px: a x8 ocupan lo mismo que las normales (112 px). */
-	public static inline var PIXEL_ZOOM:Float = 8;
-	static inline var DEFAULT_PIXEL_ZOOM:Float = 6;
-	/** Escala de las piezas pixel del HUD (barra de vida, pizzas y estrellas). */
-	static inline var HUD_SCALE:Int = 6;
-	static inline var SMALL_SCALE:Int = 3;
-	// Hueco de la barra de tiempo dentro de su imagen (413x68): el marco va encima del relleno
+	// Medidas del HUD en el exe (PlayState.create): todo a escala 1 y sin suavizar
+	/** Contorno de la barra de vida (healthBar.png, 550x30), centrado; 0,84 y 0,11 de la altura. */
+	static inline var BAR_Y:Float = 604.8;
+	static inline var BAR_Y_DOWN:Float = 79.2;
+	/** Relleno de la barra de vida, dentro del contorno. */
+	static inline var FILL_EDGE:Int = 4;
+	static inline var FILL_W:Int = 542;
+	static inline var FILL_H:Int = 22;
+	/** Hueco de la barra de tiempo dentro de su imagen (413x68): el marco va encima del relleno. */
 	static inline var TIME_FILL_X:Float = 8;
-	static inline var TIME_FILL_Y:Float = 45;
-	static inline var TIME_FILL_W:Float = 398;
-	static inline var TIME_FILL_H:Float = 15;
-	/** Marca (en ID) de las calificaciones ya reescaladas. */
-	static inline var RATING_DONE:Int = 7714;
+	static inline var TIME_FILL_Y:Float = 42;
+	static inline var TIME_FILL_W:Int = 403;
+	static inline var TIME_FILL_H:Int = 20;
+	static inline var STAR_GAP:Float = 75;
+	static inline var STAR_LIT:FlxColor = 0xFFFCDD03;
+	/** Lo que se asoma la cámara con cada nota (camOffset del exe). */
+	static inline var LEAN:Float = 5;
 	/** Terminated: las flechas cambian de lado esto antes de la primera nota de GF (ms). */
 	static inline var GF_LEAD:Float = 600;
 
@@ -56,11 +62,18 @@ class OurpleStage extends BaseStage
 	inline function get_play():PlayState return PlayState.instance;
 
 	var timeFrame:FlxSprite;
+	var timeBack:FlxSprite;
 	var timeFill:FlxSprite;
 	var pizzaL:FlxSprite;
 	var pizzaR:FlxSprite;
 	var stars:Array<FlxSprite>;
 	var starGroup:FlxSpriteGroup;
+	var starTweens:Array<FlxTween>;
+	/** Desplazamiento de cámara puesto y dónde quedó camFollow con él. */
+	var leanX:Float;
+	var leanY:Float;
+	var leanedX:Float;
+	var leanedY:Float;
 
 	var zoomTween:FlxTween;
 	var strumDefaults:Array<Float>;
@@ -101,11 +114,13 @@ class OurpleStage extends BaseStage
 
 	override function create()
 	{
-		PlayState.daPixelZoom = PIXEL_ZOOM;
 		GameOverSubstate.loopSoundName = 'ourple/gameOver';
 		game.variables.set('beatsPerZoom', 4);
 		play.camZoomingMult = 0; // el bote lo da beatHit, cada beatsPerZoom pulsos
 		stars = [];
+		starTweens = [];
+		leanX = leanY = 0;
+		leanedX = leanedY = Math.NaN;
 		strumDefaults = null;
 		topCam = null;
 		gfSpans = null;
@@ -123,8 +138,10 @@ class OurpleStage extends BaseStage
 	override function createPost()
 	{
 		styleHud();
-		// el HUD pixel del mod no tenía salpicaduras
-		for (note in play.unspawnNotes) note.noteSplashData.disabled = true;
+		play.showComboNum = false; // el mod no los enseña
+		// las chispas del mod son opacas; quien haya tocado su opacidad en OPTIONS manda
+		if (ClientPrefs.data.splashAlpha == ClientPrefs.defaultData.splashAlpha)
+			for (note in play.unspawnNotes) note.noteSplashData.a = 1;
 		// el mosaico de Dismantle: lo mueve su Lua con el sprite "pixel"
 		if (shadersOn && game.variables.exists('pixel'))
 		{
@@ -237,6 +254,7 @@ class OurpleStage extends BaseStage
 	function styleHud()
 	{
 		var down:Bool = ClientPrefs.data.downScroll;
+		var hidden:Bool = Curses.hudHidden();
 		var digital:String = Paths.font('ourple-digital.ttf');
 
 		// barra de tiempo: imagen de la canción (o la vacía) y relleno por debajo del marco
@@ -244,76 +262,83 @@ class OurpleStage extends BaseStage
 		play.timeTxt.visible = false;
 		var image:String = 'ourple/hud/timebars/' + songName;
 		if (!Paths.fileExists('images/$image.png', IMAGE)) image = 'ourple/hud/timebars/blank';
-		timeFrame = new FlxSprite().loadGraphic(Paths.image(image));
-		timeFrame.antialiasing = false;
-		timeFrame.scrollFactor.set();
-		timeFrame.screenCenter(X);
-		timeFrame.y = down ? FlxG.height - 64 : -12;
-		timeFill = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
-		timeFill.antialiasing = false;
-		timeFill.scrollFactor.set();
+		timeFrame = hudSprite(image);
+		timeFrame.setPosition(425.5, down ? 642 : -15);
+		timeBack = new FlxSprite(timeFrame.x + TIME_FILL_X, timeFrame.y + TIME_FILL_Y).makeGraphic(TIME_FILL_W, TIME_FILL_H, FlxColor.BLACK);
+		timeFill = new FlxSprite(timeBack.x, timeBack.y).makeGraphic(1, 1, FlxColor.WHITE);
+		timeFill.antialiasing = timeBack.antialiasing = false;
 		timeFill.origin.set(0, 0);
-		timeFill.setPosition(timeFrame.x + TIME_FILL_X, timeFrame.y + TIME_FILL_Y);
 		timeFill.color = FlxColor.fromRGB(dad.healthColorArray[0], dad.healthColorArray[1], dad.healthColorArray[2]);
 		timeFill.scale.set(0, TIME_FILL_H);
-		var showTime:Bool = ClientPrefs.data.timeBarType != 'Disabled';
-		timeFrame.visible = timeFill.visible = showTime;
-		timeFrame.alpha = timeFill.alpha = 0;
+		timeFrame.visible = ClientPrefs.data.timeBarType != 'Disabled';
 		var at:Int = play.uiGroup.members.indexOf(play.timeBar);
-		play.uiGroup.insert(at, timeFill);
-		play.uiGroup.insert(at + 1, timeFrame);
+		for (piece in [timeBack, timeFill, timeFrame])
+		{
+			piece.scrollFactor.set();
+			piece.visible = timeFrame.visible;
+			piece.alpha = 0;
+			play.uiGroup.insert(at++, piece);
+		}
 
-		// barra de vida pixel (los rellenos de Bar, con el marco del mod encima)
+		// barra de vida: los rellenos de Bar, con el contorno del mod encima. Se rehacen al tamaño del contorno: escalados desde el de Psych,
+		// su clipRect (en píxeles de la imagen) no llega a las puntas
 		var hb = play.healthBar;
-		hb.bg.loadGraphic(Paths.image('ourple/hud/hpbar'));
-		hb.bg.antialiasing = false;
-		hb.bg.setGraphicSize(Std.int(hb.bg.frameWidth * HUD_SCALE));
+		hb.bg.loadGraphic(Paths.image('ourple/hud/healthBar'));
+		hb.bg.scale.set(1, 1);
 		hb.bg.updateHitbox();
-		// los rellenos se hicieron al tamano de la barra de Psych (601x19): escalados al marco, su clipRect (en pixeles
-		// de la imagen) solo pintaba 2/3 de la barra. Se rehacen al tamano del marco (16/12/2026, revision del usuario)
 		hb.leftBar.makeGraphic(Std.int(hb.bg.width), Std.int(hb.bg.height), FlxColor.WHITE);
 		hb.rightBar.makeGraphic(Std.int(hb.bg.width), Std.int(hb.bg.height), FlxColor.WHITE);
-		hb.leftBar.antialiasing = hb.rightBar.antialiasing = false;
-		hb.barOffset.set(HUD_SCALE, HUD_SCALE);
-		hb.barWidth = Std.int(hb.bg.width - HUD_SCALE * 2);
-		hb.barHeight = Std.int(hb.bg.height - HUD_SCALE * 2);
-		hb.x = (FlxG.width - hb.bg.width) / 2;
-		hb.y = down ? 71 : 632;
+		hb.bg.antialiasing = hb.leftBar.antialiasing = hb.rightBar.antialiasing = false;
+		hb.barOffset.set(FILL_EDGE, FILL_EDGE);
+		hb.barWidth = FILL_W;
+		hb.barHeight = FILL_H;
+		hb.setPosition((FlxG.width - hb.bg.width) / 2, down ? BAR_Y_DOWN : BAR_Y);
 		hb.updateBar();
-		var mid:Float = hb.y + hb.bg.height / 2;
-		play.iconP1.y = play.iconP2.y = mid - 75;
+		var midX:Float = FlxG.width / 2;
+		var midY:Float = hb.y + hb.bg.height / 2;
 
-		pizzaL = pixelSprite('ourple/hud/pizzaL', SMALL_SCALE);
-		pizzaR = pixelSprite('ourple/hud/pizzaR', SMALL_SCALE);
-		pizzaL.setPosition(hb.x - pizzaL.width - 6, mid - pizzaL.height / 2);
-		pizzaR.setPosition(hb.x + hb.bg.width + 6, mid - pizzaR.height / 2);
+		// las pizzas, detrás de la barra
+		pizzaL = hudSprite('ourple/hud/pizza');
+		pizzaR = hudSprite('ourple/hud/pizza');
+		pizzaL.setPosition(midX - pizzaL.width / 2.2 - FILL_W / 2, midY - pizzaL.height / 1.85);
+		pizzaR.setPosition(midX - pizzaR.width / 1.8 + FILL_W / 2, midY - pizzaR.height / 1.85);
 		var hbAt:Int = play.uiGroup.members.indexOf(hb);
-		play.uiGroup.insert(hbAt + 1, pizzaL);
-		play.uiGroup.insert(hbAt + 2, pizzaR);
-		pizzaL.alpha = pizzaR.alpha = ClientPrefs.data.healthBarAlpha;
-		pizzaL.visible = pizzaR.visible = !Curses.hudHidden();
+		for (pizza in [pizzaL, pizzaR])
+		{
+			pizza.alpha = ClientPrefs.data.healthBarAlpha;
+			pizza.visible = !hidden;
+			play.uiGroup.insert(hbAt, pizza);
+		}
 
-		// puntuación y estrellas
-		play.scoreTxt.setFormat(digital, 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		play.scoreTxt.borderSize = 2;
-		play.scoreTxt.y = hb.y + hb.bg.height + 8;
+		// los iconos no siguen a la vida: se quedan en las pizzas
+		play.iconP1.y = play.iconP2.y = hb.y + FILL_EDGE - 75;
+		play.updateIconsPosition = placeIcons;
+		placeIcons();
+
+		// puntuación, en dos líneas y sin los fallos
+		play.scoreTxt.setFormat(digital, 42, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		play.scoreTxt.borderSize = 1.25;
+		play.scoreTxt.y = down ? FlxG.height * 0.78 : FlxG.height * 0.11;
+		if (ClientPrefs.data.middleScroll) scoreToSide();
+
 		starGroup = new FlxSpriteGroup();
 		starGroup.scrollFactor.set();
 		for (i in 0...5)
 		{
-			var star = new FlxSprite().loadGraphic(Paths.image('ourple/hud/stars'), true, 11, 10);
-			star.animation.add('grey', [1], 0, false);
-			star.animation.add('yellow', [2], 0, false);
-			star.animation.play('grey');
+			var star = new FlxSprite();
+			star.frames = Paths.getSparrowAtlas('ourple/hud/star');
+			star.animation.addByIndices('still', 'star', [19], '', 0, false);
+			star.animation.addByPrefix('flash', 'star', 30, true);
+			star.animation.play('still');
 			star.antialiasing = false;
-			star.scale.set(SMALL_SCALE, SMALL_SCALE);
-			star.updateHitbox();
-			star.x = i * (star.width + 3);
+			star.scale.set(0.85, 0.85);
+			star.x = midX - 225 + STAR_GAP * i;
 			stars.push(star);
+			starTweens.push(null);
 			starGroup.add(star);
 		}
-		starGroup.y = play.scoreTxt.y + (play.scoreTxt.height - stars[0].height) / 2;
-		starGroup.visible = !Curses.hudHidden();
+		starGroup.y = midY - 25;
+		starGroup.visible = !hidden;
 		play.uiGroup.add(starGroup);
 		play.updateScoreText = ourpleScoreText;
 		ourpleScoreText();
@@ -321,47 +346,84 @@ class OurpleStage extends BaseStage
 		// como en el exe: los scripts del mod esconden partes del HUD con hudAssets.members[n] y mueven "stars".
 		// Bite deja visible el 0 (su barra de tiempo, que aquí hace el propio Lua) y oculta del 1 al 5.
 		var hudAssets = new FlxTypedGroup<FlxBasic>();
-		for (obj in ([new FlxBasic(), hb, pizzaL, pizzaR, timeFrame, timeFill] : Array<FlxBasic>)) hudAssets.add(obj);
+		for (obj in ([new FlxBasic(), timeFrame, pizzaL, pizzaR, hb, new FlxBasic(), play.scoreTxt] : Array<FlxBasic>)) hudAssets.add(obj);
 		game.variables.set('hudAssets', hudAssets);
 		game.variables.set('stars', starGroup);
 
-		play.botplayTxt.setFormat(digital, 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		play.botplayTxt.borderSize = 2;
-		play.botplayTxt.y = down ? hb.y + 80 : hb.y - 80;
+		play.botplayTxt.y = down ? timeFrame.y - 78 : timeFrame.y + 55;
 	}
 
-	function pixelSprite(image:String, scale:Int):FlxSprite
+	function hudSprite(image:String):FlxSprite
 	{
 		var spr = new FlxSprite().loadGraphic(Paths.image(image));
 		spr.antialiasing = false;
-		spr.scale.set(scale, scale);
-		spr.updateHitbox();
 		spr.scrollFactor.set();
 		return spr;
 	}
 
+	function placeIcons()
+	{
+		play.iconP1.x = FlxG.width / 2 + FILL_W / 2 - play.iconP1.width / 2.5;
+		play.iconP2.x = FlxG.width / 2 - FILL_W / 2 - play.iconP2.width / 2.5;
+	}
+
+	/** Con las flechas en el centro, la puntuación va a la izquierda de la barra de vida (exe). */
+	function scoreToSide()
+	{
+		play.scoreTxt.x = FlxG.width / 2 - FILL_W * 2 - 50;
+		play.scoreTxt.y = play.healthBar.y + play.healthBar.bg.height / 2 - 25;
+	}
+
 	function ourpleScoreText()
 	{
-		var txt = play.scoreTxt;
-		if (!play.instakillOnMiss) txt.text = 'Score: ${play.songScore} | Misses: ${play.songMisses}';
-		else txt.text = 'Score: ${play.songScore}';
+		play.scoreTxt.text = 'Score:\n${play.songScore}';
 
-		// estrellas: una por cada 10 % de precisión a partir del 50 % (como las de Bite)
-		var filled:Int = 0;
-		if (play.totalPlayed > 0)
+		// starCheck del exe: sin fallos, las cinco dan botes de colores; si no, una por cada 10 % de precisión a partir del 50 %
+		var combo:Bool = play.ratingFC != null && play.ratingFC.endsWith('FC');
+		var p:Float = play.totalPlayed > 0 ? play.ratingPercent * 100 : 0;
+		var lit:Int = p > 90 ? 5 : p > 80 ? 4 : p > 70 ? 3 : p > 60 ? 2 : p > 50 ? 1 : 0;
+		for (i => star in stars)
 		{
-			var p:Float = play.ratingPercent * 100;
-			filled = p > 90 ? 5 : p > 80 ? 4 : p > 70 ? 3 : p > 60 ? 2 : p > 50 ? 1 : 0;
+			var anim:String = combo ? 'flash' : 'still';
+			if (star.animation.name != anim) star.animation.play(anim);
+			var color:FlxColor = !combo && i < lit ? STAR_LIT : FlxColor.WHITE;
+			if (star.color == color) continue;
+			star.color = color;
+			if (starTweens[i] != null) starTweens[i].cancel();
+			star.y = starGroup.y;
+			if (color == STAR_LIT)
+			{
+				star.y -= 20;
+				starTweens[i] = FlxTween.tween(star, {y: starGroup.y}, 0.25 / play.playbackRate, {ease: FlxEase.sineOut});
+			}
 		}
-		var textW:Float = txt.textField != null ? txt.textField.textWidth : txt.width;
-		starGroup.x = FlxG.width / 2 + textW / 2 + 14;
-		for (i in 0...stars.length) stars[i].animation.play(i < filled ? 'yellow' : 'grey');
+	}
+
+	/** popUpScore del exe: la calificación sale junto al icono de la derecha, girada; sin fallos, el SICK lleva su dibujo y brilla en amarillo. */
+	override function goodNoteHit(note:Note)
+	{
+		var spr:FlxSprite = HitPopup.take(play)[0];
+		if (note.isSustainNote || spr == null) return;
+		var rate:Float = play.playbackRate;
+		var perfect:Bool = note.rating == 'sick' && play.ratingFC == 'SFC';
+		if (perfect)
+		{
+			spr.loadGraphic(Paths.image('ourpleUI/sick100'));
+			spr.setGraphicSize(Std.int(spr.width * 0.7));
+			spr.updateHitbox();
+			FlxTween.color(spr, 0.25 / rate, FlxColor.YELLOW, FlxColor.WHITE);
+		}
+		spr.setPosition(play.iconP1.x + 75 + ClientPrefs.data.comboOffset[0], play.iconP1.y - 50 - ClientPrefs.data.comboOffset[1]);
+		spr.velocity.set(-FlxG.random.int(0, 20) * rate, -FlxG.random.int(140, 200) * rate);
+		spr.angle = FlxG.random.int(-10, 10);
+		spr.angularVelocity = FlxG.random.int(-20, 20) * rate;
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 		updateGfSwap();
+		leanCamera();
 		if (dance != null) dance.update(elapsed);
 		if (blackouts != null) blackouts.update(elapsed);
 		if (zones != null) zones.update(elapsed);
@@ -384,9 +446,10 @@ class OurpleStage extends BaseStage
 	{
 		if (timeFrame != null)
 		{
-			timeFrame.alpha = timeFill.alpha = play.timeBar.alpha;
+			timeFrame.alpha = timeFill.alpha = timeBack.alpha = play.timeBar.alpha;
 			var w:Float = Math.round(TIME_FILL_W * FlxMath.bound(play.songPercent, 0, 1));
 			timeFill.scale.set(w, TIME_FILL_H);
+			timeBack.visible = timeFrame.visible;
 			timeFill.visible = timeFrame.visible && w > 0;
 		}
 		starGroup.alpha = play.scoreTxt.alpha;
@@ -399,17 +462,6 @@ class OurpleStage extends BaseStage
 			topCam.angle = camGame.angle;
 			topCam.visible = camGame.visible;
 			topCam.alpha = camGame.alpha;
-		}
-		if (!PlayState.isPixelStage) return; // Bite: flechas y calificaciones normales
-		// calificaciones y números: Psych las escala con daPixelZoom (aquí 8, por las flechas); se dejan a su tamaño de x6
-		for (spr in play.comboGroup.members)
-		{
-			if (spr == null || !spr.alive || spr.ID == RATING_DONE) continue;
-			var s:FlxSprite = cast spr;
-			s.scale.x *= DEFAULT_PIXEL_ZOOM / PIXEL_ZOOM;
-			s.scale.y *= DEFAULT_PIXEL_ZOOM / PIXEL_ZOOM;
-			s.updateHitbox();
-			s.ID = RATING_DONE;
 		}
 	}
 
@@ -431,6 +483,32 @@ class OurpleStage extends BaseStage
 		var value:Dynamic = game.variables.get('beatsPerZoom');
 		var n:Float = value == null ? 4 : Std.parseFloat(Std.string(value));
 		return Math.isNaN(n) ? 4 : Std.int(n);
+	}
+
+	/**
+	 * moveCamera del exe (en cada fotograma): la cámara se asoma LEAN px hacia la nota que canta quien tiene la sección. Si algo ha movido camFollow
+	 * desde el fotograma anterior (una sección nueva, un Lua), se parte de donde lo haya dejado.
+	 */
+	function leanCamera()
+	{
+		var follow:FlxObject = play.camFollow;
+		if (follow.x == leanedX) follow.x -= leanX;
+		if (follow.y == leanedY) follow.y -= leanY;
+		leanX = leanY = 0;
+		var sec = PlayState.SONG.notes[Std.int(Math.max(0, curStep) / 16)];
+		if (sec != null && !play.isCameraOnForcedPos && !play.startingSong && !play.endingSong)
+		{
+			var singer:objects.Character = sec.gfSection && gf != null ? gf : (sec.mustHitSection ? boyfriend : dad);
+			var anim:String = singer != null ? singer.getAnimationName() : '';
+			if (anim.startsWith('singLEFT')) leanX = -LEAN;
+			else if (anim.startsWith('singRIGHT')) leanX = LEAN;
+			else if (anim.startsWith('singUP')) leanY = -LEAN;
+			else if (anim.startsWith('singDOWN')) leanY = LEAN;
+			follow.x += leanX;
+			follow.y += leanY;
+		}
+		leanedX = follow.x;
+		leanedY = follow.y;
 	}
 
 	/** tweenZoom del mod: "zoom,segundos,quedarse" (si hay tercer valor, se queda como zoom por defecto) + ease. */
@@ -468,6 +546,7 @@ class OurpleStage extends BaseStage
 		var player = play.playerStrums.members;
 		var opponent = play.opponentStrums.members;
 		var n:Int = player.length;
+		if (mode.toLowerCase().trim() == 'middle') scoreToSide();
 		switch (mode.toLowerCase().trim())
 		{
 			case 'swap':
@@ -728,7 +807,6 @@ class OurpleStage extends BaseStage
 
 	override function destroy()
 	{
-		PlayState.daPixelZoom = DEFAULT_PIXEL_ZOOM;
 		if (dance != null) dance.stop();
 		if (zoomTween != null) zoomTween.cancel();
 		#if VIDEOS_ALLOWED

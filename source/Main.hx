@@ -462,6 +462,8 @@ class Main extends Sprite
 			states.DanmakuState.debugHelpSeen = launchArgs.contains('-dm-help-seen');
 			if (after('-dm-talk') != null) states.DanmakuState.debugTalk = Std.parseInt(after('-dm-talk')); // directo a esa linea del dialogo de la jefa
 			if (after('-dm-skip') != null) states.DanmakuState.debugSkip = Std.parseFloat(after('-dm-skip')); // salta el dialogo de la jefa a esos segundos de empezar
+			// -dm-losses <n>: con -dm-map, las veces que ya se ha perdido ese castillo (a la quinta, la oferta de Raymond; -dm-offer <pay|no> contesta sola)
+			if (after('-dm-losses') != null) states.DanmakuState.debugLosses = Std.parseInt(after('-dm-losses'));
 			backend.DanmakuKeys.forcePad = launchArgs.contains('-dm-pad');
 			if (after('-dm-dim') != null) states.DanmakuState.debugDim = Std.parseFloat(after('-dm-dim')); // «Danmaku Background Dim» solo en esta ejecucion
 			states.ExtrasState.showAll = launchArgs.contains('-extras-all');

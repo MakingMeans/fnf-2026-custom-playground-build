@@ -36,6 +36,9 @@ class TestSave
 		// -events-seen w8,w5: eventos del mapa ya vistos (para ver lo que dejan)
 		var seen:String = arg('-events-seen');
 		if (seen != null) copy.mapEvents = seen.split(',');
+		// -hints all | stale-popcorn,yellow: pistas de los tenderos ya dadas (sus marcas en el mapa de la M)
+		var hints:String = arg('-hints');
+		if (hints != null) copy.mapHints = hints == 'all' ? [for (hint in MapHints.list()) hint.id] : hints.split(',');
 		var notes:String = arg('-notes');
 		if (notes != null) copy.codeNotes = notes.split(',');
 		// -raymond-phase <n>: por donde va su historia (tambien fuera de sus escenas)
@@ -81,6 +84,9 @@ class TestSave
 			copy.danmakuDone = done.split(',');
 			Reflect.deleteField(copy, 'danmakuStarsMigrated');
 		}
+		// -dm-paid castle1,castle2: esos danmakus, pagados a Raymond (`danmakuPaid`): el menu previo deja elegir entre el y la cancion
+		var paid:String = arg('-dm-paid');
+		if (paid != null) copy.danmakuPaid = paid.split(',');
 		// -power <n>: ese star power de mas (como Star Shards), para ver las tiendas y lo que pide
 		var power:String = arg('-power');
 		if (power != null) copy.starShards = Std.parseInt(power);

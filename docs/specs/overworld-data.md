@@ -127,6 +127,8 @@ los nombres nuevos el progreso, los mundos visitados, la EXP dada, la posición 
 - Cachés: `loadCached`/`clearWorldCache()` (al entrar a un mapa, abrir el editor y guardar), `clearWarpCache()`.
 - **Mudanzas de partida** (`Main`, al abrir): `migrateStars` y, desde el 29/12/2026, `migrateSwaps`: una vez (`songsMoved`), lo ganado en Hellbent y en Fate - Gotta Go va con la canción a su nodo nuevo, y Choma hay que ganarla en el de Crossed Out;
   los caminos que ya estaban abiertos no se cierran (el nodo queda como saltado, `#skip`, y su secreto, sacado). Siempre: un nivel con secreto y con todas sus estrellas lo tiene sacado.
+- **Caminos que ya estaban abiertos** (30/12/2026): `migrateSwaps`, una vez (`pathsForward`), mira con las reglas viejas qué caminos de los mundos cambiados tenía abiertos la partida y los apunta (`mundo::a>b#open`, `keepOpen()`); `isPathOpen` los da por abiertos siempre. Lo ganado en Choma y en Scarlet
+  viaja con la canción a su nodo nuevo.
 - La simulación no cruza `exit` sin destino y da por conseguidas las llaves.
 - Renombrar un nodo mueve su progreso (`renameProgress`); borrarlo lo borra; un nodo nuevo no hereda el de uno borrado.
 - Los JSON se generan con Python, nunca con PowerShell 5.1 (BOM y listas anidadas rotas).

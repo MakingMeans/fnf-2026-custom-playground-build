@@ -164,7 +164,7 @@ class MarioStage extends BaseStage
 		play.looseHolds = true;
 		play.sustainsHeal = true;
 		play.musicClock = true; // fixedTimestep = false en su PlayState
-		var dial:Float = backend.Items.count(backend.Items.MOON_DIAL) > 0 ? backend.Items.DIAL_WINDOW : 1;
+		var dial:Float = backend.Items.hitWindow();
 		for (rating in play.ratingsData)
 			if (WINDOWS.exists(rating.name)) rating.hitWindow = MOD_WINDOW * WINDOWS.get(rating.name) * dial;
 		for (note in play.unspawnNotes)

@@ -1,0 +1,24 @@
+The attached image shows one small game icon with two faces: neutral (left) and knocked out (right).
+It is a chibi girl's head: big bow on top, hair with side locks, one flat dark color with thick black lines.
+
+Draw the SAME icon with 4 new facial expressions, in one square image, 2048x2048, as a 2x2 grid with one head per cell:
+1. Top left, ANGRY: slanted heavy eyebrows pressing down on the eyes, small gritted mouth.
+2. Top right, SCARED: wide round eyes with tiny pupils, eyebrows raised, small wavy mouth, one drop of sweat.
+3. Bottom left, CRAZY: one eye wide open with a tiny pupil and the other half closed, huge crooked grin with sharp teeth.
+4. Bottom right, HAPPY: closed eyes like two upward arcs, big open smile.
+
+Do not change anything except the face:
+- Same head, same bow, same hair, same side locks, same outline, line by line as in the attached image.
+- Same size, same position inside each cell and same direction. Do not mirror it, rotate it or tilt it.
+- Eyes and mouth go in the same place as in the attached image, and about the same size.
+
+Keep the drawing style exactly:
+- Very thick black lines (#000000), the same thickness as in the attached image, slightly uneven and rounded, as if drawn by hand with a marker.
+- Only one flat fill color for everything, hair, bow and skin: #4D4960. The face is NOT skin colored.
+- Pure white (#FFFFFF) only for teeth and for the eyes that need it (scared and crazy).
+- No shading, no highlights, no gradients, no texture, no extra colors, no blush.
+- Very simple faces, two eyes and one mouth, as simple as the two in the attached image. They must be readable at 32x32 pixels.
+
+Do not add a neck, a body, hands, a nose, eyelashes, hair details, a white outline or a frame.
+Background: one flat solid green (#00FF00) in the whole image, with no lines between cells and no shadows.
+No text, no labels, no watermark.

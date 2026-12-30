@@ -181,11 +181,11 @@ if /i "%PICK%"=="v1" set "ARGS=-raymond survive -raymond-phase 9 -power 200 -ray
 if /i "%PICK%"=="v2" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -raymond-seen 12 -raymond-back"
 if /i "%PICK%"=="v3" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -raymond-seen 123 -raymond-back"
 set "N=0"
-for %%c in ("TEAL TWINTAILS" "ALREADY TAKEN" "NOT A ROBOT" "BLUE SCREEN" "CHOMASTERED" "PIPIPI CRIES") do (
+for %%c in ("TEAL TWINTAILS" "ALREADY TAKEN" "NOT A ROBOT" "BLUE SCREEN" "NUMBER ONE" "PIPIPI CRIES") do (
   set /a "N+=1"
   if /i "%PICK%"=="n!N!" set "ARGS=-practice -overworld world2 -soulnote %%c"
 )
-if /i "%PICK%"=="notas" set ARGS=-practice -overworld world2 -inventory key:0 -notes "TEAL TWINTAILS,ALREADY TAKEN,NOT A ROBOT,BLUE SCREEN,CHOMASTERED,PIPIPI CRIES"
+if /i "%PICK%"=="notas" set ARGS=-practice -overworld world2 -inventory key:0 -notes "TEAL TWINTAILS,ALREADY TAKEN,NOT A ROBOT,BLUE SCREEN,NUMBER ONE,PIPIPI CRIES"
 
 if /i "%PICK%"=="soul" set ARGS=-practice -overworld world4 -node w4-8 -stars world4::w4-8 -notes "ALREADY TAKEN" -cards black -equip black -presong
 if /i "%PICK%"=="seis" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -raymond-seen 123 -souls-heard all"

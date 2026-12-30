@@ -3,17 +3,17 @@
 	"base": "gaster_w3",
 	"first": [
 		{
-			"text": "THIS IS WHERE EVERY PIPE\nBEGINS, KID.",
+			"text": "THIS IS WHERE EVERY PIPE\nBEGINS, KID,\nIT SEEMED FITTING.",
 			"face": "talk"
 		},
 		{
-			"text": "IT SEEMED FITTING.",
+			"text": "IT ALSO SEEMED CHEAP.",
 			"face": "goofy"
 		}
 	],
 	"return": [
 		{
-			"text": "STILL HERE.\nSTILL OPEN.",
+			"text": "STILL HERE,\nSTILL OPEN.",
 			"face": "talk"
 		},
 		{
@@ -28,16 +28,28 @@
 				{
 					"lines": [
 						{
-							"text": "THE ZERO.\nNOBODY COUNTS FROM HERE.",
+							"text": "WORLD ZERO. NOBODY\nCOUNTS FROM HERE.",
 							"face": "talk"
 						},
 						{
-							"text": "I USED TO SORT THE PIPES\nFOR HER. SHE NEVER ASKED\nWHERE THEY MET.",
+							"text": "I USED TO SORT THE PIPES\nFOR HER, SHE NEVER ASKED\nWHERE THEY MET.",
 							"face": "focus"
 						},
 						{
-							"text": "IRON BLUE WAS WARMER.\nAND IT WAS ICE.",
+							"text": "IRON BLUE WAS WARMER,\nAND IT WAS ICE.",
 							"face": "goofy"
+						},
+						{
+							"text": "I LEFT THE LAMP, THE\nTABLE AND THE GOOD\nCHAIR THERE.",
+							"face": "talk"
+						},
+						{
+							"text": "I MISS THE CHAIR.",
+							"face": "idle"
+						},
+						{
+							"text": "BUT NOBODY CAN TAKE A\nWORLD NOBODY REMEMBERS,\nSO I SLEEP WELL.",
+							"face": "focus"
 						}
 					]
 				}

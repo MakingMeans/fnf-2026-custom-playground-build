@@ -45,9 +45,9 @@ class PlatformDuel
 	/** Los colores de las estrellas y de los orbes de `platform/marisa_shots`. */
 	static final STARRY:Array<FlxColor> = [0xFFFFF060, 0xFFFF6060, 0xFF70F080, 0xFF8080FF, 0xFFFF80E0, 0xFF80E8FF];
 	static final PLANETS:Array<FlxColor> = [0xFFFF5050, 0xFF50A0FF, 0xFF60E070, 0xFFE8E840];
-	/** Sus cartas: el ataque de cada nombre de `marisad_cards` (data/game_lines.json), y con cuales sale el retrato. */
+	/** Sus cartas: el ataque de cada nombre de `marisad_cards` (data/game_lines.json). Con todas sale su retrato de fondo (el, 29/12/2026). */
 	static final CARDS:Array<Int> = [PlatformBoss.SPARK, PlatformBoss.METEOR, PlatformBoss.FINAL, PlatformBoss.BLAZE, PlatformBoss.DUST, PlatformBoss.RAY, PlatformBoss.BELT, PlatformBoss.ORBS];
-	static final PORTRAITS:Array<Int> = [PlatformBoss.SPARK, PlatformBoss.METEOR, PlatformBoss.FINAL, PlatformBoss.DUST];
+
 	/** Las hojas de los Master Spark (tools/build_platform_art.py, `marisa_shots`): largo y grueso. */
 	static inline final RAY_LONG:Int = 300;
 	static inline final RAY_THICK:Int = 46;
@@ -384,7 +384,7 @@ class PlatformDuel
 				if (ClientPrefs.data.flashing) state.cam.flash(0x88FFFFFF, 0.3);
 				for (color in [0xFFFFF060, 0xFFFFFFFF, 0xFFFFA030]) state.fx.burst(x, y - 16, color, 16, 120);
 				state.fx.dust(x, y - 10, 14, 0xFF606068, 60);
-				new FlxTimer().start(0.9, _ -> hush(false)); // y al rato, la musica otra vez
+				new FlxTimer().start(0.9, _ -> if (fight().act < PlatformBoss.LOST) hush(false)); // y al rato, la musica otra vez (vencida ya, no)
 			case 'mushroom':
 				PlatformSounds.play('smw_powerup_appears', 0.7);
 				throwing = 0.5;
@@ -528,7 +528,7 @@ class PlatformDuel
 		cardText.text = GameLines.at('marisad_cards', at);
 		cardTime = 0;
 		cardOut = -1;
-		if (!PORTRAITS.contains(attack)) return;
+
 		var colour:String = PlatformLevels.suit();
 		cut.play('marisa', colour == null || colour == '' || colour == 'black' ? null : colour);
 		stripsTime = 0;

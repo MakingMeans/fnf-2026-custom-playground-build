@@ -100,6 +100,7 @@ class GodspeedStage extends SonicStage
 		super.create();
 		Paths.forceGPUCaching = true; // fondos y personajes enormes: solo en la grafica
 		firstPlay = !PlayState.seenCutscene;
+		if (!firstPlay) play.skipCountdown = true; // StartScreen.lua: al reintentar, ni titulo ni espera
 		hudFrame = ''; // customHealthBar.lua: la barra de Psych se esconde (healthBar.hx), sin marco
 		healthDamage = 0; // HealthStuff.lua: godspeed esta en su lista negra (el rival no quita vida)
 		splashStyle = states.stages.objects.SonicSplashes.blood();
@@ -255,6 +256,11 @@ class GodspeedStage extends SonicStage
 		hbChain.scale.set(21.2, 0.8);
 		hbChain.updateHitbox();
 		flagRight = flag(960, down, true);
+		for (icon in [hud.iconBF, hud.iconOpp]) if (play.members.contains(icon)) // healthBar.hx: justo encima de las banderas
+		{
+			play.remove(icon, true);
+			play.add(icon);
+		}
 		// la barra de Psych (bg, relleno y separador del HUD del mod) invisible; los iconos y la puntuacion se quedan
 		for (part in [hud.bg, hud.playerFill, hud.opponentFill, hud.separator]) part.alpha = 0;
 
@@ -292,13 +298,13 @@ class GodspeedStage extends SonicStage
 		updatePositions(0);
 	}
 
-	/** Una pieza del HUD propio: en la camara del HUD, por debajo de los iconos y de la puntuacion. */
+	/** Una pieza del HUD propio: en la camara del HUD, por encima de las notas y de la puntuacion (el mod las anade al final de todo). */
 	function hudPart(spr:FlxSprite):FlxSprite
 	{
 		spr.cameras = [camHUD];
 		spr.antialiasing = ClientPrefs.data.antialiasing;
 		if (Curses.hudHidden()) spr.visible = false;
-		play.insert(play.members.indexOf(hud.iconBF), spr);
+		play.add(spr);
 		return spr;
 	}
 

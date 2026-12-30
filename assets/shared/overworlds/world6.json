@@ -142,8 +142,7 @@
 			"world": "",
 			"unlocked": false,
 			"unlocks": [
-				"w6-4",
-				"w6-2"
+				"w6-4"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [],
@@ -216,8 +215,7 @@
 			"world": "",
 			"unlocked": true,
 			"unlocks": [
-				"castillo",
-				"w6-3"
+				"castillo"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [
@@ -303,7 +301,8 @@
 			"unlocked": false,
 			"unlocks": [
 				"salida-norte",
-				"tuberia"
+				"tuberia",
+				"w6-2"
 			],
 			"needLevels": 0,
 			"secretUnlocks": [],
@@ -1283,7 +1282,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w6-1",
 			"secret": false,
 			"road": true,
 			"move": "swim"
@@ -1316,7 +1315,7 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
+			"unlockedBy": "w6-2",
 			"secret": false,
 			"road": true,
 			"move": "walk"
@@ -1382,9 +1381,8 @@
 			"dots": "overworld/dot",
 			"dotAnim": "idle",
 			"dotSpacing": 16,
-			"unlockedBy": "*",
-			"secret": false,
-			"secretFrom": "w6-3",
+			"unlockedBy": "w6-3",
+			"secret": true,
 			"road": true,
 			"move": "walk"
 		},

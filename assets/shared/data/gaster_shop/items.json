@@ -3,7 +3,7 @@
 		{
 			"id": "card_pocket",
 			"name": "CARD SLOT",
-			"price": 600,
+			"price": 1000,
 			"text": "ROOM FOR ONE CARD. AT LAST."
 		},
 		{
@@ -22,14 +22,14 @@
 		{
 			"id": "one_up",
 			"name": "1-UP",
-			"price": 450,
+			"price": 500,
 			"text": "LOSE, AND COME BACK. ONCE.",
 			"stars": 30
 		},
 		{
 			"id": "p_balloon",
 			"name": "P-BALLOON",
-			"price": 300,
+			"price": 250,
 			"text": "FLY TO ANY OPEN LEVEL."
 		},
 		{
@@ -71,15 +71,8 @@
 		{
 			"id": "skull",
 			"name": "SKULL",
-			"price": 300,
-			"text": "DOUBLE DAMAGE, DOUBLE EXP.",
-			"shop": "gaster_w3"
-		},
-		{
-			"id": "steam_sale",
-			"name": "STEAM SALE",
-			"price": 500,
-			"text": "YOUR NEXT PURCHASE COSTS HALF.",
+			"price": 200,
+			"text": "4 TIMES THE DAMAGE, DOUBLE EXP.",
 			"shop": "gaster_w3"
 		},
 		{
@@ -104,7 +97,7 @@
 		{
 			"id": "p_switch",
 			"name": "P-SWITCH",
-			"price": 250,
+			"price": 350,
 			"text": "EXP FOR NOTES AFTER A MISS.",
 			"shop": "gaster_w5"
 		},
@@ -123,41 +116,27 @@
 			"id": "twitter_old",
 			"name": "OLD TWITTER",
 			"price": 250,
-			"text": "20 EXP FOR EVERY 140 NOTES.",
-			"shop": "gaster_w5"
-		},
-		{
-			"id": "plan_c",
-			"name": "PLAN C",
-			"price": 400,
-			"text": "30 SAFE SECONDS. THEN, NO MISSES.",
-			"shop": "gaster_w5"
-		},
-		{
-			"id": "r_key",
-			"name": "R KEY",
-			"price": 600,
-			"text": "WIN, AND KEEP WHAT YOU USED.",
+			"text": "20 EXP FOR EVERY 100 NOTES.",
 			"shop": "gaster_w5"
 		},
 		{
 			"id": "green_berry",
 			"name": "GREEN BERRY",
-			"price": 150,
-			"text": "20 MORE EXP.",
+			"price": 550,
+			"text": "YOUR FIRST 15 BAD NOTES TURN SICK!",
 			"shop": "gaster_w6"
 		},
 		{
 			"id": "pink_berry",
 			"name": "PINK BERRY",
-			"price": 120,
-			"text": "EXP FOR YOUR BEST COMBO.",
+			"price": 800,
+			"text": "2% MORE ACCURACY.",
 			"shop": "gaster_w6"
 		},
 		{
 			"id": "two_faced_coin",
 			"name": "TWO-FACED COIN",
-			"price": 300,
+			"price": 200,
 			"text": "DOUBLE EXP, OR NOTHING.",
 			"shop": "gaster_w6"
 		},
@@ -171,29 +150,22 @@
 		{
 			"id": "question_block",
 			"name": "? BLOCK",
-			"price": 200,
+			"price": 500,
 			"text": "SOMETHING IS INSIDE.",
 			"shop": "gaster_w6",
 			"stars": 35
 		},
 		{
-			"id": "diplopia",
-			"name": "DIPLOPIA",
-			"price": 800,
-			"text": "COPIES AN ITEM YOU CARRY.",
-			"shop": "gaster_w6"
-		},
-		{
 			"id": "energy_drink",
 			"name": "ENERGY DRINK",
-			"price": 350,
+			"price": 280,
 			"text": "START WITH FULL HEALTH.",
 			"shop": "gaster_w8"
 		},
 		{
 			"id": "fire_flower",
 			"name": "FIRE FLOWER",
-			"price": 350,
+			"price": 270,
 			"text": "SICK! HEALS TWICE AS MUCH.",
 			"shop": "gaster_w8",
 			"stars": 60,
@@ -204,14 +176,14 @@
 		{
 			"id": "cape_feather",
 			"name": "CAPE FEATHER",
-			"price": 300,
+			"price": 350,
 			"text": "LET GO OF LONG NOTES EARLY.",
 			"shop": "gaster_w8"
 		},
 		{
 			"id": "note_block",
 			"name": "NOTE BLOCK",
-			"price": 250,
+			"price": 330,
 			"text": "MISSES DON'T BREAK THE COMBO.",
 			"shop": "gaster_w8",
 			"stars": 50
@@ -219,14 +191,14 @@
 		{
 			"id": "lucky_penny",
 			"name": "LUCKY PENNY",
-			"price": 250,
+			"price": 175,
 			"text": "10% MORE EXP.",
 			"shop": "gaster_w8"
 		},
 		{
 			"id": "gold_coin",
 			"name": "GOLD COIN",
-			"price": 500,
+			"price": 285,
 			"text": "25% MORE EXP.",
 			"shop": "gaster_w8"
 		},
@@ -247,7 +219,7 @@
 		{
 			"id": "star_shard",
 			"name": "STAR SHARD",
-			"price": 2000,
+			"price": 1000,
 			"text": "ONE MORE STAR POWER.",
 			"stars": 90
 		},
@@ -256,7 +228,7 @@
 			"name": "SPELL BOOKMARK",
 			"price": 1200,
 			"text": "RETRY A CASTLE FROM ITS BOSS.",
-			"shop": "gaster_w3"
+			"shop": "gaster_w6"
 		},
 		{
 			"id": "outfit_reimu_blue",

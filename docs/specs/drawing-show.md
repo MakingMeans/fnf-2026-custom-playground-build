@@ -1,10 +1,10 @@
 # El teatro de MariSAD (W14)
 
-> Estado: hecho y en el mapa, pendiente de la prueba del usuario · Última revisión: 28/12/2026
+> Estado: hecho y en el mapa, pendiente de la prueba del usuario · Última revisión: 30/12/2026
 > Diseño, números y lo que decidió él: `docs/PLAN_DIBUJO_MARISAD.md`
 
 De Ballistic a Mesmerizer, MariSAD cae del cielo, le dice a BF dónde ponerse y le cae un rayo. Despierta en una cápsula de cristal, en un teatro con público, y tiene que acabar **los 38 dibujos** de la
-mecánica con un 90 % o más. Cada fallo son 40 estrellas del contador, que Buggy se bebe por una cuerda.
+mecánica. Con un 90 % o más no pasa nada; por debajo, cuanto peor la nota, más estrellas del contador se bebe Buggy por una cuerda.
 
 ## Archivos
 
@@ -17,7 +17,7 @@ mecánica con un 90 % o más. Cada fallo son 40 estrellas del contador, que Bugg
 | `source/objects/show/ShowStage.hx`, `ShowHud.hx` | La sala (a ×3) con todos los personajes; el contador, la nota y las frases cortas |
 | `source/objects/show/ShowCrowd.hx` | El público: cada uno con su ritmo y sus posturas, todos de un solo atlas (`crowd`) |
 | `source/states/stages/objects/SketchSheet.hx` | La hoja, el lápiz y la nota: **la misma pieza que usan las canciones** (`SketchPages`) |
-| `assets/shared/data/drawing_show.json` | `cost` (40), `pass` (90), `pad` (1,5: lo que se alarga el tiempo con mando) y `acts`: los dibujos de cada acto, con sus segundos |
+| `assets/shared/data/drawing_show.json` | `tiers` (lo que quita cada nota), `pad` (1,5: lo que se alarga el tiempo con mando) y `acts`: los dibujos de cada acto, con sus segundos, de menos a más que dibujar |
 | `assets/shared/data/raymond/drawing.json` | Todo lo que dicen. Se edita en `dialogos.bat` |
 | `tools/build_show.py` | Hace `images/raymond/show/`, `images/overworld/events/marisad_map*.png` y los sonidos `raymond/show/` desde `art/raymond/show/` |
 | `tools/story_music.py` | Sus músicas, con el bucle cosido (`SEAMS`): `raymond/show_before` (la del hub de *Power Star Archives*, `Floor1`) y `raymond/show` (*CACO_PHONY*, de su carpeta `musica-caco-phony-y-2much2bear`), con su parte final aparte, `raymond/show_end` |
@@ -31,7 +31,10 @@ mecánica con un 90 % o más. Cada fallo son 40 estrellas del contador, que Bugg
 
 - **Las órdenes**: izquierda, abajo, un poco arriba y un poco al frente, con las teclas del mapa. A los tres segundos sin moverse, una flecha dice hacia dónde. Desde la segunda vez, solo hay que llegar a la cruz.
 - **El desafío**: cuatro actos (10, 10, 9 y 9 dibujos). Cada hoja tiene su tiempo; ESPACIO la entrega antes y, al acabarse, se entrega sola. La nota es la de las canciones.
-- **Fallo** (menos de 90): 40 estrellas menos, **solo del contador** (él, 28/12). Las estrellas de verdad no cambian.
+- **Lo que quita cada nota** (él, 29/12; hasta entonces, 40 todo lo que no llegara a 90): 90 o más, nada; 80, **10**; 70, **20**; 60, **30**; menos de 60, **40**. **Solo del contador** (él, 28/12): las estrellas de verdad no cambian. La tabla está a la derecha mientras se dibuja, y la nota cae en su fila.
+- Buggy bebe un trago por cada 5 estrellas. Con 10 suena más flojo, nadie da un bote y no hay comentario; con 40, como siempre.
+- **La nota mide la precisión** (él, 29/12: «en el 90 % de los casos no te sale por encima de 90 a menos que lo hagas regular»): las reglas, en `song-sections.md`, «Hojas de dibujo». Es la misma en las canciones; allí lo que cuesta fallar no cambió (se aprueba con 60).
+- Los comentarios van con la nota: menos de 60, tres; 60, 70, 80 y 90, uno cada uno, y otro desde 97 (`drawing_grade`).
 - **A cero**: Raymond llama a Buggy, que ataca, y sale `ending4`, el final de perder Star Gamble. BF vuelve a Ballistic con el camino por pasar. **Se repite desde el principio** y ellas lo comentan.
 - **Al ganar**: Buggy no puede con tanto Star Power y la cápsula revienta. BF aparece ya en Mesmerizer, con el camino libre para siempre.
 - **El público no para nunca** (él, 28/12): 63 Toads y Koopas, cada uno con su desfase, su ritmo y su orden de posturas, y un botecito de un píxel en cada tiempo. Van más tranquilos mientras se dibuja (`calm`) y saltan al acertar, al fallar, entre actos y al ganar (`cheer`, que se contagia de uno a otro). Solo los para la pausa.
@@ -54,7 +57,7 @@ mecánica con un 90 % o más. Cada fallo son 40 estrellas del contador, que Bugg
 
 ## Cómo se prueba
 
-- `-raymond show -mute`, con los `-show-…` de `docs/guides/testing.md`. Con el bot: `-show-auto -show-fast`, y `-show-fail 3,7` para que falle esas.
+- `-raymond show -mute`, con los `-show-…` de `docs/guides/testing.md`. Con el bot: `-show-auto -show-fast`, y `-show-fail 3:85,7` para que saque un 85 en la tercera y suspenda la séptima.
 - El evento: `-overworld world14 -event w14-show -mute`; BF anda y obedece solo.
 - A mano: `raymond-escenas.bat`, `s1` a `s6`, o `eventos.bat teatro`. No tocan su partida.
 
@@ -66,3 +69,4 @@ mecánica con un 90 % o más. Cada fallo son 40 estrellas del contador, que Bugg
 | 28/12/2026 | El público, siempre en movimiento y cada uno a su ritmo |
 | 28/12/2026 | Dos músicas, la risa de Buggy en cada fallo, Raymond quemada al ganar y MariSAD de pie |
 | 29/12/2026 | *CACO_PHONY* en el desafío (él), con el bucle de estribillo a estribillo y su parte final en el cierre |
+| 30/12/2026 | Los mismos 38 dibujos, cada uno con una sola zona roja, grande y seguida (él); nota más exigente; de 10 a 40 estrellas según la nota; BF pisa el suelo al ganar |

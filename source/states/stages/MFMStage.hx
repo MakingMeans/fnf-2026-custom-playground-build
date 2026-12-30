@@ -12,6 +12,7 @@ import shaders.ErrorHandledShader.ErrorHandledRuntimeShader;
 import shaders.RainShader;
 import states.stages.objects.BorderFlames;
 import states.stages.objects.CinemaBars;
+import states.stages.objects.GhostNotes;
 
 /**
  * Mid-Fight Masses: Repented (V-Slice, API 0.6.3, de st4rcannon y GENZU): Casanova, Parish, Worship, Zavodila y Gospel
@@ -57,6 +58,10 @@ class MFMStage extends VSliceStage
 	// ---- borde rojo (churchDeath)
 	var rimChars:Array<Character>;
 	var rimShaders:Array<ErrorHandledRuntimeShader>;
+
+	/** Zavodila (30/12/2026, el usuario): los dos efectos de Crucify (DDTOStage), una nota de cada tres se borra a mitad de camino y pulsar sin nota quita. */
+	static inline final EMPTY_PRESS:Float = 0.05;
+	var ghosts:GhostNotes;
 
 	/** Gospel (W4, 23/12/2026): llamas en los bordes, mas altas cuanta menos vida. */
 	var flames:BorderFlames;
@@ -229,6 +234,7 @@ class MFMStage extends VSliceStage
 			addRim(dad, 135, 0.3);
 		}
 		if (songName == 'gospel') flames = new BorderFlames(play);
+		if (songName == 'zavodila') ghosts = new GhostNotes(play, 3, note -> note.badNote || note.blockColor.length > 0);
 		if (CINEMA.exists(songName)) cinema = new CinemaBars(play, CINEMA.get(songName), cam -> insertCamera(cam, camGame));
 	}
 
@@ -286,6 +292,7 @@ class MFMStage extends VSliceStage
 	{
 		super.updatePost(elapsed);
 		if (flames != null) flames.update(elapsed);
+		if (ghosts != null) ghosts.update(elapsed);
 		if (cinema != null) cinema.update();
 		if (mists.length > 1)
 		{
@@ -305,6 +312,14 @@ class MFMStage extends VSliceStage
 		for (i in 0...rimChars.length) updateRim(rimChars[i], rimShaders[i]);
 		if (dad != null && dad.curCharacter == 'mfm-sarvente-demon')
 			dad.y = -1000 + Math.sin(Conductor.songPosition / 1000) * 100;
+	}
+
+	/** Zavodila: pulsar sin nota quita vida, como en Crucify. */
+	override function ghostTap(direction:Int)
+	{
+		if (ghosts == null || play.cpuControlled || !ClientPrefs.data.ghostTapping) return; // sin ghost tapping ya lo cobra el juego
+		play.health -= EMPTY_PRESS * play.healthLoss;
+		FlxG.sound.play(Paths.soundRandom('missnote', 1, 3), 0.25);
 	}
 
 	override function destroy()

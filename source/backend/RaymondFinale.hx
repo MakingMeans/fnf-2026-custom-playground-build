@@ -112,6 +112,7 @@ class RaymondFinale
 	public static function badEnding(ending:Int):Bool
 	{
 		Raymond.count('raymondBad$ending');
+		Raymond.mood = 'happy'; // su cara en el icono, desde la proxima vez que se abra el juego
 		if (ending > 3) return false; // los secretos no tocan por donde va lo demas
 		var trick:Bool = comeBack != null;
 		step = comeBack;
@@ -162,9 +163,46 @@ class RaymondFinale
 				&& OverworldData.raymondStar(node) != null && survived(world, node));
 		});
 
+	// ------------------------------------------------------------------ el camino que marca ella en el mapa
+
+	/** Tras caer en la pagina de su tienda (backend/PlayerActs), el mapa se abre con el camino a su castillo puesto: Broken Reality o, si ya se le ha sobrevivido, Unbeatable. */
+	public static function markRoad()
+	{
+		FlxG.save.data.raymondRoad = hasSurvived() ? LAST_FIGHT : FIRST_FIGHT;
+		FlxG.save.flush();
+	}
+
+	public static function dropRoad()
+	{
+		if (FlxG.save.data.raymondRoad == null) return;
+		FlxG.save.data.raymondRoad = null;
+		FlxG.save.flush();
+	}
+
+	/** Adonde lleva ese camino, o null. Se borra solo al sobrevivirle alli, al ver el final bueno, al llegar o al quitarlo en el mapa. */
+	public static function road():{world:String, node:OverworldNodeFile}
+	{
+		var song:String = FlxG.save.data.raymondRoad;
+		if (song == null) return null;
+		if (ended || song == FIRST_FIGHT && hasSurvived())
+		{
+			dropRoad();
+			return null;
+		}
+		for (world in OverworldData.listWorlds())
+		{
+			if (world.startsWith('zz_')) continue;
+			var file = OverworldData.loadCached(world);
+			if (file == null) continue;
+			for (node in file.nodes) if (node.song != null && Paths.formatToSongPath(node.song) == song) return {world: world, node: node};
+		}
+		return null;
+	}
+
 	/** Ha sobrevivido: la mision de su nodo, este donde este. */
 	public static function survive()
 	{
+		Raymond.mood = 'angry';
 		for (world in OverworldData.listWorlds())
 		{
 			if (world.startsWith('zz_') && world != states.OverworldState.curWorld) continue; // copias de prueba
@@ -189,8 +227,10 @@ class RaymondFinale
 	/** A la escena que toca. Sin nada a medias (repetir el final ya visto), desde el codigo. */
 	public static function open(?scene:String)
 	{
-		returning = FlxG.save.data.raymondParked == true;
-		FlxG.save.data.raymondParked = false;
+		// los finales secretos no tocan lo que ella tuviera esperando en un nodo: al acabar sigue alli (`afterCredits`)
+		var aside:Bool = scene != null && ['cursed', 'ending4', 'ending5'].contains(scene);
+		returning = !aside && FlxG.save.data.raymondParked == true;
+		if (!aside) FlxG.save.data.raymondParked = false;
 		FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
 		if (FlxG.sound.music != null) FlxG.sound.music.stop();
 		MusicBeatState.switchState(scene0(scene != null ? scene : step != null ? step : 'code'));

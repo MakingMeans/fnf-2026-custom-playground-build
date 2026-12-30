@@ -56,11 +56,25 @@
 			{"who": "boss", "face": "determined", "text": "Certainly. How much of it do you have left?"}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "I stopped time to check, and yes, I still lost"},
+			{"who": "player", "face": "confused", "text": "How long did you stop it for?"},
+			{"who": "boss", "face": "neutral", "text": "Long enough to sweep up, change the curtains and cry a little"},
+			{"who": "player", "face": "happy", "text": "The curtains are nice, actually"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "You may pass, the bill for the hole is in your left pocket"},
+			{"who": "player", "face": "confused", "text": "I ain't got a left pocket"},
+			{"who": "boss", "face": "confident", "text": "You do now, I sewed it during the fight"},
+			{"who": "player", "face": "happy", "text": "...Huh, that's a real good pocket, ze"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 340, "time": 30, "drift": 56, "every": 2.5, "moveAt": 1.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_KNIVES", "SH5_SECONDS"]},
-		{"bar": 0, "name": "Time Sign \"Tea Is Served at No O'Clock\"", "hp": 370, "time": 38, "drift": 48, "every": 4.4, "moveAt": 3.0, "stop": {"every": 4.4, "at": 1.6, "time": 1.25, "patterns": ["SH5_PLACED_0", "SH5_PLACED_1", "SH5_PLACED_2"]}, "keep": true, "drops": {"point": 4}, "patterns": ["SH5_STOPPED", "SH5_RESUMED", "SH5_STEAM"]},
+		{"bar": 0, "name": "Time Sign \"Tea Is Served at No O'Clock\"", "hp": 370, "time": 38, "drift": 48, "every": 4.4, "moveAt": 3.0, "stop": {"every": 4.4, "at": 1.6, "time": 1.25, "patterns": ["SH5_PLACED_0", "SH5_PLACED_1", "SH5_PLACED_2"]}, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH5_STOPPED", "SH5_RESUMED", "SH5_STEAM"]},
 		{"bar": 1, "hp": 350, "time": 30, "drift": 50, "every": 3.08, "moveAt": 2.5, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_SIDES", "SH5_THROW"]},
 		{"bar": 1, "name": "Time Sign \"Dusting the Same Shelf Twice\"", "hp": 370, "time": 34, "drift": 46, "every": 3.4, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH5_DUST", "SH5_POLISH"]},
-		{"bar": 2, "name": "Maid Sign \"Silver Service for Two Hundred\"", "hp": 430, "time": 42, "drift": 50, "every": 3.11, "moveAt": 2.2, "stop": {"every": 6.22, "at": 2.6, "time": 1.2, "hop": 62, "patterns": ["SH5_TABLE_0", "SH5_TABLE_1", "SH5_TABLE_2"]}, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH5_SILVER", "SH5_CLOCKS"]}
+		{"bar": 2, "name": "Maid Sign \"Silver Service for Two Hundred\"", "hp": 430, "time": 42, "drift": 50, "every": 3.11, "moveAt": 2.2, "stop": {"every": 6.22, "at": 2.6, "time": 1.2, "hop": 62, "patterns": ["SH5_TABLE_0", "SH5_TABLE_1", "SH5_TABLE_2"]}, "keep": true, "drops": {"point": 6}, "patterns": ["SH5_SILVER", "SH5_CLOCKS"]}
 	]
 }

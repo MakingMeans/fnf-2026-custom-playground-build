@@ -311,7 +311,7 @@ class TrickOrTroubleStage extends BikiniStage
 					FlxG.sound.play(Paths.sound('bikini/semaforo'));
 				case 14: // DODGE_STEP
 					canDodge = true;
-					dodgeTimer = DODGE_TIME;
+					dodgeTimer = DODGE_TIME * play.spaceMargin();
 					if (dodgeHint != null) dodgeHintNow();
 				case 16:
 					FlxG.sound.play(Paths.sound('bikini/naiu'));

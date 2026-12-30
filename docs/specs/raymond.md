@@ -55,7 +55,7 @@ con el pico en −5 dB): `squeak` al moverse o decir que no, `select` al elegir,
 | 6 | Todo o nada hecho | Lo comenta y va a Killbind |
 | 7 | Killbind perdida | Se ríe y da el susto |
 | 8 | Susto dado: título, icono y portada nuevos | Habla sobre negro |
-| 9 | Acabada | La charla de un castillo, si quedó a medias; si no, **siempre** una visita y después la intro (él, 27/12/2026; antes, una de cada cuatro). Abajo, «Girls are now playing...» con el yin-yang de Reimu de Touhou 11 dando vueltas (`raymond/orb.png`) |
+| 9 | Acabada | La charla de un castillo, si quedó a medias; si no, **siempre** una visita y después la intro (él, 27/12/2026; antes, una de cada cuatro). **Con un encuentro de archivos pendiente, ella no sale** (él, 30/12/2026): sale el encuentro, y lo suyo queda para la vez siguiente. Abajo, «Girls are now playing...» con el yin-yang de Reimu de Touhou 11 dando vueltas (`raymond/orb.png`) |
 
 - `Raymond.due()` lo decide en `TitleState`, una sola vez por arranque. El aviso de luces parpadeantes de Psych sale antes que ella en una instalación nueva.
 - «Reimu», «Raymond» y «Gaster» (y sus nombres enteros; el de Gaster, también «Alabaster») cierran el juego en el acto. Se guarda solo cuál fue, para comentarlo al volver.
@@ -105,12 +105,33 @@ Su risa solo suena cuando su dibujo no está en pantalla, y el pitido de sus fra
 
 ## El título y el icono
 
-- Antes del susto, el `.exe` lleva el icono de FNF (`art/icons/`); el 夜 está en `art/icons/night/`.
+- Antes del susto, el `.exe` lleva el icono de FNF (`art/icons/`), BF. Después, **la cara de ella, según lo último que haya pasado** (él, 30/12/2026; antes, el 夜, que sigue en `art/icons/night/` y en `OfferingBox.exe`):
+
+  | Cara | Desde cuándo |
+  |---|---|
+  | `neutral` | El susto |
+  | `happy` | Un final malo (los tres de siempre y los dos secretos) |
+  | `angry` | Se aguanta su batalla de Broken Reality |
+  | `scared` | Su tramo final, cuando le llega el código |
+  | `crazy` | Al ganarle la última batalla, antes de You Are |
+  | `ko` | El final bueno |
+
+  La pone `Raymond.mood` (`raymondMood` en la partida) y se ve **la siguiente vez que se abre el juego**. Los `.ico`, con todos los tamaños de 16 a 256 px, los hace `python -I tools/build_raymond.py iconos` en `data/raymond/icon_*.ico`; la ventana lleva el suyo entero (`Native.windowIcon`), así que la barra de título y la de tareas usan cada una su tamaño.
 - Tras el susto, `Raymond.redecorate()` copia el `.exe`, le pone el icono nuevo a la copia, renombra el que está abierto a `.old`, pone la copia en su sitio, la abre y cierra este **en el acto** (`Native.quit`). Al arrancar se borra el `.old`.
 - **No cambiarlo por `Sys.exit`**: tarda en cerrarse y, en debug, la copia nueva se conecta al puerto de depuración (6972) de la vieja y se queda esperándola, sin ventana. Era el fallo de «no se volvió a abrir» del 24/12/2026.
 - Si algo falla, el juego sigue abierto y cambia solo la ventana.
 - Un `.exe` recién compilado vuelve a traer el icono de FNF: al arrancar, `Raymond.boot()` lo cambia sin cerrarse si la partida ya pasó el susto. Con una partida nueva, al revés.
 - El título de la ventana pasa a «FNF 2027 Raymonds Revenge» y la portada, a «♪ Raymonds Revenge 2027».
+
+## Su página no la apaga (él, 30/12/2026)
+
+Quien escribe el código de la Shutdown Note en la página de `OfferingBox.exe` antes de tiempo ve acabar el escaneo y fallar. Entonces **sale ella en el juego**, que la página nunca ha servido para eso, que ha caído, y **le marca en el mapa el camino** al castillo de Broken Reality; si ya se superó, a Unbeatable.
+
+- Sale al volver al mapa, nunca en mitad de una canción, y no antes de 5 s para que dé tiempo a leer el fallo. Su programa se cierra solo.
+- Escenas `code_page` (antes de aguantar su batalla) y `code_page_late` (después), en `acts.json`: una vez cada una.
+- El camino (`RaymondFinale.markRoad`, `raymondRoad` en la partida) sale cada vez que se abre el mapa hasta llegar, aguantar su batalla, el final bueno o quitarlo con BACK (`world-map.md`).
+- Después de Unbeatable, su web funciona como siempre (`offering-box.md`).
+- Si la página se abrió en un navegador (sin WebView2) el juego no se entera, y no hay escena.
 
 ## Las charlas de los castillos
 
@@ -121,6 +142,7 @@ el jugador y deja un txt en `VERY_IMPORTANT_STUFF`. Los textos, en `script.json`
 finales se llevan, se hagan en el orden que se hagan, y `{PLACE}` dice de cuál viene. Ninguna frase se repite de una charla a otra, y ella no da pistas: ni de los rezos, ni de los finales, ni de cuántas estrellas hacen falta.
 
 - **Y algo del castillo que se acaba de ganar** (28/12/2026, suyo): entre lo de siempre y la despedida, las frases de `castle_at_world<mundo>`, aquí sí por mundo (`RaymondCastles.withPlace`). Catorce, de ejemplo.
+- **En la segunda charla, por qué hay danmakus y de dónde salen las de Touhou** (él, 30/12/2026; pedido 215): `castle_touhou`, detrás de lo del castillo (`RaymondCastles.TOUHOU`). A ella le gusta Touhou, las pidió todas y Tetoling les hizo la cara; cada puerta necesita una forma de pasar porque es la regla de Alex; y dos de ellas, la bruja y la de rojo, se pusieron del lado del jugador. Tetoling lo cuenta por su lado en «The castle girls».
 - El mundo queda apuntado (`raymondCastle`) hasta que acaba la charla: si se cierra el juego, sale al volver a abrirlo. Los ya hechos, en `raymondChats`.
 - Cada txt presume de algo del PC, y el de W14 lo junta todo: cosas en el escritorio (W1), GB libres (W2), pantalla (W3), horas encendido (W4), núcleos y RAM (W5), Descargas (W6), batería (W7), nombre (W8), Imágenes (W9), papelera (W10),
   días de Windows (W11), procesos (W12) y nombre del equipo (W13).
@@ -212,7 +234,7 @@ escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo q
 - **Como ya cumplía, no repite la canción** (lo puse yo): la escena espera en el nodo, con la opción RAYMOND del menú previo (`raymondParked`), y al volver tiene frases propias (`survive_back`, `code_back`,
   `talk_back`). En los finales malos de siempre sigue habiendo que ganar otra vez la canción.
 - No se puede tener los cuatro key items sin haber pasado por el final 1: el Yin-Yang Orb está en el Lost World, que se abre al sobrevivir.
-- **Dos finales malos secretos** (él, 25/12/2026), que no cuentan para lo anterior: `ending4`, rendirse en Star Gamble (`star-gamble.md`) o quedarse sin estrellas en el teatro de MariSAD (`drawing-show.md`), y `ending5`, llegar a Broken Reality con una maldición (`curses.md`).
+- **Dos finales malos secretos** (él, 25/12/2026), que no cuentan para lo anterior ni tocan la escena que ella tuviera esperando en un nodo (`RaymondFinale.open`, arreglado el 30/12/2026): `ending4`, rendirse en Star Gamble (`star-gamble.md`) o quedarse sin estrellas en el teatro de MariSAD (`drawing-show.md`), y `ending5`, llegar a Broken Reality con una maldición (`curses.md`). Desde el 30/12/2026 (él) no salta al pulsar ENTER en el nodo: antes se abre el menú previo con su aviso, y es al confirmar (`pre-song-menu.md`).
 - **END TASK borra a las cinco**: la lista de tareas las cierra una a una (Alabaster, Infemme, Tetoling, Spongephanes), y la de Raymond se queda en «ONE SONG LEFT» hasta Daisuki.
 
 
@@ -285,3 +307,5 @@ una canción con ella; `inv`, `pre` y `rezar`, el inventario, el menú previo y 
 - `-raymond-swap`: con la escena `scare`, cambia de verdad el icono del `.exe` de debug y lo vuelve a abrir. La segunda vez, como la partida de prueba no ha pasado el susto, lo devuelve al de antes.
 
 `-raymond` cuenta siempre como prueba: la partida es una copia en memoria, los archivos van a `raymond_test/` junto al `.exe`, no se abre el navegador y no se toca el icono. Con `-mute`, además, sin sonido.
+- `-visits`: Raymond sale en este arranque como si le tocara la visita. Con `-title -files -file-chat "tetoling>femme"`, la prueba de que gana el encuentro.
+- `-raymond-phase 9 -overworld <mundo> -act code_page`: la escena de su página que no la apaga, y el mapa con el camino marcado.

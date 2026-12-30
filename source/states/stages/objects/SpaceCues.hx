@@ -32,8 +32,8 @@ class SpaceCues
 	var help:FlxText;
 	static var noDodge:Bool = Sys.args().contains('-nododge');
 
-	/** `times`: cuando sale cada aviso, en ms de cancion. `verb`: lo que dice la ayuda (PRESS [SPACE] TO ...). */
-	public function new(play:PlayState, times:Array<Float>, verb:String, helpY:Float, asSpace:Bool = false)
+	/** `times`: cuando sale cada aviso, en ms de cancion. `prompt`: lo que dice la ayuda, en `song_prompts` (PRESS [SPACE] TO ...). */
+	public function new(play:PlayState, times:Array<Float>, prompt:Int, helpY:Float, asSpace:Bool = false)
 	{
 		this.play = play;
 		this.times = times;
@@ -42,7 +42,7 @@ class SpaceCues
 		if (asSpace) play.spaceMisses = 0;
 		else play.attackHits = Std.int(Math.max(0, play.attackHits));
 		Paths.sound('qt/alert');
-		help = new FlxText(0, helpY, FlxG.width, 'PRESS [${InputFormatter.actionName("dodge").toUpperCase()}] $verb', 34);
+		help = new FlxText(0, helpY, FlxG.width, backend.GameLines.at('song_prompts', prompt, ['KEY' => InputFormatter.actionName('dodge').toUpperCase()]), 34);
 		help.setFormat(Paths.font('vcr.ttf'), 34, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		help.borderSize = 3;
 		help.cameras = [play.camOther];

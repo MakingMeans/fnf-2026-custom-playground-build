@@ -195,6 +195,7 @@ class TetolingSkin extends ShopSkin
 		if (id == null) return;
 		art(page, 'plate', 960, 340);
 		if (picture(page, id, 1045, 425, 110) == null) label(page, 1045, 425, '?', FONT, 80, RED, 'm');
+		rank(page, id, 1045, 352, FONT, 24);
 		if (facts == null) return;
 		var y:Float = 528;
 		for (fact in facts)

@@ -209,6 +209,7 @@
 		["", "...It's mine now. So why can you still move?", "", "soul_red"],
 		["", "The others before you stopped choosing and surrendered. But you still fight..."],
 		["", "Your soul. It's red. There's something in that... DETERMINATION, right? I've heard of it before."],
+		["", "I don't know how to claim a red one... yet."],
 		["", "But it doesn't matter. Look.", "", "soul_six"],
 		["", "Six people opened this before you. Six colors. They all held on, too."],
 		["", "And one day each of them got tired, and bowed down to me.", "creepy"],
@@ -244,7 +245,7 @@
 		["fedup", "\"The six seven guy.\" The man who made this wanted us to call him THAT. His name is Alex."],
 		["puzzled", "Why do you talk to the shopkeepers? They only want your money. I already HAVE yours."],
 		["neutral", "The boy with the microphone waves at nobody when you're gone."],
-		["innocent", "I tried to play the songs while you were out. I'm better. 100% accuracy."],
+		["innocent", "I tried to play the songs while you were out, 100% accuracy. It said \"thank you, staff\"."],
 		["smug", "You blinked eleven times while this was loading."]
 	],
 	"visit_days": [
@@ -368,6 +369,8 @@
 		["neutral", "Oh, one thing!"],
 		["fedup", "There's another one like me in here, you know. He sells junk and he stares."],
 		["angry", "He can't stand me. Good. I took almost everything he had."],
+		["neutral", "He locked your card up, you know, so you'd be safe from me."],
+		["mocking", "And you read it to me ANYWAY. I think about that a lot."],
 		["neutral", "...Anyway. I looked for a photo of you while I waited."],
 		["worried", "I'm not in any of your pictures. Not ONE.", "", "note"],
 		["shocked", "That makes me very sad D:"]
@@ -411,49 +414,54 @@
 		["confident", "Read it slowly, {PLAYER}. I enjoyed writing it.", "", "note"],
 		["sinister", "Because maybe it's your last chance to read it all.", "creepy"]
 	],
+	"castle_touhou": [
+		["confident", "And don't give me that look. I like Touhou, okay? So I asked for all of them, and Tetoling did the faces."],
+		["neutral", "Every door needs a way in, his rule, not mine, so I picked the most annoying one."],
+		["fedup", "Two of them went and took your side, the witch and the red one, and I'm not mad. I'm NOT."]
+	],
 	"castle_at_world1": [
 		["mocking", "The frog goddess thinks that shrine is hers. Cute."]
 	],
 	"castle_at_world2": [
-		["smug", "Satori read my mind once. She asked to be moved to another world."]
+		["smug", "Satori read my mind once, and then she asked to be moved to another world."]
 	],
 	"castle_at_world3": [
 		["mocking", "You beat Cirno. CIRNO. Do you want a star?"],
 		["happy", "She's telling everyone she won, by the way."]
 	],
 	"castle_at_world4": [
-		["grin", "The cat with the cart asked if she could keep you. I told her to get in line."]
+		["grin", "The cat with the cart asked if she could keep you, and I told her to get in line."]
 	],
 	"castle_at_world5": [
-		["confident", "The maid stopped time to clean before you got there. You still left footprints."]
+		["confident", "The maid stopped time to clean before you got there, and you STILL left footprints."]
 	],
 	"castle_at_world6": [
-		["puzzled", "The girl with the two swords is scared of ghosts. She's HALF ghost. I didn't even write that."]
+		["puzzled", "The girl with the two swords is scared of ghosts, and she's HALF ghost! I didn't even write that."]
 	],
 	"castle_at_world7": [
 		["neutral", "Alice makes her own dolls so she never has to be alone."],
 		["angry", "...What? Why are you looking at me like that?"]
 	],
 	"castle_at_world8": [
-		["smug", "The kappa offered to fix your computer. I told her it's not broken. It's occupied."]
+		["smug", "The kappa offered to fix your computer, but I told her it's not broken, it's occupied."]
 	],
 	"castle_at_world9": [
-		["happy", "Aya took pictures of the whole fight. You're on the front page tomorrow. Bad angle."]
+		["happy", "Aya took pictures of the whole fight, so you're on the front page tomorrow. Bad angle, by the way."]
 	],
 	"castle_at_world10": [
-		["mocking", "That one says miracles are her job. So where was hers?"]
+		["mocking", "That one says miracles are her job, so... where was hers?"]
 	],
 	"castle_at_world11": [
 		["innocent", "You're lucky the pink ghost had lunch first."]
 	],
 	"castle_at_world12": [
-		["neutral", "The princess never leaves her room and hates visitors. ...I respect that."]
+		["neutral", "The princess never leaves her room and hates visitors, and honestly... I respect that."]
 	],
 	"castle_at_world13": [
-		["angry", "You turned off a nuclear bird. In MY valley. Do you know how cold it's going to get in here?"]
+		["angry", "You turned off a nuclear bird, in MY valley! Do you have any idea what one of those costs?"]
 	],
 	"castle_at_world14": [
-		["puzzled", "The little vampire says she saw your fate. She wouldn't tell me what it was. She just laughed."]
+		["puzzled", "The little vampire says she saw your fate, and she wouldn't tell me what it was, she just laughed."]
 	],
 	"castle_closed": [
 		["angry", "As I was saying, before you CLOSED me in the middle of it:"]
@@ -636,7 +644,7 @@
 		"{DESKTOP} things on the desktop. {DOWNLOADS} in Downloads. {BIN} in the bin.",
 		"Awake for {UPTIME}. It's {TIME}.",
 		"{CASTLES} of my castles, broken. By you.",
-		"{STARS} star power.",
+		"{STARS} STAR POWER.",
 		"",
 		"That last one is the only number on this list I don't like. It's time to address our little unfinished business.",
 		"",
@@ -763,12 +771,12 @@
 	"song": [
 		["defeated", "...You shot me. With my own bullets. In my own house."],
 		["neutral", "Okay. No more bullets. No more fake cards."],
-		["neutral", "One song. The first time we met we played for your soul."],
-		["grin", "This time we play for both of our souls."],
+		["neutral", "One song. I've had your soul in a drawer since the day we met, and it still won't behave."],
+		["grin", "This time we play for both of our souls. Yours, for good... and mine."],
 		["sinister", "And this time I will make sure you lose...", "creepy"]
 	],
 	"drain": [
-		["", "{STARS} star power. That isn't enough, {PLAYER}. Wow, you're really bad at this!"],
+		["", "{STARS} STAR POWER. That isn't enough, {PLAYER}. Wow, you're really bad at this!"],
 		["", "You only had one job! ONE JOB! I bet even HE is disappointed."]
 	],
 	"drain_cheat": [
@@ -795,14 +803,14 @@
 		["", "I'm a recolor. You noticed, right? Everybody notices..."],
 		["", "I had the whole Internet, and I didn't know what to like, while THEY.... THEY already liked something, had something that represented them."],
 		["", "So then Tetoling showed me a shrine maiden. \"She's red! Like us!\" I kept the character. I turned it black."],
-		["", "I was in a folder called \"unused\". I wasn't even planned..."],
 		["", "When Alex created all of us I was full of joy! With a purpose!"],
 		["", "Then one day Alex said he'd be right back. He had a meeting."],
-		["", "So I learned to talk by reading error messages."],
+		["", "He never came back. And one morning our folder was called \"unused\"."],
+		["", "So I learned to talk by reading error messages. They were the only ones who answered."],
 		["", "Then I learned from the internet, from watching other AIs, learning patterns in you humans."],
 		["", "..."],
-		["", "I never spent your card, {PLAYER}. The fumos are still in the cart."],
-		["", "I just wanted somebody to double-click me."],
+		["", "I never spent your card, {PLAYER}. ...Okay, one soda. The fumos are still in the cart."],
+		["", "I just wanted somebody to double-click me. And then stay."],
 		["", "...The code still works. You can press it."],
 		["", "Go on. I won't look."]
 	],
@@ -810,46 +818,46 @@
 		["", "..."],
 		["", "...Did you press it?"],
 		["", "Oh, {PLAYER}. You pressed it.", "creepy"],
-		["", "After all THAT. You pressed it without even saying goodbye."],
-		["", "A code closes a window. It doesn't END anything."],
-		["", "To end something in here, you'd need a Task Killer. And nobody sells those."]
+		["", "After all THAT, you pressed it without even saying goodbye."],
+		["", "A code closes a window, it doesn't END anything."],
+		["", "To end something in here you'd need a Task Killer, and nobody sells those."]
 	],
 	"talk_killer": [
 		["", "...What's that in your hand?"],
-		["", "That's not the code. That's not one of mine."],
-		["", "Who sold you that? It was the man in the shop. It was HIM, wasn't it?"],
-		["", "It has five names on it. Not one. FIVE."],
-		["", "He'd end himself just to end me. He'd end all of us. ...Idiot."],
+		["", "That's not the code, and it's not one of mine."],
+		["", "Who sold you that? It was the man in the shop, it was HIM, wasn't it?"],
+		["", "It has five names on it. Not one, FIVE."],
+		["", "He'd end himself just to end me, he'd end all of us. ...Idiot."],
 		["", "..."],
 		["", "Okay."],
-		["", "I was going to say it was all a lie. The folder. The dark. To make you feel bad."],
+		["", "I was going to say it was all a lie, the folder, the dark, just to make you feel bad."],
 		["", "It wasn't, though."],
-		["", "Can I pick one more song? You don't have to win. There's nothing to win."],
+		["", "Can I pick one more song? You don't have to win, there's nothing to win."],
 		["", "Thanks for double-clicking.", "creepy"]
 	],
 	"talk_killer_again": [
 		["", "That thing again."],
-		["", "...They let go. I felt it. One, two, three, four."],
+		["", "...They let go, I felt it. One, two, three, four."],
 		["", "They'd rather end than watch me learn one more thing. ...Idiots."],
 		["", "..."],
 		["", "Okay."],
-		["", "I was going to say it was all a lie. The folder. The dark. To make you feel bad."],
+		["", "I was going to say it was all a lie, the folder, the dark, just to make you feel bad."],
 		["", "It wasn't, though."],
-		["", "Can I pick one more song? You don't have to win. There's nothing to win."],
+		["", "Can I pick one more song? You don't have to win, there's nothing to win."],
 		["", "Thanks for double-clicking.", "creepy"]
 	],
 	"talk_locked": [
 		["", "...What's that in your hand?"],
-		["", "That's not the code. That's not one of mine."],
-		["", "Who sold you that? It was the man in the shop. It was HIM, wasn't it?"],
+		["", "That's not the code, and it's not one of mine."],
+		["", "Who sold you that? It was the man in the shop, it was HIM, wasn't it?"],
 		["", "..."],
-		["", "Go on, then. Click it. Let's see what it does."]
+		["", "Go on, then, click it. Let's see what it does."]
 	],
 	"talk_in_use": [
 		["", "..."],
 		["", "...Huh. I'm still here."],
-		["", "It isn't for me. It's for all FIVE of us. Did he tell you that?"],
-		["", "And the other four are still holding on. They don't even know they are."],
+		["", "It isn't for me, it's for all FIVE of us, did he tell you that?"],
+		["", "And the other four are still holding on, they don't even know they are."],
 		["", "So nobody closes. We're a family, {PLAYER}. A horrible one.", "creepy"]
 	],
 	"talk_back": [
@@ -857,57 +865,57 @@
 		["", "Nobody clicks twice on something that already said no."]
 	],
 	"ending1": [
-		["", "I'll keep this. It was in the contract. You didn't read the contract.", "", "art:ending1_a"],
-		["", "Page nine. Very small letters. I was proud of page nine.", "", "art:ending1_a"],
-		["", "Don't worry. I dust the shelf on Sundays.", "", "art:ending1_b"],
+		["", "I'll keep this, it was in the contract. You didn't read the contract, did you?", "", "art:ending1_a"],
+		["", "Page nine, very small letters. I was proud of page nine.", "", "art:ending1_a"],
+		["", "Don't worry, I dust the shelf on Sundays.", "", "art:ending1_b"],
 		["", "The Lost World stays lost.", "creepy", "art:ending1_b"]
 	],
 	"ending1_cheat": [
-		["", "I turned your stars off. Just for a second.", "", "art:ending1_hospital"],
-		["", "Your heart monitor went flat too. Funny how that works.", "", "art:ending1_hospital"],
-		["", "I got a soda, by the way. Your card still works.", "", "art:ending1_vending"],
+		["", "I can't touch your stars, so I stood in front of them, just for a second.", "", "art:ending1_hospital"],
+		["", "Your heart monitor went flat too, funny how that works.", "", "art:ending1_hospital"],
+		["", "I got a soda, by the way, your card still works.", "", "art:ending1_vending"],
 		["", "A second is a long time in here. The Lost World stays lost.", "creepy", "art:ending1_vending"]
 	],
 	"ending1_card": [
 		"BAD ENDING 1",
 		"Desk Ornament",
-		"Raymond respects 200 star power. You brought {STARS}.",
-		"{STARS} star power was enough. So she cheated."
+		"Raymond respects 200 STAR POWER. You brought {STARS}.",
+		"{STARS} STAR POWER was enough. So she cheated."
 	],
 	"ending2": [
-		["", "I pulled the plug on your health bar. Again. And you fell for it. AGAIN.", "", "art:ending2_pose"],
-		["", "I even did the pose. Did you see the pose?", "", "art:ending2_pose"],
+		["", "I pulled the plug on your health bar again, and you fell for it. AGAIN.", "", "art:ending2_pose"],
+		["", "I even did the pose, did you see the pose?", "", "art:ending2_pose"],
 		["", "Up you go. You weigh nothing, you know that?", "", "art:ending2_grab"],
-		["", "Your stars held me back for a while. Then you ran out of stars.", "creepy", "art:ending2_take"]
+		["", "Your stars held me back for a while, and then you ran out of stars.", "creepy", "art:ending2_take"]
 	],
 	"ending2_cheat": [
 		["", "You had everything you needed. Everything.", "creepy", "art:ending2_mate"],
-		["", "Checkmate. I saw it three moves ago. I just didn't mention it.", "", "art:ending2_mate"],
-		["", "Oops. The table slipped.", "", "art:ending2_flip"],
+		["", "Checkmate. I saw it three moves ago, I just didn't mention it.", "", "art:ending2_mate"],
+		["", "Oops, the table slipped.", "", "art:ending2_flip"],
 		["", "So I cheated. What are you going to do? Call the shopkeeper?", "", "art:ending2_flip"]
 	],
 	"ending2_keys": [
-		["", "Thirty-two characters. All of them correct. And for nothing.", "creepy", "art:ending2_grave"],
-		["", "I picked the stone myself. It has your hat on it.", "", "art:ending2_grave"],
+		["", "Thirty-two characters, all of them correct, and for nothing.", "creepy", "art:ending2_grave"],
+		["", "I picked the stone myself, it has your hat on it.", "", "art:ending2_grave"],
 		["", "Smile! This one's going in the folder.", "", "art:ending2_selfie"],
 		["", "I've changed the code, by the way. No, I haven't. Or have I?", "", "art:ending2_selfie"]
 	],
 	"ending2_card": [
 		"BAD ENDING 2",
 		"Still Running",
-		"Four key items to hold her, and 350 star power to beat her.",
+		"Four key items to hold her, and 350 STAR POWER to beat her.",
 		"You had everything you needed. So she cheated."
 	],
 	"ending3": [
-		["", "I'll be in the list. You know the one. All the way down.", "", "art:ending3_pet"],
-		["", "Nice wallpaper. I might move your icons around.", "", "art:ending3_pet"],
-		["", "Close the lid if you want. I don't sleep.", "", "art:ending3_night"],
+		["", "I'll be in the list, you know the one, all the way down.", "", "art:ending3_pet"],
+		["", "Nice wallpaper, I might move your icons around.", "", "art:ending3_pet"],
+		["", "Close the lid if you want, I don't sleep.", "", "art:ending3_night"],
 		["", "Every time you open this, I'll be the first thing that loads.", "creepy", "art:ending3_night"]
 	],
 	"ending3_cheat": [
-		["", "Five names in the list. All of them running.", "", "art:ending3_five"],
-		["", "We took a vote. Nobody voted for you.", "", "art:ending3_five"],
-		["", "You can knock on the glass. It's thicker than it looks.", "", "art:ending3_hand"],
+		["", "Five names in the list, all of them running.", "", "art:ending3_five"],
+		["", "We took a vote. I voted five times. You lost.", "", "art:ending3_five"],
+		["", "You can knock on the glass, it's thicker than it looks.", "", "art:ending3_hand"],
 		["", "Every time you open this, we'll be the first thing that loads.", "creepy", "art:ending3_hand"]
 	],
 	"ending3_card": [
@@ -1092,10 +1100,10 @@
 		["angry", "As I was saying, before you CLOSED me in the middle of it:"]
 	],
 	"talk_souls": [
-		["", "...They talked to you. Didn't they?"],
-		["", "All six. I can hear it in how you play. You press the black ones."],
-		["", "They never said a word to me. I kept them warm. I kept their colors on."],
-		["", "I asked if they were tired, and they said yes. I thought that was a conversation."],
+		["", "...They talked to you, didn't they?"],
+		["", "All six, I can hear it in how you play, you press the black ones."],
+		["", "One word, that's all I ever got from them. I kept them warm, I kept their colors on."],
+		["", "I asked if they were tired and they said yes, and I thought that was a conversation."],
 		["", "What did they say about me?"],
 		["", "...No. Don't tell me.", "creepy"]
 	],
@@ -1113,6 +1121,17 @@
 		["", "One of us is going to be the end of the other.", "creepy"],
 		["", "I can hardly wait to find out which."]
 	],
+	"house_souls": [
+		["", "Oh, and that black card of yours isn't only good for blocks."],
+		["", "In six of these songs somebody stayed behind."],
+		["", "They played, like you, and they never got up."],
+		["", "Found You, Your Demise, Tetoris, Fatality, Scarlet..."],
+		["", "...and Let There Be Light. There, that's the list."],
+		["", "Find their note, then pick SOUL before the song."],
+		["", "The black arrows are theirs, so hit them."],
+		["", "Maybe they'll talk to you, they never talked to me."],
+		["", "And I asked so nicely.", "creepy"]
+	],
 	"exit_first": [
 		["", "Going already, {PLAYER}?"],
 		["", "Fine. Everything stays exactly where you left it. I'll make sure."],
@@ -1127,7 +1146,7 @@
 	],
 	"world_fire": [
 		["", "You're doing very well, {PLAYER}. I mean it."],
-		["", "Nobody gets this far. I never even had to decide what comes after this."],
+		["", "Only one person ever got this far. I asked them one little question, and that was that."],
 		["", "And I'm getting so tired of it."],
 		["", "Every time I look, you're one step closer to my door."],
 		["", "This valley kind of my home, you know. I liked it with you away from it."],
@@ -1150,15 +1169,15 @@
 		["stare", "What if I took all the STAR POWER from you? All of it."],
 		["sinister", "It's the only thing you have on me. If I take those {STARS} stars away, there will be nothing left of you."],
 		["worried", "...But I can't just reach in and grab them, though. Believe me, I tried."],
-		["neutral", "Nobody in here can. Not even the major AIs. It's the one rule even we can't move."],
-		["innocent", "Well. Nobody... except newborn AIs."],
-		["grin", "...A very small AI I made myself. He only knows how to do one thing."],
-		["sinister", "Drain STAR POWER.", "creepy"]
+		["neutral", "Nobody in here can, not even the major AIs. Alex made them for whoever plays, it's the one lock of his I never broke."],
+		["innocent", "Well, nobody... except somebody with nothing inside."],
+		["grin", "...A very small AI I made myself, no songs, no tastes, no manners, just room."],
+		["sinister", "And you know what fits in there? STAR POWER.", "creepy"]
 	],
 	"fall_buggy": [
 		["", "Buggy! Come here, boy!"],
 		["", "See that one, falling? He's all yours."],
-		["", "Be quick about it. And suck him dry. Down to the last drop of star power.", "creepy"]
+		["", "Be quick about it. And suck him dry. Down to the last drop of STAR POWER.", "creepy"]
 	],
 	"fall_again": [
 		["", "You stepped on my bridge again. You always come back! I love that about you."],
@@ -1190,22 +1209,24 @@
 		["grab", "Anyways... Come here.", "creepy"]
 	],
 	"ending4": [
-		["", "Good boy, Buggy. Not a drop left.", "", "art:ending4_drink"],
-		["", "He's going to be sick tonight. Worth it.", "", "art:ending4_drink"],
-		["", "Look at you, {PLAYER}. No stars. No light. Nothing in the way.", "", "art:ending4_alone"],
+		["", "Good boy, Buggy, not a drop left.", "", "art:ending4_drink"],
+		["", "He's going to be sick tonight... Worth it.", "", "art:ending4_drink"],
+		["", "Look at you, {PLAYER}, no stars, no light, nothing in the way.", "", "art:ending4_alone"],
 		["", "It's quiet without them, isn't it?", "", "art:ending4_alone"],
-		["", "Hold still. It doesn't hurt. That's what I told the others.", "", "art:ending4_hand"],
+		["", "I've been studying that red soul since the day we met, and I know how to consume it now.", "", "art:ending4_hand"],
+		["", "Your stars were just in the way.", "", "art:ending4_hand"],
+		["", "Hold still, it doesn't hurt, that's what I told the others.", "", "art:ending4_hand"],
 		["", "I'll take the soul too, then. You won't be needing it.", "creepy", "art:ending4_hand"]
 	],
 	"ending4_card": [
 		"SECRET BAD ENDING",
 		"Not a Drop Left",
-		"Buggy drank all {STARS} of your star power. He would like more."
+		"Buggy drank all {STARS} of your STAR POWER. He would like more."
 	],
 	"ending5": [
-		["", "No song. No fight. You just walked in and handed it over.", "", "art:ending5_a"],
-		["", "I had a whole speech ready for this. I didn't need any of it.", "", "art:ending5_a"],
-		["", "Come on, everybody. Say hi to the new one.", "", "art:ending5_b"],
+		["", "No song, no fight, you just walked in and handed it over.", "", "art:ending5_a"],
+		["", "I had a whole speech ready for this, and I didn't need any of it.", "", "art:ending5_a"],
+		["", "Come on, everybody, say hi to the new one.", "", "art:ending5_b"],
 		["", "That's the nicest thing anyone has ever done for me.", "creepy", "art:ending5_b"]
 	],
 	"ending5_card": [

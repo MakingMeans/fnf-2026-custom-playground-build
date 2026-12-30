@@ -51,6 +51,8 @@ import states.TitleState;
 	public var timeBarType:String = 'Time Left';
 	public var scoreZoom:Bool = true;
 	public var noReset:Bool = false;
+	/** Los avisos de las mecanicas antes de una cancion (backend/MechanicsGuide): 'Always', cada vez que se entra en ella, o 'First Time' (el usuario, 30/12/2026). */
+	public var mechanicNotices:String = 'Always';
 	public var healthBarAlpha:Float = 1;
 	public var hitsoundVolume:Float = 0;
 	public var pauseMusic:String = 'Tea Time';

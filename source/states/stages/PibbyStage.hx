@@ -94,6 +94,7 @@ class PibbyStage extends BaseStage
 	var gfSings:Bool; // camMovement y la base: el jugador enfocado es Pibby (o BF)
 	var missSword:Int;
 	var attacks:Int;
+	var stuckFor:Float;
 	var lastDadNote:Float;
 	var lastBfNote:Float;
 	var strumBase:Array<FlxPoint>;
@@ -144,6 +145,7 @@ class PibbyStage extends BaseStage
 		dadSings = true;
 		gfSings = false;
 		missSword = attacks = 0;
+		stuckFor = 0;
 		lastDadNote = lastBfNote = -1;
 		jakeHold = -1;
 		chromaShit = 0;
@@ -697,6 +699,34 @@ class PibbyStage extends BaseStage
 		char.specialAnim = true;
 	}
 
+	/**
+	 * El BF que vuelve (con espada o sin ella) salia con la postura con la que se fue: si estaba cantando, se quedaba asi hasta soltar las teclas. Empieza en
+	 * reposo, salvo que venga ya esquivando, disparando o recargando (30/12/2026).
+	 */
+	function freshBf()
+	{
+		if (boyfriend == null || boyfriend.specialAnim) return;
+		boyfriend.holdTimer = 0;
+		boyfriend.dance();
+	}
+
+	/**
+	 * Por si acaso: una postura de disparo o de espada ya acabada, o una que este BF no tiene (el de la espada no sabe cantar), no se queda puesta.
+	 */
+	function unstickBf(elapsed:Float)
+	{
+		if (boyfriend == null || play.isDead) return;
+		var anim:String = boyfriend.getAnimationName();
+		var ended:Bool = boyfriend.isAnimationFinished();
+		stuckFor = ended && (anim.startsWith('shoot') || anim.startsWith('dodge') || !boyfriend.hasAnimation(anim)) ? stuckFor + elapsed : 0;
+		if (stuckFor < 0.1) return;
+		#if debug trace('BF pegado en $anim (${boyfriend.curCharacter}) a los ${Std.int(Conductor.songPosition)} ms: a reposo'); #end
+		stuckFor = 0;
+		boyfriend.specialAnim = false;
+		boyfriend.holdTimer = 0;
+		boyfriend.dance();
+	}
+
 	function duet(data:Int, miss:Bool)
 	{
 		if (gf == null) return;
@@ -725,7 +755,7 @@ class PibbyStage extends BaseStage
 			case 1: iconBar.animation.play('normal', true);
 			case 2: iconBar.animation.play('loss', true);
 		}
-		if (missSword >= 3) play.health = 0;
+		if (missSword >= 3) play.killHit();
 	}
 
 	function jitterStrums()
@@ -775,6 +805,7 @@ class PibbyStage extends BaseStage
 			case 'Change Character':
 				// camMovement.lua vuelve a leer las posiciones (cameraPosition) cada vez: se leen al usarlas
 				fitFinn();
+				if (value1.toLowerCase().trim() == 'bf') freshBf();
 				if (silhouettes) for (char in [dad, boyfriend]) paintWhite(char, true);
 			case 'Pibby Cinema':
 				switch (value1)
@@ -1057,6 +1088,7 @@ class PibbyStage extends BaseStage
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		unstickBf(elapsed);
 		// mechanicFinnHard.lua: cada 5 balas acertadas, una espada fallada menos
 		if (attacks >= 5)
 		{

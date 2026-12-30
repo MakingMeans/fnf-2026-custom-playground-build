@@ -1,6 +1,6 @@
 # Superplan de la noche del 29/12
 
-> Estado: **hecho, y en la release (09:50 del 29/12; con los últimos arreglos de Bikini Horrors, Yourself y Chaos, 12:44), sin commitear** (falta que él pruebe lo de Wallpaper Engine; la imagen de EXIT, la A) · La lista con casillas de todo lo que ha pedido: `docs/LISTA_DE_PEDIDOS.md` (los números entre paréntesis son los suyos) · Última revisión: 29/12/2026, 09:55
+> Estado: **hecho, y en la release (09:50 del 29/12; con los últimos arreglos de Bikini Horrors, Yourself y Chaos, 12:44), y commiteado por él en `88d6dc3`** (falta que él pruebe lo de Wallpaper Engine; la imagen de EXIT, la A) · La lista con casillas de todo lo que ha pedido: `docs/LISTA_DE_PEDIDOS.md` (los números entre paréntesis son los suyos) · Última revisión: 29/12/2026, 09:55
 
 Empezó por W12. Cada tanda nueva se añade en la sección 1, tal cual, y luego en las tareas.
 

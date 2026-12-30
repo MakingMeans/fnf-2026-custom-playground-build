@@ -218,6 +218,13 @@ class ShopSkin extends FlxGroup
 		return txt;
 	}
 
+	/** El rango de lo que se ensena (backend/Ranks), centrado ahi. Lo que no tiene, nada. */
+	function rank(group:FlxGroup, id:String, x:Float, y:Float, font:String, size:Int, border:Float = 3):FlxText
+	{
+		var tier:Int = backend.Ranks.of(id);
+		return tier < 0 ? null : label(group, x, y, backend.Ranks.name(tier), font, size, backend.Ranks.COLORS[tier], 'm', FlxColor.BLACK, border);
+	}
+
 	/** El objeto, el traje o la maldicion de una fila, centrado ahi y sin pasar de ese alto. */
 	function picture(group:FlxGroup, id:String, x:Float, y:Float, size:Float):FlxSprite
 	{

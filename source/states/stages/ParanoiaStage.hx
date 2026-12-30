@@ -226,7 +226,7 @@ class ParanoiaStage extends MarioStage
 
 		lazyChars = LazyCharacters.create(play);
 		dark = new ClosingDark(play);
-		shells = new SpaceAttacks(play, 'paranoia/shell', [for (beat in SHELLS) beat * BEAT], BEAT, 2, 'TO DODGE!', 'last-course', 'paranoia/warning');
+		shells = new SpaceAttacks(play, 'paranoia/shell', [for (beat in SHELLS) beat * BEAT], BEAT, 2, 0, 'last-course', 'paranoia/warning');
 		shells.warns = 3;
 		shells.flight = BEAT;
 		shells.damage = 0.5;

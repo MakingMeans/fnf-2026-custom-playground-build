@@ -109,8 +109,11 @@ class TitleState extends MusicBeatState
 			MusicBeatState.switchState(new NoticeState());
 			return;
 		}
+		// alguien ha movido o borrado los archivos de los personajes (backend/CharacterFiles): charlan en vez de la intro. Va antes que una visita de Raymond,
+		// que ese dia ya no sale (el usuario, 30/12/2026), pero no antes de su primera sesion ni de lo que se quedo a medias
+		var moved:String = !initialized && backend.Raymond.justVisiting() ? backend.CharacterFiles.arrival() : null;
 		// la primera sesion con Raymond, o una visita suya: despues vuelve aqui (backend/Raymond)
-		if (!initialized && backend.Raymond.due())
+		if (!initialized && moved == null && backend.Raymond.due())
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
@@ -118,8 +121,7 @@ class TitleState extends MusicBeatState
 			return;
 		}
 
-		// alguien ha movido o borrado los archivos de los personajes (backend/CharacterFiles): charlan en vez de la intro
-		var moved:String = initialized ? null : backend.CharacterFiles.arrival();
+		if (moved == null && !initialized) moved = backend.CharacterFiles.arrival();
 		if (moved != null)
 		{
 			FlxTransitionableState.skipNextTransIn = true;

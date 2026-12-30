@@ -168,7 +168,11 @@ class ShopState extends MusicBeatState
 		tell(words, function()
 		{
 			met();
-			if (seen) Shops.recognise(owner.id); // hasta el final: si se cierra a medias, lo vuelve a decir
+			if (seen) // hasta el final: si se cierra a medias, lo vuelve a decir
+			{
+				Shops.recognise(owner.id);
+				Shops.woken = owner.keepsake;
+			}
 			hideKeepsake();
 			challenge(visits);
 		});
@@ -611,7 +615,7 @@ class ShopState extends MusicBeatState
 		mutter('talk');
 	}
 
-	/** Un camino secreto de los que sabe, gratis (MapHints), y vuelve a los temas. */
+	/** Un camino secreto de los que sabe, gratis (MapHints), y vuelve a los temas. Si se insiste, el mismo, explicado del todo. */
 	function tellHint()
 	{
 		var hint = MapHints.next(owner.id);
@@ -620,8 +624,9 @@ class ShopState extends MusicBeatState
 			speak(MapHints.further(owner.id) ? 'hints_further' : 'hints_none', openTalk);
 			return;
 		}
+		var said:Array<String> = MapHints.words(hint);
 		MapHints.give(hint);
-		tell([for (text in hint.lines) {text: text}], openTalk);
+		tell([for (text in said) {text: text}], openTalk);
 	}
 
 	/** En las pruebas con -gaster-shop, que no apuntan nada: los capitulos ya contados (`-shop-chapter <n>`: los n primeros). */

@@ -12,7 +12,6 @@
 	"bossTitle": "Bloom Nobly, Ink-Black Cherry Blossom ~ Border of Life (Touhou 7: Perfect Cherry Blossom)",
 	"power": 3,
 	"bossAt": 58,
-	"wind": {"force": 35, "period": 9, "flakes": 40},
 	"waves": [
 		{"at": 2.5, "enemy": "fairy_blue", "path": "turn-right", "x": [40, 120], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["SH11_FAN"]},
 		{"at": 4.5, "enemy": "fairy_red", "path": "turn-left", "x": [216, 136], "y": -16, "count": 6, "gap": 0.4, "hp": 11, "patterns": ["SH11_FAN"]},
@@ -55,9 +54,24 @@
 			{"who": "boss", "face": "happy", "text": "Oh, good. Someone should sweep up when we finish."}
 		]
 	},
+	"win": {
+		"reimu": [
+			{"who": "boss", "face": "defeated", "text": "Oh my, I believe I died again, how embarrassing"},
+			{"who": "player", "face": "confused", "text": "Can you even do that?"},
+			{"who": "boss", "face": "happy", "text": "One gets better at it with practice, is there any cake?"},
+			{"who": "player", "face": "worried", "text": "You just lost, this isn't a party"},
+			{"who": "boss", "face": "neutral", "text": "Every party is like that if you stay long enough"}
+		],
+		"marisa": [
+			{"who": "boss", "face": "defeated", "text": "You win, dear, now please tell the tree to go back to sleep"},
+			{"who": "player", "face": "confused", "text": "It's a tree, how do I tell it anythin'?"},
+			{"who": "boss", "face": "happy", "text": "Softly, and from very far away"},
+			{"who": "player", "face": "worried", "text": "...I'm just gonna wave at it from down there, ze"}
+		]
+	},
 	"phases": [
 		{"bar": 0, "hp": 390, "time": 32, "drift": 50, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH11_BUTTERFLIES", "SH11_SOULS", "SH11_INCENSE"]},
-		{"bar": 0, "name": "Soul Sign \"An Evening Walk, One Way\"", "hp": 430, "time": 40, "drift": 40, "every": 5.6, "moveAt": 2.4, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH11_STROLL", "SH11_ESCORT"]},
+		{"bar": 0, "name": "Soul Sign \"An Evening Walk, One Way\"", "hp": 430, "time": 40, "drift": 40, "every": 5.6, "moveAt": 2.4, "keep": true, "drops": {"point": 3}, "patterns": ["SH11_STROLL", "SH11_ESCORT"]},
 		{"bar": 1, "hp": 400, "time": 32, "drift": 46, "every": 2.72, "moveAt": 1.8, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH11_WALTZ", "SH11_SLEEVE"]},
 		{"bar": 1, "name": "Blossom Sign \"The Tree That Blooms for Nobody\"", "hp": 540, "time": 48, "drift": 36, "every": 5.58, "moveAt": 1.7, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH11_CHERRY", "SH11_FALLING", "SH11_LAST_GUESTS"]},
 		{"bar": 2, "name": "Butterfly Sign \"Paper Lanterns Downstream\"", "hp": 410, "time": 34, "drift": 40, "every": 3.6, "moveAt": 2.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH11_LANTERNS", "SH11_MOTHS"]},

@@ -63,7 +63,7 @@ class SillyBillyStage extends BaseStage
 	public static inline final KEY_ID:String = 'world7_key';
 	static final KEY_FROM:Array<Float> = [1330, 760];
 	static final KEY_SPOT:Array<Float> = [1610, 1267];
-	static inline final KEY_SCALE:Float = 7;
+	static inline final KEY_SCALE:Float = 0.85;
 
 	var play(get, never):PlayState;
 	inline function get_play():PlayState return PlayState.instance;
@@ -367,8 +367,8 @@ class SillyBillyStage extends BaseStage
 	function spawnKey()
 	{
 		if (key != null) return;
-		key = new FlxSprite().loadGraphic(Paths.image('items/key'));
-		key.antialiasing = false;
+		key = new FlxSprite().loadGraphic(Paths.image('gaster_shop/keys/mirror')); // la del espejo, de Friday Night Dustin' (30/12/2026)
+		key.antialiasing = ClientPrefs.data.antialiasing;
 		key.scale.set(KEY_SCALE, KEY_SCALE);
 		key.updateHitbox();
 		key.setPosition(KEY_FROM[0] - key.width / 2, KEY_FROM[1] - key.height / 2);

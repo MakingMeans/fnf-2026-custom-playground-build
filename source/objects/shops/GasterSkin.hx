@@ -254,6 +254,8 @@ class GasterSkin extends ShopSkin
 		spr.scrollFactor.set(1, 1);
 		spr.setPosition(x + (BOX_H - spr.width) / 2, LIST_Y + (LIST_H - spr.height) / 2);
 		page.add(spr);
+		var tier:FlxText = rank(page, id, x + BOX_H / 2, LIST_Y + 30, FONT, 24, 0);
+		if (tier != null) tier.scrollFactor.set(1, 1);
 	}
 
 	/** Las preguntas: YES y NO (la de si, a la izquierda), y el precio al otro lado. */

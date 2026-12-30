@@ -1,7 +1,7 @@
 {
 	"song": {
 		"sectionLengths": [],
-		"player1": "qt-bf",
+		"player1": "bf",
 		"player2": "qt-kb",
 		"notes": [
 			{
@@ -22562,7 +22562,7 @@
 				"mustHitSection": true
 			}
 		],
-		"gfVersion": "qt-gf",
+		"gfVersion": "gf-mm",
 		"events": [
 			[
 				0,
@@ -25150,12 +25150,12 @@
 					[
 						"Change Character",
 						"bf",
-						"qt-bf"
+						"bf"
 					],
 					[
 						"Change Character",
 						"gf",
-						"qt-gf"
+						"gf-mm"
 					],
 					[
 						"newLossMultiplier",
@@ -26003,6 +26003,6 @@
 		"sections": 0,
 		"speed": 3.2,
 		"bpm": 222,
-		"gameOverChar": "qt-bf"
+		"gameOverChar": "bf-mm-dead"
 	}
 }
