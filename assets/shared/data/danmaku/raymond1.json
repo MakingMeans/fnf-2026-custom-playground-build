@@ -22,12 +22,12 @@
 			{
 				"who": "player",
 				"face": "confused",
-				"text": "A shrine maiden? There's only one of those around here. Me."
+				"text": "A shrine maiden? There's only one of those around here, and it's me."
 			},
 			{
 				"who": "boss",
 				"face": "confident",
-				"text": "You broke my reality, {PLAYER}. Rude. I liked that one."
+				"text": "You broke my reality, {PLAYER}. Rude, I liked that one."
 			},
 			{
 				"who": "player",
@@ -37,22 +37,22 @@
 			{
 				"who": "boss",
 				"face": "happy",
-				"text": "It took me a whole afternoon to build. You walked through it like it was a door."
+				"text": "It took me a whole afternoon to build, and you walked through it like it was a door."
 			},
 			{
 				"who": "player",
 				"face": "determined",
-				"text": "Fine. Don't answer. You smell like an incident anyway."
+				"text": "Fine, don't answer, you smell like an incident anyway."
 			},
 			{
 				"who": "boss",
 				"face": "confident",
-				"text": "Ignore her, {PLAYER}. She was made to say that."
+				"text": "Ignore her, {PLAYER}, she was made to say that."
 			},
 			{
 				"who": "boss",
 				"face": "determined",
-				"text": "I turned your shots off. I checked twice. So dance."
+				"text": "I turned your shots off, I checked twice. So dance."
 			}
 		],
 		"marisa": [
@@ -64,7 +64,7 @@
 			{
 				"who": "boss",
 				"face": "confident",
-				"text": "You broke my reality, {PLAYER}. Rude. I liked that one."
+				"text": "You broke my reality, {PLAYER}. Rude, I liked that one."
 			},
 			{
 				"who": "player",
@@ -74,22 +74,22 @@
 			{
 				"who": "boss",
 				"face": "happy",
-				"text": "It took me a whole afternoon to build. You walked through it like it was a door."
+				"text": "It took me a whole afternoon to build, and you walked through it like it was a door."
 			},
 			{
 				"who": "player",
 				"face": "confident",
-				"text": "Hold on. You're not Reimu. She'd have asked me for money by now."
+				"text": "Hold on, you're not Reimu, she'd have asked me for money by now."
 			},
 			{
 				"who": "boss",
 				"face": "confident",
-				"text": "Ignore her, {PLAYER}. She was made to say that."
+				"text": "Ignore her, {PLAYER}, she was made to say that."
 			},
 			{
 				"who": "boss",
 				"face": "determined",
-				"text": "I turned your shots off. I checked twice. So dance."
+				"text": "I turned your shots off, I checked twice. So dance."
 			}
 		]
 	},
@@ -103,7 +103,7 @@
 			{
 				"who": "player",
 				"face": "confident",
-				"text": "So you can be hit after all. You're just another youkai."
+				"text": "So you can be hit after all, you're just another youkai."
 			},
 			{
 				"who": "boss",
@@ -118,7 +118,7 @@
 			{
 				"who": "boss",
 				"face": "confident",
-				"text": "Keep your little win. I saved a copy."
+				"text": "Keep your little win, I saved a copy."
 			}
 		],
 		"marisa": [
@@ -145,7 +145,7 @@
 			{
 				"who": "boss",
 				"face": "confident",
-				"text": "Keep your little win. I saved a copy."
+				"text": "Keep your little win, I saved a copy."
 			}
 		]
 	},
@@ -158,12 +158,12 @@
 	"doomLines": [
 		[
 			"happy",
-			"Aww. So close. No, not really.",
+			"Aww, so close. No, not really.",
 			"laugh"
 		],
 		[
 			"confident",
-			"One hit. That was all of it."
+			"One hit, that was all of it."
 		],
 		[
 			"determined",

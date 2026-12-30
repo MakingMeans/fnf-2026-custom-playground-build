@@ -104,7 +104,21 @@ class DanmakuState extends MusicBeatState
 	static inline final EDGE_X:Float = 8 * DmPlayer.TH;
 	static inline final EDGE_TOP:Float = 32 * DmPlayer.TH;
 	static inline final EDGE_BOTTOM:Float = 16 * DmPlayer.TH;
-	static inline final DEATHBOMB_TIME:Float = 0.15; // margen tras el golpe para salvarse con una bomba (deathbomb)
+	/** El margen largo del traje `border`, y lo que cuesta (como los Last Spell de Touhou 8; el usuario, 30/12/2026). */
+	static inline final BORDER_TIME:Float = 0.6;
+	static inline final BORDER_BOMBS:Int = 2;
+	static inline final DEATHBOMB_TIME:Float = 8 / 60; // margen tras el golpe para salvarse con una bomba (deathbomb): 8 fotogramas
+	// Morir y volver a salir, como en Touhou 11 (el usuario, 30/12/2026: «reapareces desde abajo, que funcione exactamente igual»): sus tiempos y distancias
+	static inline final GONE_TIME:Float = 0.5; // sin ella; las balas siguen
+	static inline final RISE_TIME:Float = 1; // sube desde debajo del campo, sin que se la pueda llevar
+	static inline final RISE_FROM:Float = FIELD_H + 27; // 32 px de Touhou por debajo del borde
+	static inline final RISE_TO:Float = FIELD_H - 40; // 48 px de Touhou por encima
+	static inline final SWEEP_GROW:Float = 0.5; // al volver, un circulo que crece desde donde murio se lleva las balas...
+	static inline final SWEEP_TIME:Float = 1.5; // ...y hasta aqui no queda ninguna
+	static inline final DEATH_ITEMS:Int = 7;
+	static inline final DEATH_WAVE:Float = 800; // lo que crece por segundo la onda que da a los enemigos
+	static inline final DEATH_DAMAGE:Float = 6.25;
+	static inline final REBORN_SAFE:Float = 220 / 60; // parpadeando, desde que se la vuelve a llevar
 	static inline final COLLECT_LINE:Float = 90; // por encima de esta altura los objetos van solos hacia ella
 	static inline final MAX_POWER:Float = DmPlayer.MAX_POWER;
 	static inline final MAX_LIVES:Int = 5;
@@ -282,6 +296,9 @@ class DanmakuState extends MusicBeatState
 	var tricks:DmTricks;
 	/** El jefe de cada fase si cambia (`boss` de la fase: el desfile del castillo 14); '' = el del nivel. */
 	var bossLook:String = '';
+	/** Lo que tarda en irse una invitada y en entrar la siguiente, y lo que le queda a la que entra. */
+	static inline final GUEST_TIME:Float = 0.45;
+	var guestTime:Float = 0;
 	/**
 	 * La oscuridad de Rumia (`veil` de la fase, Rumia.ts fase 4): un disco que crece desde ella y lo tapa todo menos alrededor de los
 	 * faroles que van cayendo y de ella misma. Se pinta a baja resolucion (DARK_CELL pixeles por celda) y se estira suavizado.
@@ -338,6 +355,15 @@ class DanmakuState extends MusicBeatState
 	var points:Int = 0;
 	var invuln:Float = 0;
 	var dying:Float = 0; // > 0: ha recibido el golpe y aun puede salvarse con una bomba
+	/** Segundos desde que murio, mientras vuelve a salir (`comeBack`); -1 si no. */
+	var reborn:Float = -1;
+	/** Segundos que lleva borrando balas, desde que vuelve a entrar; -1 si no. */
+	var sweep:Float = -1;
+	/** A quien ha dado ya la onda de esta muerte. */
+	var struck:Array<DmTarget> = [];
+	/** Donde murio. */
+	var deathX:Float = 0;
+	var deathY:Float = 0;
 	var bombTime:Float = -1; // segundos que lleva la bomba; -1 = ninguna
 	var circle:DmSprite; // el circulo magico que gira detras de la jefa
 	var runeRing:FlxSprite; // el anillo de runas de mas atras
@@ -349,6 +375,10 @@ class DanmakuState extends MusicBeatState
 	var sparkSound:FlxSound;
 	var deaths:Int = 0;
 	var bombsUsed:Int = 0;
+	/** Lo que da el traje (DanmakuData.perk). */
+	var perk:String = '';
+	/** El margen de ahora es el largo: salvarse gasta dos. */
+	var border:Bool = false;
 	static inline final BULLET_RING:Int = 16; // balas de una vez para que suene a corro
 	var bulletSoundTimer:Float = 0;
 	var turnSound:Float = 0;
@@ -398,9 +428,6 @@ class DanmakuState extends MusicBeatState
 	var barEdgeX:Float = 0; // donde acaba el tramo de la carta (y empieza el ataque normal) en la barra actual
 	var lastLifeText:FlxText;
 	var lastLifeFrame:Array<FlxSprite> = [];
-	var invulnRing:Bool = false; // la invulnerabilidad es la de despues de morir: al acabar sale el aro
-	var endRing:FlxPieDial = null;
-	var endRingTime:Float = -1;
 	var helpParts:Array<FlxSprite> = []; // la linea de la tarjeta de entrada (primera vez)
 	var helpAlphas:Array<Float> = [];
 	var helpLine1:FlxText;
@@ -675,7 +702,8 @@ class DanmakuState extends MusicBeatState
 			spawns = [];
 			bossAt = 0.5;
 		}
-		lives = START_LIVES; // sin vidas extra al reintentar (decision del usuario, 22/12/2026): siempre las de serie
+		perk = DanmakuData.perk(who, outfit);
+		lives = START_LIVES + (perk == 'life' ? 1 : 0); // sin vidas extra al reintentar (decision del usuario, 22/12/2026): siempre las de serie
 		if (survival) bombs = lives = 0; // una sola vida, sin bombas
 		unarmed = survival && !storyArmed;
 		if (story && storyRetry) talkLines = [];
@@ -1823,7 +1851,8 @@ class DanmakuState extends MusicBeatState
 		if (debugDie >= 0 && stageTime >= debugDie && phase != 'talk')
 		{
 			debugDie = -1;
-			die(); // pierde una vida ya, sin esperar a un golpe (para capturar LAST LIFE y el aro de la invulnerabilidad)
+			if (Sys.args().contains('-dm-hit')) hitPlayer(); // -dm-hit: un golpe de verdad, con su margen para la bomba
+			else die(); // pierde una vida ya, sin esperar a un golpe (para capturar LAST LIFE y el aro de la invulnerabilidad)
 		}
 		#end
 		var dt:Float = Math.min(elapsed, 1 / 30); // a tirones no se atraviesan balas
@@ -1858,6 +1887,7 @@ class DanmakuState extends MusicBeatState
 		}
 
 		updatePlayer(dt);
+		if (sweep >= 0) sweepBullets(dt);
 		updateStage(dt, steps);
 		tricks.update(dt);
 		updateEnemies(dt, steps);
@@ -2126,10 +2156,16 @@ class DanmakuState extends MusicBeatState
 			else if ((controls.justPressed('dm_bomb') #if debug && !bot || bot #end) && bombs > 0 && !tricks.lastSpell)
 			{
 				dying = 0;
+				if (border) bombs -= BORDER_BOMBS - 1;
 				useBomb();
 			}
 			else if (dying <= 0) die();
 			player.place(dt);
+			return;
+		}
+		if (reborn >= 0)
+		{
+			comeBack(dt);
 			return;
 		}
 		if (phase == 'talk')
@@ -2177,31 +2213,27 @@ class DanmakuState extends MusicBeatState
 		player.x = FlxMath.bound(player.x + (dx * speed + tricks.pullOf(0)) * dt, EDGE_X, FIELD_W - EDGE_X);
 		player.y = FlxMath.bound(player.y + (dy * speed + tricks.pullOf(1)) * dt, EDGE_TOP, FIELD_H - EDGE_BOTTOM);
 
-		if (invuln > 0)
-		{
-			invuln -= dt;
-			// al acabar la invulnerabilidad de despues de morir, un aro breve alrededor de la jugable avisa de que ya se puede recibir un golpe
-			if (invuln <= 0 && invulnRing)
-			{
-				invulnRing = false;
-				startEndRing();
-			}
-		}
+		if (invuln > 0) invuln -= dt;
 		if (player.focused) usedFocus = true;
 		if (controls.justPressed('dm_bomb') #if debug && !bot #end && bombs > 0 && !tricks.lastSpell && !bombing && phase != 'clear' && phase != 'dying') useBomb();
 
-		// parpadea al volver a salir, no durante la bomba
-		// y en el ultimo medio segundo parpadea el doble de rapido: se acaba (22/12/2026, ux-14)
-		player.visible = invuln <= 0 || bombing || Std.int(invuln * (invuln < INVULN_WARN ? 32 : 16)) % 2 == 0;
+		// intocable, uno de cada tres fotogramas en azul y siempre al mismo ritmo, como en Touhou 11; no durante la bomba
+		player.visible = true;
+		safeTint(!bombing);
 		player.place(dt);
 		// mientras dura el Master Spark no dispara
 		player.step(dt, shooting && !sparking, targets(), hitTarget);
 	}
 
-	static inline final INVULN_WARN:Float = 0.5; // lo que dura el parpadeo rapido del final de la invulnerabilidad
+	var tintTime:Float = 0;
+
+	function safeTint(on:Bool)
+	{
+		tintTime = (tintTime + FlxG.elapsed) % 0.05;
+		if (on && invuln > 0 && tintTime < 1 / 60) player.body.color = 0xFF4848FF;
+	}
+
 	static inline final CIRCLE_SPIN:Float = 40; // grados por segundo
-	static inline final END_RING_TIME:Float = 0.4;
-	static inline final END_RING_RADIUS:Int = 26;
 
 	/** Medio lado de la caja de disparos: las jefas, 19; las pequenas y las piezas, 15 (lo que median sus dibujos de antes). */
 	static function halfOf(who:String):Float
@@ -2224,6 +2256,7 @@ class DanmakuState extends MusicBeatState
 
 	function hitTarget(t:DmTarget, amount:Float)
 	{
+		if (perk == 'power') amount *= DanmakuData.PERK_POWER;
 		if (Std.isOfType(t, DmBullet))
 		{
 			hitBubble(cast t, amount);
@@ -2549,6 +2582,15 @@ class DanmakuState extends MusicBeatState
 		}
 		#end
 		if (dying > 0 || phase == 'over') return;
+		#if debug
+		if (DmTour.pure && !tricks.lastSpell) // -dm-pure: se cuenta el golpe y sigue, sin bombas ni muertes
+		{
+			DmTour.hit();
+			captured = false;
+			invuln = 1;
+			return;
+		}
+		#end
 		// en un Last Spell no se pierde vida: un golpe la acaba
 		if (tricks.lastSpell && phase == 'attack')
 		{
@@ -2563,9 +2605,16 @@ class DanmakuState extends MusicBeatState
 			lastHit = false;
 			return;
 		}
-		dying = DEATHBOMB_TIME;
+		border = perk == 'border' && bombs >= BORDER_BOMBS && !tricks.lastSpell;
+		dying = border ? BORDER_TIME : DEATHBOMB_TIME;
+		if (border) // un aro que se cierra: el tiempo que queda
+		{
+			ring(player.hitX, player.hitY, 190, 12, BORDER_TIME, FlxColor.WHITE, 0.9);
+			ring(player.hitX, player.hitY, 260, 12, BORDER_TIME, 0xFFFF6A7A, 0.8);
+		}
 		#if debug DmTour.hit(); #end
 		sfx.play('death', player.x);
+		burst(player.x, player.y, player.style.color, 32);
 	}
 
 	function die()
@@ -2581,32 +2630,88 @@ class DanmakuState extends MusicBeatState
 		#end
 		deaths++;
 		captured = false;
-		burst(player.x, player.y, player.style.color, 14);
-		camField.shake(0.01, 0.3);
+		ring(player.x, player.y, 10, 150, 0.5, FlxColor.WHITE, 0.9);
+		ring(player.x, player.y, 6, 230, 0.6, player.style.color, 0.7);
 		// las vidas son las que quedan de reserva: con 0 se sigue jugando y el siguiente golpe es el game over
 		if (lives <= 0)
 		{
 			player.visible = false;
 			phase = 'over';
 			if (doomed) startDoomEnd();
-			else new FlxTimer().start(1, function(_) openMenu('over'));
+			else new FlxTimer().start(GONE_TIME, function(_) openMenu('over'));
 			return;
 		}
 		lives--;
 		if (!survival) bombs = Std.int(Math.max(bombs, START_BOMBS));
-		// como en ToD: el poder perdido sale disparado en objetos (grandes y pequenos) que se pueden recuperar
+		// lo perdido sale en siete objetos que se recogen al volver, en abanico hacia arriba y hacia el centro; con la ultima vida, uno de ellos da todo el poder
 		var lost:Float = Math.max(0, Math.min(DEATH_POWER, player.power - 1));
 		player.power -= lost;
-		var bigs:Int = Std.int(lost / POWER_BIG + 0.001);
-		var smalls:Int = Math.round((lost - bigs * POWER_BIG) / POWER_SMALL);
-		for (i in 0...bigs + smalls)
-			spawnItem(player.x, player.y, i < bigs ? ITEM_BIG_POWER : ITEM_POWER, -(i < bigs ? 180 + FlxG.random.float(0, 60) : 140 + FlxG.random.float(0, 80)),
-				FlxG.random.float(-0.5, 0.5) * (i < bigs ? 60 : 100));
-		clearBullets(false);
-		invuln = 3;
-		invulnRing = true;
+		var bigs:Int = 0;
+		while (bigs * POWER_BIG + (DEATH_ITEMS - bigs) * POWER_SMALL < lost) bigs++;
+		if (lives <= 0) bigs = 1;
+		var to:Float = Math.atan2(-FIELD_H * 0.6, FIELD_W / 2 - player.x);
+		for (i in 0...DEATH_ITEMS)
+		{
+			// el grande, en medio
+			var slot:Int = Std.int((i + 1) / 2) * (i % 2 == 0 ? 1 : -1);
+			var a:Float = to + slot * 0.113;
+			var it:DmItem = spawnItem(player.x, player.y, i < bigs ? ITEM_BIG_POWER : ITEM_POWER, Math.sin(a) * 230, Math.cos(a) * 230);
+			if (it != null && lives <= 0 && i == 0) it.full = true;
+		}
+		deathX = player.x;
+		deathY = player.y;
+		struck.resize(0);
+		reborn = 0;
+		invuln = REBORN_SAFE;
 		player.x = FIELD_W / 2;
-		player.y = FIELD_H - 30;
+		player.y = RISE_FROM;
+		player.steer = 0;
+		player.focused = false;
+	}
+
+	/** Morir y volver a salir: medio segundo sin ella, con las balas en marcha, y despues sube desde debajo del campo sin que se la pueda llevar. */
+	function comeBack(dt:Float)
+	{
+		reborn += dt;
+		if (reborn < GONE_TIME) // la onda de la muerte, contra los enemigos
+		{
+			var reach:Float = 27 + reborn * DEATH_WAVE;
+			for (t in targets().copy())
+			{
+				if (!t.exists || struck.contains(t) || dist2(t.cx, t.cy, deathX, deathY) > reach * reach) continue;
+				struck.push(t);
+				hitTarget(t, DEATH_DAMAGE);
+			}
+		}
+		else if (reborn - dt < GONE_TIME) sweep = 0;
+		var k:Float = FlxMath.bound((reborn - GONE_TIME) / RISE_TIME, 0, 1);
+		player.x = FIELD_W / 2;
+		player.y = FlxMath.lerp(RISE_FROM, RISE_TO, k);
+		player.visible = k > 0;
+		invuln = Math.max(invuln, REBORN_SAFE);
+		safeTint(true);
+		player.place(dt);
+		player.step(dt, false, targets(), hitTarget);
+		if (k >= 1) reborn = -1;
+	}
+
+	/** Al volver, las balas y los laseres se borran: primero en un circulo que crece desde donde murio y despues todos, hasta un poco despues de poder llevarla. */
+	function sweepBullets(dt:Float)
+	{
+		sweep += dt;
+		if (sweep >= SWEEP_GROW) clearBullets(false);
+		else
+		{
+			var reach:Float = FlxMath.lerp(53, 467, sweep / SWEEP_GROW);
+			for (b in bullets.members)
+			{
+				if (b == null || !b.exists || dist2(b.cx, b.cy, deathX, deathY) > reach * reach) continue;
+				if (bits.countLiving() < 260) bit('puff', b.cx, b.cy).launch(b.cx, b.cy, 0, 0, 0.3, 0.15, 0.55, 0.75);
+				b.kill();
+			}
+			for (l in lasers.members) if (l != null && l.exists && dist2(l.ox, l.oy, deathX, deathY) < reach * reach) l.kill();
+		}
+		if (sweep >= SWEEP_TIME) sweep = -1;
 	}
 
 	#if debug
@@ -2750,6 +2855,7 @@ class DanmakuState extends MusicBeatState
 			case 'break':
 				moveBoss(dt);
 				phaseTimer -= dt;
+				if (guestNext()) boss.alpha = FlxMath.bound(phaseTimer / GUEST_TIME, 0, 1); // la que acaba se va, y la siguiente entra con el destello
 				if (phaseTimer <= 0) startAttack(attackIndex + 1);
 
 			case 'dying':
@@ -2783,6 +2889,11 @@ class DanmakuState extends MusicBeatState
 		for (fx in [chargeFx, hurtFx])
 			if (fx.visible) fx.setPosition(boss.cx - fx.width / 2, boss.cy - fx.height / 2);
 		boss.blink(dt);
+		if (guestTime > 0)
+		{
+			guestTime = Math.max(guestTime - dt, 0);
+			boss.alpha = 1 - guestTime / GUEST_TIME;
+		}
 		// la misma pose de ToD al moverse, mirando hacia donde va
 		// tambien las que se mueven sin `moveBossTo` (embestida, elipse): por lo que han andado de lado
 		var step:Float = dt > 0 ? boss.cx - bossLastX : 0;
@@ -3167,6 +3278,21 @@ class DanmakuState extends MusicBeatState
 	static function seconds(t:Float):String
 		return Std.string(Math.floor(t * 10) / 10) + (Math.floor(t * 10) % 10 == 0 ? '.0' : '') + 's';
 
+	/** El desfile de W14: el siguiente ataque es de otra. */
+	function guestNext():Bool
+		return attackIndex + 1 < attacks.length && DanmakuData.str(attacks[attackIndex + 1], 'boss', '') != bossLook;
+
+	/** Cambia la rival (el usuario, 30/12/2026: que no aparezca de la nada encima de la otra): fogonazo, dos aros, hojas, y ella sale de dentro. */
+	function guestEnters()
+	{
+		guestTime = GUEST_TIME;
+		boss.alpha = 0;
+		camField.flash(ClientPrefs.data.flashing ? 0xD0FFFFFF : 0xA0000000, 0.5); // sin «Flashing Lights», un parpadeo a oscuras
+		ring(boss.cx, boss.cy, 20, 520, 0.7, FlxColor.WHITE, 0.85);
+		ring(boss.cx, boss.cy, 20, 340, 0.65, bossColor(), 0.9, 0.1);
+		leaves(boss.cx, boss.cy, 26, 70, 240, 1);
+	}
+
 	function startAttack(index:Int)
 	{
 		if (stage3 != null && index > 0 && barOf(index) != barOf(index - 1)) stage3.act(barOf(index));
@@ -3197,6 +3323,7 @@ class DanmakuState extends MusicBeatState
 		{
 			burst(boss.cx, boss.cy, FlxColor.WHITE, 16);
 			bossLook = look;
+			if (index > 0) guestEnters();
 		}
 		var who:String = DanmakuData.str(attack, 'who', '');
 		if (who != '') bossName.text = who;
@@ -3858,6 +3985,7 @@ class DanmakuState extends MusicBeatState
 		it.spin = it.launching ? FlxG.random.sign() * FlxG.random.float(690, 1150) : 0;
 		it.angle = 0;
 		it.attract = false;
+		it.full = false;
 		it.place();
 		return it;
 	}
@@ -3921,6 +4049,7 @@ class DanmakuState extends MusicBeatState
 				var big:Bool = it.kind == ITEM_BIG_POWER;
 				var before:Int = Std.int(player.power);
 				var full:Bool = player.power >= MAX_POWER;
+				if (it.full) player.power = MAX_POWER;
 				score += player.power < MAX_POWER ? (big ? 1000 : 100) : (big ? 5000 : 1000);
 				// en centesimas: sumando 0,05 se quedaria en 3,9999
 				player.power = Math.min(MAX_POWER, Math.round((player.power + (big ? POWER_BIG : POWER_SMALL)) * 100) / 100);
@@ -4200,25 +4329,6 @@ class DanmakuState extends MusicBeatState
 		lastLifeText.visible = lastLife;
 		for (b in lastLifeFrame) b.visible = lastLife;
 
-		// el aro al acabar la invulnerabilidad
-		if (endRingTime >= 0)
-		{
-			endRingTime += dt;
-			var t:Float = endRingTime / END_RING_TIME;
-			if (t >= 1)
-			{
-				endRingTime = -1;
-				endRing.visible = false;
-			}
-			else
-			{
-				var k:Float = 1 - (1 - t) * (1 - t);
-				endRing.scale.set(1.9 - 0.9 * k, 1.9 - 0.9 * k);
-				endRing.alpha = 0.95 * (1 - t * t);
-				endRing.setPosition((FIELD_X + player.x) * 2 - endRing.width / 2, (FIELD_Y + player.y) * 2 - endRing.height / 2);
-			}
-		}
-
 		// las ayudas de la primera vez: se ven un rato y se van
 		if (helpTime >= 0)
 		{
@@ -4236,21 +4346,6 @@ class DanmakuState extends MusicBeatState
 			hintLine1.alpha = hintLine2.alpha = a;
 			if (hintTime >= HINT_TIME) hideHelp();
 		}
-	}
-
-	/** Un aro blanco que se cierra alrededor de la jugable: ya se puede recibir un golpe otra vez. */
-	function startEndRing()
-	{
-		if (endRing == null)
-		{
-			endRing = new FlxPieDial(0, 0, END_RING_RADIUS, FlxColor.WHITE, 40, CIRCLE, true, END_RING_RADIUS - 3);
-			endRing.replaceColor(FlxColor.BLACK, FlxColor.TRANSPARENT);
-			endRing.amount = 1;
-			endRing.cameras = [camHUD];
-			add(endRing);
-		}
-		endRingTime = 0;
-		endRing.visible = true;
 	}
 
 	/** La linea de ayuda de la tarjeta de entrada (la primera vez que se juega cualquier danmaku), justo debajo de la tarjeta, con las teclas que tiene puestas. */
@@ -4345,9 +4440,7 @@ class DanmakuState extends MusicBeatState
 	{
 		closeMenuNow();
 		clearCountdown(); // si se abre mientras cuenta atras (el foco se pierde otra vez), se cancela
-		hideHelp(); // ni las ayudas ni el aro compiten con el menu
-		endRingTime = -1;
-		if (endRing != null) endRing.visible = false;
+		hideHelp(); // las ayudas no compiten con el menu
 		menuMode = mode;
 		menuSel = 0;
 		menuTime = 0;
@@ -5054,7 +5147,8 @@ class DanmakuState extends MusicBeatState
 		buildStageClear(best);
 		outroTime = 0;
 		invuln = dying = 0;
-		invulnRing = false;
+		reborn = sweep = -1;
+		player.visible = true;
 		player.body.color = FlxColor.WHITE;
 		if (FlxG.sound.music != null) FlxG.sound.music.fadeOut(CLEAR_SHOW + CLEAR_LEAVE + CLEAR_BLACKOUT, 0);
 		if (noSave) return;
@@ -5321,6 +5415,7 @@ class DanmakuState extends MusicBeatState
 class DmItem extends DmSprite
 {
 	public var kind:Int = 0; // DanmakuState.ITEM_NAMES
+	public var full:Bool = false; // el de la ultima vida: todo el poder
 	public var vx:Float = 0;
 	public var vy:Float = 0;
 	public var launching:Bool = false; // saliendo disparado hacia arriba (gira)

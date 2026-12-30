@@ -244,7 +244,9 @@ class SpecialItems extends FlxTypedGroup<FlxSprite>
 		}
 		for (i => icon in ringIcons)
 		{
-			icon.visible = i < rings;
+			// se funde al ganarlo y al gastarlo
+			icon.alpha = SoftShow.step(icon.alpha, i < rings, FlxG.elapsed, 0.15);
+			icon.visible = icon.alpha > 0;
 			icon.setPosition(bar.x + bar.width - (i + 1) * (icon.width + 4), bar.y + (ClientPrefs.data.downScroll ? bar.height + 34 : -icon.height - 34));
 		}
 		var beat:Float = Conductor.songPosition / Conductor.crochet;

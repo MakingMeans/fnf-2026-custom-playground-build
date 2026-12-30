@@ -269,6 +269,7 @@ class SteamUnlockedStage extends BikiniStage
 	{
 		super.createPost();
 		play.ownLife = true;
+		play.cutCounter = function() if (hearts.length > 0) play.health = Math.min(play.health, Math.ceil(play.health / 2 * hearts.length / 2) * 2 / hearts.length);
 		play.attackHits = 0; // los golpes de la batalla (mision 'dodge')
 		// el rojo de Codename (<box> antes de <dad>): por detras de los personajes
 		redTint = stageBox(FlxColor.RED, FlxG.width, FlxG.height, 0, 0);

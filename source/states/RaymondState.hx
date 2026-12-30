@@ -58,7 +58,8 @@ class RaymondState extends MusicBeatState
 
 	/** La musica de cada momento y su velocidad (la eligio el usuario, 24/12/2026; tools/story_music.py). En lo demas, el tema de la tienda de Gaster. */
 	static final MUSIC:Map<String, Float> = [
-		'keycard' => 0.85, 'bet' => 1, 'curse' => 1, 'castle_mid' => 0.8, 'castle_late' => 0.8, 'after' => 1, 'seventh' => 1, 'code' => 0.8, 'before_song' => 1, 'good_end' => 1, 'fall' => 1
+		'keycard' => 0.85, 'bet' => 1, 'curse' => 1, 'castle_mid' => 0.8, 'castle_late' => 0.8, 'after' => 1, 'seventh' => 1, 'code' => 0.8, 'before_song' => 1, 'good_end' => 1, 'fall' => 1,
+		'after_reality' => 0.9, 'after_unbeatable' => 0.85
 	];
 	/** Desde que encuentro suena cada una en las charlas de los castillos. */
 	static inline final MID_CHAT:Int = 5;

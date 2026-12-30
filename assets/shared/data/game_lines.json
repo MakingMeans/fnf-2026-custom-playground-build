@@ -1,18 +1,18 @@
 {
 	"event_cherry": [
 		"Mmh... there's a cherry in my world.",
-		"*hic* ...Wait. Cherries don't have legs.",
-		"My mistake. Back you go."
+		"*hic* ...Wait, cherries don't have legs.",
+		"My mistake, back you go."
 	],
 	"event_dress": [
-		"EXCUSE ME. You walked into MY forest wearing THAT?",
-		"Don't move. Don't breathe... TADA!",
-		"Dress code, bestie. Trees included.",
+		"EXCUSE ME, you walked into MY forest wearing THAT?",
+		"Don't move, don't breathe... TADA!",
+		"Dress code, bestie, trees included.",
 		"You look like a happy fella!"
 	],
 	"event_cardboard": [
 		"CUT! CUT!! Who leaned on the scenery?!",
-		"...It was YOU. Marvelous. Very natural.",
+		"...It was YOU! Marvelous, very natural.",
 		"Places, everyone!"
 	],
 	"map_hint": [
@@ -20,7 +20,7 @@
 	],
 	"event_tremor": [
 		"That wasn't me.",
-		"We used to throw the broken things down there. They still move around.",
+		"We used to throw the broken things down there, and they still move around.",
 		"...Swim faster."
 	],
 	"event_forest": [
@@ -39,13 +39,13 @@
 		"Wait, no. BAD luck! I'm racin' ya in there!"
 	],
 	"event_gaster": [
-		"KID. DOWN HERE.",
-		"THE SHOP IS SMALLER.\nTHE PRICES ARE NOT.",
+		"KID, DOWN HERE.",
+		"THE SHOP IS SMALLER,\nTHE PRICES ARE NOT.",
 		"MIND THE BOXES."
 	],
 	"soul_lost": [
 		"...",
-		"The voice broke up. You missed {MISSED} black arrows.",
+		"The voice broke up, you missed {MISSED} black arrows.",
 		"Up to {LIMIT}, and it can still hear you."
 	],
 	"soul_menu": [
@@ -166,7 +166,7 @@
 	],
 	"tutorial_curses": [
 		"Something followed you\nout. It will bother you\nin every song.",
-		"OFFER it an item in your\ninventory and it goes.\nOne of a kind never fails.",
+		"OFFER it an item in your\ninventory. The rarer it is,\nthe better it works.",
 		"Or find someone who\nknows a prayer."
 	],
 	"tutorial_shops": [
@@ -240,8 +240,8 @@
 		"Never type any of this into a page that someone else opened for you."
 	],
 	"page_bubble": [
-		"Welcome, welcome! Type slowly. I want to enjoy every digit. ♪",
-		"Back for another one? The first one still works. I would know. ♪"
+		"Welcome, welcome! Type slowly, I want to enjoy every digit. ♪",
+		"Back for another one? The first one still works, I would know. ♪"
 	],
 	"page_ticker": [
 		"*** NEW!! 100% GENUINE KEY CARDS *** NO REFUNDS *** YOU ARE VISITOR #000001 ***",
@@ -361,7 +361,10 @@
 		"Shot preview",
 		"Not yours yet",
 		"Sold by {WHO}",
-		"Buy it in the shop to wear it"
+		"Buy it in the shop to wear it",
+		"One more life",
+		"Shots hit 20% harder",
+		"Longer to bomb after a hit, for 2 bombs"
 	],
 	"guide_button": [
 		"GUIDE"
@@ -785,6 +788,16 @@
 		"DON'T MISS",
 		"From 2:23 to 2:54, one miss and you die."
 	],
+	"code_help": [
+		"Paste it, or type it. It takes 32.",
+		"That's all 32 of them.",
+		"Not yet, {N} to go."
+	],
+	"taunt_tags": [
+		"+ STATIC",
+		"+ DUCKS",
+		"+ HEALTH DRAIN"
+	],
 	"mech_everything": [
 		"Everything at once",
 		"HOLD ON",
@@ -974,7 +987,7 @@
 	],
 	"curse_foot": [
 		"She has the {CARD}.",
-		"Or OFFER it an item: {WORKS}% of them work."
+		"Or OFFER it an item: the rarer, the better."
 	],
 	"no_keys": [
 		"No key items yet.",
@@ -1105,7 +1118,8 @@
 		"Offer your {LOUD}?",
 		"100%: the curse is lifted.",
 		"It's one of a kind. You'll never get it back.",
-		"{WORKS}%: the curse is lifted.\n{FAILS}%: it fails, and your item is gone too."
+		"{WORKS}%: the curse is lifted.\n{FAILS}%: it fails, and your item is gone too.",
+		"It works {WORKS}% of the time."
 	],
 	"offer_end": [
 		"You offer your {LOUD}...",
@@ -1117,10 +1131,10 @@
 		"You have nothing else to offer."
 	],
 	"offer_item": [
-		"One of a kind: the offering never fails.\nBut you'll never find another one.",
-		"Your other items fail {FAILS}% of the time.",
+		"This offering never fails.\nBut you'll never find another one.",
+		"One of a kind: you won't find another one.\nYou lose it even if the offering fails.",
 		"Give it up to lift the curse.\nYou lose it even if the offering fails.",
-		"{FAILS}% of these offerings fail. You can try again.",
+		"{RANK}: {WORKS}% of these offerings work.",
 		"You're using it right now."
 	],
 	"tk_says": [

@@ -41,9 +41,9 @@
 			{"who": "player", "face": "confident", "text": "I'm in charge o' lasers."},
 			{"who": "boss", "face": "surprised", "text": "We should have lunch!"},
 			{"who": "player", "face": "happy", "text": "Is there lunch down here?"},
-			{"who": "boss", "face": "neutral", "text": "There was. It's a shadow on the wall now."},
+			{"who": "boss", "face": "neutral", "text": "There was, it's a shadow on the wall now."},
 			{"who": "player", "face": "worried", "text": "...How hot does this thing get?"},
-			{"who": "boss", "face": "confident", "text": "The numbers stop at some point. It keeps going!"},
+			{"who": "boss", "face": "confident", "text": "The numbers stop at some point, but it keeps going!"},
 			{"who": "player", "face": "determined", "text": "My kinda power! Let's see whose is bigger, ze!"},
 			{"who": "boss", "face": "happy", "text": "Mine! It's a STAR! That's the biggest size they make!"}
 		]
@@ -63,10 +63,10 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 390, "time": 30, "drift": 50, "every": 2.78, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH13_SPARKS", "SH13_FIREBALL"]},
+		{"bar": 0, "hp": 390, "time": 48, "drift": 50, "every": 2.78, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH13_SPARKS", "SH13_FIREBALL"]},
 		{"bar": 0, "name": "Fusion Sign \"Somebody Fed the Sun\"", "hp": 450, "time": 38, "drift": 36, "every": 7.2, "moveAt": 3.0, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH13_SUNLETS", "SH13_FEEDING"]},
 		{"bar": 1, "hp": 410, "time": 30, "drift": 50, "every": 4.2, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH13_ERUPTION", "SH13_ASH"]},
-		{"bar": 1, "name": "Reactor Sign \"Please Do Not Lean on the Rods\"", "hp": 480, "time": 42, "at": [128, 56], "drops": {"point": 3}, "patterns": ["SH13_RODS", "SH13_HEAT", "SH13_STEAM"]},
+		{"bar": 1, "name": "Reactor Sign \"Please Do Not Lean on the Rods\"", "hp": 360, "time": 90, "at": [128, 56], "drops": {"point": 3}, "patterns": ["SH13_RODS", "SH13_HEAT", "SH13_STEAM"]},
 		{"bar": 2, "name": "Furnace Sign \"Every Road Ends at the Chimney\"", "hp": 500, "time": 42, "at": [128, 64], "drops": {"point": 3, "life": 1}, "patterns": ["SH13_INTAKE", "SH13_EXHAUST"]},
 		{"bar": 3, "name": "Atomic Sign \"Warm-Up Laps for a Small Star\"", "hp": 440, "time": 34, "drift": 46, "every": 3.2, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH13_LAPS", "SH13_STRIDE", "SH13_STEAMING"]},
 		{"bar": 4, "name": "Sun Sign \"The Day Nobody Turned Off\"", "hp": 540, "time": 50, "drift": 40, "every": 5.68, "moveAt": 1.9, "pull": {"force": 34}, "keep": true, "drops": {"point": 6}, "patterns": ["SH13_LOOSE_SUNS", "SH13_FLARES", "SH13_NOON"]}

@@ -573,6 +573,11 @@ class StaffRollState extends MusicBeatState
 		FlxG.camera.fade(FlxColor.BLACK, 1.2, false, function()
 		{
 			if (fromMenu) MusicBeatState.switchState(new CreditsMenuState());
+			else if (good) // y que fue de MariSAD y de Buggy
+			{
+				FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
+				MusicBeatState.switchState(new RaymondFinaleState('friends'));
+			}
 			else RaymondFinale.afterCredits();
 		});
 	}

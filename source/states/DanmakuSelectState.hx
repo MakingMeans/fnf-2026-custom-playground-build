@@ -37,7 +37,7 @@ class DanmakuSelectState extends MusicBeatState
 	static inline final TURN:Float = 0.16; // media vuelta: se va un paso y entra el otro
 
 	#if debug
-	/** Main -dm-select <jugable>[:<traje>]: la pantalla ya con esa eleccion (con traje, en el segundo paso), para capturarla. */
+	/** Main -dm-select -dm-player <jugable>[:<traje>]: la pantalla ya con esa eleccion (con traje, en el segundo paso), para capturarla. */
 	public static var debugPick:String = null;
 	#end
 	/** `<jugable>:<traje>`: al cambiar de dibujos (tecla de FOCUS) la pantalla se rehace en el mismo sitio. */
@@ -60,6 +60,8 @@ class DanmakuSelectState extends MusicBeatState
 	/** Lo que tarda en levantarse el negro al llegar desde el mapa, y en caer al volver a el (27/12/2026: la pantalla aparecia de golpe). */
 	static inline final MAP_IN:Float = 0.8;
 	static inline final MAP_OUT:Float = 0.45;
+	var perkLabel:FlxText;
+	var perkText:FlxText;
 	/** Una camara por encima de todas, solo para ese negro. */
 	var curtain:FlxCamera;
 
@@ -271,6 +273,11 @@ class DanmakuSelectState extends MusicBeatState
 		soldPart.add(soldText);
 		soldPart.add(DmMenu.text(690, 582, backend.GameLines.at('danmaku_select', 4), 26, DmMenu.LABEL));
 		outfitPart.add(soldPart);
+		// lo que da el traje, se tenga o no (el usuario, 30/12/2026)
+		perkLabel = DmMenu.text(690, 656, 'Perk', 28, DmMenu.LABEL);
+		outfitPart.add(perkLabel);
+		perkText = DmMenu.text(780, 656, ' ', 28, DmMenu.GOLD);
+		outfitPart.add(perkText);
 		onCamera(outfitPart, camSide);
 		for (id in DanmakuData.CHARACTERS) views.set(id, new ShotView(this, id, levelId));
 	}
@@ -307,6 +314,9 @@ class DanmakuSelectState extends MusicBeatState
 		soldPart.visible = step == 1 && !open;
 		if (step == 1)
 		{
+			var perk:Int = ['life', 'power', 'border'].indexOf(DanmakuData.perk(who, outfit));
+			perkLabel.visible = perkText.visible = perk > -1;
+			if (perk > -1) perkText.text = backend.GameLines.at('danmaku_select', 5 + perk);
 			viewText.text = backend.GameLines.at('danmaku_select', open ? 1 : 2);
 			DmMenu.put(viewText, ShotView.X + ShotView.W, 460, CENTER);
 			views.get(who).player.wear(outfit);

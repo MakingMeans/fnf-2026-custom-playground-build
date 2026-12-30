@@ -55,7 +55,7 @@ class HakureiNotice extends MechanicsNotice
 			for (spr in [icon, name, block(tag.x - 8, top, Std.int(tag.width) + 16, 27, MechanicsNotice.COLORS.get(one.tag)), tag, says[i]]) page.add(spr);
 			top += tall + 38;
 		}
-		var key:FlxText = letters(LEFT_X, y + high - 40, controls.controllerMode ? InputFormatter.actionName('accept').toUpperCase() : 'ENTER', 20, 0xFFFF7DB4);
+		var key:FlxText = letters(LEFT_X, y + high - 40, controls.controllerMode ? InputFormatter.actionName('accept').toUpperCase() : 'ENTER / SPACE', 20, 0xFFFF7DB4);
 		key.x = LEFT_X + BOX_W - key.width - 22;
 		page.add(key);
 	}

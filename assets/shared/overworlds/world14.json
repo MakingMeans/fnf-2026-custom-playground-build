@@ -422,11 +422,11 @@
 			"missions": [
 				{
 					"type": "misses",
-					"value": 26
+					"value": 18
 				},
 				{
 					"type": "accuracy",
-					"value": 82
+					"value": 90
 				}
 			]
 		},
@@ -462,13 +462,13 @@
 					"type": "danmaku"
 				},
 				{
-					"type": "bad",
-					"value": 10,
-					"text": "Touch 10 Phantom Notes or fewer"
+					"type": "own",
+					"value": 30,
+					"text": "Finish with 30 rings or more"
 				},
 				{
 					"type": "misses",
-					"value": 110
+					"value": 50
 				}
 			]
 		},
@@ -497,8 +497,8 @@
 			"shop": "",
 			"missions": [
 				{
-					"type": "misses",
-					"value": 120
+					"type": "combo",
+					"value": 1000
 				},
 				{
 					"type": "nogear"

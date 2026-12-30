@@ -41,6 +41,10 @@ class Drowsiness
 	var veil:FlxSprite;
 	var eye:FlxSprite;
 	var help:FlxText;
+	/** El ojo se abre y se cierra como un parpado; la luz y el sonido vuelven de golpe a proposito. */
+	var eyeOn:Bool = false;
+	var eyeShown:Float = 0;
+	var teaching:Bool = false;
 	var group:FlxSoundGroup;
 	var punch:Float = 0;
 	var time:Float = 0;
@@ -98,6 +102,11 @@ class Drowsiness
 	public function update(elapsed:Float)
 	{
 		if (play.paused) return;
+		if (eyeOn || eyeShown > 0)
+		{
+			eyeShown = objects.SoftShow.step(eyeShown, eyeOn, elapsed, 0.2);
+			lid();
+		}
 		if (play.isDead || play.endingSong)
 		{
 			if (active) wake(false);
@@ -175,8 +184,8 @@ class Drowsiness
 		if (FlxG.sound.music != null) group.add(FlxG.sound.music);
 		for (voice in [play.vocals, play.opponentVocals]) if (voice != null) group.add(voice);
 		FlxG.sound.play(Paths.sound('w9/yawn'), 0.8);
-		eye.visible = true;
-		help.visible = next < TEACH;
+		eyeOn = true;
+		teaching = next < TEACH;
 		paint();
 	}
 
@@ -187,7 +196,7 @@ class Drowsiness
 		next++;
 		level = 0;
 		setVolume(1);
-		eye.visible = help.visible = false;
+		eyeOn = false;
 		tunnel.alpha = veil.alpha = 0;
 		if (sound) FlxG.sound.play(Paths.sound('mech/wake'), 0.7);
 	}
@@ -205,7 +214,15 @@ class Drowsiness
 		eye.animation.curAnim.curFrame = Std.int(Math.min(4, k * 5));
 		var size:Float = 1 + punch * 0.18 + Math.sin(time * 3) * 0.02;
 		eye.scale.set(size, size);
-		if (help.visible) help.alpha = 0.75 + 0.25 * Math.sin(time * 12);
+		lid();
+	}
+
+	function lid()
+	{
+		eye.visible = eyeShown > 0;
+		eye.scale.y = eye.scale.x * FlxEase.quadOut(eyeShown);
+		help.visible = teaching && eyeShown > 0;
+		help.alpha = eyeShown * (0.75 + 0.25 * Math.sin(time * 12));
 	}
 
 	/** Un sonido destruido (al salir de la cancion) sigue en la lista del grupo y tocar su volumen rompe: fuera antes. */

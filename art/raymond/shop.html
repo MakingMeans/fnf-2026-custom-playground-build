@@ -147,7 +147,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
 .dialog .in{padding:16px}
 .dialog.pic{width:560px}
 .dialog.pic img{max-height:62vh;object-fit:contain}
-@media (max-width:820px){.cols,.half,.guide{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.badge{display:none}h1{font-size:26px}.keycode{font-size:20px}nav .danger{margin-left:0}}
+@media (max-width:820px){.boxed #p-shutdown .cols{grid-template-columns:150px minmax(0,1fr)!important}.cols,.half,.guide{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.badge{display:none}h1{font-size:26px}.keycode{font-size:20px}nav .danger{margin-left:0}}
 /* en su programa (OfferingBox.exe): lo que va diciendo, y la lista de tareas */
 #her{display:none;position:fixed;right:14px;bottom:14px;z-index:40;width:330px;background:#ffffe1;border:2px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.35);padding:9px 12px;font-size:14px}
 #her.on{display:block}
@@ -192,7 +192,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
       </svg>
       <div>
         <h1><a href="#home">The Offering Box</a></h1>
-        <p>Official Key Card vendor of this Playground. Very legit. Very safe.</p>
+        <p>Official Key Card vendor of Raymonds Revenge. Very legit. Very safe.</p>
       </div>
       <div class="badge">SHRINE-SAFE<br><b>100%</b></div>
     </header>
@@ -213,7 +213,7 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     <div class="alert">
       <div>
         <b>&#9888; EMBEDDED AI DETECTED IN YOUR BUILD: &quot;RAYMOND&quot;</b>
-        <small>An artificial intelligence is running inside FNF2026Playground.exe &middot; Status: ACTIVE &middot; Access level: all of it</small>
+        <small>An artificial intelligence is running inside FNF2027RaymondsRevenge.exe &middot; Status: ACTIVE &middot; Access level: all of it</small>
       </div>
       <button type="button" data-go="shutdown">SHUT DOWN RAYMOND</button>
     </div>
@@ -739,12 +739,11 @@ footer{margin-top:12px;font-size:12px;text-align:center}
   $('confirm').addEventListener('click', function(){
     var code = $('d').textContent;
     if (code.length < 32){ $('msg2').textContent = 'That is ' + code.length + ' characters. It takes 32.'; return; }
+    if (live){ $('msg2').textContent = 'Asking the game...'; tell('code ' + code); return; } // tras Unbeatable (backend/OfferingBox): lo decide el juego
     var ok = fnv1a(CFG.salt + '|off|' + code).toString(16) === CFG.shutdown;
     $('d').textContent = ''; $('count').textContent = '0 / 32';
-    if (live) tell('code ' + code); // tras Unbeatable (backend/OfferingBox): lo decide el juego
-    if (ok && live) realShutdown();
-    else if (ok) fakeShutdown();
-    else { $('msg2').textContent = 'Invalid shutdown code. Raymond is laughing at you.'; if (!live) say(LAUGHS[laughs++ % LAUGHS.length]); }
+    if (ok) fakeShutdown();
+    else { $('msg2').textContent = 'Invalid shutdown code. Raymond is laughing at you.'; say(LAUGHS[laughs++ % LAUGHS.length]); }
   });
   $('retry').addEventListener('click', function(){ part('ask', KILL); });
 
@@ -804,13 +803,26 @@ footer{margin-top:12px;font-size:12px;text-align:center}
     sessionStorage.setItem('said ' + p, 1); // al volver a cargarse la pagina no se repite
     setTimeout(function(){ if (!live) say(OPENED[p]); }, 1100);
   }
+  // Lo que se escribe o se pega en el juego sale tambien aqui, y al reves (el usuario, 30/12/2026).
+  function sync(t){
+    if (here() !== 'shutdown') go('shutdown');
+    part('ask', KILL);
+    $('d').textContent = t; $('count').textContent = t.length + ' / 32'; caretEnd($('d'));
+    if (t) $('msg2').textContent = 'Synced with the game.';
+  }
+  // Con el codigo bueno, esta vez carga de verdad: el tanto por ciento es el del juego.
   function realShutdown(){
     part('loading', KILL);
     $('fill').style.width = '0';
-    STEPS.slice(0, 5).concat([[5200, 99, 'Something is holding on.']]).forEach(function(s, i){
-      setTimeout(function(){ $('fill').style.width = s[1] + '%'; $('step').textContent = s[1] + '% - ' + s[2]; }, i * 1040);
-    });
-    setTimeout(function(){ tell('game'); }, 1500); // lo que pasa ahora se ve en el juego
+    $('step').textContent = 'Syncing with the game... This time it\'s real.';
+    $('bubble2').textContent = 'Wait, that\'s the real bar. Why is the real bar moving?';
+    setTimeout(function(){ tell('game'); }, 900); // el resto se ve en los dos: el teclado, para el juego
+  }
+  function load(n){
+    var now = STEPS[0];
+    STEPS.slice(0, 5).forEach(function(s, i){ if (n >= (i ? STEPS[i - 1][1] : 0)) now = s; });
+    $('fill').style.width = n + '%';
+    $('step').textContent = n < 5 ? 'Syncing with the game... This time it\'s real.' : n + '% - ' + (n > 98 ? 'Something is holding on.' : now[2]);
   }
   var NAMES = ['alabaster.alb', 'infemme.ifm', 'tetoling.tet', 'spongephanes.spg', 'raymond.ray'];
   function taskList(){
@@ -826,6 +838,9 @@ footer{margin-top:12px;font-size:12px;text-align:center}
   function hear(m){
     if (m.indexOf('flee ') === 0) say(FLED[(+m.slice(5) - 1) % FLED.length]);
     else if (m === 'code_on'){ live = true; queue = []; go('shutdown'); part('ask', KILL); $('bubble2').textContent = 'Type it. All thirty-two. I want to watch your hands.'; $('d').focus(); }
+    else if (m.indexOf('sync') === 0){ if (live) sync(m.slice(5)); }
+    else if (m === 'code_ok') realShutdown();
+    else if (m.indexOf('load ') === 0) load(+m.slice(5));
     else if (m === 'code_bad'){ part('ask', KILL); $('msg2').textContent = 'Invalid shutdown code.'; $('d').focus(); }
     else if (m === 'code_off') live = false;
     else if (m === 'tasks'){ go('shutdown'); taskList(); }

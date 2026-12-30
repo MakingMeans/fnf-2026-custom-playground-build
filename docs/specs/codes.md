@@ -113,6 +113,7 @@ su `.txt` si cada archivo está). `-codes-try -` abre la hoja y `-notes "PIPIPI 
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | Los 28 códigos de la tele no salen en ningún sitio: la idea es una pestaña nueva en el programa de Raymond, a falta de que él diga cómo se abren (`docs/DECISIONES_30-12.html`, pregunta 6) |
 | 26/12/2026 | DINGDONG, el número 28, y `docs/onHoldCodes.txt` con los que esperan |
 | 26/12/2026 | 27 códigos libres en la tele, que se agranda en el centro (acción `tv`) |
 | 25/12/2026 | La nota sale al superar la canción, sin pedir sus estrellas; debajo queda lo que contestó el alma |

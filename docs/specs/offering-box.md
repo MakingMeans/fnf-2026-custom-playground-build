@@ -72,6 +72,8 @@ El juego pone tres mutex y el programa los mira. Si el juego se cierra o se cae,
 - La ventana se escapa las **tres** primeras veces que se pulsa la X con el ratón, si la necesita el juego (abierta a mano para leer la guía, no). Después, y con Alt+F4, la barra de tareas o el menú, se cierra salvo que se esté esperando algo de él.
 - Ella comenta cada página que se abre y escribe sola en el libro de visitas.
 - Tras Unbeatable, el código de la Shutdown Note se escribe en el cuadro del juego **o** en su web; lo de su web va saliendo también en el juego. Antes de eso, su web se ríe.
+  Desde el 30/12/2026 (él), van **a la vez en los dos sentidos**: lo que se escribe o se pega en el juego sale en la página («Synced with the game.»), el código lo decide siempre el juego y, con el bueno, la página dice que se sincroniza y su barra carga con el tanto por ciento **de verdad**. Mensajes del juego: `sync <letras>`, `code_ok`, `load <n>` y `code_bad`.
+  Con `dock` se ponen uno al lado del otro (el juego a la izquierda y con el teclado) y al cerrarse la ventana del juego vuelve a su sitio. Si no caben, el juego queda delante.
 - Con el TASK KILLER se ven los cinco procesos en su ventana a la vez que en el juego.
 - Abajo del todo de su web asoma algo raro (`##:::#:`) cuando ya hay candados: lleva a ellos.
 - Sin WebView2, o si un antivirus lo aparta, la página se abre en el navegador y todo se puede acabar desde el juego.
@@ -92,6 +94,8 @@ El orden de la pantalla: `-raymond code -raymond-phase 9 -grip -mute` y `-press`
 
 | Fecha | Cambio |
 |---|---|
+| 30/12/2026 | La página y el programa llaman al juego FNF 2027 Raymond's Revenge (`Raymond.shownExe`); el archivo sigue siendo `FNF2026Playground.exe` |
+| 30/12/2026 | El código, sincronizado con el juego; las dos ventanas, una al lado de la otra (`dock`) |
 | 30/12/2026 | Páginas *Mechanics* y *MariSAD's drawings*; la guía se abre desde el inventario; al fallar el código, avisa al juego |
 | 29/12/2026 | Guía de objetos, y el programa se puede abrir a mano con el juego abierto desde que acaba la primera sesión |
 | 26/12/2026 | Solo existe mientras hace falta y, mientras se le espera, no se deja cerrar; se cierra solo con la key card buena y antes de la intro (antes se cerraba siempre con Alt+F4 y se podía abrir a mano cuando fuera) |

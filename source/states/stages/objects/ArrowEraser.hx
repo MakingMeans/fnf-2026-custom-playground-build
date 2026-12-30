@@ -47,7 +47,7 @@ class ArrowEraser
 			if (lane >= 0)
 			{
 				FlxG.sound.play(Paths.sound('badnoise1'), 0.4);
-				line.text = 'os.remove("arrows/${FILES[lane]}.chr")';
+				line.text = code = 'os.remove("arrows/${FILES[lane]}.chr")';
 				line.setPosition(Math.min(strums[lane].x - 40, FlxG.width - line.width - 16), ClientPrefs.data.downScroll ? strums[lane].y - 46 : strums[lane].y + strums[lane].height + 10);
 			}
 		}
@@ -64,5 +64,12 @@ class ArrowEraser
 		}
 		lineTime -= elapsed;
 		line.visible = lineTime > 0 && Math.floor(lineTime * 10) != 21;
+		if (!line.visible) return;
+		// se teclea y se apaga
+		var typed:String = code.substr(0, Std.int((2.4 - lineTime) * 60));
+		if (line.text != typed) line.text = typed;
+		line.alpha = Math.min(1, lineTime / 0.25);
 	}
+
+	var code:String = '';
 }

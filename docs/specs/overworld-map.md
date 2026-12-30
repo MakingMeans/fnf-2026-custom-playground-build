@@ -22,7 +22,7 @@ mapas por salidas, tuberías y estrellas. Al superar un nivel se revelan los cam
 | `assets/shared/overworlds/*.json` | Los mundos (catálogo en `worlds.md`) |
 | `assets/shared/images/overworld/` | BF (`overworld_bf`), nodos, puntitos, decorados, tilesets, marco `overworld_overlay` |
 | `assets/shared/sounds/overworld/` | `move`, `unlock`, `wrong`, `back`, `pipe`, `smw_feather_get`, `quake` (el terremoto; hecho por `tools/build_quake_sound.py`) |
-| `assets/shared/music/overworld/<mundo>.ogg` | Música de cada mapa (Touhou; bucles en `music/loops.json`) |
+| `assets/shared/music/overworld/<mundo>.ogg` | Música de cada mapa (Touhou; bucles en `music/loops.json`, silencio inicial que se salta en `music/starts.json`) |
 
 Enganches en el motor (buscar `OverworldState`): `TitleState`, `MainMenuState` (Story Mode), `MasterEditorMenu`,
 `PlayState.endSong`, `PauseSubState`, `GameOverSubstate`, `FreeplayState`. Ver `engine-changes.md`.

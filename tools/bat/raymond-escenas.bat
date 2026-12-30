@@ -63,6 +63,7 @@ echo   f15 Despues del final bueno: RAYMOND espera en el nodo de Unbeatable (arr
 echo   f16 Buggy: Star Gamble con 250 estrellas  f17 El incendio de W13 (BF anda solo)
 echo   f18 Broken Reality con una maldicion      f19 Final secreto de Buggy    f20 Final secreto maldito
 echo   f21 Final bueno, con las seis almas        f22 Lo de despues de Daisuki (el lazo)
+echo   f26 Lo ultimo del final bueno (MariSAD y Buggy)        f27, f28, f29 Finales malos 1, 2 y 3 con trampa
 echo   f23 El incendio de W13 llegando por la estrella (BF anda solo)
 echo   f24 Entre Fate y Gotta Go (juega el bot)   f25 Los idiomas (Options, Language: elige otro)
 echo   s1  El teatro de MariSAD (W14)   s2  La segunda vez   s3  El ultimo acto   s4  Sin estrellas   s5  Ganar   s6  Desde el mapa
@@ -141,10 +142,10 @@ if /i "%PICK%"=="rezar" set "ARGS=-practice -gaster-shop gaster_w3 -shop-pray 0 
 if /i "%PICK%"=="f1" set "ARGS=-raymond survive -raymond-phase 9 -power 200 -raymond-seen 1"
 if /i "%PICK%"=="f2" set "ARGS=-raymond survive -raymond-phase 9 -power 0"
 if /i "%PICK%"=="f3" set "ARGS=-raymond survived"
-if /i "%PICK%"=="f4" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -raymond-seen 12"
+if /i "%PICK%"=="f4" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -shop-keepsake -raymond-seen 12"
 if /i "%PICK%"=="f5" set "ARGS=-raymond battle -power 400"
 if /i "%PICK%"=="f6" set "ARGS=-raymond song"
-if /i "%PICK%"=="f7" set "ARGS=-raymond talk -keys %SECRET%,task_killer -raymond-seen 123"
+if /i "%PICK%"=="f7" set "ARGS=-raymond talk -keys %SECRET%,task_killer -shop-keepsake -raymond-seen 123"
 if /i "%PICK%"=="f8" set "ARGS=-raymond ending1"
 if /i "%PICK%"=="f9" set "ARGS=-raymond ending2"
 if /i "%PICK%"=="f10" set "ARGS=-raymond ending3"
@@ -152,9 +153,13 @@ if /i "%PICK%"=="f11" set "ARGS=-raymond good"
 if /i "%PICK%"=="f12" set "ARGS=-raymond daisuki"
 if /i "%PICK%"=="f21" set "ARGS=-raymond good -souls-heard all"
 if /i "%PICK%"=="f22" set "ARGS=-raymond bow"
+if /i "%PICK%"=="f26" set "ARGS=-raymond friends"
+if /i "%PICK%"=="f27" set "ARGS=-raymond ending1 -raymond-trick"
+if /i "%PICK%"=="f28" set "ARGS=-raymond ending2 -raymond-trick"
+if /i "%PICK%"=="f29" set "ARGS=-raymond ending3 -raymond-trick"
 if /i "%PICK%"=="f13" set "ARGS=-raymond fall"
 if /i "%PICK%"=="f14" set "ARGS=-overworld world12 -node w12-5 -bridge-fall"
-if /i "%PICK%"=="f15" set "ARGS=-practice -overworld world14 -stars world14::castillo-14,world14::castillo-final -node castillo-final -raymond-good -raymond-seen 123 -keys %SECRET%,shutdown_note,task_killer -power 420"
+if /i "%PICK%"=="f15" set "ARGS=-practice -overworld world14 -stars world14::castillo-14,world14::castillo-final -node castillo-final -raymond-good -raymond-seen 123 -keys %SECRET%,shutdown_note,task_killer -shop-keepsake -power 420"
 if /i "%PICK%"=="f16" set "ARGS=-practice -star-gamble 250"
 if /i "%PICK%"=="f17" set "ARGS=-practice -overworld world13 -node w13-4 -event ray"
 if /i "%PICK%"=="f18" set "ARGS=-practice -overworld world13 -node castillo-bowser -cursed sick"
@@ -175,11 +180,11 @@ if /i "%PICK%"=="s4" set "ARGS=-raymond show -show-from 1 -show-stars 40"
 if /i "%PICK%"=="s5" set "ARGS=-raymond show -show-win"
 if /i "%PICK%"=="s6" set "ARGS=-practice -overworld world14 -event w14-show -show-tries 0"
 if /i "%PICK%"=="t1" set "ARGS=-raymond survive -raymond-phase 9 -power 200"
-if /i "%PICK%"=="t2" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -raymond-seen 1"
-if /i "%PICK%"=="t3" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -raymond-seen 12"
+if /i "%PICK%"=="t2" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -shop-keepsake -raymond-seen 1"
+if /i "%PICK%"=="t3" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -shop-keepsake -raymond-seen 12"
 if /i "%PICK%"=="v1" set "ARGS=-raymond survive -raymond-phase 9 -power 200 -raymond-seen 1 -raymond-back"
-if /i "%PICK%"=="v2" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -raymond-seen 12 -raymond-back"
-if /i "%PICK%"=="v3" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -raymond-seen 123 -raymond-back"
+if /i "%PICK%"=="v2" set "ARGS=-raymond code -raymond-type KEY -power 400 -keys shutdown_note,%SECRET% -shop-keepsake -raymond-seen 12 -raymond-back"
+if /i "%PICK%"=="v3" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -shop-keepsake -raymond-seen 123 -raymond-back"
 set "N=0"
 for %%c in ("TEAL TWINTAILS" "ALREADY TAKEN" "NOT A ROBOT" "BLUE SCREEN" "NUMBER ONE" "PIPIPI CRIES") do (
   set /a "N+=1"
@@ -188,7 +193,7 @@ for %%c in ("TEAL TWINTAILS" "ALREADY TAKEN" "NOT A ROBOT" "BLUE SCREEN" "NUMBER
 if /i "%PICK%"=="notas" set ARGS=-practice -overworld world2 -inventory key:0 -notes "TEAL TWINTAILS,ALREADY TAKEN,NOT A ROBOT,BLUE SCREEN,NUMBER ONE,PIPIPI CRIES"
 
 if /i "%PICK%"=="soul" set ARGS=-practice -overworld world4 -node w4-8 -stars world4::w4-8 -notes "ALREADY TAKEN" -cards black -equip black -presong
-if /i "%PICK%"=="seis" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -raymond-seen 123 -souls-heard all"
+if /i "%PICK%"=="seis" set "ARGS=-raymond talk -power 400 -keys %SECRET%,task_killer -shop-keepsake -raymond-seen 123 -souls-heard all"
 if /i "%PICK%"=="aviso" set "ARGS=-practice -title -notice"
 if /i "%PICK%"=="i1" set "ARGS=-raymond iron_blue"
 if /i "%PICK%"=="i2" set "ARGS=-practice -raymond-phase 9 -gaster-shop gaster_w3 -tk-step 1"

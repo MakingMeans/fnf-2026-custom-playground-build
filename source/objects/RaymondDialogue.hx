@@ -49,8 +49,8 @@ class RaymondDialogue extends FlxSpriteGroup
 	var tone:String = '';
 	var blink:Float = 0;
 
-	/** `framed` false: sin cuadro, con el texto centrado en esa zona. */
-	public function new(x:Float, y:Float, width:Int, height:Int, framed:Bool = true)
+	/** `framed` false: sin cuadro, con el texto centrado en esa zona. `size`: la letra; con la pequena (32), el texto va mas pegado al marco. */
+	public function new(x:Float, y:Float, width:Int, height:Int, framed:Bool = true, size:Int = SIZE)
 	{
 		super();
 		this.framed = framed;
@@ -58,16 +58,17 @@ class RaymondDialogue extends FlxSpriteGroup
 		top = y;
 		boxHeight = height;
 		scrollFactor.set();
+		var small:Bool = size < SIZE;
 
 		if (framed)
 		{
 			add(tab = new FlxSprite());
 			add(tabText = UndertaleUI.text(x + 24, y - 44, 0, '', NAME_COLOR));
 			add(UndertaleUI.box(x, y, width, height));
-			add(star = UndertaleUI.text(x + 34, y + 24, 0, '*', FlxColor.WHITE, LEFT, SIZE));
+			add(star = UndertaleUI.text(x + (small ? 20 : 34), y + (small ? 18 : 24), 0, '*', FlxColor.WHITE, LEFT, size));
 			setName('Raymond');
 		}
-		add(body = UndertaleUI.text(x + (framed ? 72 : 0), y + 24, width - (framed ? 108 : 0), '', FlxColor.WHITE, LEFT, SIZE));
+		add(body = UndertaleUI.text(x + (!framed ? 0 : small ? 44 : 72), y + (small ? 18 : 24), width - (!framed ? 0 : small ? 62 : 108), '', FlxColor.WHITE, LEFT, size));
 
 		// sin cuadro, debajo y en el centro, como el texto
 		add(arrowMark = framed ? UndertaleUI.arrow(x + width - 46, y + height - 36) : UndertaleUI.arrow(x + width / 2 - 10, y + height + 24));

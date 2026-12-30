@@ -33,22 +33,22 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "neutral", "text": "Close the door. You're letting the light in."},
-			{"who": "player", "face": "confused", "text": "There's no door. It's a forest."},
-			{"who": "boss", "face": "happy", "text": "There is now. Shanghai built it while you fell over."},
+			{"who": "boss", "face": "neutral", "text": "Close the door, you're letting the light in."},
+			{"who": "player", "face": "confused", "text": "There's no door, it's a forest."},
+			{"who": "boss", "face": "happy", "text": "There is now, Shanghai built it while you fell over."},
 			{"who": "player", "face": "angry", "text": "I didn't fall. Something bit my sleeve."},
-			{"who": "boss", "face": "confident", "text": "That was Rumia's shadow. It wanders when she naps."},
+			{"who": "boss", "face": "confident", "text": "That was Rumia's shadow, it wanders when she naps."},
 			{"who": "player", "face": "neutral", "text": "Does anything normal live here?"},
-			{"who": "boss", "face": "neutral", "text": "I do. I sew, I bake, I own two very large dolls."},
+			{"who": "boss", "face": "neutral", "text": "I do, I sew, I bake, I own two very large dolls."},
 			{"who": "player", "face": "worried", "text": "How large?"},
 			{"who": "boss", "face": "determined", "text": "You are standing in one's hand. Up, darling!"}
 		],
 		"marisa": [
 			{"who": "boss", "face": "neutral", "text": "Wipe your feet."},
 			{"who": "player", "face": "confused", "text": "We're outside, Alice."},
-			{"who": "boss", "face": "angry", "text": "You are in my workshop. The moss is alphabetized."},
+			{"who": "boss", "face": "angry", "text": "You are in my workshop, and the moss is alphabetized."},
 			{"who": "player", "face": "happy", "text": "Ya alphabetized moss? ...Can I see the M's?"},
-			{"who": "boss", "face": "worried", "text": "The M's are gone. I wonder who visited last week."},
+			{"who": "boss", "face": "worried", "text": "The M's are gone, I wonder who visited last week."},
 			{"who": "player", "face": "worried", "text": "W-wow. Thieves these days, ze."},
 			{"who": "boss", "face": "confident", "text": "She left a hair on the shelf. Blonde."},
 			{"who": "player", "face": "determined", "text": "Could be yours!"},
@@ -70,9 +70,9 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 350, "time": 32, "drift": 45, "every": 3.1, "moveAt": 2.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_DOLLS", "SH7_THREADS"]},
-		{"bar": 0, "name": "Puppet Sign \"Small Lights on Long Strings\"", "hp": 400, "time": 40, "drift": 60, "every": 4.6, "moveAt": 2.0, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 0, "bossLight": 50}, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH7_PARADE", "SH7_LAMPLIGHT"]},
-		{"bar": 1, "hp": 360, "time": 32, "drift": 40, "every": 3.3, "moveAt": 2.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_GUNNERS", "SH7_LACE"]},
+		{"bar": 0, "hp": 350, "time": 75, "drift": 45, "every": 3.1, "moveAt": 2.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_DOLLS", "SH7_THREADS"]},
+		{"bar": 0, "name": "Puppet Sign \"Small Lights on Long Strings\"", "hp": 250, "time": 90, "drift": 60, "every": 4.6, "moveAt": 2.0, "veil": {"lanterns": 3, "ring": 17, "ringSpeed": 40, "balls": 3, "rise": 0, "bossLight": 50}, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH7_PARADE", "SH7_LAMPLIGHT"]},
+		{"bar": 1, "hp": 360, "time": 36, "drift": 40, "every": 3.3, "moveAt": 2.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH7_GUNNERS", "SH7_LACE"]},
 		{"bar": 1, "name": "Doll Sign \"Tea for Five Porcelain Guests\"", "hp": 390, "time": 36, "drift": 36, "every": 5.2, "moveAt": 3.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH7_GUESTS", "SH7_SUGAR"]},
 		{"bar": 2, "name": "Grand Puppet \"Two Giants, One Pair of Hands\"", "hp": 450, "time": 44, "drift": 30, "every": 5.8, "moveAt": 2.0, "partners": [{"boss": "alicedoll", "x": -72, "y": 14, "patterns": ["SH7_GIANT_L"]}, {"boss": "alicedoll", "x": 72, "y": 14, "mirror": true, "patterns": ["SH7_GIANT_R"]}], "keep": true, "drops": {"point": 6}, "patterns": ["SH7_STRINGS"]}
 	]

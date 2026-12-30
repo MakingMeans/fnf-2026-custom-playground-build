@@ -405,7 +405,7 @@
 			}
 		],
 		"offer_cursed": {
-			"text": "Who flipped you over?\nI can paint over that!",
+			"text": "Who drew THAT on you?\nI can paint over it!",
 			"face": "worried"
 		},
 		"offer_smell": {
@@ -623,7 +623,7 @@
 			"text": "The finale is near! It\nticks when a song has\n20 seconds left!"
 		},
 		"outfit_reimu_green": {
-			"text": "Wardrobe! Reimu in green,\nfor the castles! New\nlooks, same aim!"
+			"text": "Reimu in green! Longer\nto bomb after a hit, but\nit costs TWO bombs!"
 		}
 	},
 	"words": {

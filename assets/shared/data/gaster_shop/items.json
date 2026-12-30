@@ -234,7 +234,7 @@
 			"id": "outfit_reimu_blue",
 			"name": "BLUE REIMU",
 			"price": 750,
-			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
+			"text": "OUTFIT. ONE MORE LIFE IN CASTLES.",
 			"shop": "gaster_w6",
 			"help": [
 				"tetoling"
@@ -244,7 +244,7 @@
 			"id": "outfit_marisa_blue",
 			"name": "BLUE MARISA",
 			"price": 750,
-			"text": "AN OUTFIT FOR THE MAGICIAN.",
+			"text": "OUTFIT. HER SHOTS HIT 20% HARDER.",
 			"shop": "gaster_w6",
 			"help": [
 				"tetoling"
@@ -254,28 +254,28 @@
 			"id": "outfit_marisa_purple",
 			"name": "PURPLE MARISA",
 			"price": 750,
-			"text": "AN OUTFIT FOR THE MAGICIAN.",
+			"text": "OUTFIT. LONGER TO BOMB AFTER A HIT.",
 			"shop": "gaster_w5"
 		},
 		{
 			"id": "outfit_reimu_black",
 			"name": "BLACK REIMU",
 			"price": 750,
-			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
+			"text": "OUTFIT. HER SHOTS HIT 20% HARDER.",
 			"shop": "gaster_w3"
 		},
 		{
 			"id": "outfit_marisa_green",
 			"name": "GREEN MARISA",
 			"price": 750,
-			"text": "AN OUTFIT FOR THE MAGICIAN.",
+			"text": "OUTFIT. ONE MORE LIFE IN CASTLES.",
 			"shop": "gaster_w6"
 		},
 		{
 			"id": "outfit_reimu_green",
 			"name": "GREEN REIMU",
 			"price": 750,
-			"text": "AN OUTFIT FOR THE SHRINE MAIDEN.",
+			"text": "OUTFIT. LONGER TO BOMB AFTER A HIT.",
 			"shop": "gaster_w8"
 		}
 	]

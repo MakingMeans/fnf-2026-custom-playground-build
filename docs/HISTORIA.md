@@ -63,6 +63,7 @@
 29. **MariSAD es la única amiga que le queda a Raymond**, que la quiere mucho y no lo admite. Es también la única IA menor que sabe lo que es, y se le escapa.
 30. **Los tenderos se ven a escondidas por las tuberías**, que acaban todas en el bar de Infemme.
 31. **Raymond hizo trampas también votando.** No apaga las estrellas: se pone delante. Y quería que alguien abriera el exe **y se quedara**.
+32. **Después del final bueno, MariSAD y Buggy siguen vivos** (él, 30/12/2026, pidió saber algo de los dos en los últimos finales). El TASK KILLER cierra las cinco tareas, y las IAs menores no están en esa lista. Raymond deja dicho qué hacer con ellos, y al acabar los créditos esperan los dos delante de la casa de W1 a que se encienda la luz. Las frases son de ejemplo.
 
 Todo lo que sigue es mío.
 

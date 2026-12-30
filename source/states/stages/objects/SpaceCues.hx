@@ -30,6 +30,8 @@ class SpaceCues
 	var next:Int = 0;
 	var time:Float = 0;
 	var help:FlxText;
+	var helpOn:Bool = false;
+	var helpShown:Float = 0;
 	static var noDodge:Bool = Sys.args().contains('-nododge');
 
 	/** `times`: cuando sale cada aviso, en ms de cancion. `prompt`: lo que dice la ayuda, en `song_prompts` (PRESS [SPACE] TO ...). */
@@ -54,9 +56,12 @@ class SpaceCues
 	public function update(elapsed:Float)
 	{
 		if (play.paused) return;
+		helpShown = objects.SoftShow.step(helpShown, helpOn, elapsed, 0.15);
+		help.visible = helpShown > 0;
+		help.alpha = helpShown * (0.7 + 0.3 * Math.sin(time * 14));
 		if (play.isDead || play.endingSong)
 		{
-			help.visible = false;
+			helpOn = false;
 			current = -1;
 			return;
 		}
@@ -68,7 +73,7 @@ class SpaceCues
 			current = next++;
 			time = 0;
 			left = 1;
-			help.visible = current < teach;
+			helpOn = current < teach;
 			FlxG.sound.play(Paths.sound('qt/alert'), 0.7);
 			if (onShow != null) onShow(current);
 			return;
@@ -76,7 +81,6 @@ class SpaceCues
 		time += elapsed * play.playbackRate;
 		var all:Float = window + play.warnAhead();
 		left = Math.max(0, 1 - time / all);
-		if (help.visible) help.alpha = 0.7 + 0.3 * Math.sin(time * 14);
 		var pressed:Bool = play.autoMechanics ? (!noDodge && time > 0.35) : (Controls.instance.justPressed('dodge') && !play.lockAte);
 		if (pressed) finish(true);
 		else if (time > 0.25 && play.autoDodge()) finish(true);
@@ -93,7 +97,7 @@ class SpaceCues
 	{
 		var i:Int = current;
 		current = -1;
-		help.visible = false;
+		helpOn = false;
 		if (safe)
 		{
 			if (onSafe != null) onSafe(i);

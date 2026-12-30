@@ -45,7 +45,7 @@ class RaymondDrain extends BaseStage
 			FlxG.sound.play(Paths.sound('raymond/laugh_short'), 0.9);
 			camHUD.shake(0.006, 0.5);
 		}
-		line.alpha = Math.max(0, Math.min(1, (4500 - (now - start)) / 900));
+		line.alpha = FlxMath.bound(Math.min((now - start) / 220, (4500 - (now - start)) / 900), 0, 1);
 		play.health = Math.min(play.health, from * (1 - (now - start) / LONG));
 		if (play.health > EMPTY) return;
 		over = true;

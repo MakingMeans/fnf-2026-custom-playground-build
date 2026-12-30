@@ -826,6 +826,8 @@ class DDTOStage extends BaseStage
 	/** beatHit del mod para Epiphany (por paso, para no saltarse ninguno). */
 	function epiphanyBeat(beat:Int)
 	{
+		// la borran con la ultima nota y su animacion acaba vacia: sin esto volvia a su idle un momento, durante el fundido (el usuario, 30/12/2026)
+		if (!lyricsVersion) dad.skipDance = beat >= 780;
 		switch (beat)
 		{
 			case 1:

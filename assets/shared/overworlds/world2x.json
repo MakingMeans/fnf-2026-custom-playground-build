@@ -242,8 +242,8 @@
 			"missions": [
 				{
 					"type": "dodge",
-					"value": 0,
-					"text": "Don't miss a single Static Note"
+					"value": 3,
+					"text": "Miss 3 Static Notes or fewer"
 				},
 				{
 					"type": "misses",
@@ -331,8 +331,7 @@
 				},
 				{
 					"type": "space",
-					"value": 0,
-					"text": "Spin the leek every single time"
+					"value": 0
 				},
 				{
 					"type": "misses",

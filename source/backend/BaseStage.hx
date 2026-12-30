@@ -130,6 +130,7 @@ class BaseStage extends FlxBasic
 	{
 		if(!onPlayState) return;
 		PlayState.instance.startCallback = myfn;
+		PlayState.instance.customStart = true;
 	}
 	public function setEndCallback(myfn:Void->Void)
 	{

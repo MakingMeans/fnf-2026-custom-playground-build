@@ -11,7 +11,7 @@ pantallazo negro y la carta más usada bajo llave.
 | Archivo | Papel |
 |---|---|
 | `assets/shared/data/descriptions.json` | El nombre y lo que hace cada una (`curses`; `backend/Descriptions`, 28/12/2026). Se editan en `dialogos.bat` |
-| `source/backend/Curses.hx` | La lista (`ALL`), las que se llevan (`mine`, `give`, `lift`), la ofrenda (`offer`, `offerings`, `OFFER_FAIL`), la carta más usada (`favorite`, `countCard`), cuál toca (`next`) y las que valen en la canción (`startSong`, `on`) |
+| `source/backend/Curses.hx` | La lista (`ALL`), las que se llevan (`mine`, `give`, `lift`), la ofrenda (`offer`, `offerings`, `OFFER_WORKS`), la carta más usada (`favorite`, `countCard`), cuál toca (`next`) y las que valen en la canción (`startSong`, `on`) |
 | `source/objects/CurseEffects.hx` | Lo que hacen durante la canción el veneno, el tajo, la EXP por fallo y la vuelta de las flechas; la lista de abajo a la derecha y los dibujos (`icon`) |
 | `source/backend/RaymondCastles.hx` | Qué encuentro es (`number`), qué maldición deja (`FIRST_CURSE`, `SEVENTH`, `giveCurse`) y las frases que se añaden (`castLines`) |
 | `source/states/RaymondState.hx` | El cartel de la maldición (`showCurse`) y el séptimo encuentro (`seventh`) |
@@ -34,7 +34,7 @@ pantallazo negro y la carta más usada bajo llave.
 | Curse of the Sick | Veneno: 0,4 % de la barra por segundo, hasta el 5 %. No mata |
 | Curse of the Hasty | Las notas bajan un 15 % más rápido |
 | Curse of the Beggar | Los objetos no se usan ni hacen nada |
-| Curse of the Injured | El tajo de TR-BK una vez por canción, entre el 30 y el 80 % y en un hueco sin notas: deja la vida al mínimo, sin matar, con 1,5 s de respiro. El menú previo avisa en las misiones de «no bajar de X %» |
+| Curse of the Injured | El tajo de TR-BK una vez por canción, entre el 30 y el 80 % y en un hueco sin notas: deja la vida al mínimo, sin matar, con 1,5 s de respiro. Donde la vida es un contador propio (Prey, Somari, Hakurei II, SteamUnlocked, Ursed y las de `SongCounter`), le quita la mitad, sin dejarlo a cero (`PlayState.cutCounter`; hasta el 30/12/2026 ahí no hacía nada; falta que él confirme la medida). El menú previo avisa en las misiones de «no bajar de X %» |
 | Curse of the Indebted | 10 EXP por fallo (`MISS_PRICE`; eran 5 hasta el 30/12/2026). Nunca baja de cero |
 | Curse of the Wicked | A mitad de la canción (35 a 65 %), las flechas pasan de arriba abajo o al revés, con aviso y en un hueco |
 | Curse of the Deaf | No se oyen las voces. En las canciones que no las llevan aparte (36 del mapa), la música suena como tras una pared (`CurseEffects.muffle`) |
@@ -52,7 +52,7 @@ pantallazo negro y la carta más usada bajo llave.
 - PRAY: 400 EXP cada rezo, una a una y con pregunta. **Quién quita cada una** (decisión del usuario; `Shops.OWNERS`, `heals`): desde el 30/12/2026, Gaster, Blind y Robbed; Infemme, Sick, Hasty e Injured; Tetoling, Beggar y Deaf; Spongephanes, Wicked e Indebted. La opción no sale hasta la primera maldición. Todos menos Gaster piden ganarse su ayuda antes (duelo o quiz).
 - **La ofrenda** (decisión del usuario, 26/12/2026; `Curses.offer`). En la página CURSES del inventario, elegir una maldición abre la lista de lo que se puede ofrecer:
   - **Todos los objetos** (él, 28/12/2026; antes, los únicos no salían). Los únicos (`unique`) van con marco azul y «ONE OF A KIND», y su pregunta avisa en azul de que no vuelven. Los que están en uso, también, con el aviso «You're using it right now.».
-  - **El objeto se pierde siempre.** Con uno corriente, el 80 % de las veces la maldición se va y el 20 % se queda (`OFFER_FAIL`; era el 15 %), y se puede ofrecer otro, las veces que haga falta. **Con uno único se va siempre.**
+  - **El objeto se pierde siempre.** **Lo que acierta depende de su rango** (él, 30/12/2026; `OFFER_WORKS`): común 50 %, raro 70 %, épico 85 % y legendario siempre. Si falla, la maldición se queda y se puede ofrecer otro, las veces que haga falta. Los únicos que no son legendarios también pueden fallar, y se pierden. Los números son míos, a falta de su sí (`docs/DECISIONES_30-12.html`, pregunta 10). Hasta entonces fallaba el 20 % de los corrientes y ningún único.
   - Pregunta YES/NO con el corazón en NO. El resultado se decide y se guarda antes de la animación: cerrar el juego no da otra oportunidad.
   - Sirve contra cualquiera, también con la del mendigo puesta (ofrecer no es usar). Sin objetos, lo dice y manda a las tiendas.
   - Antes (25/12/2026) se iban solas al ganar tres canciones: quitado, por decisión suya. La pantalla de la EXP ya no habla de maldiciones.
@@ -90,6 +90,7 @@ A mano y con sonido, `tools/bat/raymond-escenas.bat`: `m1` a `m9`, `j1` a `j9`, 
 | 30/12/2026 | Robbed la quita Gaster e Indebted, Spongephanes; Indebted cobra 10 EXP por fallo; con el Rosary en uso no hacen nada; el hueco de carta, a 1000 EXP |
 | 29/12/2026 | Una maldición en cada castillo desde el cuarto y el robo en el séptimo, siempre, sin mirar las tiendas; el robo atrasado, en el siguiente; arreglada la que se anunciaba y no caía |
 | 28/12/2026 | Se pueden ofrecer los objetos únicos, que no fallan nunca; con los corrientes, el fallo sube del 15 al 20 % |
+| 30/12/2026 | La ofrenda acierta según el rango del objeto; entrar maldito en Unbeatable acaba como en Broken Reality |
 | 26/12/2026 | Se quitan ofreciendo un objeto corriente, con un 15 % de fallo; ya no por ganar tres canciones |
 | 25/12/2026 | Se van también al ganar tres canciones con ellas encima |
 | 25/12/2026 | Con «Deaf», las canciones sin voces aparte ya suenan apagadas: el filtro iba a un sonido que no era el que se oye |

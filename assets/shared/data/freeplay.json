@@ -89,6 +89,7 @@
     "machine-love",
     "so-sorry",
     "ievan-polkka",
+    "ievan-polkka-bf-mix",
     "toxic-gossip-train",
     "split-dance",
     "rabbit-hole",
@@ -127,6 +128,15 @@
     "yourself",
     "fate",
     "gotta-go"
+   ]
+  },
+  {
+   "id": "vocaloid_cover",
+   "name": "Vocaloid Cover Mod",
+   "songs": [
+    "yararara",
+    "ochame-kinou",
+    "happy-ending"
    ]
   },
   {
@@ -200,6 +210,14 @@
    ]
   },
   {
+   "id": "vs_hex",
+   "name": "VS Hex",
+   "songs": [
+    "glitcher",
+    "glitcher-2026-ver"
+   ]
+  },
+  {
    "id": "gorefield",
    "name": "Gorefield",
    "songs": [
@@ -246,16 +264,39 @@
    ]
   },
   {
-   "id": "copy_paste",
-   "name": "FNF 2024 Copy-Paste",
+   "id": "chavo",
+   "name": "El Chavo del 8 T2",
    "songs": [
-    "power-hour",
+    "su-vecindad"
+   ]
+  },
+  {
+   "id": "atrocity",
+   "name": "Atrocity Fan Sprites",
+   "songs": [
+    "atrocity"
+   ]
+  },
+  {
+   "id": "cirno_rappin",
+   "name": "Cirno's Funky Rappin'",
+   "songs": [
+    "perfect-math"
+   ]
+  },
+  {
+   "id": "downtown_philly",
+   "name": "FNF Downtown Philly",
+   "songs": [
+    "laughing-fit"
+   ]
+  },
+  {
+   "id": "miku_funkin",
+   "name": "Miku: Project Funkin'",
+   "songs": [
     "future-sound",
-    "fantasy-girl-01",
-    "night-of-nights-(classic)",
-    "su-vecindad",
-    "blackened",
-    "daisuki"
+    "fantasy-girl-01"
    ]
   },
   {
@@ -265,6 +306,28 @@
     "suffering-siblings",
     "suffering-siblings-v3",
     "no-hero-remix"
+   ]
+  },
+  {
+   "id": "twinsomnia",
+   "name": "Twinsomnia",
+   "songs": [
+    "power-hour"
+   ]
+  },
+  {
+   "id": "nonstop_debate",
+   "name": "Non-Stop Debate",
+   "songs": [
+    "blackened"
+   ]
+  },
+  {
+   "id": "animania",
+   "name": "ANIMANIA!",
+   "songs": [
+    "dad-battle",
+    "winter-horrorland"
    ]
   },
   {
@@ -278,10 +341,59 @@
    ]
   },
   {
+   "id": "ghost_train",
+   "name": "Ghost Train",
+   "songs": [
+    "ghost-train"
+   ]
+  },
+  {
    "id": "crossed_out",
    "name": "Indie Cross: Crossed Out",
    "songs": [
     "choma"
+   ]
+  },
+  {
+   "id": "oeea",
+   "name": "VS OEEA Cat",
+   "songs": [
+    "oeea"
+   ]
+  },
+  {
+   "id": "broken_moon",
+   "name": "FNF Broken Moon",
+   "songs": [
+    "night-of-nights-(classic)"
+   ]
+  },
+  {
+   "id": "akage",
+   "name": "AKAGE: Reimagined",
+   "songs": [
+    "akage-reimagined"
+   ]
+  },
+  {
+   "id": "oneshots",
+   "name": "Amazing!Oneshots",
+   "songs": [
+    "hakurei-ii"
+   ]
+  },
+  {
+   "id": "qt",
+   "name": "QT Mod",
+   "songs": [
+    "termination"
+   ]
+  },
+  {
+   "id": "club_p",
+   "name": "The Club P Literature",
+   "songs": [
+    "world-of-chaos"
    ]
   },
   {
@@ -299,32 +411,10 @@
    ]
   },
   {
-   "id": "animania",
-   "name": "ANIMANIA!",
+   "id": "trollge",
+   "name": "The Trollge Files",
    "songs": [
-    "dad-battle",
-    "winter-horrorland"
-   ]
-  },
-  {
-   "id": "extras",
-   "name": "Extras",
-   "songs": [
-    "glitcher",
-    "glitcher-2026-ver",
-    "yararara",
-    "ochame-kinou",
-    "atrocity",
-    "perfect-math",
-    "laughing-fit",
-    "ievan-polkka-bf-mix",
-    "ghost-train",
-    "oeea",
-    "akage-reimagined",
-    "hakurei-ii",
-    "termination",
-    "world-of-chaos",
-    "happy-ending"
+    "daisuki"
    ]
   }
  ],
@@ -403,7 +493,8 @@
    "length": 219,
    "mechanics": [
     "Rising flood",
-    "Water notes"
+    "Water notes",
+      "Health drain"
    ]
   },
   "unbeatable": {
@@ -442,7 +533,7 @@
   },
   "prey": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 5,
+   "difficulty": 8,
    "length": 294,
    "mechanics": [
     "Jump with SPACE",
@@ -544,7 +635,7 @@
   },
   "too-slow": {
    "mod": "Vs Sonic.exe",
-   "difficulty": 4,
+   "difficulty": 5,
    "length": 217,
    "mechanics": [
     "Static notes",
@@ -782,7 +873,7 @@
   },
   "steamunlocked": {
    "mod": "Bikini Horrors",
-   "difficulty": 6,
+   "difficulty": 8,
    "length": 368,
    "mechanics": [
     "Bullet-hell battle",
@@ -1017,7 +1108,7 @@
   },
   "ievan-polkka": {
    "mod": "Vocaloid Pack",
-   "difficulty": 7,
+   "difficulty": 6,
    "length": 149,
    "mechanics": [
     "Middle notes",
@@ -1256,8 +1347,7 @@
    "length": 190,
    "mechanics": [
     "Deadly Markov notes",
-    "Health drain",
-    "Jump scares"
+    "Health drain"
    ]
   },
   "epiphany-(lyrics)": {
@@ -1543,7 +1633,7 @@
    ]
   },
   "night-of-nights-(classic)": {
-   "mod": "FNF 2024 Copy-Paste",
+   "mod": "FNF Broken Moon",
    "difficulty": 5,
    "length": 191,
    "mechanics": [
@@ -1553,7 +1643,7 @@
    ]
   },
   "su-vecindad": {
-   "mod": "FNF 2024 Copy-Paste",
+   "mod": "FNF El Chavo del 8 T2",
    "difficulty": 5,
    "length": 168,
    "mechanics": [
@@ -1561,7 +1651,7 @@
    ]
   },
   "blackened": {
-   "mod": "FNF 2024 Copy-Paste",
+   "mod": "FNF: Non-Stop Debate",
    "difficulty": 7,
    "length": 273,
    "mechanics": [
@@ -1570,7 +1660,7 @@
    ]
   },
   "power-hour": {
-   "mod": "FNF 2024 Copy-Paste",
+   "mod": "Twinsomnia",
    "difficulty": 3,
    "length": 179,
    "mechanics": [
@@ -1579,7 +1669,7 @@
    ]
   },
   "daisuki": {
-   "mod": "FNF 2024 Copy-Paste",
+   "mod": "The Blueballs Incident 2.0",
    "difficulty": 1,
    "length": 207,
    "mechanics": [
@@ -1588,7 +1678,7 @@
    ]
   },
   "future-sound": {
-   "mod": "Hatsune Miku: Project Funkin",
+   "mod": "Hatsune Miku: Project Funkin'",
    "difficulty": 4,
    "length": 205,
    "mechanics": [
@@ -1597,7 +1687,7 @@
    ]
   },
   "fantasy-girl-01": {
-   "mod": "Hatsune Miku: Project Funkin",
+   "mod": "Hatsune Miku: Project Funkin'",
    "difficulty": 4,
    "length": 202,
    "mechanics": [
@@ -1658,7 +1748,7 @@
    ]
   },
   "akage-reimagined": {
-   "mod": "Akage Reimagined",
+   "mod": "AKAGE: Reimagined",
    "difficulty": 7,
    "length": 138,
    "mechanics": [
@@ -1667,7 +1757,7 @@
    ]
   },
   "oeea": {
-   "mod": "Vs OEEA Cat",
+   "mod": "VS OEEA Cat",
    "difficulty": 8,
    "length": 107,
    "mechanics": [
@@ -1685,7 +1775,7 @@
    ]
   },
   "hakurei-ii": {
-   "mod": "Hakurei II",
+   "mod": "Amazing!Oneshots",
    "difficulty": 9,
    "length": 481,
    "mechanics": [
@@ -1696,7 +1786,7 @@
    ]
   },
   "termination": {
-   "mod": "QT",
+   "mod": "QT Mod",
    "difficulty": 10,
    "length": 316,
    "mechanics": [
@@ -1729,7 +1819,7 @@
    "unlocksWith": "glitcher"
   },
   "laughing-fit": {
-   "mod": "Vocaloid Pack",
+   "mod": "FNF Downtown Philly",
    "difficulty": 5,
    "length": 117,
    "mechanics": [
@@ -1738,7 +1828,7 @@
   },
   "ievan-polkka-bf-mix": {
    "mod": "Vocaloid Pack",
-   "difficulty": 4,
+   "difficulty": 3,
    "length": 147,
    "mechanics": [
     "Middle notes",
@@ -1756,7 +1846,7 @@
    ]
   },
   "yararara": {
-   "mod": "Teto (YARARARA)",
+   "mod": "Vocaloid Cover Mod",
    "difficulty": 4,
    "length": 154,
    "mechanics": [
@@ -1764,7 +1854,7 @@
    ]
   },
   "world-of-chaos": {
-   "mod": "ClubP Literature",
+   "mod": "The Club P Literature",
    "difficulty": 5,
    "length": 255,
    "mechanics": [
@@ -1804,13 +1894,13 @@
    ]
   },
   "ochame-kinou": {
-   "mod": "Teto (Ochame Kinou)",
+   "mod": "Vocaloid Cover Mod",
    "difficulty": 3,
    "length": 251,
    "mechanics": []
   },
   "happy-ending": {
-   "mod": "Vocaloid Cover",
+   "mod": "Vocaloid Cover Mod",
    "difficulty": 3,
    "length": 130,
    "mechanics": [

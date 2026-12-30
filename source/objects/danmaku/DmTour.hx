@@ -27,12 +27,15 @@ typedef DmTourPart =
  *  - `-dm-fast`: tantas veces mas deprisa, siempre con pasos de 1/60 (el resultado es el mismo que a su velocidad).
  *  - `-dm-seeds`: cuantas veces juega cada uno, con otra semilla cada vez (y una vez con cada disparo de Reimu y de Marisa, por turnos).
  *  - `-dm-data`: los JSON, de esa carpeta y no de los del juego (para comparar dos versiones).
+ *  - `-dm-pure`: nunca bombardea ni muere (30/12/2026).
  *  - `-dm-photos`: fotos de cada trozo, a los segundos de `-dm-photos-at` de haber empezado (en el camino, a los 6, 16, 26...).
  */
 class DmTour
 {
 	static final ARGS:Array<String> = Sys.args();
 	public static final on:Bool = ARGS.contains('-dm-tour');
+	/** `-dm-pure`: sin bombas y sin morir; cada golpe se cuenta y 1 s de respiro. Para saber que trozos se pueden pasar limpios y cuanto reloj sobra. */
+	public static final pure:Bool = ARGS.contains('-dm-pure');
 	/** Los JSON salen de aqui (null: los del juego). */
 	public static final folder:String = arg('-dm-data', null);
 

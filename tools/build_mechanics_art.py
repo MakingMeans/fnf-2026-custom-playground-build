@@ -1,6 +1,6 @@
 """Los dibujos de las mecanicas y las barras de los contadores (24/12/2026, elegidos por el usuario; docs/PLAN_SUPER.md, seccion 9).
 
-    python -B tools/build_mechanics_art.py [barras] [mods] [simples] [gpt]     (sin nada, todo)
+    python -B tools/build_mechanics_art.py [barras] [fondos] [mods] [simples] [gpt]     (sin nada, todo)
 
 - `barras`: `images/meters/`, la barra de rabia de Whitty (Overhead Pico Mix, whitty-x-pansion) en cinco colores, el corazon que late en su bola y los
   iconos de encima, cada uno apagado y encendido. Los pinta states/stages/objects/SongMeter.
@@ -93,16 +93,25 @@ def boil(draw, n=4):
 
 
 # ------------------------------------------------------------------ las barras
-def tint(img, hue, sat=1., val=1.):
+def tint(img, hue, sat=1., val=1., spread=1.):
     a = np.asarray(img)
     base = np.asarray(img.convert('RGB').convert('HSV')).astype(float) / 255
-    h = ((base[..., 0] + .5) % 1 - .5) + hue
+    h = ((base[..., 0] + .5) % 1 - .5) * spread + hue
     hsv = np.stack([h % 1, np.clip(base[..., 1] * sat, 0, 1), np.clip(base[..., 2] * val, 0, 1)], -1)
     rgb = np.asarray(Image.fromarray((hsv * 255).astype('uint8'), 'HSV').convert('RGB'))
     return Image.fromarray(np.dstack([rgb, a[..., 3]]), 'RGBA')
 
 
 FILLS = {'red': None, 'green': (.36, .8, .95), 'blue': (.58, .85, 1.), 'orange': (.09, .95, 1.), 'teal': (.48, .75, .95)}
+
+
+def shells():
+    """La barra vacia y el corazon de la bola, del color de cada relleno (el usuario, 30/12/2026: en la verde y en la azul seguian siendo rojos)."""
+    for part in ('bar', 'heart'):
+        base = Image.open(os.path.join(IMAGES, 'meters', part + '.png')).convert('RGBA')
+        for name, how in FILLS.items():
+            if how is not None:
+                save(tint(base, *how, spread=.3 if part == 'heart' else 1.), 'meters/%s-%s' % (part, name)) # el centro naranja, cerca del tono de la barra
 
 
 def bars():
@@ -126,6 +135,7 @@ def bars():
         c.alpha_composite(heart(name), (round(19 + x), round(17.5 + y)))
         beat.append(c)
     save(strip(beat), 'meters/heart')
+    shells()
     # el icono de encima: apagado y encendido; el corazon grande de Ballistic, ademas, con su latido furioso
     angry = {'7': (0, 0), '8': (13.9, 18), '9': (-9.2, -34.6), '10': (1.8, -21.4), '11': (6.5, 5.8)}
     big = [cell(heart('6'), 120, 150), cell(heart('7'), 120, 150)]
@@ -366,7 +376,7 @@ def gpt():
     save(art('quiz'), 'w14/quiz')
     for k in 'abc':
         save(strip([art('quiz_' + k)] * 2, 152), 'w14/quiz-' + k)
-    note = fit(charred(trim(art('lasagna_note_big')), 9, True), 130, 112)
+    note = fit(charred(trim(art('lasagna')), 9), 130, 112)  # sin ojos: solo lasana (el usuario, 30/12/2026)
     cells = []
     for turn in (0, -4, 0, 4):  # se menea; el halo claro, como el borde
         c = cell(note.rotate(turn, expand=True, resample=Image.BICUBIC), 150, 132)
@@ -378,7 +388,7 @@ def gpt():
 
 
 def main(what=()):
-    for name, run in (('barras', bars), ('mods', from_mods), ('simples', simples), ('gpt', gpt)):
+    for name, run in (('barras', bars), ('fondos', shells), ('mods', from_mods), ('simples', simples), ('gpt', gpt)):
         if not what or name in what:
             run()
             print('mecanicas:', name)

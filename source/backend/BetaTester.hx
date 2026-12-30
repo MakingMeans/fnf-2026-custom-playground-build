@@ -1686,6 +1686,7 @@ class BetaTester
 					if (key == 'world0/tienda') return TaskKiller.step == TaskKiller.CUT || remembered('shops', key) < 1 && TaskKiller.moved();
 					if (key == 'world3/tienda' && (TaskKiller.ready() || saving() && OverworldData.getXP() >= 6767)) return true;
 					if (TaskKiller.left(node.shop)) return false;
+					if (Shops.recognises(Shops.ownerOf(node.shop))) return true; // sin su voto, el key item no vale al final
 					if (now > last && Lambda.exists(wishes(), id -> id != Items.GLITCHED && OverworldData.getXP() >= 700)) return true;
 				}
 				if (remembered('shops', key) < 1) return true;

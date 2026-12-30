@@ -34,7 +34,7 @@
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "confident", "text": "Stop! This cave is closed! I closed it! With ice!"},
-			{"who": "player", "face": "neutral", "text": "It's a cave. It was cold before you got here."},
+			{"who": "player", "face": "neutral", "text": "It's a cave, it was cold before you got here."},
 			{"who": "boss", "face": "angry", "text": "It was only a LITTLE cold! I did the important part!"},
 			{"who": "player", "face": "confused", "text": "And the bats?"},
 			{"who": "boss", "face": "happy", "text": "Frozen! The water? Frozen! My lunch? Also frozen!"},
@@ -51,7 +51,7 @@
 			{"who": "boss", "face": "surprised", "text": "R-really? Nobody ever says that."},
 			{"who": "player", "face": "confident", "text": "Sure. So, what's part two of the plan?"},
 			{"who": "boss", "face": "confused", "text": "...There's a part two?"},
-			{"who": "player", "face": "determined", "text": "There is now. It's called dodgin', ze!"}
+			{"who": "player", "face": "determined", "text": "There is now, it's called dodgin', ze!"}
 		]
 	},
 	"win": {
@@ -69,9 +69,9 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 340, "time": 30, "drift": 46, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SH3_SPRAY", "SH3_HAIL"]},
-		{"bar": 0, "name": "Ice Sign \"Nobody Leaves Without an Icicle\"", "hp": 360, "time": 36, "drift": 44, "every": 2.86, "moveAt": 1.6, "keep": true, "drops": {"point": 3}, "patterns": ["SH3_ICICLES", "SH3_SNOWFALL", "SH3_FLAKES"]},
-		{"bar": 1, "hp": 360, "time": 32, "drift": 40, "every": 3.8, "moveAt": 2.0, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH3_CUBES", "SH3_RINGS"]},
+		{"bar": 0, "hp": 340, "time": 32, "drift": 46, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6, "life": 1}, "patterns": ["SH3_SPRAY", "SH3_HAIL"]},
+		{"bar": 0, "name": "Ice Sign \"Nobody Leaves Without an Icicle\"", "hp": 360, "time": 74, "drift": 44, "every": 2.86, "moveAt": 1.6, "keep": true, "drops": {"point": 3}, "patterns": ["SH3_ICICLES", "SH3_SNOWFALL", "SH3_FLAKES"]},
+		{"bar": 1, "hp": 360, "time": 46, "drift": 40, "every": 3.8, "moveAt": 2.0, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH3_CUBES", "SH3_RINGS"]},
 		{"bar": 1, "name": "Frost Sign \"Window With a Terrible View\"", "hp": 420, "time": 42, "drift": 40, "every": 6.38, "moveAt": 4.6, "frost": {"every": 6.38, "at": 3.9, "time": 1.0, "to": 54}, "keep": true, "drops": {"point": 5}, "patterns": ["SH3_WINDOW", "SH3_STARFLAKE"]}
 	]
 }

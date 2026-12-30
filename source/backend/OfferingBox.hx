@@ -195,7 +195,7 @@ class OfferingBox
 
 	/** Con que version de la historia se escribieron las paginas. */
 	static function stamp():String
-		return '4|${Raymond.phase >= Raymond.SCARED}|${TaskKiller.version()}'; // el primer numero sube al cambiar el programa
+		return '5|${Raymond.phase >= Raymond.SCARED}|${TaskKiller.version()}'; // el primer numero sube al cambiar el programa
 
 	/** Deja el programa y sus dos paginas en su carpeta. */
 	public static function write()

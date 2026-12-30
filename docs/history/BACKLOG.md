@@ -13,8 +13,26 @@ Al cerrar algo, borrarlo de aquí y anotarlo en `CHANGELOG.md`.
 
 ## Pendiente de la prueba del usuario
 
+- **Su página de decisiones**: `docs/DECISIONES_30-12.html` (sustituye a `MAQUETAS_30-12.html`). La batalla de You Are, los códigos de Twitter y lo que seguía abierto no se programan hasta que conteste.
+- **La cuarta tanda del 30/12/2026** (pedidos 351 a 368), en la release de las 15:55. **A mano y con sonido:**
+  - **Morir en un danmaku**: que se sienta como en Touhou 11. La bomba salvadora tiene ahora 8 fotogramas (0,13 s; antes 0,15), y ya no sale el anillo blanco ni el parpadeo rápido del final (`docs/specs/danmaku.md`).
+  - **Ievan Polkka y su remix**: el anillo de la tecla del medio. **Too Slow**: la pantalla partida de 3:21 y 3:26, con Sonic.exe a la izquierda y BF a la derecha. **Yourself**, sobre 1:57 a 2:07: BF, más centrado.
+  - **Prey** (y Somari, Hakurei II, SteamUnlocked o Ursed) con Curse of the Injured: el tajo quita la mitad del contador.
+  - **El tema de W5** al entrar, y las otras músicas que tardaban: W2X, el Star Road, W1X y W13.
+- **La tercera tanda del 30/12/2026** (pedidos 327 a 350), en la release de las 15:55. **A mano y con sonido:**
+  - **Los trajes del danmaku**: uno de cada clase; sobre todo, el de más tiempo para la bomba (Reimu verde, Marisa morada): si 0,6 s con el aro dan para reaccionar.
+  - **Los danmakus sin bombas**: si con los tiempos nuevos se ganan todas las cartas.
+  - **Lo último del final bueno** (MariSAD y Buggy, tras los créditos) y los tres finales con trampa: `raymond-escenas.bat`. Las frases son de ejemplo.
+  - **Los avisos antes de los vídeos**: Pool-Parti, Demise, Abandoned y Winter Horrorland.
+  - **Abandoned** con Luigi quitando vida, y **Hito Mania** con la barra verde.
+  - **En 2027**: comparar las diez de Friday Night Dustin' con la velocidad de antes (`tools/bat/dustin-comparar.bat`; `herramientas.bat`, 16).
+- **Sus correcciones del 30/12/2026** (`docs/PLAN_CORRECCIONES_2026-12-30.md`; pedidos 300 a 326), en la release de las 15:55. **A mano y con sonido:**
+  - **Unbeatable, el último minuto**: si da tiempo a leer a Raymond mientras se toca, si el drenaje y los diez patos de más aprietan lo justo (con el bot no se nota), y las interferencias. Repetirla para ver otra frase. Las cinco tandas de frases son de ejemplo (`dialogos.bat`).
+  - **El código del final, con el exe delante**: pegar en el juego y mirar la página; escribir en la página y mirar el juego; un código mal puesto; y que el juego vuelva a su sitio al cerrarse el exe. En su pantalla, si caben los dos.
+  - **Las dos músicas nuevas** de Raymond (después de Broken Reality y después de Unbeatable): no se han oído, solo medido.
+  - **Lo que ahora entra con transición**: Rempalago (candados), Machine Love, Mesmerizer, Lore, Blackened, Atrocity, Split Dance y cualquier canción con bloques «!». Ninguna ventana de acierto ha cambiado.
+  - De la primera tanda: el desfile de W14 (el fogonazo entre rivales), una ofrenda común y una legendaria, entrar maldito en Unbeatable, llegar al final sin haber conocido a los cuatro tenderos, Demise y Triple Trouble con sus misiones nuevas.
 - **El superplan del 30/12/2026** (`docs/PLAN_SUPER_2026-12-29.md`; pedido a pedido, en `docs/LISTA_DE_PEDIDOS.md`). **A mano y con sonido, por orden:**
-  - **Sus diálogos con menos puntos**: `docs/DIALOGOS_ANTES_DESPUES.html`, 330 frases suyas en antes y después; aprobar una a una y pegar en el chat lo que copie. No se ha cambiado ninguna. Las primeras ya no cuadran con lo de hoy: la pista de Choma dice «In red!», el fondo de pantalla ya no es una foto de Raymond y diez frases tratan a BF, o a quien juega, de chico.
   - **Los avisos de mecánicas**: si molestan, si se leen bien y si sobra alguno. Salen siempre; en OPTIONS se pone que salgan solo la primera vez. Los tutoriales del mapa siguen saliendo una sola vez: que diga si también quiere que salgan siempre.
   - **Las barras de Toxic Gossip Train y Thermal Shock**: si aprietan lo justo (`W14Extras` y `W13Extras`, tres números cada una).
   - **Oír los 45 sonidos nuevos** de las mecánicas en sus canciones (no se han oído, solo medido), abrir una tienda (solo el último golpe, también la de Gaster en W0) y la risa de Buggy, más fuerte. Tres quedan algo flojos porque su original no da más: la mirilla que se abre, el P-Switch y la Super Mushroom.

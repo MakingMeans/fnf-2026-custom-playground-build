@@ -57,7 +57,7 @@ Borrados (21 archivos): stages `Spooky`, `Philly`, `Limo`, `Mall`, `MallEvil`, `
 ### PlayState
 - **Notas largas ignoradas** (24/12/2026): `ignoredLong(note)` dice si es una larga que se dejó pasar entera. No es un fallo en ninguna canción, pero el escenario recibe `noteMiss` igual: el que cobre algo propio (anillos, cartuchos, el aturdido de
   Termination) lo pregunta antes. `missSpared` dice si ese fallo no quitó vida. Fuera `longMissCounts`.
-- **Para las maldiciones y las secciones propias** (24/12/2026): `ownLife` (la vida es un contador), `lifeFloor` (por debajo se pierde), `phase` (hay un alma o una hoja en pantalla) y `rest(segundos)` (respiro sin perder vida).
+- **Para las maldiciones y las secciones propias** (24/12/2026): `ownLife` (la vida es un contador), `cutCounter` (30/12/2026: cómo le quita la mitad a ese contador el tajo de Curse of the Injured; sin ella no hace nada), `lifeFloor` (por debajo se pierde), `phase` (hay un alma o una hoja en pantalla) y `rest(segundos)` (respiro sin perder vida).
   El HUD se esconde con `Curses.hudHidden()`, no con la opción a secas.
 - **Stages**: el `switch (curStage)` solo conserva `'stage'` (`StageWeek1`) y añade las 18 stages portadas
   (`turmoilsweep`, `superbad`, `fleetw`, `majin`, `mazin`, `landstage`, `piracy`, `hakurei-ii`,
@@ -197,7 +197,7 @@ trozo sin notas que no cuenta); si la cinemática es parte de la canción, no se
 
 ### Audio
 - `Main` llama a `backend.MusicLoops.init()`: las músicas con intro (Touhou) vuelven a su punto de bucle
-  (`music/loops.json`), no al principio.
+  (`music/loops.json`), no al principio. Desde el 30/12/2026, las que empiezan en silencio saltan a donde suenan (`music/starts.json`, de `tools/music_starts.py`).
 - `TitleState` no usa `Conductor`: la intro se cuenta con el tiempo de la música (`MenuBeat.at`, el compás de `freakyMenu`).
 
 ### Scripts Lua/HScript

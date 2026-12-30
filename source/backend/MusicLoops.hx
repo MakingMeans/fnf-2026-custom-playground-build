@@ -9,6 +9,7 @@ import openfl.media.Sound;
  * engancha a cada fotograma: busca la clave de la musica que suena por su Sound cacheado en Paths (al cambiar de Sound) y
  * le pone `loopTime`. Se mira cada fotograma porque flixel lo devuelve a 0 cada vez que carga un sonido, aunque sea el
  * mismo. Asi vale para todos los sitios que hacen playMusic (freakyMenu se pone desde una treintena) sin tocarlos.
+ * `music/starts.json` es lo que se salta al empezar: el silencio que traen delante los temas de los mapas (tools/music_starts.py; el usuario, 30/12/2026).
  */
 class MusicLoops
 {
@@ -16,6 +17,9 @@ class MusicLoops
 	// solo la ultima (guardar todas retendria en memoria el Inst de cada cancion jugada)
 	static var lastSound:Sound;
 	static var lastLoop:Float = 0;
+	static var starts:Map<String, Float>;
+	static var lastStart:Float = 0;
+	static inline var START_SLACK:Float = 80;
 
 	public static function init()
 	{
@@ -24,20 +28,27 @@ class MusicLoops
 
 	static function load()
 	{
-		loops = new Map<String, Float>();
-		var text:String = Paths.getTextFromFile('music/loops.json');
-		if (text == null || text.length < 1) return;
+		loops = read('loops');
+		starts = read('starts');
+	}
+
+	static function read(name:String):Map<String, Float>
+	{
+		var out:Map<String, Float> = new Map<String, Float>();
+		var text:String = Paths.getTextFromFile('music/$name.json');
+		if (text == null || text.length < 1) return out;
 		try
 		{
 			var data:Dynamic = haxe.Json.parse(text);
 			for (key in Reflect.fields(data))
 			{
 				var ms:Float = Reflect.field(data, key);
-				if (ms > 0) loops.set(key, ms);
+				if (ms > 0) out.set(key, ms);
 			}
 		}
 		catch (e:Dynamic)
-			trace('music/loops.json: $e');
+			trace('music/$name.json: $e');
+		return out;
 	}
 
 	static function check()
@@ -50,9 +61,16 @@ class MusicLoops
 		if (sound != lastSound)
 		{
 			lastSound = sound;
+			lastStart = 0;
 			lastLoop = loopOf(sound);
 		}
 		if (music.loopTime != lastLoop) music.loopTime = lastLoop;
+		// con margen: si el audio dijera una posicion algo menor que la pedida, saltaria en cada fotograma y no sonaria
+		if (lastStart > 0 && music.playing && music.time < lastStart - START_SLACK)
+		{
+			#if debug SelfShots.note('musica: de ${Math.round(music.time)} a $lastStart ms'); #end
+			music.time = lastStart;
+		}
 	}
 
 	static function loopOf(sound:Sound):Float
@@ -70,6 +88,7 @@ class MusicLoops
 			#if debug
 			if (loops.exists(key)) trace('MusicLoops: $key vuelve a ${loops.get(key)} ms');
 			#end
+			if (starts.exists(key)) lastStart = starts.get(key);
 			return loops.exists(key) ? loops.get(key) : 0;
 		}
 		return 0;

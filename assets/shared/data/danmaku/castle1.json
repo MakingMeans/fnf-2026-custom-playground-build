@@ -39,9 +39,9 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "confident", "text": "Ribbit! Welcome to my meadow. I'm borrowing it for the season."},
+			{"who": "boss", "face": "confident", "text": "Ribbit! Welcome to my meadow, I'm borrowing it for the season."},
 			{"who": "player", "face": "neutral", "text": "Gods don't \"borrow\" meadows."},
-			{"who": "boss", "face": "neutral", "text": "This one does. It has puddles. Do you know how rare that is?"},
+			{"who": "boss", "face": "neutral", "text": "This one does, it has puddles. Do you know how rare that is?"},
 			{"who": "player", "face": "confident", "text": "Move, or I start charging rent."},
 			{"who": "boss", "face": "happy", "text": "A shrine maiden who wants money. Some things never change!"},
 			{"who": "player", "face": "angry", "text": "Some things are called donations!"}
@@ -50,7 +50,7 @@
 			{"who": "boss", "face": "happy", "text": "Ooh, a witch! Witches like frogs, right?"},
 			{"who": "player", "face": "confident", "text": "In a cauldron, sure."},
 			{"who": "boss", "face": "angry", "text": "That is a VERY rude thing to tell a frog god!"},
-			{"who": "player", "face": "determined", "text": "Ya don't look like a frog. Ya look like a hat."},
+			{"who": "player", "face": "determined", "text": "Ya don't look like a frog, ya look like a hat."},
 			{"who": "boss", "face": "confident", "text": "The hat is listening, you know."},
 			{"who": "player", "face": "happy", "text": "Then the hat can dodge too, ze!"}
 		]
@@ -70,9 +70,9 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 330, "time": 30, "drift": 60, "every": 3.1, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH_SUWAKO_WEAVE", "SH_SUWAKO_CROAK"]},
-		{"bar": 0, "name": "Earth Sign \"Puddle Jumping Season\"", "hp": 340, "time": 35, "drift": 50, "every": 2.9, "moveAt": 1.0, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH_SUWAKO_HOPPERS", "SH_SUWAKO_DRIZZLE"]},
-		{"bar": 1, "hp": 330, "time": 30, "drift": 36, "every": 3.82, "moveAt": 3.15, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH_SUWAKO_RIPPLES", "SH_SUWAKO_RINGS"]},
-		{"bar": 1, "name": "Frog Sign \"Choir Under the Lily Pads\"", "hp": 400, "time": 40, "drift": 44, "every": 2.9, "moveAt": 2.05, "keep": true, "drops": {"point": 6}, "patterns": ["SH_SUWAKO_LILY", "SH_SUWAKO_CHOIR"]}
+		{"bar": 0, "hp": 330, "time": 40, "drift": 60, "every": 3.1, "moveAt": 2.1, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH_SUWAKO_WEAVE", "SH_SUWAKO_CROAK"]},
+		{"bar": 0, "name": "Earth Sign \"Puddle Jumping Season\"", "hp": 340, "time": 50, "drift": 50, "every": 2.9, "moveAt": 1.0, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH_SUWAKO_HOPPERS", "SH_SUWAKO_DRIZZLE"]},
+		{"bar": 1, "hp": 330, "time": 40, "drift": 36, "every": 3.82, "moveAt": 3.15, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH_SUWAKO_RIPPLES", "SH_SUWAKO_RINGS"]},
+		{"bar": 1, "name": "Frog Sign \"Choir Under the Lily Pads\"", "hp": 400, "time": 42, "drift": 44, "every": 2.9, "moveAt": 2.05, "keep": true, "drops": {"point": 6}, "patterns": ["SH_SUWAKO_LILY", "SH_SUWAKO_CHOIR"]}
 	]
 }

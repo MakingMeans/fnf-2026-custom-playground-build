@@ -37,6 +37,14 @@ class MachineLoveStage extends VocaloidVideoStage
 	var bar:FlxSprite;
 	var label:FlxText;
 	var hint:FlxText;
+	/** La ventana entra deslizandose por la izquierda y se va igual (30/12/2026). */
+	var wanted:Bool;
+	var shown:Float;
+	var barOn:Bool;
+	/** Desde que se ha resuelto (el visto se va dibujando); -1, aun no. */
+	var ticked:Float;
+	var pieces:Array<FlxSprite>;
+	var homes:Array<Float>;
 	#if debug
 	static var noDodge:Bool = Sys.args().contains('-nododge');
 	#end
@@ -65,7 +73,14 @@ class MachineLoveStage extends VocaloidVideoStage
 			parts.remove(dot);
 			check.push(dot);
 		}
+		pieces = parts.concat(check);
+		pieces.push(label);
+		pieces.push(hint);
+		homes = [for (piece in pieces) piece.x];
+		shown = 0;
+		ticked = -1;
 		show(false);
+		layout(0);
 	}
 
 	function box(x:Float, y:Float, w:Int, h:Int, color:FlxColor):FlxSprite
@@ -93,15 +108,32 @@ class MachineLoveStage extends VocaloidVideoStage
 
 	function show(on:Bool)
 	{
-		for (spr in parts) spr.visible = on;
-		label.visible = hint.visible = on;
-		for (dot in check) dot.visible = false;
+		wanted = on;
+		if (!on) return;
+		ticked = -1;
+		barOn = true;
+		bar.alpha = 1;
+	}
+
+	function layout(elapsed:Float)
+	{
+		shown = objects.SoftShow.step(shown, wanted, elapsed, 0.22);
+		if (ticked >= 0) ticked += elapsed;
+		var out:Float = (1 - FlxEase.quadOut(shown)) * (X + W + 20);
+		for (i => piece in pieces)
+		{
+			piece.visible = shown > 0;
+			piece.x = homes[i] - out;
+		}
+		bar.alpha = objects.SoftShow.step(bar.alpha, barOn, elapsed, 0.12);
+		for (i => dot in check) dot.visible = shown > 0 && ticked >= i * 0.022;
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
-		if (parts == null || play.paused) return;
+		if (homes == null || play.paused) return;
+		layout(elapsed);
 		if (play.endingSong || play.isDead)
 		{
 			if (state != IDLE)
@@ -168,7 +200,7 @@ class MachineLoveStage extends VocaloidVideoStage
 		state = LOCKED;
 		time = 0;
 		play.attackHits++;
-		bar.visible = false;
+		barOn = false;
 		hint.text = backend.InputFormatter.withDodge('TOO SLOW! PRESS SPACE');
 		hint.color = 0xFFC03030;
 		play.forceKeyLock(1);
@@ -179,8 +211,8 @@ class MachineLoveStage extends VocaloidVideoStage
 	{
 		state = DONE;
 		time = 0;
-		bar.visible = false;
-		for (dot in check) dot.visible = true;
+		barOn = false;
+		ticked = 0;
 		hint.text = 'VERIFIED';
 		hint.color = 0xFF22A04A;
 		FlxG.sound.play(Paths.sound('mech/captcha_ok'), 0.6);

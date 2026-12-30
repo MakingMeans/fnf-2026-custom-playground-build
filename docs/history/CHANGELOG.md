@@ -762,3 +762,29 @@ en `git log`. Fechas en dd/mm/aaaa.
 | 30/12/2026 | | **Los avisos sueltos de canciones, danmaku, mapa y plataformas** se cambian también en `dialogos.bat`; STAR POWER, siempre en mayúsculas; créditos cortos con 174 canciones |
 | 30/12/2026 | | **Auditoría de bugs** (299), lo de esta noche: la oferta de Raymond ya no se cierra con la primera tecla (el game over de debajo también la oía); con la jefa ya vencida no se puede pausar, que al salir se perdía la victoria; los avisos no explican las 6 teclas ni la del medio si se juega en 4; el vídeo de entrada de YARARARA espera al aviso; quien ya hubiera ganado World Is Mine la conserva en Freeplay |
 | 30/12/2026 | | **Auditoría de bugs** (299), lo que ya estaba: un final secreto ya no borra la escena de Raymond que esperaba en su nodo; en Cataclysm, un salto a toda carrera ya no tira a BF al foso con la escena puesta; las llaves no se cogen en practice ni con el bot; en Fate - Gotta Go, el 1-Up y la EXP fija de los objetos cuentan por las dos canciones; ni música vieja debajo al pausar en el cambio de tema, ni ruido de Hellbent en la pausa; una charla de castillo a medias no se pierde |
+| 30/12/2026 | | **Correcciones de la release de las 07:45** (300 a 318): el Plan C pasa a Suffering Siblings y la Diplopia, a Cornered (`itemsMoved`: quien ya los tuviera no los gana otra vez); misiones de Demise y Triple Trouble; Demise, sin bloques; notas de los dibujos más amables |
+| 30/12/2026 | | **Epiphany**: Monika no vuelve a su postura normal durante el fundido, después de borrada (`skipDance` desde la última nota) |
+| 30/12/2026 | | **W14**: cada rival del desfile se va y la siguiente entra con un fogonazo (`DanmakuState.guestEnters`) |
+| 30/12/2026 | | **El final**: los key items solo sujetan a Raymond si su dueño los ha visto (`code_unblessed`), y entrar maldito en Unbeatable lleva al mismo final que en Broken Reality (`cursed_last`) |
+| 30/12/2026 | | **Las ofrendas** aciertan según el rango del objeto: 50, 70, 85 y 100 % (`Curses.OFFER_WORKS`) |
+| 30/12/2026 | | **Unbeatable**: combo de 1000 en vez de fallos; Raymond se mete en el solo y echa encima las mecánicas (`RaymondTaunt`); las interferencias se abren y se cierran por columnas (`GlitchBar`); el bloque azul, a 9:52 |
+| 30/12/2026 | | **Nada aparece de golpe** (`objects/SoftShow`): los candados de la carta café, los bloques «!» y su cuenta, el quiz de Mesmerizer, el captcha de Machine Love, la llave de Lore, las mentiras de Blackened, las bombas y huesos, el espejo de Split Dance, las ayudas de ESPACIO, los ojos, el bostezo, los anillos fallados, el cierre de las almas y los textos de las hojas de dibujo |
+| 30/12/2026 | | **El código del final**: pantalla repasada, y la página de `OfferingBox.exe` sincronizada con el juego, con las dos ventanas a la vista |
+| 30/12/2026 | | Música propia después de Broken Reality y de Unbeatable |
+| 30/12/2026 | | **Perseverance**: 85 % en vez de 90. **Miles de Likes**: sin las dos flechas del bloque verde |
+| 30/12/2026 | | **Freeplay por mods de verdad**: diecisiete grupos nuevos, sin FNF 2024 Copy-Paste ni Extras, y los créditos con los mismos nombres |
+| 30/12/2026 | | **562 frases con menos puntos** en todos los diálogos, 78 de ellas suyas, y doce huecos de la historia cerrados (la pista de la nota mandaba a Hellbent) |
+| 30/12/2026 | | **Trajes del danmaku con habilidad**: una vida más, disparos más fuertes o más tiempo para la bomba al morir (la de Touhou 8) |
+| 30/12/2026 | | **Los avisos de mecánicas, antes de los vídeos de entrada** |
+| 30/12/2026 | | **Danmakus sin bombas**: más tiempo en 52 ataques y menos vida en 10, medidos con el jugador de prueba, para poder ganar todas las cartas |
+| 30/12/2026 | | **MariSAD y Buggy en los finales**, con una escena nueva después de los créditos del bueno; y en los finales con trampa se dice que se puede volver a intentar |
+| 30/12/2026 | | Barras de mecánica con el corazón y el fondo de su color; Abandoned quita vida y el icono de Luigi va centrado; SteamUnlocked, 8; Abandoned, menos de 10 fallos; Dictator, full combo |
+| 30/12/2026 | | Buggy, la página de Raymond y su programa llaman al juego FNF 2027 Raymond's Revenge |
+| 30/12/2026 | | Repaso de las 432 estrellas, una por una (`docs/ESTRELLAS_POSIBLES.md`): ninguna imposible |
+| 30/12/2026 | | **Danmaku: morir como en Touhou 11**: estalla, la onda se lleva las balas y vuelve a entrar desde debajo del campo |
+| 30/12/2026 | | Curse of the Injured quita la mitad del contador en las canciones que lo usan de vida; antes ahí no hacía nada |
+| 30/12/2026 | | Los temas de los mapas empiezan sin el silencio de delante (W5, 2,8 s; también W2X, Star Road, W1X, W13 y otros) |
+| 30/12/2026 | | Los avisos de mecánicas se quitan también con ESPACIO; las dos Ievan Polkka llevan el anillo en la tecla del medio; la lasaña de Cataclysm, sin ojos |
+| 30/12/2026 | | Fantasy Girl 01 y Future Sound empiezan con la cámara en su sitio, no muy arriba |
+| 30/12/2026 | | Dificultades: Ievan Polkka 6, su BF Mix 3, Prey 8 y Too Slow 5. Too Slow, fallar 3 estáticas o menos |
+| 30/12/2026 | | **Too Slow**: en la pantalla partida del final se ven Sonic.exe y BF, como en su mod (la mitad derecha apuntaba a la esquina de BF y salía GF), y lleva la GF de su mod; el mismo fallo, en un paso de la cámara de Yourself |

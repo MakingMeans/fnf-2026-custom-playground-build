@@ -94,6 +94,7 @@ class SpaceAttacks
 	var hitSound:String = 'mech/hit';
 	var ownAlert:Bool = false;
 	var alertTime:Float = 0;
+	var helpOn:Bool = false;
 	/** La senal y el aviso de Last Course: crece en cada aviso y se apaga entre medias. */
 	var turmoil:Bool = false;
 	var alertTween:FlxTween;
@@ -186,14 +187,16 @@ class SpaceAttacks
 			if (shot.spr != null) fly(shot, pos, elapsed);
 		}
 		if (peek > 0) look(pos, elapsed);
+		if (!play.paused) objects.SoftShow.fade(help, helpOn, elapsed, 0.14);
 		if (!alert.visible) return;
 		alertTime += elapsed;
 		if (turmoil)
 		{
-			if (alertTime > 0.9) alert.visible = help.visible = false;
+			if (alertTime > 0.9) alert.visible = helpOn = false;
 			return;
 		}
-		if (alert.animation.curAnim != null ? alert.animation.finished : alertTime > 0.42) alert.visible = help.visible = false;
+		if (alert.animation.curAnim == null) alert.alpha = FlxMath.bound(Math.min(alertTime / 0.07, (0.42 - alertTime) / 0.12), 0, 1); // un dibujo suelto: se funde
+		if (alert.animation.curAnim != null ? alert.animation.finished : alertTime > 0.42) alert.visible = helpOn = false;
 	}
 
 	/** Solo mientras vuela y un momento despues; si la camara ya esta con BF, no se mueve. */
@@ -271,7 +274,7 @@ class SpaceAttacks
 			alert.screenCenter();
 			alert.alpha = 1;
 			alertTween = FlxTween.tween(alert, {'scale.x': size, 'scale.y': size, alpha: shot.warned < warns ? 0.25 : 0}, shot.lead * 0.0009 / play.playbackRate, {ease: FlxEase.quadOut});
-			help.visible = shot.teach;
+			helpOn = shot.teach;
 			help.screenCenter(X);
 			help.y = FlxG.height / 2 + 150;
 			return;
@@ -283,7 +286,7 @@ class SpaceAttacks
 		}
 		alert.screenCenter(X);
 		alert.y = 232;
-		help.visible = shot.teach;
+		helpOn = shot.teach;
 		help.screenCenter(X);
 		help.y = alert.y + 236;
 	}
@@ -345,6 +348,8 @@ class SpaceAttacks
 			if (k > 1.2) finish(shot);
 			return;
 		}
+		var born:Float = size * objects.SoftShow.pop(FlxMath.bound((pos - shot.time + time) / 130, 0, 1), 0.2); // nace creciendo
+		spr.scale.set(born, born);
 		spr.setPosition(shot.x + (end[0] - shot.x) * k - spr.width / 2, shot.y + (end[1] - shot.y) * k - Math.sin(Math.min(k, 1.6) * Math.PI) * arc - spr.height / 2);
 		spr.angle += spin * elapsed;
 		if (k > 1.9) finish(shot);
@@ -360,6 +365,18 @@ class SpaceAttacks
 		play.remove(shot.spr, true);
 		shot.spr.destroy();
 		shot.spr = null;
+	}
+
+	/** Al darle: se hincha y se deshace. */
+	function burst(spr:FlxSprite)
+	{
+		if (spr == null) return;
+		FlxTween.tween(spr.scale, {x: spr.scale.x * 1.5, y: spr.scale.y * 1.5}, 0.15);
+		FlxTween.tween(spr, {alpha: 0}, 0.15, {onComplete: function(_)
+		{
+			play.remove(spr, true);
+			spr.destroy();
+		}});
 	}
 
 	function strike(shot:SpaceShot)
@@ -396,7 +413,7 @@ class SpaceAttacks
 		if (lane == null) // el que va por su carril sigue hasta el final
 		{
 			if (bounces && shot.spr != null) bounce(shot.spr);
-			else finish(shot);
+			else burst(shot.spr);
 			shot.stage = 4;
 			shot.spr = null;
 		}

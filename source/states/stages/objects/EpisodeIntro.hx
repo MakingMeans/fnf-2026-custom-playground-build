@@ -42,10 +42,14 @@ class EpisodeIntro extends FlxSpriteGroup
 	{
 		play.startedCountdown = false;
 		if (play.startTimer != null) play.startTimer.active = false;
-		show(play, song, function()
+		play.afterNotices(function()
 		{
-			play.startedCountdown = true;
-			if (play.startTimer != null) play.startTimer.active = true;
+			if (play.startTimer != null) play.startTimer.active = false; // al cerrar los avisos se ponen en marcha todos
+			show(play, song, function()
+			{
+				play.startedCountdown = true;
+				if (play.startTimer != null) play.startTimer.active = true;
+			});
 		});
 	}
 

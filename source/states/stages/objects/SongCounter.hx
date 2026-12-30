@@ -52,6 +52,12 @@ class SongCounter
 		play.blockCounter = function(n:Int) gain(n * blockGives, true);
 		play.saveCounter = function():Dynamic return left;
 		play.loadCounter = function(v:Dynamic) play.ownScore = left = v;
+		play.cutCounter = function()
+		{
+			play.ownScore = left = Math.ceil(left / 2);
+			extra = Std.int(Math.max(0, Math.min(extra, left - max)));
+			shake = 0.35;
+		};
 		play.itemRevive = function() play.ownScore = left = Math.ceil(max / 2);
 		normal = Math.ceil(max / perIcon);
 		for (i in 0...normal + Math.ceil(extra / perIcon))

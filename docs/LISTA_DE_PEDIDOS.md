@@ -387,3 +387,82 @@ De 103 cosas comprobadas en el código, estas eran las que estaban a medias.
 - [x] ~~Una imagen de MariSAD triste al perder una carrera: ¿la quieres? Haría falta un dibujo~~: contestada en `SUPER_RESPUESTAS.md` (29/12)
 - [x] ~~Los avisos sueltos en pantalla (danmaku, mapa, almas, plataformas): ¿también editables en `dialogos.bat`?~~: contestada en `SUPER_RESPUESTAS.md` (29/12)
 - [x] ~~Pop-a-Corn: la trama de pantalla vieja del vídeo del mod, que en la nuestra no se notaba~~: es el mismo filtro con los mismos valores; va por píxeles, y a 1080p se ve más fina que en un vídeo a 720p. Nada que corregir
+
+## Correcciones del 30/12/2026, con la release de las 07:45 (`docs/PLAN_CORRECCIONES_2026-12-30.md`)
+
+### Primera tanda (12:40)
+- [x] ~~300. El Plan C se gana en el nodo de Suffering Siblings~~ (30/12, en world13; quien ya lo tuviera no lo gana otra vez)
+- [x] ~~301. Dibujos: 85 % o más no quita nada; de 70 a 85, 10; de 60 a 70, 20; de 50 a 60, 30; menos de 50, 50~~ (30/12, 85, 70, 60 y 50; en las canciones, pasar la hoja sigue siendo 60)
+- [ ] 302. Repasar los 38 dibujos: donde las líneas no se ven claras o son muy finas, simplificar con menos líneas rojas
+- [ ] 303. Fuera la risa de Buggy de ahora; en su lugar, la de Lord X
+- [x] ~~304. Diplopia se gana en Cornered~~ (30/12, en world5; quien ya la tuviera no la gana otra vez)
+- [x] ~~305. Epiphany (la normal): al ganar, Monika vuelve a verse un fotograma después de borrada. La de Lyrics está bien, no tocarla~~ (30/12, visto en captura; la de Lyrics, sin tocar)
+- [ ] 306. Avisos: el color de la etiqueta, el de la carta que contrarresta la mecánica; blanco si no hay ninguna. **Con maqueta**
+- [x] ~~307. Demise: precisión de 82 a 90, fallos de 26 a 18 y sin flechas de bloque moradas; con eso, lista~~ (30/12, menos de 18 fallos, más del 90 % y sin sus dos bloques; en la lista de completamente listas)
+- [x] ~~308. Danmaku de W14: un destello o transición cada vez que cambia el rival~~ (30/12, la que se va se desvanece, fogonazo, aros y hojas)
+- [x] ~~309. Decirle qué personajes no tienen retrato de spell card~~ (30/12, Daiyousei, Rumia y Mystia; Cirno sí lo tiene y sale)
+- [ ] 310. Ver la posibilidad de añadir a Patchouli al danmaku de W14, con sus patrones
+- [x] ~~311. Triple Trouble: la misión de 110 fallos pasa a 50 o menos; la de no tocar las Phantom Notes, a acabar con 30 anillos o más~~ (30/12, menos de 50 fallos y acabar con 30 anillos o más)
+- [x] ~~312. Entrar en Unbeatable con una maldición tiene la misma consecuencia que en Broken Reality, con el diálogo de su sitio~~ (30/12, mismo aviso y mismo final, con frases de su sitio (de ejemplo))
+- [x] ~~313. Quitar maldiciones: la probabilidad depende de la rareza del objeto; legendario, 100 %, y baja con la rareza~~ (30/12, 50, 70, 85 y 100 %; los números, a falta de su sí)
+- [ ] 314. Elegir en Broken Reality entre la canción y Raymond, como en Unbeatable: pensarlo para que tenga sentido en la historia
+- [ ] 315. Avisos: la mecánica que quita la carta puesta sale igual, tachada o marcada. **Con maqueta**
+- [x] ~~316. Darle las maquetas y recordarle las decisiones que faltan~~ (30/12, docs/MAQUETAS_30-12.html, 25 preguntas)
+- [ ] 317. Avisos: distinguir tres clases, las que contrarresta una carta (su color), las que solo contrarresta un objeto (ver si existen) y las genéricas (blanco). **Con maqueta**
+- [x] ~~318. El final bueno, solo habiendo conocido a los cuatro vendedores: los key items solo valen allí si su dueño los ha bendecido (les ha dado su voto)~~ (30/12, sin el voto de su dueño no cuentan; frases de ejemplo)
+- [x] ~~319. Unbeatable: la misión de fallos pasa a ser de 1000 de combo~~ (30/12, visto en capturas, aún no en la release, combo del bot 2480)
+- [x] ~~320. Unbeatable: la barra de glitch que tapa la pantalla, con transición al salir y al irse. Y en general: nada aparece ni desaparece de golpe (repasar lo demás que haga eso)~~ (30/12, visto en capturas, aún no en la release)
+- [x] ~~321. Unbeatable: en el último minuto, en el solo, Raymond habla en un cuadro de texto («you are getting cocky» o algo así, como Orange) y le pone las mecánicas encima; si se repite la canción, otras frases~~ (30/12, visto en capturas, aún no en la release)
+- [x] ~~322. Músicas distintas de la de siempre para los momentos con Raymond de después de Unbeatable y de después de Broken Reality~~ (30/12, puesta, aún no en la release; que la oiga él)
+- [x] ~~323. Errores de UX de la pantalla de pegar el código tras ganar Unbeatable (y encontrar cuáles son)~~ (30/12, visto en capturas, aún no en la release)
+- [x] ~~324. La página del exe, después de Unbeatable: que al pegar en el juego el código salga también en el exe, con la misma animación de intentar borrar y diciendo que se sincroniza con el juego y que esta vez sí carga~~ (30/12, visto en capturas, aún no en la release, con el exe de verdad)
+- [x] ~~325. Perseverance: la misión de precisión, de 90 a 85~~ (30/12, aún no en la release)
+- [x] ~~326. Miles de Likes: fuera las flechas de bloque verdes~~ (30/12, aún no en la release)
+
+### Tercera tanda del 30/12 (después de las 14:00; sus palabras, en `docs/PLAN_CORRECCIONES_2026-12-30.md`, sección 4)
+
+- [x] ~~327. Hito Mania, lista~~ (30/12, lista en CANCIONES)
+- [x] ~~328. Barra de vida con el corazón rojo naranja (Hito Mania y todas las que la usen, también las azules): el corazón y el fondo de la barra vacía, del color de la barra~~ (30/12, visto en capturas)
+- [x] ~~329. Abandoned: lista; la misión de fallos pasa a 10~~ (30/12, 10 fallos)
+- [x] ~~330. Abandoned: añadir la mecánica de que el rival quita vida (health drain)~~ (30/12, visto con el bot)
+- [x] ~~331. Abandoned: al principio el icono de Luigi no está centrado en vertical como el de BF~~ (30/12, visto)
+- [x] ~~332. Dictator: lista; la misión de fallos pasa a full combo~~ (30/12, full combo)
+- [x] ~~333. SteamUnlocked: dificultad +2~~ (30/12, 8 de dificultad)
+- [x] ~~334. El nombre del juego es «FNF 2027 Raymond's Revenge»: buscar dónde sigue diciendo «FNF 2026 Playground» (por ejemplo, la pantalla de error de carga de «Bobby») y corregirlo~~ (30/12, falta el menú y los créditos, que esperan a que Raymond lo cambie (en la página))
+- [x] ~~335. Danmakus: probar que se pueden pasar enteros sin recibir golpes~~ (30/12, 72 de 75 ataques, con alguna pasada sin un golpe en el juego; los otros tres, solo en el simulador; ver danmaku.md)
+- [x] ~~336. Danmakus: probar que se pueden pasar sin bombas y capturar todas las spell cards antes de que acabe el tiempo; si hace falta, alargar el tiempo de los ataques~~ (30/12, medido: 52 ataques con más reloj, 10 con menos vida)
+- [x] ~~337. Trajes de Reimu y Marisa (cuatro cada una) con habilidad: el de siempre, como ahora; otro empieza con una vida más; otro hace más daño; otro da más tiempo para el deathbomb, como en Touhou 8 (con dos bombas o más, gasta dos)~~ (30/12, DanmakuData.PERKS)
+- [x] ~~338. La habilidad de cada traje, descrita al comprarlo~~ (30/12, en la lista y al confirmar)
+- [x] ~~339. Los avisos de mecánicas, antes que los vídeos de intro (Bikini Horrors, Mario's Madness): primero el aviso y, al pulsar ENTER, el vídeo~~ (30/12, visto)
+- [x] ~~340. Los ajustes de velocidad de Broken Reality, en todas las canciones de Friday Night Dustin'~~ (30/12, ya estaban las diez)
+- [x] ~~341. Guardar también las versiones con la velocidad original de Friday Night Dustin', para que las pruebe y compare el año que viene~~ (30/12, tools/bat/dustin-comparar.bat)
+- [x] ~~342. El HTML definitivo, con todo lo reunido, para que lo decida todo de una vez~~ (30/12, docs/DECISIONES_30-12.html)
+- [ ] 343. La batalla contra Raymond en You Are, más dramática: la mecánica de tajos de TR-BK y mecánicas que pone ella. **Con maqueta**
+- [x] ~~344. Probar que cada estrella sigue siendo posible y decirle cuántas hay; sobre todo las que no contrarresta ninguna carta (golpes al alma, precisión...)~~ (30/12, 432; 363 probadas y 69 por números)
+- [x] ~~345. Diálogos: menos frases con puro punto, más comas, como personas de verdad, casuales y con su personalidad y carisma; si se retoca alguno que ya había retocado él, avisarle uno por uno~~ (30/12, 562 frases, 78 suyas)
+- [x] ~~346. Diálogos: que todo sea coherente con la historia, sin huecos~~ (30/12, doce huecos)
+- [ ] 347. Códigos de Twitter: no hay forma de conseguirlos; dar una, quizá en la página del exe secundario
+- [x] ~~348. Freeplay: las canciones de «extras» y de «FNF 2024 Copy-Paste», en la categoría de su mod de verdad (hay unas de Miku que son de Miku Project Funkin): investigar el mod original de cada una y acomodarlas~~ (30/12, 39 grupos)
+- [x] ~~349. En los finales en los que Raymond hace trampa, dejarle claro al jugador que lo intente otra vez cuando tenga bastante Star Power~~ (30/12, visto en los tres finales)
+- [x] ~~350. En los últimos finales, que se mencione a MariSAD y a Buggy, o que se sepa algo de ellos~~ (30/12, visto)
+
+### Cuarta tanda del 30/12 (14:52; sus palabras, en `docs/PLAN_CORRECCIONES_2026-12-30.md`, sección 5)
+
+- [x] ~~351. Avisos de las mecánicas: aceptarlos con ENTER o con ESPACIO~~ (30/12, visto)
+- [x] ~~352. Danmaku: la muerte y la reaparición de las heroínas, exactamente como en Touhou 11 (reaparecen desde abajo). Analizarlo antes~~ (30/12, visto en capturas)
+- [ ] 353. Danmaku: los ataques de cada jefa, casi iguales a los suyos de Touhou, con lo que la caracteriza (Utsuho: sus bolas grandes de un color concreto) y no solo la paleta. Analizar jefa por jefa
+- [ ] 354. Historia: que Raymond, otro personaje o los dos expliquen por qué los personajes de los castillos están debilitados
+- [ ] 355. Los diálogos de Raymond sobre cada personaje de Touhou en los castillos: conectados con lo demás que dice, coherentes; una burla o por qué lo puso ahí. De ejemplo, el de Utsuho (le apagó su ave nuclear), que le encanta
+- [x] ~~356. Ievan Polkka y su remix: la tecla del medio no tiene dibujo; debería ser el anillo~~ (30/12, visto)
+- [x] ~~357. Ievan Polkka y su remix: listas, dificultad −1 las dos~~ (30/12, hecho)
+- [x] ~~358. Curse of the Injured: revisar cómo va en las canciones con un contador como vida (Prey, por ejemplo)~~ (30/12, la mitad del contador; se puede cambiar en la página)
+- [x] ~~359. Prey: dificultad +3~~ (30/12, 8)
+- [x] ~~360. W5: el tema del mapa tarda en empezar, hay un vacío al principio~~ (30/12, de 0 a 2,8 s, y otros quince temas)
+- [x] ~~361. Too Slow: lista, dificultad +1~~ (30/12, hecho)
+- [x] ~~362. Too Slow: en la pantalla del final deben verse Sonic.exe y BF, no Sonic.exe y GF, como en su mod~~ (30/12, comparado con el vídeo de su mod)
+- [x] ~~363. Too Slow: la misión de las notas estáticas pasa a fallar 3 o menos~~ (30/12, hecho)
+- [x] ~~364. Canciones de Miku: Project Funkin': en algunas la cámara empieza muy arriba; que empiece donde debe~~ (30/12, visto)
+- [x] ~~365. Cataclysm: quitar los ojos de las flechas de lasaña; que sean lasaña y ya~~ (30/12, visto)
+- [ ] 366. Los vendedores pueden contar cosas de MariSAD y de Buggy
+- [ ] 367. W5: la moneda de su imagen no le gusta; otro dibujo o quitarla (`.claude/maquetas-30-12/moneda_w5_suya.png`)
+- [x] ~~368. Añadir todo esto a la página de decisiones definitiva, para decidirlo todo de una vez~~ (30/12, la página, con 45 preguntas (30/12))

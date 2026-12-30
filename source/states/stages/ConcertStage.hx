@@ -34,6 +34,9 @@ class ConcertStage extends ProjectFunkinStage
 		add(gradient);
 		concert.push(crowd);
 		concert.push(gradient);
+		// sin GF, Psych empieza mirando al (0, 0), muy por encima, y baja despacio (el usuario, 30/12/2026): desde el principio, en quien canta primero
+		PlayState.instance.moveCameraSection(0);
+		camGame.snapToTarget();
 	}
 
 	override function beatHit()

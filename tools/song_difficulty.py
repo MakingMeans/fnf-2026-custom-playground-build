@@ -63,7 +63,8 @@ MM = "Mario's Madness V2"
 SONIC = 'Vs Sonic.exe'
 DUSTIN = "Friday Night Dustin'"
 VOC = 'Vocaloid Pack'
-MIKU = 'Hatsune Miku: Project Funkin'
+MIKU = "Hatsune Miku: Project Funkin'"
+COVERS = 'Vocaloid Cover Mod'
 DDTO = 'Doki Doki Takeover Plus'
 # Las canciones de cada grupo van en el orden de su mod (la lista de sus semanas o de su Freeplay), con los remixes pegados a la suya
 # (él, 24/12/2026). De dónde sale cada orden: docs/specs/freeplay.md, «Orden». El de los grupos no es el de aquí: lo pone `ordenar`.
@@ -93,7 +94,7 @@ GROUPS = [
         'kyu-kurarin-sekai', 'retry-now', 'butcher-vanity', 'bake-no-hana', 'bake-no-hana-sekai', 'bad-apple',
         'bad-apple-sekai', 'popipo', 'monitoring', 'monitoring-best-friend-remix', 'weathergirl', 'static', 'spoken-for',
         'human', 'ego-renegade-boy', 'tetoris', 'hito-mania', 'medicine', 'birdbrain', 'machine-love', 'so-sorry',
-        'ievan-polkka', 'toxic-gossip-train', 'split-dance', 'rabbit-hole', 'rabbit-hole-metal', 'miku', 'rolling-girl',
+        'ievan-polkka', 'ievan-polkka-bf-mix', 'toxic-gossip-train', 'split-dance', 'rabbit-hole', 'rabbit-hole-metal', 'miku', 'rolling-girl',
         'world-is-mine', 'konton-boogie', 'konton-boogie-sekai', 'im-talking-to-you', 'rot-for-clout', 'execution-clap',
         'override', 'override-sekai', 'larping-the-rooms')]),
     ('ddto', 'Doki Doki Takeover', [(s, DDTO) for s in (
@@ -115,10 +116,6 @@ GROUPS = [
     ('vamp', 'VS VAMP', [(s, 'VS VAMP') for s in ('vamp', 'violent', 'vivacious')]),
     ('funky_murder_night', 'Funky Murder Night', [
         (s, 'Funky Murder Night') for s in ('space-girl', 'mortal-dash', 'red-terror')]),
-    ('copy_paste', 'FNF 2024 Copy-Paste', [
-        # Future Sound y Fantasy Girl 01 son de este mod: pasan aquí desde Extras (20/12/2026, decisión suya)
-        ('power-hour', 'FNF 2024 Copy-Paste'), ('future-sound', MIKU), ('fantasy-girl-01', MIKU)]
-        + [(s, 'FNF 2024 Copy-Paste') for s in ('night-of-nights-(classic)', 'su-vecindad', 'blackened', 'daisuki')]),
     ('mew_mew', 'Mew4Mew', [(s, 'Mew4Mew') for s in ('mew-4-mew', 'mew-4-mew-(meaner-mix)', 'cutie-mew-mew-magic')]),
     # con TR-BK y Killbind (Raymond) ya son tres: sale de Extras (24/12/2026, decisión suya)
     # la del duelo de Femme (24/12/2026): un mod de una canción, pero con su portada
@@ -127,16 +124,25 @@ GROUPS = [
     # la de Buggy (25/12/2026): un mod de una canción, pero con su portada
     ('power_star', 'Petrifying Plumbers', [('star-gamble', 'Petrifying Plumbers')]),
     ('animania', 'ANIMANIA!', [('dad-battle', 'ANIMANIA!'), ('winter-horrorland', 'ANIMANIA!')]),
-    ('extras', 'Extras', [
-        ('akage-reimagined', 'Akage Reimagined'), ('oeea', 'Vs OEEA Cat'), ('ghost-train', 'Ghost Train'),
-        ('hakurei-ii', 'Hakurei II'), ('termination', 'QT'), ('atrocity', 'Atrocity Fan Sprites'),
-        ('glitcher', 'VS Hex'), ('glitcher-2026-ver', 'VS Hex'),
-        # las dos del pack Vocaloid sin vídeo, en el concierto de Project Funkin (pasan aquí por decisión suya, 18/12/2026)
-        ('laughing-fit', VOC), ('ievan-polkka-bf-mix', VOC),
-        ('perfect-math', "Cirno's Funky Rappin'"),
-        # sin grupo propio en la lista del usuario: mods de una sola canción
-        ('yararara', 'Teto (YARARARA)'), ('ochame-kinou', 'Teto (Ochame Kinou)'), ('world-of-chaos', 'ClubP Literature'),
-        ('happy-ending', 'Vocaloid Cover')]),
+    # Un grupo por cada mod de verdad, aunque sea de una canción (él, 30/12/2026): ya no hay ni «FNF 2024 Copy-Paste», que era una recopilación
+    # sin créditos, ni «Extras», que queda en el juego solo para lo que aún no se haya colocado. De dónde sale cada una: docs/CREDITS.md.
+    ('miku_funkin', "Miku: Project Funkin'", [('future-sound', MIKU), ('fantasy-girl-01', MIKU)]),
+    ('vocaloid_cover', 'Vocaloid Cover Mod', [('yararara', COVERS), ('ochame-kinou', COVERS), ('happy-ending', COVERS)]),
+    ('vs_hex', 'VS Hex', [('glitcher', 'VS Hex'), ('glitcher-2026-ver', 'VS Hex')]),
+    ('twinsomnia', 'Twinsomnia', [('power-hour', 'Twinsomnia')]),
+    ('chavo', 'El Chavo del 8 T2', [('su-vecindad', 'FNF El Chavo del 8 T2')]),
+    ('nonstop_debate', 'Non-Stop Debate', [('blackened', 'FNF: Non-Stop Debate')]),
+    ('trollge', 'The Trollge Files', [('daisuki', 'The Blueballs Incident 2.0')]),
+    ('broken_moon', 'FNF Broken Moon', [('night-of-nights-(classic)', 'FNF Broken Moon')]), # probable
+    ('cirno_rappin', "Cirno's Funky Rappin'", [('perfect-math', "Cirno's Funky Rappin'")]),
+    ('club_p', 'The Club P Literature', [('world-of-chaos', 'The Club P Literature')]),
+    ('downtown_philly', 'FNF Downtown Philly', [('laughing-fit', 'FNF Downtown Philly')]), # muy probable; la copia sale del pack Vocaloid
+    ('qt', 'QT Mod', [('termination', 'QT Mod')]),
+    ('akage', 'AKAGE: Reimagined', [('akage-reimagined', 'AKAGE: Reimagined')]),
+    ('oneshots', 'Amazing!Oneshots', [('hakurei-ii', 'Amazing!Oneshots')]),
+    ('oeea', 'VS OEEA Cat', [('oeea', 'VS OEEA Cat')]),
+    ('ghost_train', 'Ghost Train', [('ghost-train', 'Ghost Train')]),
+    ('atrocity', 'Atrocity Fan Sprites', [('atrocity', 'Atrocity Fan Sprites')]), # la canción es suelta, de Saster
 ]
 
 # Canciones de la base o de pruebas que Freeplay no debe enseñar nunca (Test, desde que se quitó su código, 19/12/2026).

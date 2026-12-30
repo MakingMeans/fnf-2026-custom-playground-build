@@ -211,7 +211,7 @@ Elegidas con el usuario, canción por canción (`docs/PLAN_W4_EN_ADELANTE.md`, s
 | `w5-3` | Launch Sequence | Que el calor no pase del 50 %; con la carta amarilla | — |
 | `w5-4` | Fight or Flight | Que el miedo no pase del 67 % | El Blue Switch |
 | `w5-5` | Split Dance | Combo de 150; menos de 67 fallos | Task Manager |
-| `w5-6` | Cornered | No bajar nunca del 30 % de vida; menos de 15 fallos | — |
+| `w5-6` | Cornered | No bajar nunca del 30 % de vida; menos de 15 fallos | La Diplopia (él, 30/12/2026; antes, en Kyu-kurarin) |
 | `castillo` | Found You | El danmaku; más del 50 % de vida al acabar; sin cartas ni objetos | La nota TEAL TWINTAILS |
 | `w5-7` | Prey | Acabar con 20 anillos; menos de 25 fallos | La tubería morada a W2X (superarla abre la tienda) |
 
@@ -279,11 +279,11 @@ Igual: elegidas con el usuario, canción por canción.
 | Nodo | Canción | Estrellas, además de superarla | Premio |
 |---|---|---|---|
 | `w10-1` | Golden Land | Menos de 10 fallos; ganar con `gold_coin` | — |
-| `w10-2` | Perseverance | «Dodge the blaster»; más del 90 % | — |
+| `w10-2` | Perseverance | «Dodge the blaster»; más del 85 % (él, 30/12/2026; antes, 90) | — |
 | `castillo` | Miles de Likes | Menos de 27 fallos; sin cartas ni objetos | Real Like |
 | `w10-3` | Hito Mania | «Never let the battery go under 30%»; combo de 240 | — |
-| `w10-4` | Abandoned | «Keep the water below 80% of the screen»; menos de 17 fallos | abre `palacio` |
-| `w10-5` | Dictator | Menos de 17 fallos; combo de 270 | — |
+| `w10-4` | Abandoned | «Keep the water below 80% of the screen»; menos de 10 fallos (17 hasta el 30/12/2026) | abre `palacio` |
+| `w10-5` | Dictator | Full combo (menos de 17 fallos hasta el 30/12/2026); combo de 270 | — |
 | `castillo-final` | SteamUnlocked | El danmaku (`castle10`); «Take 3 hits or fewer in the battle»; menos de 20 fallos | — |
 
 **W11**
@@ -318,7 +318,7 @@ Igual: elegidas con el usuario, canción por canción.
 | `w13-3` | Medicine | «Don't take a single bad pill»; más del 93 % | — |
 | `w13-4` | Laughing Fit | Más del 95 % (él, 30/12/2026; antes, 91 y con la carta morada) | — |
 | `w13-5` | Thermal Shock | «Never let it get over 70% hot» (la barra sube sola desde el 30/12: once fallos la dejan justo ahí); «Take 2 hits or fewer to the heart»; encontrar la llave escondida (30/12/2026) | Ice Flower |
-| `castillo` | Suffering Siblings (remix: Suffering Siblings V3) | El remix; menos de 30 fallos (él, 30/12/2026; antes, 40) | — |
+| `castillo` | Suffering Siblings (remix: Suffering Siblings V3) | El remix; menos de 30 fallos (él, 30/12/2026; antes, 40) | El Plan C (él, 30/12/2026; antes, en Shotgun Shell) |
 | `w13-6` | Blackened | «Object to every single lie»; «Take 2 hits or fewer to the heart» | — |
 | `w13-7` | Shotgun Shell | «Dodge every shotgun blast»; combo completo | — |
 | `castillo-final` | Let There Be Light | El danmaku (`castle13`); «dodge»; «dodge» | nota PIPIPI CRIES |
@@ -338,9 +338,9 @@ Igual: elegidas con el usuario, canción por canción.
 | `w14-6` | Ballistic | «Dodge every bomb»; más del 82 % | — |
 | `w14-7` | Mesmerizer | «Get the whole Quiz Time right»; combo de 250 | Lemon |
 | `w14-8` | Epiphany (remix: Epiphany (Lyrics)) | El remix; combo completo; nunca por debajo del 25 % de vida | — |
-| `w14-9` | Demise | 25 fallos o menos; más del 82 % | — |
-| `castillo-14` | Triple Trouble | El danmaku (`castle14`); «Touch 10 Phantom Notes or fewer»; menos de 110 fallos | — |
-| `castillo-final` | Unbeatable | Menos de 120 fallos; sin cartas ni objetos | — |
+| `w14-9` | Demise | Menos de 18 fallos; más del 90 % (él, 30/12/2026; antes, 26 y 82 %) | — |
+| `castillo-14` | Triple Trouble | El danmaku (`castle14`); «Finish with 30 rings or more»; menos de 50 fallos (él, 30/12/2026; antes, 10 Phantom Notes o menos y 110 fallos) | — |
+| `castillo-final` | Unbeatable | Combo de 1000 (él, 30/12/2026; antes, menos de 120 fallos); sin cartas ni objetos | — |
 
 **W1X**
 
@@ -361,8 +361,8 @@ Igual: elegidas con el usuario, canción por canción.
 | `x2-4` (de tierra, roja) | Choma (Crossed Out y su remix, hasta el 29/12/2026) | «Don't touch a single blue bone or ink note»; «Take 6 soul hits or fewer» (eran 3 con ocho batallas; desde el 30/12/2026 son dieciséis) | Pet Rock |
 
 Choma y Scarlet cambiaron de sitio el 30/12/2026 (él), cada una con su dibujo, sus misiones y su premio: el secreto pasa a ser de Choma, y por eso su nodo es rojo.
-| `x2-5` | Too Slow | «Don't miss a single Static Note»; menos de 20 fallos | — |
-| `x2-6` | Ievan Polkka (remix: Ievan Polkka BF Mix) | El remix; «Spin the leek every single time»; menos de 25 fallos | Leek |
+| `x2-5` | Too Slow | «Miss 3 Static Notes or fewer» (él, 30/12); menos de 20 fallos | — |
+| `x2-6` | Ievan Polkka (remix: Ievan Polkka BF Mix) | El remix; «Don't miss a single middle note» (hasta el 30/12, «Spin the leek»); menos de 25 fallos | Leek |
 | `castillo` | Cataclysm | El nivel de plataformas; más del 85 %; no bajar nunca del 20 % de vida; «Take 3 hits or fewer to the heart» | Garfield's Plush (key item) |
 
 **Star Road** (las de los nodos 1 a 4, del 28/12/2026: las propuse yo y él las aprobó)
@@ -482,3 +482,4 @@ Hasta la última fila, con los números de antes (tabla de arriba).
 | 30/12/2026 | Choma y Scarlet cambian de sitio; la llave de Thermal Shock (437 estrellas entonces; **432** al acabar el plan, con lo que se quitó después); las estatuas de Raymond en W13 y W14; ganar un nivel con dos salidas abre solo la que va hacia delante (`world-graph.md`) |
 | 30/12/2026 | Ochame Kinou en `w1-6`, el nodo de World Is Mine, que sale del mapa y se abre con código (el de Scarlet). Misiones de Konton Boogie, It's Complicated, Fatality, Tetoris y las de la tecla del medio, con sus números o sus palabras nuevas; el total no cambia |
 | 30/12/2026 | Misiones de Bikini Horrors y las Rooms: fuera la de los puñetazos de Powerscaling, entra la de los ojos de Barnacles (el total no cambia), y las de Rempalago, Larping, Looping y Choma, con sus mecánicas nuevas |
+| 30/12/2026 | La Diplopia pasa a Cornered y el Plan C, a Suffering Siblings; misiones de Demise y de Triple Trouble (siguen siendo 432 estrellas); Demise, sin flechas de bloque |

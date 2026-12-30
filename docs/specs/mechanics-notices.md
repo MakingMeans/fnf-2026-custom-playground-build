@@ -54,7 +54,7 @@ La opción: `ClientPrefs.data.mechanicNotices`, `'Always'` o `'First Time'`. Una
   - `meter`: los contadores que se vacían con los fallos y se recuperan con rachas; `rising`, los que además suben solos.
 - Una sola mecánica, cuadro más bajo y dibujo más grande; varias, una fila cada una; más de cuatro, en otra hoja.
 - Una canción puede llevar su propio cuadro: `PlayState.noticeFactory`, que pone el escenario. Hoy solo Hakurei II (`substates/HakureiNotice.hx`): «BEFORE YOU START», rosa, encima del marco, con las cuatro cosas de su danmaku (maqueta 3). Es el mismo sistema, y le vale la misma opción.
-- Se quita con ENTER (con mando, el botón de aceptar), no con ESPACIO, y no antes de 0,6 s: el ENTER con el que se entra en la canción no lo salta.
+- Se quita con ENTER o con ESPACIO (él, 30/12/2026; con mando, el botón de aceptar), y no antes de 0,6 s: el ENTER con el que se entra en la canción no lo salta.
 - Se apunta al quitarlo; si se cierra el juego con él delante, no.
 - **Con la carta puesta que quita la mecánica (`off`), su aviso no sale**, con ninguna de las dos: contaría algo que no se ve.
 - **En una partida ya empezada, con *First Time***, las mecánicas de las canciones ganadas se dan por vistas la primera vez que se mira (con el mundo donde se ganaron), y otra vez si el juego trae avisos nuevos: repetir algo ya ganado no enseña nada.
@@ -91,3 +91,4 @@ La opción: `ClientPrefs.data.mechanicNotices`, `'Always'` o `'First Time'`. Una
 | 30/12/2026 | Los 61 de las demás canciones, `not` y `without`: ya no queda ninguna ficha sin explicar o sin su porqué |
 | 30/12/2026 | Once más, de Bikini Horrors, Choma y las Rooms: tinta, huesos azules y naranjas, sustos, ojos (Monitoring y Barnacles), candados, vida que baja por tramos, los 5 corazones y la batalla de SteamUnlocked, barro, semáforo y notas trampa |
 | 30/12/2026 | En 4 teclas (Heart Locket) no salen el de las 6 teclas ni el de la tecla del medio. El vídeo que va con la canción (la entrada de YARARARA) espera a que se cierre el aviso, y también en la pausa (`PlayState.holdVideo`) |
+| 30/12/2026 | **Primero el aviso y después el vídeo de entrada** (él): ni la presentación de los capítulos de Bikini Horrors ni los vídeos de Mario's Madness y demás empiezan hasta cerrarlo (`PlayState.afterNotices`, `EpisodeIntro.hold`) |

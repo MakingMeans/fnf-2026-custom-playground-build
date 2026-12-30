@@ -3173,6 +3173,9 @@ Cinco canciones más, solo en Freeplay: **Cutie Mew Mew Magic** (`cutie-mew-mew-
 Clases `TooSlowStage` (`tooslow`) y `HellbentStage` (`hellbent`), las dos sobre `SonicStage`.
 
 - Too Slow: flashback, vídeo de entrada (se salta), sustos, pantalla partida y **Static Note** (al fallarla, estática y temblor).
+- **La pantalla partida del final** (3:21 y 3:26; 30/12/2026): en la mitad de BF se veía a GF. El mod centra cada mitad en el centro del personaje, y en su motor (flixel-animate) un personaje de atlas mide lo que su dibujo; en el nuestro mide 0, y la cámara apuntaba a la esquina de BF. `TooSlowStage.middle` le suma medio cuerpo (517 × 480, de `AnimateBounds`). Comparado con `uD-jvJvCpq8` (canción + 85,6 s).
+  **Lo mismo en un paso de Yourself** (1344 a 1472, sobre 1:57): la cámara de BF iba 258 px a la izquierda. En cualquier guion del mod que use `getMidpoint()` con un personaje de atlas, sumar medio cuerpo.
+- **Su GF** (`too-slow-gf`, `unofficialGF` en el mod; 30/12/2026): el port llevaba la de siempre, más grande.
 - **Comparada con un vídeo del mod (25/12/2026)**: la cámara de la segunda mitad la pone el motor dentro de su exe (`hellCamera`), y sin eventos el
   zoom vuelve al del plano (`SonicStage.restZoom`, para todas las de Sonic.exe). El sol del vídeo del infierno salía arriba a la izquierda y un
   tercio más grande: ahora, a escala 3 y con el centro en (340, 560), que es donde lo dibuja el mod aunque su script diga (-3500, -1600).

@@ -8,7 +8,7 @@ import objects.Note;
  * sin su sangre. Tu fila se abre 52 px a cada lado para dejarle sitio al receptor. Desde el 25/12/2026 son los anillos de Triple Trouble (el los prefiere a las manos
  * que dibuje yo, images/w4/clap*.png, w9/clap*.png y w3x/hands*.png), solo el dibujo: ni cuentan anillos ni perdonan fallos. Suenan todos a `RING`, una
  * palmada fuerte que eligio el entre ocho (25/12: «un sonido, que no sea el del ring»; tools/build_ring_note_sound.py).
- *    Los puerros de Ievan Polkka no son palmas: siguen con su dibujo (`picture`).
+ *    Tambien Ievan Polkka (30/12/2026, el usuario): antes, un puerro. `picture` queda para un dibujo propio; ninguna cancion lo usa.
  *  - `PlayState.spaceMisses` lleva las falladas (mision 'space'); una fallada cuenta ademas como fallo.
  *  - Al acertar un anillo, su destello (`RingSplash`; 30/12/2026).
  *  - Pulsar ESPACIO sin nota quita un poco de vida.
@@ -34,6 +34,8 @@ class SpaceNotes
 	var times:Array<Float>;
 	var notes:Array<FlxSprite> = [];
 	var done:Array<Bool> = [];
+	/** Las falladas: siguen de largo mientras se apagan. */
+	var lost:Array<FlxSprite> = [];
 	var next:Int = 0;
 	var earsAt:Int = -1;
 	var strum:FlxSprite;
@@ -142,6 +144,14 @@ class SpaceNotes
 		var window:Float = HIT_WINDOW * play.spaceMargin();
 		var pressed:Bool = !bot && play.startedCountdown && Controls.instance.justPressed('dodge') && !play.lockAte;
 		var hit:Int = -1;
+		for (note in lost.copy())
+		{
+			note.y -= elapsed * play.playbackRate * 1000 * speed;
+			note.alpha -= elapsed / 0.25;
+			if (note.alpha > 0) continue;
+			note.visible = false;
+			lost.remove(note);
+		}
 		for (i in next...notes.length)
 		{
 			if (done[i]) continue;
@@ -162,7 +172,11 @@ class SpaceNotes
 			else if (pos - time > window)
 			{
 				done[i] = true;
-				note.visible = false;
+				if (note.visible)
+				{
+					note.alpha = 0.6;
+					lost.push(note);
+				}
 				// al empezar a mitad de cancion, las de antes no cuentan
 				if (pos - time < window + 1000) miss();
 			}

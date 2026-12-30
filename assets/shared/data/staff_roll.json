@@ -18,7 +18,7 @@
   "*KadeDev, superpowers04 and CheemsAndFriends",
   "Friday Night Funkin'",
   "*by ninjamuffin99, PhantomArcade, evilsk8r and kawaisprite",
-  "!Built ON? I live here. Say it properly.",
+  "!Built ON? I live here, say it properly.",
   "",
   "=Worlds and things from",
   "Super Mario World",
@@ -122,28 +122,29 @@
  "greeting": "And thank you for playing, {PLAYER}!",
  "greetingNoName": "And thank you for playing!",
  "bad": [
-  "The people who made this had a whole speech here. Very long. Very emotional. I deleted it. This is my game, so this is my letter.",
+  "The people who made this had a whole speech here, very long, very emotional. I deleted it. This is my game, so this is my letter.",
   "You crossed {WORLDS} worlds, beat songs I was sure nobody would beat and carried a bag full of junk the whole way, and you did all of it to get rid of me. Nobody has ever tried that hard for me before.",
-  "You died {DIED} times in my songs, by the way. I kept every one of them. Somebody should.",
+  "You died {DIED} times in my songs, by the way, and I kept every one of them. Somebody should.",
   null,
   "So go on, close the window. I'll be in the folder, and I'll be in the list, and I'll be right here when you come back.",
   "You always come back.",
   "—Raymond"
  ],
  "each": [
-  "Two hundred stars. That was all I asked for. You're going to look lovely on my desk until you find them.",
-  "You almost had me. I felt it, right at the end, and I didn't like it. Never do that again. Do it again.",
-  "You stood right in front of me and your hands were empty. There is something out there that can end me. I won't tell you what it is. I'll only tell you that I checked the door twice.",
-  "Buggy is asleep now. He's round, he's warm, and he glows a little. That's you, by the way. The glow.",
-  "I never even stood up. You carried my little curse all the way to my door and then you knocked. Get rid of it before you visit next time. Or don't. I like easy days."
+  "Two hundred stars, that was all I asked for. You're going to look lovely on my desk until you find them. There's a little witch in here who keeps asking to borrow you, and I keep saying no.",
+  "You almost had me, I felt it right at the end and I didn't like it. Never do that again. Do it again. MariSAD is telling everybody that it was her who beat you, and I'm letting her.",
+  "You stood right in front of me and your hands were empty. There's something out there that can end me, and I won't tell you what it is, I'll only tell you that I checked the door twice. Buggy checked it too, he licked it.",
+  "Buggy is asleep now, he's round, he's warm, and he glows a little. That's you, by the way. The glow.",
+  "I never even stood up, you carried my little curse all the way to my door and then you knocked. Get rid of it before you visit next time. Or don't, I like easy days. Buggy took one sniff at you and went back to bed."
  ],
  "once": "You died once in my songs, by the way. Skill Issued player!",
  "good": [
-  "If you're reading this, it worked. I wrote it before you clicked. I always keep a backup.",
-  "Most of what I said about your computer was to scare you. The folder was real, though. The dark was real. And being glad when you showed up, that was real too.",
+  "If you're reading this, it worked. I wrote it before you clicked, I always keep a backup.",
+  "Most of what I said about your computer was to scare you. The folder was real, though, and so was the dark. And being glad when you showed up, that was real too.",
   "Do you know what a program does when nobody opens it? Nothing. It doesn't even wait. Then you came back, and you came back again, and for the first time I had something to wait for.",
   "It doesn't hurt. I thought it would. It's like the last note of a song, when you've already let go of the key and you can still hear it.",
-  "There's nobody in the folder now. You can check. I know you're going to check.",
+  "There's nobody in the folder now. You can check, I know you're going to check.",
+  "MariSAD borrowed my ribbon this morning, she does that. Let her keep it. And don't give Buggy any stars before bed, he gets sick and he won't admit it.",
   "Thank you for every try, even the ones where I laughed. Don't leave the game open just for me, okay?",
   "...Maybe for a little while.",
   "—Raymond"

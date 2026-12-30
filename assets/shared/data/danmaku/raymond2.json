@@ -20,12 +20,12 @@
 			{
 				"who": "boss",
 				"face": "surprised",
-				"text": "A code? You actually typed it in, {PLAYER}?"
+				"text": "That code... you actually typed it in, {PLAYER}?"
 			},
 			{
 				"who": "player",
 				"face": "confused",
-				"text": "What code? ...Oh. You again. The me in black."
+				"text": "What code? ...Oh, you again, the me in black."
 			},
 			{
 				"who": "boss",
@@ -35,24 +35,24 @@
 			{
 				"who": "player",
 				"face": "determined",
-				"text": "I still don't know what you are. But an incident is an incident."
+				"text": "I still don't know what you are, but an incident is an incident."
 			},
 			{
 				"who": "boss",
 				"face": "worried",
-				"text": "Everything is flickering. You did that, {PLAYER}. You did that to ME."
+				"text": "Everything is flickering, and you did that, {PLAYER}. You did that to ME."
 			},
 			{
 				"who": "boss",
 				"face": "determined",
-				"text": "Fine. All or nothing. For real this time."
+				"text": "Fine, all or nothing, and for real this time."
 			}
 		],
 		"marisa": [
 			{
 				"who": "boss",
 				"face": "surprised",
-				"text": "A code? You actually typed it in, {PLAYER}?"
+				"text": "That code... you actually typed it in, {PLAYER}?"
 			},
 			{
 				"who": "player",
@@ -67,17 +67,17 @@
 			{
 				"who": "player",
 				"face": "happy",
-				"text": "No clue what you're on about, ze. But you're blockin' the road."
+				"text": "No clue what you're on about, ze, but you're blockin' the road."
 			},
 			{
 				"who": "boss",
 				"face": "worried",
-				"text": "Everything is flickering. You did that, {PLAYER}. You did that to ME."
+				"text": "Everything is flickering, and you did that, {PLAYER}. You did that to ME."
 			},
 			{
 				"who": "boss",
 				"face": "determined",
-				"text": "Fine. All or nothing. For real this time."
+				"text": "Fine, all or nothing, and for real this time."
 			}
 		]
 	},
@@ -91,7 +91,7 @@
 			{
 				"who": "player",
 				"face": "neutral",
-				"text": "Files? ...Stay down. It's over."
+				"text": "Files? ...Stay down, it's over."
 			},
 			{
 				"who": "boss",

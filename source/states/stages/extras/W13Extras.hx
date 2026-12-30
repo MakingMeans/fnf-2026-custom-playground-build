@@ -286,12 +286,13 @@ class BlackenedExtra extends SongExtra
 				if (stage is states.stages.TrialgroundsStage) subtitles = (cast stage : states.stages.TrialgroundsStage).subtitles;
 		if (subtitles != null) subtitles.y = SongExtra.within(Conductor.songPosition, soulZones) ? 536 : 500;
 		var on:Bool = cues.current >= 0;
-		plate.visible = quote.visible = bar.visible = on;
-		if (!on) return;
-		slide = Math.min(1, slide + elapsed * 5);
-		plate.x = FlxMath.lerp(FlxG.width, (FlxG.width - plate.width) / 2, FlxEase.quadOut(slide));
+		// entra por la derecha y se va por la izquierda
+		slide = objects.SoftShow.step(slide, on, elapsed, 0.2);
+		plate.visible = quote.visible = bar.visible = slide > 0;
+		if (slide <= 0) return;
+		plate.x = FlxMath.lerp(on ? FlxG.width : -plate.width - 20, (FlxG.width - plate.width) / 2, FlxEase.quadOut(slide));
 		quote.x = plate.x + 10;
-		bar.scale.set(Math.max(1, 500 * cues.left), 6);
+		if (on) bar.scale.set(Math.max(1, 500 * cues.left), 6);
 		bar.updateHitbox();
 		bar.setPosition(plate.x + 30, plate.y + plate.height + 2);
 	}

@@ -104,9 +104,13 @@ class RaymondFinale
 	public static function cheated(ending:Int):Bool
 		return cheats() & (1 << ending) != 0;
 
-	/** Con una maldicion encima, el nodo de Broken Reality es suyo. */
+	/** Con una maldicion encima, el nodo de Broken Reality es suyo; y desde el 30/12/2026 (el usuario), tambien el de Unbeatable. */
 	public static function cursedAt(node:OverworldNodeFile):Bool
-		return node.song != null && Paths.formatToSongPath(node.song) == FIRST_FIGHT && Curses.mine().length > 0 && !states.OverworldState.returnToEditor;
+		return node.song != null && [FIRST_FIGHT, LAST_FIGHT].contains(Paths.formatToSongPath(node.song)) && Curses.mine().length > 0 && !states.OverworldState.returnToEditor;
+
+	/** Lo que dice alli: en Unbeatable no es lo mismo que en su castillo. */
+	public static function cursedScene(node:OverworldNodeFile):String
+		return Paths.formatToSongPath(node.song) == LAST_FIGHT ? 'cursed_last' : 'cursed';
 
 	/** Se ve un final malo: se cuenta. Si fue con trampas (devuelve si lo fue), su escena espera en el nodo; si no, hay que ganar otra vez esa cancion. */
 	public static function badEnding(ending:Int):Bool
@@ -116,7 +120,11 @@ class RaymondFinale
 		if (ending > 3) return false; // los secretos no tocan por donde va lo demas
 		var trick:Bool = comeBack != null;
 		step = comeBack;
-		if (trick) FlxG.save.data.raymondParked = true;
+		if (trick)
+		{
+			FlxG.save.data.raymondParked = true;
+			FlxG.save.data.raymondRoad = step == 'survive' ? FIRST_FIGHT : LAST_FIGHT; // al volver al mapa, el camino para intentarlo otra vez (el usuario, 30/12/2026)
+		}
 		comeBack = null;
 		FlxG.save.flush();
 		return trick;
@@ -133,9 +141,13 @@ class RaymondFinale
 	public static function canWin():Bool
 		return OverworldData.starPower() >= WIN_STARS;
 
-	/** Los key items del secreto que faltan. */
+	/** Los key items del secreto que no la sujetan: los que faltan y los que su dueno aun no ha visto, que sin su voto no valen (el usuario, 30/12/2026). */
 	public static function missingKeys():Array<String>
-		return Items.SECRET_KEYS.filter(id -> !Items.hasKey(id));
+		return Items.SECRET_KEYS.filter(id -> !Items.keyWorks(id));
+
+	/** Los que se llevan, con el voto de su dueno o sin el. */
+	public static function keysHeld():Int
+		return Items.SECRET_KEYS.filter(Items.hasKey).length;
 
 	// ------------------------------------------------------------------ cuando empieza
 
@@ -228,7 +240,7 @@ class RaymondFinale
 	public static function open(?scene:String)
 	{
 		// los finales secretos no tocan lo que ella tuviera esperando en un nodo: al acabar sigue alli (`afterCredits`)
-		var aside:Bool = scene != null && ['cursed', 'ending4', 'ending5'].contains(scene);
+		var aside:Bool = scene != null && ['cursed', 'cursed_last', 'ending4', 'ending5'].contains(scene);
 		returning = !aside && FlxG.save.data.raymondParked == true;
 		if (!aside) FlxG.save.data.raymondParked = false;
 		FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;

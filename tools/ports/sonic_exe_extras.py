@@ -976,7 +976,7 @@ TS = 'too-slow'
 HB = 'hellbent'
 LORDX = 'contents/LORD X/'
 TS_CHARACTERS = {'bf': 'you-cant-run-bf', 'sonic.exe': 'too-slow-xeno', 'im god': 'too-slow-xeno-god',
-                 'bfexe-dead': 'you-cant-run-bf-dead'}
+                 'bfexe-dead': 'you-cant-run-bf-dead', 'gf': 'too-slow-gf'}
 HB_CHARACTERS = {'bf': 'hellbent-bf', 'bf-hellbent': 'hellbent-bf', 'hellbentintro': 'hellbent-intro',
                  'hellbemnt': 'hellbent-lordx', 'hellbenttrans': 'hellbent-trans'}
 
@@ -990,7 +990,7 @@ def exe_event(sub):
 
 def port_too_slow(mod):
     names = TS_CHARACTERS
-    extra = {'gameOverChar': names['bfexe-dead'], 'gameOverSound': 'fnf_loss_sfx',
+    extra = {'gameOverChar': names['bfexe-dead'], 'gameOverSound': 'fnf_loss_sfx', 'gfVersion': names['gf'],
              'gameOverLoop': 'you-cant-run/gameOver', 'gameOverEnd': 'you-cant-run/gameOverEnd'}
     notes, _ = chart(mod, STORY + 'data/too-slow/too-slow.json', TS, names, 'tooslow', 'sonic_exe/NOTE_assets', extra, exe_event)
     events = events_file(mod, STORY + 'data/too-slow/events.json', TS, names, exe_event)
@@ -1004,6 +1004,8 @@ def port_too_slow(mod):
               'too-slow/xeno', names['sonic.exe'], STORY + 'images/icons/sonicexe')
     character(mod, STORY + 'characters/im god.json', names['im god'], STORY + 'images/characters/anim',
               'too-slow/god', names['sonic.exe'])
+    # la GF de su mod, y no la de siempre, que es mas grande (30/12/2026)
+    character(mod, 'assets/shared/characters/gf.json', names['gf'], 'assets/shared/images/characters/unofficialGF', 'too-slow/gf', 'gf')
     character(mod, STORY + 'characters/bfexe-dead.json', names['bfexe-dead'], STORY + 'images/gameovers/tooslow/gameluisover',
               'you-cant-run/bf-dead', names['bf'])
     S.soften_glow('characters/you-cant-run/bf-dead')

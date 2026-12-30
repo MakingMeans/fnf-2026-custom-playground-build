@@ -54,3 +54,4 @@ Dos estilos de créditos y el menú para elegirlos. Los **largos** son los de *V
 - 25/12/2026: los largos, el menú para elegir, CREDITS escondido y fuera los de Psych.
 - 26/12/2026: la primera vez, enteros: sin saltarlos ni cambiarles la velocidad.
 - 30/12/2026: la lista de mods de los cortos, recontada: 174 canciones, «Indie Cross: Crossed Out» se queda porque es el mod de Choma, aunque sus dos canciones propias ya no estén. `build_raymond_credits.py` escribiría la vieja: no ejecutarlo.
+- 30/12/2026: la lista de mods de los cortos sale de `freeplay.json`: «FNF 2024 Copy-Paste», fuera, y cada canción en su mod. Tras los largos del final bueno, la escena de MariSAD y Buggy (`raymond.md`).

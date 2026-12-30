@@ -36,7 +36,7 @@
 			{"who": "boss", "face": "happy", "text": "Mind the wheel! Freshly oiled, freshly emptied!"},
 			{"who": "player", "face": "neutral", "text": "Emptied of what?"},
 			{"who": "boss", "face": "confident", "text": "Professional secret, nya. Say, how is your health?"},
-			{"who": "player", "face": "angry", "text": "Excellent. Stop measuring me."},
+			{"who": "player", "face": "angry", "text": "Excellent, so stop measuring me."},
 			{"who": "boss", "face": "neutral", "text": "Those sleeves would get caught in the spokes..."},
 			{"who": "player", "face": "determined", "text": "I am not getting in the cart."},
 			{"who": "boss", "face": "happy", "text": "They all say that! It's my favorite part of the job!"},
@@ -44,14 +44,14 @@
 		],
 		"marisa": [
 			{"who": "boss", "face": "happy", "text": "Nya! Broom trouble? I do pickups!"},
-			{"who": "player", "face": "confident", "text": "Broom's fine. That's a nice wheelbarrow, though."},
-			{"who": "boss", "face": "worried", "text": "I know that look. I invented that look."},
+			{"who": "player", "face": "confident", "text": "Broom's fine, but that's a nice wheelbarrow."},
+			{"who": "boss", "face": "worried", "text": "I know that look, I invented that look."},
 			{"who": "player", "face": "happy", "text": "How much can she carry? Askin' for a friend."},
 			{"who": "boss", "face": "confident", "text": "Three grown-ups, or one dragon, folded."},
 			{"who": "player", "face": "surprised", "text": "...Folded?"},
 			{"who": "boss", "face": "neutral", "text": "It takes patience. And string."},
 			{"who": "player", "face": "determined", "text": "Race ya for it! Loser walks home!"},
-			{"who": "boss", "face": "angry", "text": "Loser doesn't walk anywhere, sister. That's the business!"}
+			{"who": "boss", "face": "angry", "text": "Loser doesn't walk anywhere, sister, that's the business!"}
 		]
 	},
 	"win": {
@@ -69,9 +69,9 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 320, "time": 30, "drift": 56, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH4_FLAMES", "SH4_CART"]},
-		{"bar": 0, "name": "Cat Sign \"The Long Way Round the Bowl\"", "hp": 340, "time": 34, "drift": 44, "every": 4.68, "moveAt": 1.5, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH4_ZIGZAG", "SH4_POUNCE"]},
-		{"bar": 1, "hp": 340, "time": 32, "drift": 50, "every": 2.6, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH4_TOSS", "SH4_SPARKS"]},
-		{"bar": 1, "name": "Cart Sign \"Last Run of the Night Shift\"", "hp": 380, "time": 42, "move": "ellipse", "partners": [{"frames": "fairy_red_", "x": 62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": 62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_red_", "x": -62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": -62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}], "drops": {"point": 5}, "patterns": ["SH4_EMBERS"]}
+		{"bar": 0, "hp": 320, "time": 48, "drift": 56, "every": 2.7, "moveAt": 1.75, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH4_FLAMES", "SH4_CART"]},
+		{"bar": 0, "name": "Cat Sign \"The Long Way Round the Bowl\"", "hp": 340, "time": 56, "drift": 44, "every": 4.68, "moveAt": 1.5, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH4_ZIGZAG", "SH4_POUNCE"]},
+		{"bar": 1, "hp": 340, "time": 75, "drift": 50, "every": 2.6, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6, "bomb": 1}, "patterns": ["SH4_TOSS", "SH4_SPARKS"]},
+		{"bar": 1, "name": "Cart Sign \"Last Run of the Night Shift\"", "hp": 290, "time": 75, "move": "ellipse", "partners": [{"frames": "fairy_red_", "x": 62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": 62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_red_", "x": -62, "y": 0, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}, {"frames": "fairy_blue_", "x": 0, "y": -62, "spin": 0.55, "hp": 16, "revive": 3.2, "last": "SH4_GRUDGE", "spirit": "rin_espiritu_", "patterns": ["SH4_ZOMBIE"]}], "drops": {"point": 5}, "patterns": ["SH4_EMBERS"]}
 	]
 }

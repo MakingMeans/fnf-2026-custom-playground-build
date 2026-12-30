@@ -36,13 +36,13 @@
 		"reimu": [
 			{"who": "boss", "face": "neutral", "text": "Welcome. Coats on the left, weapons on the right."},
 			{"who": "player", "face": "neutral", "text": "I'm keeping both."},
-			{"who": "boss", "face": "confident", "text": "I know. The table is already set for a difficult guest."},
+			{"who": "boss", "face": "confident", "text": "I know, the table is already set for a difficult guest."},
 			{"who": "player", "face": "confused", "text": "That table wasn't there a second ago."},
-			{"who": "boss", "face": "happy", "text": "It has been there for an hour. You blinked."},
+			{"who": "boss", "face": "happy", "text": "It has been there for an hour, you blinked."},
 			{"who": "player", "face": "angry", "text": "I really hate talking to you."},
-			{"who": "boss", "face": "neutral", "text": "Meiling said you were polite. I will correct the report."},
+			{"who": "boss", "face": "neutral", "text": "Meiling said you were polite, I will correct the report."},
 			{"who": "player", "face": "determined", "text": "Is there a version where I just walk past?"},
-			{"who": "boss", "face": "determined", "text": "There was. You missed it by two seconds."}
+			{"who": "boss", "face": "determined", "text": "There was, you missed it by two seconds."}
 		],
 		"marisa": [
 			{"who": "boss", "face": "angry", "text": "The front gate has a bell, you know."},
@@ -71,9 +71,9 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 340, "time": 30, "drift": 56, "every": 2.5, "moveAt": 1.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_KNIVES", "SH5_SECONDS"]},
+		{"bar": 0, "hp": 340, "time": 66, "drift": 56, "every": 2.5, "moveAt": 1.6, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_KNIVES", "SH5_SECONDS"]},
 		{"bar": 0, "name": "Time Sign \"Tea Is Served at No O'Clock\"", "hp": 370, "time": 38, "drift": 48, "every": 4.4, "moveAt": 3.0, "stop": {"every": 4.4, "at": 1.6, "time": 1.25, "patterns": ["SH5_PLACED_0", "SH5_PLACED_1", "SH5_PLACED_2"]}, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH5_STOPPED", "SH5_RESUMED", "SH5_STEAM"]},
-		{"bar": 1, "hp": 350, "time": 30, "drift": 50, "every": 3.08, "moveAt": 2.5, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_SIDES", "SH5_THROW"]},
+		{"bar": 1, "hp": 350, "time": 44, "drift": 50, "every": 3.08, "moveAt": 2.5, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH5_SIDES", "SH5_THROW"]},
 		{"bar": 1, "name": "Time Sign \"Dusting the Same Shelf Twice\"", "hp": 370, "time": 34, "drift": 46, "every": 3.4, "moveAt": 1.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH5_DUST", "SH5_POLISH"]},
 		{"bar": 2, "name": "Maid Sign \"Silver Service for Two Hundred\"", "hp": 430, "time": 42, "drift": 50, "every": 3.11, "moveAt": 2.2, "stop": {"every": 6.22, "at": 2.6, "time": 1.2, "hop": 62, "patterns": ["SH5_TABLE_0", "SH5_TABLE_1", "SH5_TABLE_2"]}, "keep": true, "drops": {"point": 6}, "patterns": ["SH5_SILVER", "SH5_CLOCKS"]}
 	]

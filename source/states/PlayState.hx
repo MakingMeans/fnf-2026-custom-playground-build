@@ -277,6 +277,8 @@ class PlayState extends MusicBeatState
 
 	// Callbacks for stages
 	public var startCallback:Void->Void = null;
+	/** La cancion la empieza su escenario (BaseStage.setStartCallback): lleva algo antes. */
+	public var customStart:Bool = false;
 	public var endCallback:Void->Void = null;
 
 	private static var _lastLoadedModDirectory:String = '';
@@ -793,7 +795,8 @@ class PlayState extends MusicBeatState
 			eventNotes.sort(sortByTime);
 		}
 
-		startCallback();
+		if (customStart) afterNotices(startCallback); // un video de entrada, despues de los avisos
+		else startCallback();
 		RecalculateRating(false, false);
 
 		FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN, onKeyPress);
@@ -1132,6 +1135,40 @@ class PlayState extends MusicBeatState
 	var notices:Array<backend.MechanicsGuide.Mechanic> = [];
 	/** El cuadro propio de una cancion para esos avisos (Hakurei II); sin el, el de siempre. */
 	public var noticeFactory:(Array<backend.MechanicsGuide.Mechanic>, String)->substates.MechanicsNotice;
+
+	/** Lo que espera a que se lean los avisos: el video o la presentacion de la cancion (el usuario, 30/12/2026: primero el aviso y, al quitarlo, el video). */
+	var noticeThen:Void->Void;
+	/** Mientras tanto, negro: lo primero que se vea del escenario tiene que ser su video. */
+	var noticeCover:FlxSprite;
+
+	/** `then`, cuando se hayan leido los avisos de esta cancion; sin ninguno, ya. */
+	public function afterNotices(then:Void->Void)
+	{
+		if (notices.length < 1 && !chartingMode && startOnTime <= 0) notices = backend.MechanicsGuide.due(this);
+		if (notices.length < 1)
+		{
+			then();
+			return;
+		}
+		noticeThen = then;
+		paused = true;
+		noticeCover = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+		noticeCover.scale.set(FlxG.width, FlxG.height);
+		noticeCover.updateHitbox();
+		noticeCover.scrollFactor.set();
+		noticeCover.cameras = [camOther];
+		add(noticeCover);
+	}
+
+	function endNotices()
+	{
+		var then:Void->Void = noticeThen;
+		noticeThen = null;
+		remove(noticeCover, true);
+		noticeCover.destroy();
+		noticeCover = null;
+		then();
+	}
 
 	function openNotices()
 	{
@@ -2295,6 +2332,8 @@ class PlayState extends MusicBeatState
 	var lockTotal:Int = LOCK_MIN;
 	/** El HUD del bloqueo: panel tras las flechas, un candado por flecha, un cuadrito por pulsacion y el rotulo. */
 	var lockPanel:FlxSprite;
+	/** Cuanto se ve del bloqueo: entra y sale con una transicion (30/12/2026). */
+	var lockShown:Float = 0;
 	var lockSprites:Array<FlxSprite> = [];
 	var lockBoxes:Array<FlxSprite> = [];
 	var lockLabel:FlxText;
@@ -2434,11 +2473,14 @@ class PlayState extends MusicBeatState
 		}
 		if (lockAt >= 0 && keyLock <= 0 && Conductor.songPosition >= lockAt && !endingSong) startKeyLock();
 		var on:Bool = keyLock > 0;
-		lockPanel.visible = lockLabel.visible = on;
-		for (lk in lockSprites) lk.visible = on;
+		lockShown = objects.SoftShow.step(lockShown, on, elapsed);
+		lockPanel.visible = lockLabel.visible = lockShown > 0;
+		for (lk in lockSprites) lk.visible = lockShown > 0;
 		if (!on)
 		{
-			for (b in lockBoxes) b.visible = false;
+			lockShake = 0;
+			if (lockShown > 0) lockLayout();
+			else for (b in lockBoxes) b.visible = false;
 			return;
 		}
 		var press:Bool = FlxG.keys.justPressed.SPACE || controls.justPressed('dodge'); // la que dice el rotulo, o el boton del mando
@@ -2482,6 +2524,9 @@ class PlayState extends MusicBeatState
 		if (lockCams != null) for (spr in [lockPanel, lockLabel].concat(lockSprites).concat(lockBoxes)) spr.cameras = lockCams;
 		var top:Float = first.y;
 		var h:Float = first.height;
+		var open:Float = objects.SoftShow.pop(lockShown);
+		lockPanel.alpha = 0.55 * lockShown;
+		lockLabel.alpha = lockShown;
 		lockPanel.setPosition(left, top);
 		lockPanel.setGraphicSize(Std.int(width), Std.int(h));
 		lockPanel.updateHitbox();
@@ -2492,7 +2537,8 @@ class PlayState extends MusicBeatState
 			var lk:FlxSprite = lockSprites[i];
 			if (st == null) continue;
 			lk.visible = lockable(st);
-			lk.setGraphicSize(Std.int(Math.min(st.width, st.height) * 0.96)); // tapa la flecha entera, como una reja
+			lk.alpha = lockShown;
+			lk.setGraphicSize(Std.int(Math.max(1, Math.min(st.width, st.height) * 0.96 * open))); // tapa la flecha entera, como una reja
 			lk.updateHitbox();
 			var sh:Float = lockShake * 5;
 			lk.setPosition(st.x + (st.width - lk.width) / 2 + FlxG.random.float(-sh, sh), st.y + (st.height - lk.height) / 2 + FlxG.random.float(-sh, sh));
@@ -2506,10 +2552,13 @@ class PlayState extends MusicBeatState
 		for (i in 0...n)
 		{
 			var b:FlxSprite = lockBoxes[i];
-			b.visible = i < keyLock;
-			b.setGraphicSize(Std.int(size), Std.int(size));
+			// el gastado se encoge en su hueco
+			b.alpha = i < keyLock ? lockShown : objects.SoftShow.step(b.alpha, false, FlxG.elapsed, 0.12);
+			b.visible = b.alpha > 0;
+			var box:Float = Math.max(1, size * (i < keyLock ? 1 : b.alpha));
+			b.setGraphicSize(Std.int(box), Std.int(box));
 			b.updateHitbox();
-			b.setPosition(left + (width - rowW) / 2 + i * (size + gapPx), rowY);
+			b.setPosition(left + (width - rowW) / 2 + i * (size + gapPx) + (size - box) / 2, rowY + (size - box) / 2);
 		}
 		lockLabel.text = '${objects.HoldToSkip.keyName()} x$keyLock';
 		lockLabel.fieldWidth = width;
@@ -2551,7 +2600,8 @@ class PlayState extends MusicBeatState
 	/** Bloque amarillo: lo pone el escenario con una vida que se cuenta (suma `n` sin pasar del maximo). */
 	public var blockCounter:Int->Void = null;
 	var blockHud:FlxSpriteGroup;
-	var blockHudKey:String = '';
+	/** Una fila por color: cada una entra por la izquierda, se va por ahi y baja a su sitio cuando se va otra. */
+	var blockRows:Map<String, {icon:FlxSprite, label:FlxText, bar:FlxSprite, shown:Float, y:Float}> = [];
 	var glitchTime:Float = 0;
 	var glitchBars:Array<FlxSprite> = [];
 	/** Bloque morado: donde estaban las flechas al empezar la cancion, y si la carta morada la ha puesto el bloque. */
@@ -2693,7 +2743,7 @@ class PlayState extends MusicBeatState
 				}
 			}
 		updateGlitch(elapsed);
-		updateBlockHud();
+		updateBlockHud(elapsed);
 	}
 
 	/** Bloque morado: las flechas van poco a poco a su sitio, y al acabar vuelven poco a poco a lo que hace la cancion. */
@@ -2755,7 +2805,8 @@ class PlayState extends MusicBeatState
 		final COLORS:Array<FlxColor> = [0xFF000000, 0xFFFFFFFF, 0xFFFF0044, 0xFF00FFEE, 0xFF7A00FF, 0xFF101018];
 		for (bar in glitchBars)
 		{
-			bar.visible = glitchTime > 0 && FlxG.random.bool(80);
+			// empieza con unas pocas y se va igual, no todas de golpe
+			bar.visible = glitchTime > 0 && FlxG.random.bool(80 * Math.min(1, Math.min((1 - glitchTime) / 0.15, glitchTime / 0.3)));
 			bar.scale.set(FlxG.random.int(120, FlxG.width), FlxG.random.int(8, 90));
 			bar.setPosition(FlxG.random.int(-100, FlxG.width - 40), FlxG.random.int(0, FlxG.height));
 			bar.color = FlxG.random.getObject(COLORS);
@@ -2764,47 +2815,60 @@ class PlayState extends MusicBeatState
 	}
 
 	/** Abajo a la izquierda: lo que dura cada bloque (10 s con su barra) o lo que queda (x5). */
-	function updateBlockHud()
+	function updateBlockHud(elapsed:Float)
 	{
-		var rows:Array<Array<String>> = [];
-		for (color in ['green', 'blue', 'orange', 'purple'])
-			if (blockOn(color)) rows.push([color, Std.string(Math.ceil(blockTimers.get(color))) + 's', Std.string(blockTimers.get(color) / BLOCK_TIME)]);
-		if (redBlocks > 0) rows.push(['red', 'x$redBlocks', '']);
-		if (brownBlocks > 0) rows.push(['brown', 'x$brownBlocks', '']);
-		var key:String = [for (row in rows) row[0]].join(',');
-		if (key != blockHudKey)
+		var place:Int = 0;
+		for (color in ['green', 'blue', 'orange', 'purple', 'red', 'brown'])
 		{
-			blockHudKey = key;
-			blockHud.forEach(spr -> spr.destroy());
-			blockHud.clear();
-			for (i in 0...rows.length)
+			var left:Int = color == 'red' ? redBlocks : color == 'brown' ? brownBlocks : -1; // los que van por veces, no por tiempo
+			var on:Bool = left >= 0 ? left > 0 : blockOn(color);
+			var row = blockRows.get(color);
+			if (row == null)
 			{
-				var y:Float = FlxG.height - 64 - i * 44;
-				var icon = new FlxSprite(20, y);
-				icon.frames = Paths.getSparrowAtlas('cards/blocks');
-				icon.animation.addByPrefix('block', rows[i][0], 1, false);
-				icon.animation.play('block');
-				icon.scale.set(2, 2);
-				icon.updateHitbox();
-				icon.antialiasing = false;
-				blockHud.add(icon);
-				var label = new FlxText(58, y + 2, 120, '', 22);
-				label.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-				label.borderSize = 2;
-				blockHud.add(label);
-				var bar = new FlxSprite(20, y + 36).makeGraphic(32, 4, FlxColor.WHITE);
-				bar.origin.set(0, 0);
-				blockHud.add(bar);
+				if (!on) continue;
+				blockRows.set(color, row = blockRow(color));
 			}
+			var y:Float = FlxG.height - 64 - place * 44;
+			if (row.shown <= 0) row.y = y;
+			row.shown = objects.SoftShow.step(row.shown, on, elapsed, 0.22);
+			var seen:Bool = row.shown > 0;
+			row.icon.visible = row.label.visible = seen;
+			row.bar.visible = seen && left < 0;
+			if (!seen) continue;
+			if (on)
+			{
+				place++;
+				row.y = FlxMath.lerp(y, row.y, Math.exp(-elapsed * 12));
+				row.label.text = left >= 0 ? 'x$left' : Math.ceil(blockTimers.get(color)) + 's';
+				if (left < 0) row.bar.scale.x = blockTimers.get(color) / BLOCK_TIME;
+			}
+			else if (left < 0) row.bar.scale.x = 0;
+			var x:Float = -110 * (1 - FlxEase.quadOut(row.shown));
+			row.icon.setPosition(20 + x, row.y);
+			row.label.setPosition(58 + x, row.y + 2);
+			row.bar.setPosition(20 + x, row.y + 36);
+			row.icon.alpha = row.label.alpha = row.bar.alpha = row.shown;
 		}
-		for (i in 0...rows.length)
-		{
-			var label:FlxText = cast blockHud.members[i * 3 + 1];
-			label.text = rows[i][1];
-			var bar:FlxSprite = blockHud.members[i * 3 + 2];
-			bar.visible = rows[i][2].length > 0;
-			if (bar.visible) bar.scale.x = Std.parseFloat(rows[i][2]);
-		}
+	}
+
+	function blockRow(color:String)
+	{
+		var icon = new FlxSprite();
+		icon.frames = Paths.getSparrowAtlas('cards/blocks');
+		icon.animation.addByPrefix('block', color, 1, false);
+		icon.animation.play('block');
+		icon.scale.set(2, 2);
+		icon.updateHitbox();
+		icon.antialiasing = false;
+		blockHud.add(icon);
+		var label = new FlxText(0, 0, 120, '', 22);
+		label.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		label.borderSize = 2;
+		blockHud.add(label);
+		var bar = new FlxSprite().makeGraphic(32, 4, FlxColor.WHITE);
+		bar.origin.set(0, 0);
+		blockHud.add(bar);
+		return {icon: icon, label: label, bar: bar, shown: 0.0, y: 0.0};
 	}
 
 	// ------------------------------------------------------------------ objetos del inventario (docs/specs/items.md)
@@ -3171,7 +3235,13 @@ class PlayState extends MusicBeatState
 	override public function update(elapsed:Float)
 	{
 		lockAte = false;
-		if (notices.length > 0 && subState == null) openNotices();
+		// ya cerrado del todo: antes, el video se quedaba con la camara del aviso, que desaparece con el (Pool-Parti, sin imagen)
+		if (noticeThen != null && notices.length < 1 && subState == null) endNotices();
+		if (notices.length > 0 && subState == null)
+		{
+			openNotices();
+			if (noticeThen != null) return; // que el escenario no empiece lo suyo en este fotograma
+		}
 		if (!paused) backend.TestKeys.update(this);
 		if (Items.active.length > 0) updateItems(elapsed);
 		else if (itemShield > 0) itemShield -= elapsed; // el respiro del tajo, sin objetos
@@ -5080,8 +5150,10 @@ class PlayState extends MusicBeatState
 	var turner:objects.ArrowTurn;
 	/** Y lo que se mueve igual que las flechas aunque no sea de su grupo: las notas de ESPACIO. */
 	public var mirrored:Array<FlxBasic> = [];
-	/** La vida de esta cancion es un contador propio (anillos, corazones, estrellas): el veneno y el tajo no la tocan. */
+	/** La vida de esta cancion es un contador propio (anillos, corazones, estrellas): el veneno no la toca. */
 	public var ownLife:Bool = false;
+	/** Lo que le hace el tajo de Curse of the Injured a ese contador: la mitad, sin dejarlo a cero (el usuario, 30/12/2026: antes no hacia nada). */
+	public var cutCounter:Void->Void;
 	/** Por debajo de esta vida se pierde (Termination la sube): el veneno y el tajo se quedan siempre por encima. */
 	public var lifeFloor:Float = 0;
 	/** Hay una fase que no es de notas (un alma en su cuadro, un dibujo): el tajo y la vuelta de las flechas esperan a que acabe. */

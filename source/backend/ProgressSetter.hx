@@ -105,7 +105,7 @@ class ProgressSetter
 		var gone:Array<String> = [for (field in STORY_FIELDS) if (Reflect.field(data, field) != null) field];
 		for (field in Reflect.fields(data)) if (~/^(deleted|shop_left|shop_ran)_/.match(field)) gone.push(field); // uno por dueno
 		for (field in gone) Reflect.deleteField(data, field);
-		data.overworldNumbering = 2; data.songsMoved = data.pathsForward = true;
+		data.overworldNumbering = 2; data.songsMoved = data.pathsForward = data.itemsMoved = true;
 		return gone;
 	}
 
@@ -317,7 +317,7 @@ class ProgressSetter
 		var visited:Array<String> = listed.copy();
 		if (Lambda.exists(spec.worlds, n -> n <= HUB_WORLDS)) visited.push('world0');
 		data.overworldVisited = visited;
-		data.overworldNumbering = 2; data.songsMoved = data.pathsForward = true; // los nombres que escribe son los numeros de ahora (OverworldData.updateNumbering)
+		data.overworldNumbering = 2; data.songsMoved = data.pathsForward = data.itemsMoved = true; // los nombres que escribe son los numeros de ahora (OverworldData.updateNumbering)
 
 		// 4) donde esta BF: o empieza el juego, o en el nodo inicial del mundo pedido
 		Reflect.deleteField(data, 'overworldPosition');

@@ -4859,7 +4859,7 @@ class OverworldState extends MusicBeatState
 		}
 	}
 
-	/** Broken Reality con una maldicion encima: Raymond le toma el alma sin cantar (backend/RaymondFinale). */
+	/** Broken Reality o Unbeatable con una maldicion encima: Raymond le toma el alma sin cantar (backend/RaymondFinale). */
 	function meetCursed(node:OverworldNodeFile)
 	{
 		busy = true;
@@ -4870,7 +4870,7 @@ class OverworldState extends MusicBeatState
 		mosaicClose(function()
 		{
 			backend.RaymondFinale.fromMap = true;
-			backend.RaymondFinale.open('cursed');
+			backend.RaymondFinale.open(backend.RaymondFinale.cursedScene(node));
 		});
 	}
 

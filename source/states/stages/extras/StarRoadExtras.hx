@@ -23,6 +23,7 @@ class MirrorExtra extends SongExtra
 	var count:Int = 0;
 	var unlucky:Bool = false;
 	var heart:FlxSprite;
+	var heartShown:Float = 0;
 	var banner:FlxText;
 	var time:Float = -1;
 
@@ -104,7 +105,10 @@ class MirrorExtra extends SongExtra
 		if (stage == null) return;
 		// se quedan hasta que el espejo se rompe del todo (81,6 s): desde ahi, el dibujo del mod ya trae sus trozos
 		if (count > 0 && stage.pieces['broken2'].alpha > 0) for (crack in pieces) crack.visible = false;
-		heart.visible = unlucky && !Curses.hudHidden();
+		heartShown = objects.SoftShow.step(heartShown, unlucky && !Curses.hudHidden(), elapsed, 0.25);
+		heart.visible = heartShown > 0;
+		var size:Float = 0.6 * objects.SoftShow.pop(heartShown, 0);
+		heart.scale.set(size, size);
 		heart.alpha = 0.85 + 0.15 * Math.sin(Conductor.songPosition / 130);
 		if (time >= 0) time += elapsed;
 		if (time > STAY + 0.4 || play.isDead || play.endingSong) time = -1;

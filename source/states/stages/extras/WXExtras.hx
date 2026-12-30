@@ -150,7 +150,7 @@ class EgoExtra extends SongExtra
 	}
 }
 
-/** Ievan Polkka y su BF Mix (W2X): girar el puerro (notas de ESPACIO) y, en los estribillos, las flechas dando vueltas. */
+/** Ievan Polkka y su BF Mix (W2X): las notas del medio (ESPACIO), que suenan a puerro que gira, y, en los estribillos, las flechas dando vueltas. */
 class IevanExtra extends SongExtra
 {
 	var leeks:SpaceNotes;
@@ -159,7 +159,7 @@ class IevanExtra extends SongExtra
 
 	override function createPost()
 	{
-		leeks = new SpaceNotes(play, SongExtras.times(songName, 'leeks'), 'w2x/leek', 'mech/leek');
+		leeks = new SpaceNotes(play, SongExtras.times(songName, 'leeks'), 'mech/leek'); // con el anillo, como todas las del medio (el usuario, 30/12/2026)
 		mods = new ArrowMods(play);
 		mods.start(false);
 		SongExtras.circles(mods, SongExtras.zones(songName, 'choruses'), 4000, 0.9);
@@ -382,7 +382,7 @@ class WorldOfChaosExtra extends SongExtra
 				{
 					var x:Float = covers.laneX() + [-120, 30, 140][i] + FlxG.random.float(-20, 20);
 					var y:Float = covers.laneY([260, 390, 480][i]);
-					covers.spawn('w3x/hud' + ((next + i) % 4), x, y, x + FlxG.random.float(-30, 30), y + 60, 3.2, {fade: 0.08, angle: FlxG.random.float(-12, 12)});
+					covers.spawn('w3x/hud' + ((next + i) % 4), x, y, x + FlxG.random.float(-30, 30), y + 60, 3.2, {pop: true, fade: 0.22, angle: FlxG.random.float(-12, 12)});
 				}
 			}
 			next++;

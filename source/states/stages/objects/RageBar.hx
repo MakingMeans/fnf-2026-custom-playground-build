@@ -40,10 +40,11 @@ class RageBar
 	{
 		this.play = play;
 		homeX = left ? LEFT : FlxG.width - RIGHT;
-		bar = sprite('bar');
+		var tone:String = color == 'red' ? '' : '-$color'; // la barra vacia y el corazon, de su color (el usuario, 30/12/2026)
+		bar = sprite('bar$tone');
 		fill = sprite('fill-$color');
 		extra = new FlxSprite().makeGraphic(1, 1, 0xFFFFD24A);
-		heart = new FlxSprite().loadGraphic(Paths.image('meters/heart'), true, 90, 90);
+		heart = new FlxSprite().loadGraphic(Paths.image('meters/heart$tone'), true, 90, 90);
 		heart.animation.add('beat', [1, 2, 3, 3, 4, 4, 5], 24, false);
 		heart.animation.play('beat');
 		scaled(heart);

@@ -924,7 +924,7 @@ class SongTester extends FlxBasic
 		if (lastStats != null) // lo que leen las misiones del mapa (21/12/2026)
 		{
 			var s:backend.OverworldData.SongStats = lastStats;
-			log.push('Misiones: fallos ${s.misses}, sucias ${s.sloppy}, vida ${Math.round(s.health * 100)}%, corazones ${s.hearts}, objetos/cartas en uso ${s.gearUsed}, golpes del alma ${s.hits}');
+			log.push('Misiones: fallos ${s.misses}, sucias ${s.sloppy}, vida ${Math.round(s.health * 100)}%, corazones ${s.hearts}, objetos/cartas en uso ${s.gearUsed}, golpes del alma ${s.hits}, al bot ${states.stages.objects.SoulPhase.botTotal}');
 			log.push('Misiones (2): combo ${s.combo}, notas malas ${s.bad}, vida minima ${Math.round(s.lowest * 100)}%, contador ${Math.round(s.gauge * 10) / 10}, marca ${s.own}, secreto ${s.secret}, salvado ${s.revived}, ESPACIO fallado ${s.space}');
 		}
 		if (lastStars != null)

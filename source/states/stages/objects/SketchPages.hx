@@ -138,8 +138,9 @@ class SketchPages
 		shout.scale.set(1.8, 1.8);
 		shout.setPosition(0, (FlxG.height - shout.height) / 2);
 		order.visible = true;
-		order.alpha = 1;
-		order.setPosition(0, FlxG.height / 2 + 110);
+		order.alpha = 0;
+		order.setPosition(0, FlxG.height / 2 + 130);
+		tweens.push(FlxTween.tween(order, {alpha: 1, y: FlxG.height / 2 + 110}, 0.2, {ease: FlxEase.quadOut}));
 		tweens.push(FlxTween.tween(shout.scale, {x: 1, y: 1}, 0.25, {ease: FlxEase.backOut}));
 		tweens.push(FlxTween.tween(shout, {alpha: 0}, 0.35, {startDelay: (EARLY + LATE) / 1000 - 0.1, onComplete: _ -> shout.visible = false}));
 		tweens.push(FlxTween.tween(order, {alpha: 0}, 0.35, {startDelay: (EARLY + LATE) / 1000 - 0.1, onComplete: _ -> order.visible = false}));
@@ -192,9 +193,11 @@ class SketchPages
 		result.color = got < PASS ? 0xFFFF5A5A : got > 85 ? 0xFF7CF08A : FlxColor.WHITE;
 		remark.text = sheet.remark(got);
 		result.setPosition(0, FlxG.height / 2 - 60);
-		remark.setPosition(0, FlxG.height / 2 + 12);
+		remark.setPosition(0, FlxG.height / 2 + 32);
+		tweens.push(FlxTween.tween(remark, {alpha: 1, y: FlxG.height / 2 + 12}, 0.22, {ease: FlxEase.quadOut, startDelay: 0.12}));
 		result.visible = remark.visible = true;
-		result.alpha = remark.alpha = 1;
+		result.alpha = 1;
+		remark.alpha = 0;
 		result.scale.set(1.5, 1.5);
 		FlxG.sound.play(Paths.sound(got < PASS ? 'sketch/bad' : got > 85 ? 'sketch/great' : 'sketch/good'), 0.7);
 		tweens.push(FlxTween.tween(result.scale, {x: 1, y: 1}, 0.3, {ease: FlxEase.backOut}));

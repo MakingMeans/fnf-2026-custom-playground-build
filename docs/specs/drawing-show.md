@@ -4,7 +4,7 @@
 > Diseño, números y lo que decidió él: `docs/PLAN_DIBUJO_MARISAD.md`
 
 De Ballistic a Mesmerizer, MariSAD cae del cielo, le dice a BF dónde ponerse y le cae un rayo. Despierta en una cápsula de cristal, en un teatro con público, y tiene que acabar **los 38 dibujos** de la
-mecánica. Con un 90 % o más no pasa nada; por debajo, cuanto peor la nota, más estrellas del contador se bebe Buggy por una cuerda.
+mecánica. Con un 85 % o más no pasa nada; por debajo, cuanto peor la nota, más estrellas del contador se bebe Buggy por una cuerda.
 
 ## Archivos
 
@@ -31,10 +31,10 @@ mecánica. Con un 90 % o más no pasa nada; por debajo, cuanto peor la nota, má
 
 - **Las órdenes**: izquierda, abajo, un poco arriba y un poco al frente, con las teclas del mapa. A los tres segundos sin moverse, una flecha dice hacia dónde. Desde la segunda vez, solo hay que llegar a la cruz.
 - **El desafío**: cuatro actos (10, 10, 9 y 9 dibujos). Cada hoja tiene su tiempo; ESPACIO la entrega antes y, al acabarse, se entrega sola. La nota es la de las canciones.
-- **Lo que quita cada nota** (él, 29/12; hasta entonces, 40 todo lo que no llegara a 90): 90 o más, nada; 80, **10**; 70, **20**; 60, **30**; menos de 60, **40**. **Solo del contador** (él, 28/12): las estrellas de verdad no cambian. La tabla está a la derecha mientras se dibuja, y la nota cae en su fila.
-- Buggy bebe un trago por cada 5 estrellas. Con 10 suena más flojo, nadie da un bote y no hay comentario; con 40, como siempre.
+- **Lo que quita cada nota** (él, 30/12/2026: estaba «muy apretado»): 85 o más, nada; de 70 a 85, **10**; de 60 a 70, **20**; de 50 a 60, **30**; menos de 50, **50**. Del 29 al 30/12 eran 90, 80, 70 y 60, con 40 de tope. **Solo del contador** (él, 28/12): las estrellas de verdad no cambian. La tabla está a la derecha mientras se dibuja, y la nota cae en su fila.
+- Buggy bebe un trago por cada 5 estrellas. Con 10 suena más flojo, nadie da un bote y no hay comentario; con 50, como siempre.
 - **La nota mide la precisión** (él, 29/12: «en el 90 % de los casos no te sale por encima de 90 a menos que lo hagas regular»): las reglas, en `song-sections.md`, «Hojas de dibujo». Es la misma en las canciones; allí lo que cuesta fallar no cambió (se aprueba con 60).
-- Los comentarios van con la nota: menos de 60, tres; 60, 70, 80 y 90, uno cada uno, y otro desde 97 (`drawing_grade`).
+- Los comentarios van con la nota, en los mismos cortes: menos de 50, tres; 50, 60, 70 y 85, uno cada uno, y otro desde 97 (`drawing_grade`).
 - **A cero**: Raymond llama a Buggy, que ataca, y sale `ending4`, el final de perder Star Gamble. BF vuelve a Ballistic con el camino por pasar. **Se repite desde el principio** y ellas lo comentan.
 - **Al ganar**: Buggy no puede con tanto Star Power y la cápsula revienta. BF aparece ya en Mesmerizer, con el camino libre para siempre.
 - **El público no para nunca** (él, 28/12): 63 Toads y Koopas, cada uno con su desfase, su ritmo y su orden de posturas, y un botecito de un píxel en cada tiempo. Van más tranquilos mientras se dibuja (`calm`) y saltan al acertar, al fallar, entre actos y al ganar (`cheer`, que se contagia de uno a otro). Solo los para la pausa.
@@ -70,3 +70,4 @@ mecánica. Con un 90 % o más no pasa nada; por debajo, cuanto peor la nota, má
 | 28/12/2026 | Dos músicas, la risa de Buggy en cada fallo, Raymond quemada al ganar y MariSAD de pie |
 | 29/12/2026 | *CACO_PHONY* en el desafío (él), con el bucle de estribillo a estribillo y su parte final en el cierre |
 | 30/12/2026 | Los mismos 38 dibujos, cada uno con una sola zona roja, grande y seguida (él); nota más exigente; de 10 a 40 estrellas según la nota; BF pisa el suelo al ganar |
+| 30/12/2026 | Notas más amables: desde 85 no quita nada; menos de 50, 50 estrellas |

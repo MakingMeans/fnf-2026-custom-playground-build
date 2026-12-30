@@ -166,6 +166,7 @@ class SoulPhase
 	var botY:Int = 0;
 	var botHold:Float = 0;
 	var botHits:Int = 0;
+	#if debug public static var botTotal:Int = 0; #end // los de toda la cancion: los apunta SongTester
 	var innerRect:FlxRect;
 	var hurtSound:flixel.sound.FlxSound;
 
@@ -377,16 +378,21 @@ class SoulPhase
 	function close()
 	{
 		active = play.phase = false;
-		for (attack in attacks) drop(attack);
+		// lo que quede dentro se apaga con la caja, no de golpe (30/12/2026)
+		for (attack in attacks)
+		{
+			attack.solid = false;
+			FlxTween.cancelTweensOf(attack.spr);
+			FlxTween.tween(attack.spr, {alpha: 0}, 0.16, {onComplete: _ -> drop(attack)});
+		}
 		attacks = [];
 		for (bullet in bullets)
-		{
-			play.remove(bullet, true);
-			bullet.destroy();
-		}
+			FlxTween.tween(bullet, {alpha: 0}, 0.16, {onComplete: function(_)
+			{
+				play.remove(bullet, true);
+				bullet.destroy();
+			}});
 		bullets = [];
-		shield.visible = false;
-		for (line in strings) line.visible = false;
 		soul.angle = 0;
 		forceGhost(false);
 		#if debug
@@ -772,6 +778,7 @@ class SoulPhase
 			a.spr.x = FlxG.width / 2 + Math.cos(angle) * away - a.spr.width / 2;
 			a.spr.y = FlxG.height / 2 + Math.sin(angle) * away - a.spr.height / 2;
 			a.spr.angle = angle * 180 / Math.PI + 180;
+			a.spr.alpha = Math.min(1, a.age / 0.15);
 			a.spr.animation.play(a.turns ? 'yellow' : nextArrow() == a ? 'red' : 'blue');
 		};
 		attack.step(attack, 0);
@@ -1082,6 +1089,7 @@ class SoulPhase
 		if (play.cpuControlled && !hurtTest) // al bot no le cuesta (con -nododge, si)
 		{
 			botHits++;
+			#if debug botTotal++; #end
 			return;
 		}
 		if (counts) play.attackHits++;
@@ -1137,7 +1145,7 @@ class SoulPhase
 						var r:Float = 215 - 105 * a.age;
 						a.spr.x = cx + Math.cos(angle + a.age * 0.25) * r - 16;
 						a.spr.y = cy + Math.sin(angle + a.age * 0.25) * r - 16;
-						if (a.age > 1.85) a.spr.alpha = 0.3;
+						a.spr.alpha = a.age > 1.85 ? 0.3 * FlxMath.bound((2.05 - a.age) / 0.2, 0, 1) : Math.min(1, a.age / 0.2);
 						a.solid = a.age <= 1.85;
 					};
 					ball.step(ball, 0);
@@ -1399,8 +1407,13 @@ class SoulPhase
 		box.alpha = boxAlpha;
 		soul.visible = shown > 0.02;
 		if (soul.visible && invis <= 0) soul.alpha = shown;
-		shield.visible = active && mode == 'green' && soul.visible;
-		for (line in strings) line.visible = active && mode == 'purple' && shown > 0.5;
+		shield.visible = mode == 'green' && soul.visible;
+		shield.alpha = shown;
+		for (line in strings)
+		{
+			line.visible = mode == 'purple' && shown > 0.02;
+			line.alpha = shown;
+		}
 		help.alpha = help2.alpha = shown;
 		if (shown <= 0.02 && current < 0) help.visible = help2.visible = false;
 	}

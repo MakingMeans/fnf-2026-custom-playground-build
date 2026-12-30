@@ -7,7 +7,7 @@
 			"text": "You came!\nWait, let me change."
 		},
 		{
-			"text": "There. No, wait.\nTHERE!"
+			"text": "There! No, wait...\nTHERE!"
 		},
 		{
 			"text": "Welcome to my closet!\nI am all of them. \nALL THE TETOS!"
@@ -25,7 +25,7 @@
 				{
 					"lines": [
 						{
-							"text": "The forest is dark.\nSo I wear red."
+							"text": "The forest is dark,\nso I wear red!"
 						},
 						{
 							"text": "The trees stare.\nLet them! I look\ngreat!"
@@ -48,10 +48,10 @@
 					"beaten": "world6::castillo",
 					"lines": [
 						{
-							"text": "You shut the castle!\nIt is so quiet now."
+							"text": "You shut the castle,\nit's so quiet now."
 						},
 						{
-							"text": "I hate it. Sing!"
+							"text": "I hate it! Sing!"
 						},
 						{
 							"text": "The castle and me,\nwe had a thing! It never\ncalled, I never knocked!"
@@ -107,7 +107,7 @@
 				{
 					"lines": [
 						{
-							"text": "A hundred outfits.\nOne me. I think."
+							"text": "A hundred outfits,\none me, I think."
 						},
 						{
 							"text": "I counted the me's once,\nI got to SEVEN and then\none of them waved!"
@@ -392,7 +392,7 @@
 				"text": "Fresh fits!\nStale bread!"
 			},
 			{
-				"text": "Touch the fabric.\nTOUCH it."
+				"text": "Touch the fabric,\ngo on, TOUCH it!"
 			}
 		],
 		"offer_cursed": {
@@ -445,7 +445,7 @@
 		],
 		"leave": [
 			{
-				"text": "Bye! Next time\nI am someone else!"
+				"text": "Bye! Next time\nI'm someone else!"
 			},
 			{
 				"text": "Going? But I just\ngot dressed!"
@@ -559,7 +559,7 @@
 				"text": "I lent it to a friend,\nI never got it back."
 			},
 			{
-				"text": "Do not lend things.\nThat is my advice!"
+				"text": "Don't lend things,\nthat's my advice!"
 			},
 			{
 				"text": "You keep it! There are\nthree more like it."
@@ -607,13 +607,13 @@
 			"text": "It goes in a book! If a\ncastle beats you, start\nagain from its BOSS!"
 		},
 		"outfit_reimu_blue": {
-			"text": "Blue Reimu, for the\ncastles! It does nothing\nbut look PERFECT!"
+			"text": "Blue Reimu, for the\ncastles! She starts with\nONE MORE LIFE!"
 		},
 		"outfit_marisa_blue": {
-			"text": "Blue Marisa, for the\ncastles! Only looks!\nLooks are EVERYTHING!"
+			"text": "Blue Marisa, for the\ncastles! Her shots hit\n20% HARDER!"
 		},
 		"outfit_marisa_green": {
-			"text": "I made it GREEN! WHY?!\nMarisa wears it in the\ncastles, only for looks!"
+			"text": "I made it GREEN! WHY?!\nMarisa starts castles\nwith ONE MORE LIFE!"
 		}
 	},
 	"words": {

@@ -86,6 +86,7 @@ class SomariStage extends MarioStage
 		play.itemRevive = function() rings = 10;
 		play.saveCounter = function():Dynamic return rings;
 		play.loadCounter = function(v:Dynamic) rings = v;
+		play.cutCounter = function() rings = Math.ceil(rings / 2);
 		play.blockCounter = function(n:Int) rings += n; // bloque amarillo: un anillo
 		play.ownScore = 0; // mision 'own' (W5): los anillos al acabar
 		GameOverSubstate.custom = new SomariGameOver(this);

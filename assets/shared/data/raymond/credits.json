@@ -34,7 +34,7 @@
 		],
 		[
 			"ella",
-			"Built ON? I live here. Say it properly."
+			"Built ON? I live here, say it properly."
 		],
 		[
 			"title",
@@ -46,7 +46,7 @@
 		],
 		[
 			"note",
-			"45 songs"
+			"44 songs"
 		],
 		[
 			"name",
@@ -87,14 +87,6 @@
 		[
 			"note",
 			"10 songs"
-		],
-		[
-			"name",
-			"FNF 2024 Copy-Paste"
-		],
-		[
-			"note",
-			"5 songs"
 		],
 		[
 			"name",
@@ -186,6 +178,14 @@
 		],
 		[
 			"name",
+			"Vocaloid Cover Mod"
+		],
+		[
+			"note",
+			"3 songs"
+		],
+		[
+			"name",
 			"VS VAMP"
 		],
 		[
@@ -202,7 +202,7 @@
 		],
 		[
 			"name",
-			"Hatsune Miku: Project Funkin"
+			"Hatsune Miku: Project Funkin'"
 		],
 		[
 			"note",
@@ -218,7 +218,15 @@
 		],
 		[
 			"name",
-			"Akage Reimagined"
+			"AKAGE: Reimagined"
+		],
+		[
+			"note",
+			"1 song"
+		],
+		[
+			"name",
+			"Amazing!Oneshots"
 		],
 		[
 			"note",
@@ -242,7 +250,7 @@
 		],
 		[
 			"name",
-			"ClubP Literature"
+			"Doki Doki Takeover: Bad Ending"
 		],
 		[
 			"note",
@@ -250,7 +258,31 @@
 		],
 		[
 			"name",
-			"Doki Doki Takeover: Bad Ending"
+			"FNF Broken Moon"
+		],
+		[
+			"note",
+			"1 song"
+		],
+		[
+			"name",
+			"FNF Downtown Philly"
+		],
+		[
+			"note",
+			"1 song"
+		],
+		[
+			"name",
+			"FNF El Chavo del 8 T2"
+		],
+		[
+			"note",
+			"1 song"
+		],
+		[
+			"name",
+			"FNF: Non-Stop Debate"
 		],
 		[
 			"note",
@@ -274,14 +306,6 @@
 		],
 		[
 			"name",
-			"Hakurei II"
-		],
-		[
-			"note",
-			"1 song"
-		],
-		[
-			"name",
 			"Indie Cross: Crossed Out"
 		],
 		[
@@ -298,7 +322,7 @@
 		],
 		[
 			"name",
-			"QT"
+			"QT Mod"
 		],
 		[
 			"note",
@@ -306,7 +330,7 @@
 		],
 		[
 			"name",
-			"Teto (Ochame Kinou)"
+			"The Blueballs Incident 2.0"
 		],
 		[
 			"note",
@@ -314,7 +338,7 @@
 		],
 		[
 			"name",
-			"Teto (YARARARA)"
+			"The Club P Literature"
 		],
 		[
 			"note",
@@ -322,7 +346,7 @@
 		],
 		[
 			"name",
-			"Vocaloid Cover"
+			"Twinsomnia"
 		],
 		[
 			"note",
@@ -330,7 +354,7 @@
 		],
 		[
 			"name",
-			"Vs OEEA Cat"
+			"VS OEEA Cat"
 		],
 		[
 			"note",

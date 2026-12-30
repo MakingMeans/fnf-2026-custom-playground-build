@@ -39,7 +39,7 @@
 		"Equal items multiply each other, unless their page says something else.",
 		"A one of a kind comes out once. If you sell it, drop it or spend it, it is gone."
 	],
-	"curse": "Any item can be offered to lift a curse. A common one fails 20% of the time. A one of a kind never fails.",
+	"curse": "Any item can be offered to lift a curse, and the rarer it is, the better it works: common 50%, rare 70%, epic 85%, legendary every time.",
 	"unknown": "You have not seen this one yet. I have. I am not telling.",
 	"locked_tip": "There is another trick, with something you have not found yet.",
 	"items": {

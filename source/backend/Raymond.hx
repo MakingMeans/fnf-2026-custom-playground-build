@@ -89,6 +89,11 @@ class Raymond
 
 	/** Desde el susto, el juego se llama de otra manera. */
 	public static var renamed(get, never):Bool;
+	/** El nombre del archivo que se ensena dentro del juego (el usuario, 30/12/2026: el error de Buggy decia aun el de 2026). El de verdad no cambia: lo usan los .bat. */
+	public static var shownExe(get, never):String;
+
+	static function get_shownExe():String
+		return (renamed ? 'FNF2027RaymondsRevenge' : lime.app.Application.current.meta.get('file')) + '.exe';
 
 	static function get_renamed():Bool
 		return phase >= SCARED;
@@ -264,7 +269,8 @@ class Raymond
 		'PLACE' => RaymondCastles.place, // el mundo del castillo que se comenta
 		'CARD' => () -> Curses.stolenCard ?? Curses.favorite() ?? 'favorite', // el color de la carta que se queda
 		'CURSES' => () -> '${Curses.mine().length}',
-		'HAVE' => () -> '${4 - RaymondFinale.missingKeys().length}',
+		'HAVE' => () -> '${RaymondFinale.keysHeld()}',
+		'VOTES' => () -> '${4 - RaymondFinale.missingKeys().length}', // los tenderos que ya han reconocido el suyo
 		// backend/PlayerActs: lo que ha hecho el jugador por su cuenta
 		'SONG' => PlayerActs.song,
 		'WORDS' => () -> PlayerActs.words,

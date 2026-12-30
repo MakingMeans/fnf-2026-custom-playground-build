@@ -103,7 +103,7 @@ class StarGambleErrorState extends MusicBeatState
 		FlxG.sound.play(Paths.sound('w12/error'), 0.9);
 		window.add(panel(X, Y, WIDTH, HEIGHT));
 		window.add(rect(X + 6, Y + 6, WIDTH - 14, 38, BLUE));
-		window.add(UndertaleUI.text(X + 16, Y + 7, 560, FlxG.stage.application.meta.get('file') + '.exe', LIGHT));
+		window.add(UndertaleUI.text(X + 16, Y + 7, 560, backend.Raymond.shownExe, LIGHT));
 		window.add(panel(X + WIDTH - 44, Y + 11, 32, 28));
 		window.add(UndertaleUI.text(X + WIDTH - 35, Y + 7, 30, 'X', FlxColor.BLACK));
 		var icon:FlxSprite = new FlxSprite(X + 34, Y + 70).makeGraphic(64, 64, FlxColor.TRANSPARENT, true);

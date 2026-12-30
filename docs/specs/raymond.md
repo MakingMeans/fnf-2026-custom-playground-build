@@ -5,7 +5,7 @@
 
 La Reimu negra vive en esta copia del juego. En una partida sin empezar sale ella en vez de la intro: pregunta el nombre, pide una key card falsa, apuesta una canción (TR-BK, que se puede
 ganar) y, al ganarla, un todo o nada con otra (Killbind, que no); después da un susto y le cambia el nombre y el icono al juego. Luego sale la intro de siempre y, **cada vez que se abre el juego**, una visita suya antes. Desde
-entonces, al superar el castillo final de cada mundo hay una charla con ella, que deja un txt en Documentos. Al final, Hellbent da el código que la apaga y Broken Reality y Unbeatable acaban en ella, con cuatro finales. Todo lo que dice va en inglés.
+entonces, al superar el castillo final de cada mundo hay una charla con ella, que deja un txt en Documentos. Al final, Fate - Gotta Go (el castillo de la isla de W13) da el código que la apaga y Broken Reality y Unbeatable acaban en ella, con cuatro finales. Todo lo que dice va en inglés.
 
 ## Archivos
 
@@ -18,7 +18,7 @@ entonces, al superar el castillo final de cada mundo hay una charla con ella, qu
 | `source/states/RaymondFinaleState.hx` | Las escenas del final (hereda el escenario, el cuadro y la voz de `RaymondState`) |
 | `source/states/StaffRollState.hx` | Los créditos que salen al acabar un final, con su carta (`docs/specs/credits.md`). Los cortos de antes se ven desde CREDITS |
 | `source/states/stages/objects/RaymondDrain.hx` | You Are sin bastante star power: vacía la vida desde 4:00 |
-| `source/substates/ShutdownNoteSubState.hx` | La nota de Hellbent abierta, con su `COPY` (estilo Undertale, sonidos incluidos) |
+| `source/substates/ShutdownNoteSubState.hx` | La nota con el código, abierta, con su `COPY` (estilo Undertale, sonidos incluidos) |
 | `assets/shared/images/raymond/endings/` | Las 18 viñetas de los finales, de 200x108, que salen a x3 (`tools/build_raymond_endings.py`) |
 | `source/objects/RaymondDialogue.hx` | El cuadro de diálogo: letra a letra, con su pitido y tres tonos (normal, `laugh`, `creepy`). También sin cuadro, sobre negro. **La voz lenta (`creepy`), solo en la frase clave de una escena** (él, 25/12): como mucho una, y dos o tres solo tras Killbind y en la caída del puente |
 | `assets/shared/images/raymond/<cara>.png` | Sus dibujos: **los nueve de siempre** (`neutral`, `happy`, `angry`, `confident`, `confused`, `defeated`, `determined`, `surprised`, `worried`), que siguen siendo los que más salen, y dieciséis más. El usuario los eligió uno a uno el 24/12/2026: tal como llegaron de GPT, `crazed`, `shadow_eyes`, `shadow`, `shocked`, `fumo`, `furious` y `gasp`; con mis retoques, `smug`, `mocking`, `puzzled`, `grin`, `sinister`, `grab` e `innocent`; `stare` es `crazed` con las mismas pupilas movidas a donde marcó el usuario, para que mire al jugador (en lugar de la sonrisa maníaca, descartada; `herramientas/mira_al_jugador.py`); y `fedup` (hartazgo), con el ojo cerrado de la versión 5. Los escala y los pone `herramientas/al_juego.py`, en `.claude/raymond-gpt-24-12/` (local, con todas las versiones). **Los nuevos amplían, no sustituyen**: en una frase que ya tenía uno original, se queda el original |
@@ -203,15 +203,15 @@ lo que dejó cada una, en `codes.md`; quiénes eran, en `docs/HISTORIA.md`, secc
 ## El final (24/12/2026)
 
 ```
-Hellbent (Star Road, `ws-5`; hasta el 29/12/2026, W13) con todas sus estrellas -> key item «Shutdown Note», con el código de 32 letras y números
+Fate - Gotta Go (`castillo-isla` de W13; hasta el 29/12/2026, Hellbent) con todas sus estrellas -> key item «Shutdown Note», con el código de 32 letras y números
 Broken Reality (castillo de Bowser, W13), ganada desde el mapa -> batalla `raymond1`: no se dispara, se aguanta
   menos de 200 de star power -> imposible -> BAD ENDING 1 -> créditos
   200 o más -> al sobrevivir, estrella «Survive Raymond», que es la que abre el Lost World
 Unbeatable (W14), ganada desde el mapa -> el código
   sin la nota -> se ríe y se va
   con el código, la barra llega al 99 %
-    falta alguno de los cuatro key items -> BAD ENDING 2 -> créditos
-    están los cuatro -> batalla `raymond2`, con disparo y bombas -> You Are
+    falta alguno de los cuatro key items, o el voto de su dueño -> BAD ENDING 2 -> créditos
+    están los cuatro, con su voto -> batalla `raymond2`, con disparo y bombas -> You Are
       menos de 350 de star power -> desde 4:00 la vida se vacía sola -> BAD ENDING 2 -> créditos
       350 o más -> se puede ganar, con intentos infinitos -> última conversación, solo texto
         sin TASK KILLER -> BAD ENDING 3 -> créditos
@@ -234,6 +234,12 @@ escondida: **no se dice en ningún sitio, ni en el juego ni en una pista.** Lo q
 - **Como ya cumplía, no repite la canción** (lo puse yo): la escena espera en el nodo, con la opción RAYMOND del menú previo (`raymondParked`), y al volver tiene frases propias (`survive_back`, `code_back`,
   `talk_back`). En los finales malos de siempre sigue habiendo que ganar otra vez la canción.
 - No se puede tener los cuatro key items sin haber pasado por el final 1: el Yin-Yang Orb está en el Lost World, que se abre al sobrevivir.
+- **Raymond se mete en Unbeatable** (él, 30/12/2026): en el solo de BF, de 9:28 a 9:52, asoma por la izquierda con un cuadro pequeño, se burla y con cada frase echa encima una mecánica (`static`, más interferencias; `ducks`, diez patos más; `drain`, cada nota del rival quita vida). `RaymondTaunt` y `UnbeatableExtra`.
+  Las frases pasan solas, a la hora de la canción (`TALK`): las manos están en las flechas; es la única excepción a que sus textos no avanzan solos. Primero se borra ella y después se va el cuadro. Grupos: `taunt_first`, `taunt_again` (salió a mitad), `taunt_lost_1` y `_2` (perdió; se turnan) y `taunt_won`. De ejemplo: las decide él.
+  Lo que pasó la última vez, en `raymondTaunt` y `raymondTaunts`. Si aún no se la conoce (Freeplay), las mecánicas entran a la misma hora sin ella.
+- **Música de después de Broken Reality y de después de Unbeatable** (él, 30/12/2026): cada una la suya, `raymond/after_reality` (Dark Road, Touhou 10) y `raymond/after_unbeatable` (Higan Retour ~ Riverside View, Touhou 9). Al salir el panel del código sigue entrando la suya de siempre (`code`).
+- **La pantalla del código** (repasada el 30/12/2026): pegar escribe las letras una a una y deja el corazón en SHUT DOWN, que está apagado hasta tener las 32; la casilla que toca parpadea; debajo de los botones pone lo que falta (`code_help` en `game_lines.json`); el triángulo del cuadro no sale mientras se escribe.
+- **Entrar maldito en Unbeatable acaba como en Broken Reality** (él, 30/12/2026): el menú previo lo avisa, no se canta y lleva al mismo `ending5`, con frases de su sitio (`cursed_last`, `cursed_last_again`; de ejemplo). Las decide `RaymondFinale.cursedAt` y `cursedScene`.
 - **Dos finales malos secretos** (él, 25/12/2026), que no cuentan para lo anterior ni tocan la escena que ella tuviera esperando en un nodo (`RaymondFinale.open`, arreglado el 30/12/2026): `ending4`, rendirse en Star Gamble (`star-gamble.md`) o quedarse sin estrellas en el teatro de MariSAD (`drawing-show.md`), y `ending5`, llegar a Broken Reality con una maldición (`curses.md`). Desde el 30/12/2026 (él) no salta al pulsar ENTER en el nodo: antes se abre el menú previo con su aviso, y es al confirmar (`pre-song-menu.md`).
 - **END TASK borra a las cinco**: la lista de tareas las cierra una a una (Alabaster, Infemme, Tetoling, Spongephanes), y la de Raymond se queda en «ONE SONG LEFT» hasta Daisuki.
 
@@ -271,7 +277,7 @@ Gemini** (24 viñetas nuevas y las dos suyas que ya valían: la campana, `ending
 - Los `.png` miden un múltiplo entero de su dibujo (1344 a 1536 de ancho) y el juego los encaja en el hueco con `RaymondFinaleState.fit`.
 - Para probar las versiones con trampa: `-raymond ending1 -raymond-trick` (1 a 3); el bueno con las almas, `-raymond good -souls-heard all`; lo de después de Daisuki, `-raymond bow`.
 
-- **Los cuatro key items** (`Items.SECRET_KEYS`): Heart Locket, Garfield's Plush, Yin-Yang Orb y Love Letter.
+- **Los cuatro key items** (`Items.SECRET_KEYS`): Heart Locket, Garfield's Plush, Yin-Yang Orb y Love Letter. **Solo la sujetan los que su dueño ya ha visto** (él, 30/12/2026: «que hayan dado su voto»): hay que haber conocido a los cuatro vendedores y haberles enseñado el suyo (`Items.keyWorks`, `RaymondFinale.missingKeys`). Con los cuatro encima y sin algún voto, los que faltan salen apagados y dice `code_unblessed` en vez de `code_missing`.
 - **Por dónde va** se guarda en `raymondFinale` (`survive`, `code`, `battle`, `song`, `talk`, `good`, `daisuki`). Si se cierra el juego en medio, sigue por ahí al abrirlo. Si se sale a propósito, con la pausa, de una batalla o de You Are
   (también desde su game over), no salta sola al abrirlo (`raymondParked`): el menú previo de ese nodo tiene una opción **RAYMOND** al lado de NORMAL y REMIX para volver a ella sin repetir la canción.
 - **Un final malo no quita nada**: se vuelve al mapa y, para reintentarlo, hay que ganar otra vez esa canción (salvo si salió con trampas, arriba). Ella se burla de que vuelvas (`survive_again`, `code_again`). Cuántas veces se ha visto cada uno: `raymondBad1` a `raymondBad3`.
@@ -309,3 +315,9 @@ una canción con ella; `inv`, `pre` y `rezar`, el inventario, el menú previo y 
 `-raymond` cuenta siempre como prueba: la partida es una copia en memoria, los archivos van a `raymond_test/` junto al `.exe`, no se abre el navegador y no se toca el icono. Con `-mute`, además, sin sonido.
 - `-visits`: Raymond sale en este arranque como si le tocara la visita. Con `-title -files -file-chat "tetoling>femme"`, la prueba de que gana el encuentro.
 - `-raymond-phase 9 -overworld <mundo> -act code_page`: la escena de su página que no la apaga, y el mapa con el camino marcado.
+
+### MariSAD y Buggy en los finales (30/12/2026, pedido por él)
+
+- Tras ganar You Are, Raymond deja dicho qué hacer con ellos (`talk`); su carta de los créditos los nombra en el final bueno (`staff_roll.json`, `good`) y en los malos 1, 2, 3 y 5 (`each`; el de Buggy ya hablaba de él).
+- **Lo último del final bueno, después de los créditos** (`RaymondFinaleState`, escena `friends`; `-raymond friends`): MariSAD viene a devolverle el lazo, la esperan los dos delante de la casa azul de W1 y se enciende la ventana. Las IAs menores no están en la lista del TASK KILLER, así que siguen ahí. Frases en `friends_dark`, `friends_wait` y `friends_light`; dibujos, `tools/build_home_scene.py`.
+- En los finales con trampa, el rótulo lleva una línea más, en amarillo: ya tenía lo que hacía falta, que vuelva a intentarlo (`ending1_card` a `ending3_card`, la quinta).

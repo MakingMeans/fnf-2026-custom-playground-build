@@ -30,8 +30,11 @@ class Curses
 
 	/** Lo que cuesta quitarse una. */
 	public static inline final PRAYER:Int = 400;
-	/** Las ofrendas de un objeto corriente que fallan, en %: el objeto se pierde y la maldicion se queda (el usuario, 26/12/2026; del 15 al 20 el 28/12). */
-	public static inline final OFFER_FAIL:Int = 20;
+	/**
+	 * Las ofrendas que salen bien, en %, segun el rango del objeto (comun, raro, epico y legendario; el usuario, 30/12/2026): lo legendario, siempre. Si falla,
+	 * el objeto se pierde y la maldicion se queda. Hasta entonces, un 20 % de fallo en todos y ninguno en los unicos.
+	 */
+	public static final OFFER_WORKS:Array<Int> = [50, 70, 85, 100];
 	/** `hasty`: cuanto mas rapido.  `sick`: barra por segundo y donde se para.  `indebted`: EXP por fallo. */
 	public static inline final HASTE:Float = 1.15;
 	public static inline final POISON:Float = 0.008;
@@ -78,9 +81,9 @@ class Curses
 	public static function offerings():Array<Int>
 		return [for (i in 0...Items.bag().length) i];
 
-	/** Lo que falla la ofrenda de ese objeto, en %: uno unico no falla nunca, y no se vuelve a conseguir. */
+	/** Lo que falla la ofrenda de ese objeto, en %. */
 	public static inline function failOf(item:String):Int
-		return Items.info(item).unique == true ? 0 : OFFER_FAIL;
+		return 100 - OFFER_WORKS[Items.info(item).rank];
 
 	/** Ofrece el objeto de ese hueco por esa maldicion: el objeto se pierde siempre. Devuelve si se ha ido la maldicion. */
 	public static function offer(id:String, slot:Int):Bool

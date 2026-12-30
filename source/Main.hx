@@ -514,6 +514,15 @@ class Main extends Sprite
 				return new states.editors.OverworldEditorState(worldToOpen);
 			};
 		}
+		#if debug
+		else if (launchArgs.contains('-star-gamble-won') && isTestRun())
+			firstState = function():flixel.FlxState // el error de Windows de haberle ganado, sin jugarla
+			{
+				initDirectLaunch();
+				FlxG.autoPause = false;
+				return new states.StarGambleErrorState();
+			};
+		#end
 		else if (launchArgs.indexOf('-star-gamble') > -1 && isTestRun())
 		{
 			// -star-gamble <estrellas>: la de Buggy como en la historia (backend/StarGamble), con -mute. -sg-bot: la juega el bot; -sg-ignore: sin saltar ni atacar

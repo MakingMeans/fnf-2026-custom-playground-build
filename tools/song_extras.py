@@ -349,7 +349,9 @@ def extras():
         'ballistic': {'bombs': ms(13.2, 22.3, 31.4, 40.4, 45.1, 77, 81.6, 95.3, 99.8, 131.8, 136.3, 145.4)},
         'mesmerizer': {'spirals': sec((42, 66), (99, 120), (123, 143)), 'quiz': ms(73.6, 78.7)},
         'demise': {'stomps': ms(26.526, 67.579, 111.79, 150.35)},  # cuando cae MX, en los descansos que marco el (29/12/2026)
-        'unbeatable': {'traps': traps('unbeatable', 3000, 32, only=((506, 622),))},
+        'unbeatable': {'traps': traps('unbeatable', 3000, 32, only=((506, 622),)),
+                       # los que anade Raymond en el solo (30/12/2026): elegidos a mano entre los sitios que da traps(), a mas de un segundo de los de antes
+                       'more': [[582674, 1], [583963, 1], [586723, 2], [590220, 3], [595466, 2], [598410, 2], [601355, 0], [604392, 1], [607337, 3], [612858, 1]]},
         # W1X
         'retry-now': {'dark': sec((11.5, 51.5), (64, 96), (109, 120)), 'magic': sec((0, 11), (51.5, 62), (96, 108.5))},
         'the-uprising': {'noHeal': sec((182.1, 201.8), (251, 272)), 'soul': sec((54.7, 62.9), (116, 122.2), (135.2, 141.8), (254.2, 260.2))},

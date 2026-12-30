@@ -36,6 +36,18 @@ class DanmakuData
 		'reimu' => ['default', 'blue', 'green', 'black'], 'marisa' => ['default', 'blue', 'purple', 'green']
 	];
 
+	/**
+	 * Lo que da cada traje de color (el usuario, 30/12/2026); el de siempre, nada. Cada una tiene los tres: `life`, una vida mas al empezar; `power`, sus golpes hacen un 20 %
+	 * mas; `border`, el margen de Touhou 8: tras el golpe, mucho mas tiempo para salvarse con una bomba, pero gasta dos (con menos de dos, el de siempre).
+	 */
+	static final PERKS:Map<String, String> = [
+		'reimu_blue' => 'life', 'reimu_green' => 'border', 'reimu_black' => 'power', 'marisa_blue' => 'power', 'marisa_purple' => 'border', 'marisa_green' => 'life'
+	];
+	public static final PERK_POWER:Float = 1.2;
+
+	public static function perk(who:String, outfit:String):String
+		return PERKS.get('${who}_$outfit') ?? '';
+
 	// ------------------------------------------------------------------ jugables
 	public static function fullName(who:String):String
 		return who == 'marisa' ? 'Marisa Kirisame' : 'Reimu Hakurei';

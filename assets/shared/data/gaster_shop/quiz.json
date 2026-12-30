@@ -96,7 +96,7 @@
 				"Smoke",
 				"My hair"
 			],
-			"say": "Look closely. They do."
+			"say": "Look closely, they DO!"
 		},
 		{
 			"ask": "Where do your arrows go\nin Split Dance?",
@@ -155,7 +155,7 @@
 	"lines": {
 		"ask": [
 			"Ready? Of course not!",
-			"Think. But fast!",
+			"Think, but FAST!",
 			"I know this one!",
 			"Everybody knows this."
 		],
@@ -163,7 +163,7 @@
 			"CORRECT! You DO listen!",
 			"YES! Bread for you!",
 			"Right! Who told you?!",
-			"Correct! I am so proud!"
+			"Correct! I'm so proud!"
 		],
 		"wrong": [
 			"Nope! Not even close!",
@@ -175,7 +175,7 @@
 			"You earned the back room!"
 		],
 		"lost": [
-			"We do not speak of this."
+			"We don't speak of this."
 		]
 	}
 }

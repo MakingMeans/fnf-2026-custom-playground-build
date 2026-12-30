@@ -258,7 +258,7 @@ def four(*images):
 
 def meter(fill, icon, level, size=SIZE):
     """El contador de al lado de las flechas (RageBar): su barra, llena hasta `level`, y su icono encendido."""
-    bar, inside = picture(SH + 'meters/bar'), picture(SH + 'meters/fill-' + fill)
+    bar, inside = picture(SH + 'meters/bar' + ('' if fill == 'red' else '-' + fill)), picture(SH + 'meters/fill-' + fill)
     top = round(9 + (460 - 9) * (1 - level))
     bar.alpha_composite(inside.crop((0, top, inside.width, inside.height)), (0, top))
     sign = picture(SH + 'meters/icon-' + icon)

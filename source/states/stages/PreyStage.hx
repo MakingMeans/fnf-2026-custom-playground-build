@@ -450,6 +450,7 @@ class PreyStage extends BaseStage
 		play.saveCounter = function():Dynamic return rings;
 		play.loadCounter = function(v:Dynamic) setRings(v);
 		play.blockCounter = function(n:Int) setRings(Std.int(Math.min(rings + n, MAX_RINGS))); // bloque amarillo: un anillo
+		play.cutCounter = function() setRings(Math.ceil(rings / 2));
 		play.pauseMenuFactory = function() return new substates.SonicPauseSubState(null);
 		if (play.cardHud != null && !ClientPrefs.data.downScroll) play.cardHud.lift = 140; // encima de SCORE, TIME y RINGS
 

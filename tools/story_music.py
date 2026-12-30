@@ -60,6 +60,9 @@ def tracks():
         'raymond/after': (*ice('persecucion/persecucion-viento'), TALK - 4),
         'raymond/seventh': (*mod('hex-v3/hex/gameplay/hex/story/music/glitcherSuspense'), TALK),
         'raymond/code': (*th('06', '09'), TALK),  # Locked Girl
+        # despues de Broken Reality y despues de Unbeatable (el usuario, 30/12/2026: distintas de la de siempre)
+        'raymond/after_reality': (*th('10', '04'), TALK),  # The Road of the Misfortune God ~ Dark Road
+        'raymond/after_unbeatable': (*th('09', '14'), TALK),  # Higan Retour ~ Riverside View
         'raymond/before_song': (*ice('persecucion/persecucion-de-p1-a-p2-a'), TALK),
         'raymond/good_end': (*ice('finales/finales-siesta-de-primavera'), TALK),
         'raymond/fall': (*mod('vs-sonic-exe/assets/shared/music/minigame/thevalley/thevalley'), TALK),

@@ -848,6 +848,13 @@ class OverworldData
 			if (isCompleted('world1', 'w1-6')) states.CodesState.unlockCodeSong('world-is-mine');
 			Reflect.setField(data, 'pathsForward', true);
 		}
+		if (Reflect.field(data, 'itemsMoved') != true) // 30/12/2026: la Diplopia y el Plan C cambian de nodo; quien ya los tuviera no los gana otra vez
+		{
+			var given:Dynamic = data.itemsGiven;
+			if (given != null && Std.isOfType(given, Array))
+				data.itemsGiven = [for (node in (given : Array<String>)) node == 'world5::w5-2' ? 'world5::w5-6' : node == 'world13::w13-7' ? 'world13::castillo' : node];
+			Reflect.setField(data, 'itemsMoved', true);
+		}
 		for (world in listWorlds())
 		{
 			var file:OverworldFile = loadCached(world);

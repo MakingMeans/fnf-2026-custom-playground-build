@@ -134,7 +134,7 @@ dibujo es el sprite de SMW tal cual (`art/overworld_source/sprites/smw_objects/`
 - La EXP fija (P-Switch, Gray P-Switch y Old Twitter, `Items.bonusXP`) se suma aparte: las monedas, la calavera y la de dos caras no la tocan. **La de los dos P-Switch, al repetir una canción ganada, baja como la de la canción** (él, 29/12/2026): el 20 %, o el 40 % con el Garfield's Plush (`SongRewards.repeatPercent`); la del Old Twitter, no. En Fate - Gotta Go cuentan las dos canciones juntas, y el 1-Up gastado en la primera ya no salva en la segunda (30/12/2026).
 - Lo que suma precisión (Pink Berry, Dark Emerald, Cirno's 9) se ve en el marcador desde el momento en que entra y nunca pasa del 100 % (`PlayState`, `Items.accuracyBonus`).
 - Los que curan o protegen la barra (Super Mushroom, Starman, Fire Flower, Red Berry) no hacen nada en las canciones con vida propia (`itemHealRate` = 0).
-- **Cualquier objeto sirve de ofrenda** contra una maldición (`Curses.offer`, `curses.md`): se pierde. Uno corriente falla el 20 % de las veces; uno único (`unique`), nunca, y la pregunta avisa de que no vuelve (él, 28/12/2026).
+- **Cualquier objeto sirve de ofrenda** contra una maldición (`Curses.offer`, `curses.md`): se pierde. Lo que acierta depende de su rango (él, 30/12/2026): común 50 %, raro 70 %, épico 85 % y legendario siempre. Si es único, la pregunta avisa de que no vuelve.
 - La **llave** de Bad Day (`stages/SuperBad`) es la de SMW (`images/items/key.png`) y la **nota** con un código, el bloque de mensaje de SMW.
 Un objeto **único** sale una vez en la partida: su nodo no lo repite aunque se gaste, se tire, se venda o se reinicie el mundo.
 

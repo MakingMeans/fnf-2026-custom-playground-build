@@ -65,6 +65,7 @@ class TooSlowStage extends SonicStage
 	var splitZoomLeft:Float;
 	var splitZoomRight:Float;
 	var splitOffsets:Array<Float>;
+	static final BF_SIZE:Array<Float> = [517, 480]; // el recuadro de todo su atlas por su escala (AnimateBounds, tools/ports/sonic_exe.py)
 
 	var wave:ErrorHandledRuntimeShader;
 	var gray:ErrorHandledRuntimeShader;
@@ -673,15 +674,26 @@ class TooSlowStage extends SonicStage
 
 	function followSplit()
 	{
-		var mid = dad.getMidpoint();
+		var mid = middle(dad);
 		followLeft.setPosition(mid.x + 150 + dad.cameraPosition[0] + splitOffsets[0], mid.y - 100 + dad.cameraPosition[1] + splitOffsets[1]);
 		mid.put();
-		mid = boyfriend.getMidpoint();
+		mid = middle(boyfriend);
 		followRight.setPosition(mid.x - 100 - boyfriend.cameraPosition[0] + splitOffsets[2],
 			mid.y - 100 + boyfriend.cameraPosition[1] + splitOffsets[3]);
 		mid.put();
 		camLeft.focusOn(followLeft.getPosition());
 		camRight.focusOn(followRight.getPosition());
+	}
+
+	/**
+	 * El centro de un personaje como lo da el mod. El suyo (flixel-animate) mide lo que su dibujo; aqui, un personaje de atlas mide 0, y la mitad derecha
+	 * apuntaba a la esquina de BF: se veia a GF (el usuario, 30/12/2026).
+	 */
+	function middle(who:objects.Character):flixel.math.FlxPoint
+	{
+		var at = who.getMidpoint();
+		if (who == boyfriend && who.isAnimateAtlas) at.add(BF_SIZE[0] / 2, BF_SIZE[1] / 2);
+		return at;
 	}
 }
 

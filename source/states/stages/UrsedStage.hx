@@ -109,6 +109,11 @@ class UrsedStage extends BaseStage
 			curHealth = v;
 			showHearts();
 		};
+		play.cutCounter = function() // curHealth 0 es medio corazon: cuenta medios
+		{
+			curHealth = Math.ceil((curHealth + 1) / 2) - 1;
+			showHearts();
+		};
 		play.itemRevive = function()
 		{
 			curHealth = 2;

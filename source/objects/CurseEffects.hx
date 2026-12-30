@@ -203,12 +203,12 @@ class CurseEffects extends FlxSpriteGroup
 		if (now >= turnAt) turnShare = Math.min(1, turnShare + elapsed / TURN_TIME);
 	}
 
-	/** El tajo de TR-BK: la vida, al minimo, sin matar. Donde no se puede curar, la mitad de lo que quede. */
+	/** El tajo de TR-BK: la vida, al minimo, sin matar. Donde no se puede curar, la mitad de lo que quede; con un contador propio, la mitad (`cutCounter`). */
 	function slash()
 	{
 		#if debug trace('Curse: tajo a los ${Conductor.songPosition / 1000}'); #end
 		slashAt = Math.POSITIVE_INFINITY;
-		if (play.ownLife) return;
+		if (play.ownLife && play.cutCounter == null) return;
 		var target:FlxSprite = play.iconP1;
 		var cut:FlxSprite = Curses.on('blind') || !target.visible || target.alpha < 0.1
 			? UndertaleUI.slash(FlxG.width / 2, FlxG.height * 0.6, 3)
@@ -221,7 +221,8 @@ class CurseEffects extends FlxSpriteGroup
 			play.camHUD.shake(0.012, 0.35);
 			FlxTween.color(target, 0.8, FlxColor.RED, Curses.on('sick') ? SICK_COLOR : FlxColor.WHITE);
 			var left:Float = play.noHealing ? play.health / 2 : play.lifeFloor + SLASH_LEFT;
-			if (play.health > left) play.health = left;
+			if (play.ownLife) play.cutCounter();
+			else if (play.health > left) play.health = left;
 			play.rest(SLASH_REST);
 		});
 	}
@@ -274,6 +275,8 @@ class CurseEffects extends FlxSpriteGroup
 		var sign:FlxSprite = icon(0, 0, 'wicked', 8);
 		sign.screenCenter();
 		add(sign);
+		sign.scale.set(0.01, 0.01);
+		FlxTween.tween(sign.scale, {x: 8, y: 8}, 0.25, {ease: FlxEase.backOut});
 		FlxG.sound.play(Paths.sound('raymond/snd_bell'), 0.8);
 		sign.angle = 0;
 		FlxTween.tween(sign, {angle: 180}, 0.4, {ease: FlxEase.backInOut, startDelay: 0.5});

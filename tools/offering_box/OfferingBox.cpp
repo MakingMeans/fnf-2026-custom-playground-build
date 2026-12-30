@@ -104,12 +104,17 @@ static void goTo(const wstring &page) {
 /** El juego que lo abrio: si se cierra, esto se cierra con el (el usuario, 25/12/2026). */
 static HANDLE gameProcess = 0;
 
+/** La mas grande de las suyas: el juego tiene alguna otra diminuta (30/12/2026). */
 static BOOL CALLBACK findGame(HWND w, LPARAM out) {
     DWORD pid = 0;
     GetWindowThreadProcessId(w, &pid);
     if (pid != game || !IsWindowVisible(w) || GetWindow(w, GW_OWNER)) return TRUE;
-    *(HWND *)out = w;
-    return FALSE;
+    HWND best = *(HWND *)out;
+    RECT a = {}, b = {};
+    GetWindowRect(w, &a);
+    if (best) GetWindowRect(best, &b);
+    if (IsIconic(w) || (LONGLONG)(a.right - a.left) * (a.bottom - a.top) > (LONGLONG)(b.right - b.left) * (b.bottom - b.top)) *(HWND *)out = w;
+    return TRUE;
 }
 
 /** Pone delante la ventana del juego (solo la del que la abrio). */
@@ -117,6 +122,45 @@ static void showGame() {
     HWND found = 0;
     if (game) EnumWindows(findGame, (LPARAM)&found);
     if (found) SetForegroundWindow(found);
+}
+
+/** Donde estaba la ventana del juego antes de ponerse al lado: al cerrarse esto, vuelve. */
+static HWND moved = 0;
+static RECT movedFrom;
+
+/**
+ * El juego a la izquierda y esto a la derecha, que se vean los dos (el usuario, 30/12/2026: el codigo se escribe a la vez en los dos), y el teclado para el
+ * juego. Si no caben enteros, el juego queda delante y de esto asoma lo de la derecha.
+ */
+static void dock() {
+    HWND other = 0;
+    if (game) EnumWindows(findGame, (LPARAM)&other);
+    if (!other || IsZoomed(other) || IsIconic(other)) return;
+    MONITORINFO screen = {sizeof(screen)};
+    GetMonitorInfoW(MonitorFromWindow(other, MONITOR_DEFAULTTONEAREST), &screen);
+    RECT area = screen.rcWork, g, me;
+    GetWindowRect(other, &g);
+    GetWindowRect(window, &me);
+    int gw = g.right - g.left, gh = g.bottom - g.top, room = area.right - area.left - gw;
+    if (room < 0) return;
+    int w = max(560, min((int)(me.right - me.left), room)), h = min((int)(me.bottom - me.top), (int)(area.bottom - area.top));
+    if (!moved) { moved = other; movedFrom = g; }
+    int space = max(0, room - w);
+    SetWindowPos(other, 0, area.left + space / 3, g.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
+    int y = max((int)area.top, min(g.top + (gh - h) / 2, (int)area.bottom - h));
+    SetWindowPos(window, 0, area.right - w - space / 3, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+    SetForegroundWindow(other);
+}
+
+/** Al irse, el juego vuelve a su sitio (si nadie lo ha movido ya de tamano). */
+static void undock() {
+    if (moved && IsWindow(moved) && !IsZoomed(moved) && !IsIconic(moved)) {
+        RECT now;
+        GetWindowRect(moved, &now);
+        if (now.right - now.left == movedFrom.right - movedFrom.left)
+            SetWindowPos(moved, 0, movedFrom.left, movedFrom.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
+    }
+    moved = 0;
 }
 
 /** Se necesita: no se cierra. Tiembla, para que se vea que ha oido. */
@@ -133,6 +177,7 @@ static void refuse() {
 static void toPage(const wstring &line) {
     if (line == L"quit") { showGame(); DestroyWindow(window); return; }
     if (line == L"front") { if (IsIconic(window)) ShowWindow(window, SW_RESTORE); SetForegroundWindow(window); return; }
+    if (line == L"dock") { dock(); return; }
     if (line.compare(0, 5, L"page ") == 0) { goTo(line.substr(5)); return; }
     if (ready && web) web->PostWebMessageAsString(line.c_str());
     else waiting.push_back(line);
@@ -244,6 +289,7 @@ static LRESULT CALLBACK proc(HWND w, UINT message, WPARAM wp, LPARAM lp) {
         DestroyWindow(w);
         return 0;
     case WM_DESTROY:
+        undock();
         if (controller) controller->Close();
         PostQuitMessage(0);
         return 0;

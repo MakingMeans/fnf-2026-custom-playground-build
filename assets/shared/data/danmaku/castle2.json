@@ -41,20 +41,20 @@
 			{"who": "player", "face": "neutral", "text": "It's a lava waterfall. Anyone would."},
 			{"who": "boss", "face": "confident", "text": "And the second time you have thought \"how much for the lava\"."},
 			{"who": "player", "face": "angry", "text": "...People pay for hot springs, don't they?"},
-			{"who": "boss", "face": "happy", "text": "You already have a slogan. It is not bad."},
+			{"who": "boss", "face": "happy", "text": "You already have a slogan, and it is not bad."},
 			{"who": "player", "face": "surprised", "text": "Don't read the slogan!"},
-			{"who": "boss", "face": "neutral", "text": "It is hard not to. You think it very loudly."},
-			{"who": "player", "face": "determined", "text": "Then read this one. It's short."},
-			{"who": "boss", "face": "worried", "text": "\"Exterminate.\" Yes. I hear that one often."}
+			{"who": "boss", "face": "neutral", "text": "It is hard not to, you think it very loudly."},
+			{"who": "player", "face": "determined", "text": "Then read this one, it's short."},
+			{"who": "boss", "face": "worried", "text": "\"Exterminate\", yes, I hear that one often."}
 		],
 		"marisa": [
 			{"who": "boss", "face": "neutral", "text": "Before you ask: no, you may not borrow it."},
 			{"who": "player", "face": "confused", "text": "I didn't even say anythin' yet!"},
 			{"who": "boss", "face": "confident", "text": "The clock, the rug, the cat, and my left slipper."},
-			{"who": "player", "face": "happy", "text": "Just the one slipper. I ain't a monster, ze."},
+			{"who": "player", "face": "happy", "text": "Just the one slipper, I ain't a monster, ze."},
 			{"who": "boss", "face": "confused", "text": "Why is the slipper the one you want most?"},
-			{"who": "player", "face": "confident", "text": "Ya tell me. You're the mind reader."},
-			{"who": "boss", "face": "worried", "text": "...I looked. I wish I had not."},
+			{"who": "player", "face": "confident", "text": "Ya tell me, you're the mind reader."},
+			{"who": "boss", "face": "worried", "text": "...I looked, and I wish I had not."},
 			{"who": "player", "face": "determined", "text": "Then shut all three eyes, 'cause here I come!"}
 		]
 	},
@@ -72,10 +72,10 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 320, "time": 30, "drift": 50, "every": 2.8, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_GAZE", "SH2_HEARTBEAT"]},
-		{"bar": 0, "name": "Mind Sign \"Draft Folder of the Heart\"", "hp": 330, "time": 34, "drift": 40, "every": 5.84, "moveAt": 2.9, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH2_THOUGHT_READ", "SH2_THOUGHT_GUESS", "SH2_MURMUR"]},
-		{"bar": 1, "hp": 330, "time": 30, "drift": 44, "every": 4.48, "moveAt": 1.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_BIG_HEARTS", "SH2_SWIRL", "SH2_PANG"]},
-		{"bar": 1, "name": "Memory Sign \"The Thing You Said Years Ago\"", "hp": 330, "time": 32, "drift": 40, "every": 3.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH2_ECHO", "SH2_REPEAT", "SH2_HUM"]},
-		{"bar": 2, "name": "Third Eye \"You Were About to Go Left\"", "hp": 400, "time": 40, "drift": 36, "every": 6.8, "moveAt": 3.0, "recall": {"reimu0": {"who": "Aya Shameimaru", "patterns": ["SH2_MEMORY_WIND", "SH2_MEMORY_LEAVES"]}, "reimu1": {"who": "Sanae Kochiya", "patterns": ["SH2_MEMORY_STARS", "SH2_MEMORY_WISH"]}, "marisa0": {"who": "Alice Margatroid", "patterns": ["SH2_MEMORY_DOLLS", "SH2_MEMORY_THREADS"]}, "marisa1": {"who": "Nitori Kawashiro", "patterns": ["SH2_MEMORY_BUBBLES", "SH2_MEMORY_RAIN"]}}, "keep": true, "drops": {"point": 6}, "patterns": ["SH2_EYES", "SH2_STARE"]}
+		{"bar": 0, "hp": 320, "time": 32, "drift": 50, "every": 2.8, "moveAt": 1.7, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_GAZE", "SH2_HEARTBEAT"]},
+		{"bar": 0, "name": "Mind Sign \"Draft Folder of the Heart\"", "hp": 330, "time": 38, "drift": 40, "every": 5.84, "moveAt": 2.9, "keep": true, "drops": {"point": 4, "life": 1}, "patterns": ["SH2_THOUGHT_READ", "SH2_THOUGHT_GUESS", "SH2_MURMUR"]},
+		{"bar": 1, "hp": 330, "time": 46, "drift": 44, "every": 4.48, "moveAt": 1.4, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH2_BIG_HEARTS", "SH2_SWIRL", "SH2_PANG"]},
+		{"bar": 1, "name": "Memory Sign \"The Thing You Said Years Ago\"", "hp": 330, "time": 38, "drift": 40, "every": 3.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH2_ECHO", "SH2_REPEAT", "SH2_HUM"]},
+		{"bar": 2, "name": "Third Eye \"You Were About to Go Left\"", "hp": 360, "time": 75, "drift": 36, "every": 6.8, "moveAt": 3.0, "recall": {"reimu0": {"who": "Aya Shameimaru", "patterns": ["SH2_MEMORY_WIND", "SH2_MEMORY_LEAVES"]}, "reimu1": {"who": "Sanae Kochiya", "patterns": ["SH2_MEMORY_STARS", "SH2_MEMORY_WISH"]}, "marisa0": {"who": "Alice Margatroid", "patterns": ["SH2_MEMORY_DOLLS", "SH2_MEMORY_THREADS"]}, "marisa1": {"who": "Nitori Kawashiro", "patterns": ["SH2_MEMORY_BUBBLES", "SH2_MEMORY_RAIN"]}}, "keep": true, "drops": {"point": 6}, "patterns": ["SH2_EYES", "SH2_STARE"]}
 	]
 }

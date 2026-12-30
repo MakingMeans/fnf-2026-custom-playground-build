@@ -16,6 +16,8 @@ pendientes. Leer solo lo que pida la tarea.
 | Las cuatro tiendas, sus duelos, llaves o EXP | `specs/shops.md` |
 | Las cartas, sus bloques «!», el inventario, los interruptores o los tutoriales del mapa | `specs/cards.md` (la propuesta del usuario, en `PROPUESTA_CARTAS.md`) |
 | La lista de niveles del mundo (tecla L en el mapa) | `specs/level-list.md` |
+| Si una estrella se puede conseguir de verdad, y con qué ayuda | `ESTRELLAS_POSIBLES.md` (repaso de las 432, 30/12) |
+| **Lo que tiene que decidir él** (30/12) | `DECISIONES_30-12.html`; sus palabras, en `PLAN_CORRECCIONES_2026-12-30.md` |
 | El danmaku de los castillos o Extras | `specs/danmaku.md`; los trece que faltan, en `PLAN_DANMAKUS.md` |
 | El arte nuevo del danmaku hecho con GPT (Remilia, Reimu, Marisa, jefas, fondos) | `PLAN_ARTE_GPT.md` |
 | Los objetos de un solo uso del inventario | `specs/items.md`; la página para que él los repase, `OBJETOS.html` (la hace `tools/items_page.py`) |

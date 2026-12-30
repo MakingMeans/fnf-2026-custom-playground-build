@@ -998,7 +998,7 @@ class InventorySubState extends MusicBeatSubstate
 			body.text = indent(curse.text) + (curse.id == 'robbed' && Curses.stolenCard != null ? '\n' + backend.GameLines.boxed('curse_foot', 0, ['CARD' => Cards.info(Curses.stolenCard).name]) : '');
 			foot.text = '  ' + backend.Shops.liftHint(curse.id);
 			foot2.color = 0xFFC78CFF;
-			foot2.text = backend.GameLines.boxed('curse_foot', 1, ['WORKS' => '${100 - Curses.OFFER_FAIL}']);
+			foot2.text = backend.GameLines.boxed('curse_foot', 1);
 			return;
 		}
 
@@ -1164,13 +1164,15 @@ class InventorySubState extends MusicBeatSubstate
 		var loud:String = Items.info(id).name.toUpperCase();
 		UndertaleUI.setFrame(bigIcon, id);
 		var unique:Bool = Items.info(id).unique == true;
-		var odds:Map<String, String> = ['LOUD' => loud, 'CURSE' => curse, 'WORKS' => '${100 - Curses.OFFER_FAIL}', 'FAILS' => '${Curses.OFFER_FAIL}'];
+		var fails:Int = Curses.failOf(id);
+		var rank:Int = Items.info(id).rank;
+		var odds:Map<String, String> = ['LOUD' => loud, 'CURSE' => curse, 'WORKS' => '${100 - fails}', 'FAILS' => '$fails', 'RANK' => backend.Ranks.name(rank)];
 		switch (focus)
 		{
 			case 'offer_ask' if (unique):
 				title.text = '* ' + backend.GameLines.at('offer_ask', 0, odds);
-				body.text = backend.GameLines.boxed('offer_ask', 1);
-				// el segundo renglon, de su color: no hay otro
+				body.text = backend.GameLines.boxed('offer_ask', fails < 1 ? 1 : 4, odds); // un renglon: con dos, el de abajo pisaria YES y NO
+				// el ultimo renglon, de su color: no hay otro
 				foot.color = UNIQUE;
 				foot.y = body.y + body.textField.textHeight;
 				foot.text = backend.GameLines.boxed('offer_ask', 2);
@@ -1193,16 +1195,9 @@ class InventorySubState extends MusicBeatSubstate
 			default:
 				title.text = '* $loud';
 				title.color = UndertaleUI.YELLOW;
-				if (unique)
-				{
-					body.text = backend.GameLines.boxed('offer_item', 0);
-					foot.text = backend.GameLines.boxed('offer_item', 1, odds);
-				}
-				else
-				{
-				body.text = backend.GameLines.boxed('offer_item', 2);
+				body.text = backend.GameLines.boxed('offer_item', fails < 1 ? 0 : unique ? 1 : 2);
+				foot.color = backend.Ranks.COLORS[rank];
 				foot.text = backend.GameLines.boxed('offer_item', 3, odds);
-				}
 				if (offerItem().on)
 				{
 					foot2.color = UndertaleUI.YELLOW;

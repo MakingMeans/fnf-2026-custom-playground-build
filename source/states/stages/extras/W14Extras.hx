@@ -1,8 +1,11 @@
 package states.stages.extras;
 
 import backend.ArrowMods;
+import backend.Raymond;
 import objects.Note;
 import states.stages.objects.Covers;
+import states.stages.objects.GlitchBar;
+import states.stages.objects.RaymondTaunt;
 import states.stages.objects.SongMeter;
 import states.stages.objects.SpaceAttacks;
 import states.stages.objects.TrapNotes;
@@ -237,6 +240,10 @@ class MesmerizerExtra extends SongExtra
 	var badges:Array<FlxSprite> = [];
 	var verdict:FlxText;
 	var verdictTime:Float = 0;
+	/** La tarjeta entera entra por la izquierda y se va por ahi. */
+	var shown:Float = 0;
+	var pieces:Array<FlxSprite> = [];
+	var homes:Array<Float> = [];
 
 	override function createPost()
 	{
@@ -305,6 +312,10 @@ class MesmerizerExtra extends SongExtra
 		}
 		verdict = line(card.x, card.y + card.height + 6, card.width, 40, FlxColor.WHITE, CENTER);
 		verdict.setBorderStyle(FlxTextBorderStyle.OUTLINE, FlxColor.BLACK, 4);
+		pieces = [card, question];
+		for (piece in answers) pieces.push(piece);
+		for (piece in badges) pieces.push(piece);
+		homes = [for (piece in pieces) piece.x];
 	}
 
 	function line(x:Float, y:Float, w:Float, size:Int, color:FlxColor, align:FlxTextAlign):FlxText
@@ -338,8 +349,20 @@ class MesmerizerExtra extends SongExtra
 		verdictTime = Math.max(0, verdictTime - elapsed);
 		verdict.visible = verdictTime > 0;
 		var show:Bool = current >= 0 && playing() && (!asked[current].answered || verdictTime > 0);
-		card.visible = question.visible = show;
-		for (k in 0...3) answers[k].visible = badges[k].visible = show;
+		if (verdict.visible)
+		{
+			var size:Float = 1 + 0.6 * Math.max(0, (verdictTime - 0.6) / 0.15);
+			verdict.scale.set(size, size);
+			verdict.alpha = Math.min(1, verdictTime / 0.2);
+		}
+		shown = objects.SoftShow.step(shown, show, elapsed, 0.28);
+		var out:Float = (1 - FlxEase.quadOut(shown)) * (card.width + 60);
+		for (i => piece in pieces)
+		{
+			piece.visible = shown > 0;
+			piece.x = homes[i] - out;
+			piece.alpha = Math.min(1, shown * 2);
+		}
 	}
 
 	function ask(i:Int)
@@ -365,7 +388,7 @@ class MesmerizerExtra extends SongExtra
 		round.answered = true;
 		for (note in round.notes)
 		{
-			note.multAlpha = 0;
+			FlxTween.tween(note, {multAlpha: 0}, 0.2);
 			note.canBeHit = false;
 			note.blockHit = true;
 		}
@@ -503,28 +526,66 @@ class DemiseExtra extends SongExtra
 
 /**
  * Unbeatable (W14): los tres primeros niveles, como en el mod; en la mezcla final (8:24 en adelante), las cuatro cosas a la vez: interferencias que
- * tapan (verde), notas de pato malas (roja), Bowser te quita vida sin matar (azul) y las flechas se mueven (morada).
+ * tapan (verde), notas de pato malas (roja), el rival te quita vida sin matar (azul) y las flechas se mueven (morada). Hasta el solo, solo algunas
+ * interferencias y patos; en el solo asoma Raymond y echa encima el resto (30/12/2026).
  */
 class UnbeatableExtra extends SongExtra
 {
 	static final FINAL:Array<Float> = [504000, 624000];
+	/** El solo de BF: Raymond asoma y anade una mecanica por frase (el usuario, 30/12/2026). Cuando dice cada una, y cuando se va. */
+	static final TALK:Array<Float> = [569400, 574000, 579000, 584200];
+	static inline final TALK_END:Float = 590200;
 	static inline final TYPE:String = 'Duck';
 	static inline final DRAIN:Float = 0.012;
 	static inline final FLOOR:Float = 0.3;
+	static inline final BAR_TIME:Float = 1.45;
 
-	var covers:Covers;
+	var here:PlayState; // al destruirse, `play` ya puede ser otro
+	var covers:Covers; // solo para saber por donde llegan las notas
+	var bars:Array<GlitchBar> = [];
 	var wait:Float = 0;
+	var taunt:RaymondTaunt;
+	/** Lo que ha encendido ya: `static` (mas interferencias), `ducks` (mas patos: ya estan puestos en el chart) y `drain` (cada nota del rival quita vida). */
+	var on:Array<String> = [];
+	var spoke:Bool = false;
+	var ended:Bool = false;
 
 	override function createPost()
 	{
-		TrapNotes.add(play, TYPE, 'w14/duck', SongExtras.notes('unbeatable', 'traps'));
+		here = play;
+		TrapNotes.add(play, TYPE, 'w14/duck', SongExtras.notes('unbeatable', 'traps').concat(SongExtras.notes('unbeatable', 'more')));
 		covers = new Covers(play);
-		for (i in 0...3) Paths.image('w14/glitch$i');
+		for (i in 0...3)
+		{
+			var bar:GlitchBar = new GlitchBar(3);
+			bar.cameras = [play.camOther];
+			bars.push(bar);
+			add(bar);
+		}
 		Paths.sound('mech/bad_note');
+		Paths.sound('raymond/snd_power');
+		if (Raymond.phase >= Raymond.DONE #if debug || Main.isTestRun() #end) // si aun no se la conoce (en Freeplay), las mecanicas entran igual, sin ella
+			add(taunt = new RaymondTaunt(play, RaymondTaunt.pick(), TALK, TALK_END, turnOn));
+	}
+
+	function turnOn(what:String)
+	{
+		if (on.contains(what)) return;
+		on.push(what);
+		wait = 0;
+		if (taunt == null) return;
+		if (!spoke)
+		{
+			spoke = true;
+			RaymondTaunt.remember('left');
+		}
+		var name:Int = ['static', 'ducks', 'drain'].indexOf(what);
+		if (name > -1) taunt.announce(backend.GameLines.at('taunt_tags', name), covers.laneX(), covers.laneY(250) - 30);
+		play.camHUD.shake(0.004, 0.2);
 	}
 
 	override function opponentNoteHit(note:Note)
-		if (!note.isSustainNote && inFinal()) drain(DRAIN, FLOOR);
+		if (!note.isSustainNote && inFinal() && on.contains('drain')) drain(DRAIN, FLOOR);
 
 	inline function inFinal():Bool
 		return Conductor.songPosition >= FINAL[0] && Conductor.songPosition < FINAL[1];
@@ -535,13 +596,32 @@ class UnbeatableExtra extends SongExtra
 	override function update(elapsed:Float)
 	{
 		if (covers == null || paused) return;
-		covers.update(elapsed);
+		var hidden:Bool = play.distractionsHidden() || play.isDead || play.endingSong;
+		for (bar in bars)
+		{
+			if (hidden) bar.leave();
+			bar.run(elapsed * play.playbackRate);
+		}
+		if (spoke && !ended && play.endingSong)
+		{
+			ended = true;
+			RaymondTaunt.remember('won');
+		}
 		if (!inFinal() || !playing()) return;
-		wait -= elapsed;
-		if (wait > 0) return;
-		wait = FlxG.random.float(2.4, 4);
-		var y:Float = covers.laneY(FlxG.random.float(210, 440));
-		covers.spawn('w14/glitch' + FlxG.random.int(0, 2), covers.laneX() + FlxG.random.float(-40, 40), y, covers.laneX(), y + 20, 1.3, {fade: 0.06, scale: 1.05});
+		// sin ella, o si una frase suya no lo dice: que a su hora esten todas
+		for (i => what in ['static', 'ducks', 'drain'])
+			if (Conductor.songPosition >= TALK[i + 1] + 300) turnOn(what);
+		wait -= elapsed * play.playbackRate;
+		if (wait > 0 || hidden) return;
+		var more:Bool = on.contains('static');
+		wait = more ? FlxG.random.float(1.6, 2.7) : FlxG.random.float(2.4, 4);
+		var bar:GlitchBar = Lambda.find(bars, bar -> !bar.exists);
+		if (bar != null) bar.start(covers.laneX() + FlxG.random.float(-30, 30), covers.laneY(FlxG.random.float(210, 440)), BAR_TIME);
 	}
 
+	override function destroy()
+	{
+		if (spoke && !ended && here != null && here.isDead) RaymondTaunt.remember('lost');
+		super.destroy();
+	}
 }

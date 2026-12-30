@@ -22,6 +22,8 @@ class MashPhase
 	var times:Array<Float>;
 	var next:Int = 0;
 	var active:Bool = false;
+	/** Cuanto se ve: crece al salir y se encoge al irse (30/12/2026). */
+	var shown:Float = 0;
 	var time:Float = 0;
 	var hits:Int = 0;
 	var key:FlxSprite;
@@ -72,6 +74,7 @@ class MashPhase
 	public function update(elapsed:Float)
 	{
 		if (play.paused) return;
+		appear(elapsed);
 		if (play.isDead || play.endingSong)
 		{
 			show(false);
@@ -121,8 +124,19 @@ class MashPhase
 	function show(on:Bool)
 	{
 		active = on;
-		for (spr in [key, back, bar, help]) spr.visible = on;
 		if (on) key.angle = 0;
+	}
+
+	function appear(elapsed:Float)
+	{
+		shown = objects.SoftShow.step(shown, active, elapsed, 0.2);
+		for (spr in [key, back, bar, help])
+		{
+			spr.visible = shown > 0;
+			spr.alpha = shown;
+		}
+		var size:Float = objects.SoftShow.pop(shown);
+		key.scale.set(size, size);
 	}
 
 	function finish(good:Bool)

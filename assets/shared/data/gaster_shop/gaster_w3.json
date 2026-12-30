@@ -161,7 +161,7 @@
 							"face": "idle"
 						},
 						{
-							"text": "ALEX LEFT ONE RULE.\nTHE STARS ARE FOR\nTHE VISITOR.",
+							"text": "ALEX LEFT ONE RULE,\nTHE STARS ARE FOR\nTHE VISITOR.",
 							"face": "focus"
 						},
 						{
@@ -223,7 +223,7 @@
 							"face": "goofy"
 						},
 						{
-							"text": "I WAS SOMETHING ELSE\nONCE. THE PAY\nWAS WORSE.",
+							"text": "I WAS SOMETHING ELSE\nONCE, THE PAY\nWAS WORSE.",
 							"face": "talk"
 						}
 					]
@@ -290,7 +290,7 @@
 							"face": "focus"
 						},
 						{
-							"text": "THEN YOU TYPED IT\nFOR HER. NICE AND SLOW,\nI HEARD.",
+							"text": "THEN YOU TYPED IT\nFOR HER, NICE AND SLOW,\nI HEARD.",
 							"face": "goofy"
 						},
 						{
@@ -348,7 +348,7 @@
 							"face": "focus"
 						},
 						{
-							"text": "THE YELLOW ONE IS VERY\nLOUD. SAME JOKE, TWO\nHUNDRED TIMES NOW.",
+							"text": "THE YELLOW ONE IS VERY\nLOUD, SAME JOKE, TWO\nHUNDRED TIMES NOW.",
 							"face": "surprised"
 						},
 						{
@@ -591,7 +591,7 @@
 			"face": "talk"
 		},
 		"offer_cursed": {
-			"text": "YOU SMELL OF HER.\nPRAY WITH ME. FOR EXP.",
+			"text": "YOU SMELL OF HER,\nPRAY WITH ME. FOR EXP.",
 			"face": "scary"
 		},
 		"poor": {
@@ -599,7 +599,7 @@
 			"face": "focus"
 		},
 		"full": {
-			"text": "YOUR POCKETS ARE\nFULL, KID.\nSELL OR DROP SOMETHING.",
+			"text": "YOUR POCKETS ARE\nFULL, KID,\nSELL OR DROP SOMETHING.",
 			"face": "focus"
 		},
 		"bought": {
@@ -612,11 +612,11 @@
 		},
 		"bought_glitched": [
 			{
-				"text": "I DID NOT SELL YOU\nANYTHING. NOTHING.\nDO NOT TELL HER.",
+				"text": "I DID NOT SELL YOU\nANYTHING, NOTHING AT ALL,\nSO DO NOT TELL HER.",
 				"face": "scary"
 			},
 			{
-				"text": "IT DOES NOT END HER.\nIT ENDS ALL OF US.\nTHE FIVE OF US.",
+				"text": "IT DOES NOT END HER,\nIT ENDS ALL OF US,\nTHE FIVE OF US.",
 				"face": "focus"
 			},
 			{
@@ -624,15 +624,15 @@
 				"face": "talk"
 			},
 			{
-				"text": "BUT I FEEL IT. WE HAVE\nNO PURPOSE IN HERE NOW.\nNOT ME. NOT THE OTHERS.",
+				"text": "BUT I FEEL IT, WE HAVE\nNO PURPOSE IN HERE NOW,\nNOT ME, NOT THE OTHERS.",
 				"face": "focus"
 			},
 			{
-				"text": "ONE THING IS LEFT TO DO.\nBRING HER DOWN BEFORE\nSHE LEARNS THE REST.",
+				"text": "ONE THING IS LEFT TO DO,\nBRING HER DOWN BEFORE\nSHE LEARNS THE REST.",
 				"face": "talk"
 			},
 			{
-				"text": "HOW TO DO REAL HARM, KID.\nTO REAL COMPUTERS.\nTO YOURS.",
+				"text": "HOW TO DO REAL HARM, KID,\nTO REAL COMPUTERS,\nTO YOURS.",
 				"face": "scary"
 			}
 		],
@@ -657,11 +657,11 @@
 			"face": "scary"
 		},
 		"prayed_all": {
-			"text": "IT IS GONE. SHE WILL\nNOTICE. SHE ALWAYS DOES.",
+			"text": "IT IS GONE, AND SHE WILL\nNOTICE, SHE ALWAYS DOES.",
 			"face": "surprised"
 		},
 		"offer_smell": {
-			"text": "YOU SMELL OF HER.\nTHAT ONE IS NOT MINE\nTO LIFT.",
+			"text": "YOU SMELL OF HER, BUT\nTHAT ONE IS NOT MINE\nTO LIFT.",
 			"face": "scary"
 		},
 		"ask_pray": {
@@ -674,7 +674,7 @@
 		},
 		"pray_none": [
 			{
-				"text": "I KNOW ONE PRAYER, KID,\nAND IT IS NOT THAT ONE.",
+				"text": "I KNOW VERY FEW PRAYERS,\nAND THAT IS NOT ONE.",
 				"face": "focus"
 			},
 			{
@@ -690,7 +690,7 @@
 		],
 		"hints_further": [
 			{
-				"text": "YOU HAVE NOT SEEN ENOUGH\nYET. GO FURTHER, THEN\nASK ME AGAIN.",
+				"text": "YOU HAVE NOT SEEN ENOUGH\nYET, SO GO FURTHER AND\nASK ME AGAIN.",
 				"face": "focus"
 			}
 		],
@@ -714,21 +714,21 @@
 		],
 		"seven_first": [
 			{
-				"text": "YOU OPENED THE LOCKS.\nI CAN SMELL THE PAPER.",
+				"text": "YOU OPENED THE LOCKS,\nI CAN SMELL THE PAPER.",
 				"face": "surprised"
 			},
 			{
-				"text": "SEVEN WORDS FIRST.\nTHEN COME BACK.",
+				"text": "SEVEN WORDS FIRST,\nTHEN COME BACK.",
 				"face": "focus"
 			},
 			{
-				"text": "WRITE THEM DOWN WHERE\nTHEY BELONG. THE EIGHTH\nIS NOT FOR ONE PERSON.",
+				"text": "WRITE THEM DOWN WHERE\nTHEY BELONG, THE EIGHTH\nIS NOT FOR ONE PERSON.",
 				"face": "talk"
 			}
 		],
 		"help": [
 			{
-				"text": "NO. TODAY\nI DO NOT SELL.",
+				"text": "NO, TODAY\nI DO NOT SELL.",
 				"face": "focus"
 			},
 			{
@@ -744,7 +744,7 @@
 				"face": "focus"
 			},
 			{
-				"text": "THE OTHER IS IN MY HEAD.\nI NEVER WROTE IT DOWN.\nYOU READ THINGS TO HER.",
+				"text": "THE OTHER IS IN MY HEAD,\nI NEVER WROTE IT DOWN,\nYOU READ THINGS TO HER.",
 				"face": "scary"
 			},
 			{
@@ -758,27 +758,27 @@
 		],
 		"turning": [
 			{
-				"text": "I AM TURNING.\nWATCH THE OTHER WINDOW.",
+				"text": "I AM TURNING,\nWATCH THE OTHER WINDOW.",
 				"face": "focus"
 			}
 		],
 		"held": [
 			{
-				"text": "GOOD. DO NOT LET GO.",
+				"text": "GOOD, DO NOT LET GO.",
 				"face": "talk"
 			},
 			{
-				"text": "YES. LIKE THAT.",
+				"text": "YES, LIKE THAT.",
 				"face": "focus"
 			}
 		],
 		"alone": [
 			{
-				"text": "THE WINDOW IS GONE.\nIT DOES NOT MATTER.",
+				"text": "THE WINDOW IS GONE,\nIT DOES NOT MATTER.",
 				"face": "surprised"
 			},
 			{
-				"text": "I WILL SAY IT OUT LOUD.\nLISTEN WELL.",
+				"text": "I WILL SAY IT OUT LOUD,\nSO LISTEN WELL.",
 				"face": "focus"
 			},
 			{
@@ -807,7 +807,7 @@
 			"face": "talk"
 		},
 		"glitched_item": {
-			"text": "IT IS NOT FOR SALE.\nI WILL NOT SAY WHAT IT\nDOES. NOT IN HERE.",
+			"text": "IT IS NOT FOR SALE, AND\nI WILL NOT SAY WHAT IT\nDOES. NOT IN HERE.",
 			"face": "talk"
 		},
 		"one_up": {
@@ -855,7 +855,7 @@
 			"face": "talk"
 		},
 		"outfit_reimu_black": {
-			"text": "BLACK, FOR REIMU. ONLY\nCLOTH, AND YES, I KNOW\nWHO IT LOOKS LIKE.",
+			"text": "BLACK, FOR REIMU. SHE\nHITS 20% HARDER, AND I\nKNOW WHO IT LOOKS LIKE.",
 			"face": "talk"
 		}
 	},

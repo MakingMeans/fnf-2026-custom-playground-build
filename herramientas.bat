@@ -19,6 +19,7 @@ echo.
 echo   VER COSAS
 echo    3  Escenas de Raymond, maldiciones, almas y su programa, una a una
 echo    4  Abrir directamente una cancion, un mundo o el editor de mundos
+echo   16  Friday Night Dustin': comparar sus canciones como estan ahora y como estaban antes
 echo.
 echo   TU AUDITORIA
 echo   12  La pagina de tus correcciones de canciones, y abrir la release
@@ -56,6 +57,7 @@ if "%PICK%"=="11" call "%BAT%clean.bat"
 if "%PICK%"=="13" start "Niveles de plataformas" cmd /c ""%BAT%niveles.bat""
 if "%PICK%"=="14" call "%BAT%plataformas.bat"
 if "%PICK%"=="15" call "%BAT%mapa.bat"
+if "%PICK%"=="16" call "%BAT%dustin-comparar.bat"
 if "%PICK%"=="12" start "Correcciones de canciones" cmd /c ""%BAT%canciones.bat" jugar"
 color
 title Herramientas

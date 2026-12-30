@@ -23,7 +23,7 @@ class SketchSheet
 	/** La tinta que repasa lo ya hecho, a menos de esto, no cuenta. */
 	static inline final BESIDE:Float = 4;
 	/** Las notas en que cambia lo que se dice (`drawing_grade` en data/game_lines.json; la primera frase, para la hoja en blanco). */
-	static final GRADES:Array<Float> = [60, 70, 80, 90, 97];
+	static final GRADES:Array<Float> = [50, 60, 70, 85, 97];
 	static inline final PAD_SPEED:Float = 460;
 	static inline final INK:FlxColor = 0xFF2B2F77;
 	/** Lo que la hoja ya trae dibujado. */
@@ -143,6 +143,12 @@ class SketchSheet
 		hint.text = backend.InputFormatter.withDodge('Press SPACE to hand it in early');
 		var image:String = drawn.image;
 		if (image != null) photo.loadGraphic(Paths.image(image));
+		for (spr in [title, hint, clock])
+		{
+			FlxTween.cancelTweensOf(spr);
+			spr.alpha = 0;
+			FlxTween.tween(spr, {alpha: 1}, 0.25);
+		}
 		for (spr in [paper, guide, ink, title, hint, clock]) spr.visible = true;
 		photo.visible = image != null;
 	}
@@ -154,7 +160,11 @@ class SketchSheet
 		scratch.stop();
 		arrow.visible = false;
 		hideMouse();
-		for (spr in [title, hint, clock]) spr.visible = false;
+		for (spr in [title, hint, clock])
+		{
+			FlxTween.cancelTweensOf(spr);
+			FlxTween.tween(spr, {alpha: 0}, 0.2, {onComplete: _ -> spr.visible = false});
+		}
 	}
 
 	/** Fuera de la vista. */

@@ -95,7 +95,8 @@ class Covers
 			var k:Float = c.time / c.life;
 			var show:Float = Math.min(1, Math.min(c.time / c.fade, (c.life - c.time) / c.fade));
 			c.spr.alpha = Math.max(0.001, c.alpha * show);
-			var size:Float = c.scale * (c.pop && c.time < c.fade ? FlxEase.backOut(c.time / c.fade) : 1);
+			var size:Float = c.scale;
+			if (c.pop) size *= c.time < c.fade ? FlxEase.backOut(c.time / c.fade) : 0.6 + 0.4 * Math.min(1, (c.life - c.time) / c.fade); // crece al salir y encoge al irse
 			c.spr.scale.set(size, size);
 			c.spr.angle += c.spin * elapsed;
 			c.spr.setPosition(c.x0 + (c.x1 - c.x0) * k - c.spr.width / 2, c.y0 + (c.y1 - c.y0) * k + Math.sin(c.time * 2.1) * c.sway - c.spr.height / 2);

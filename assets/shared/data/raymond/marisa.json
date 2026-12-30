@@ -64,7 +64,7 @@
 		],
 		[
 			"",
-			"N-not that I needed to. I just had a free night.",
+			"N-not that I needed to, I just had a free night.",
 			"",
 			"front"
 		]
@@ -72,13 +72,13 @@
 	"meet_after": [
 		[
 			"",
-			"Oh, it's you. The one who jumps on people.",
+			"Oh, it's you, the one who jumps on people.",
 			"",
 			"idle"
 		],
 		[
 			"",
-			"I ain't mad. I just remember every single one. Race ya, ze!",
+			"I ain't mad, I just remember every single one. Race ya, ze!",
 			"",
 			"point"
 		]
@@ -104,7 +104,7 @@
 		],
 		[
 			"",
-			"Tough luck. I saw it first, so I'm borrowing it.",
+			"Tough luck, I saw it first, so I'm borrowin' it.",
 			"",
 			"front"
 		],
@@ -128,10 +128,10 @@
 		]
 	],
 	"race_lost": [
-		"Oops. I won. GG EZ.",
+		"Oops, I won. GG EZ.",
 		"You're too slow! I even stopped to wait for you.",
 		"I'd say sorry, but nah.",
-		"Don't cry. Maybe you'll get another chance!",
+		"Don't cry, maybe you'll get another chance!",
 		"Good race! Well, mine was.",
 		"Were you looking at the scenery?"
 	],
@@ -150,13 +150,13 @@
 	"boss_start": [
 		[
 			"",
-			"Ya beat me at the castle. Ya beat me at the shrine.",
+			"Ya beat me at the castle, and ya beat me at the shrine.",
 			"",
 			"idle"
 		],
 		[
 			"",
-			"I ain't mad! I just wrote it down... and mentilized.",
+			"I ain't mad! I just wrote it down... and psyched myself up.",
 			"",
 			"front"
 		],
@@ -170,7 +170,7 @@
 	"boss_beaten": [
 		[
 			"",
-			"...Okay. That one was practice.",
+			"...Okay, that one was practice.",
 			"",
 			"burnt"
 		],
@@ -182,13 +182,13 @@
 		],
 		[
 			"",
-			"Best two outta three? Hey! Where are ya goin'?!"
+			"Best two outta three? Hey, where are ya goin'?!"
 		]
 	],
 	"remote_take": [
 		[
 			"",
-			"Hey, landlady! I borrowed your remote.",
+			"Hey, landlady! I borrowed your remote, ze!",
 			"",
 			"point"
 		]
@@ -204,7 +204,7 @@
 	"boss_start_score": [
 		[
 			"",
-			"{N} races, and I won {M}. I'm very proud of it!",
+			"{N} races, and I won {M}, and I'm very proud of it!",
 			"",
 			"front"
 		],
@@ -217,9 +217,9 @@
 	],
 	"boss_retry": [
 		"Back already? I didn't even finish my mushroom.",
-		"That's {N} for me. Want me to go easy? ...Too bad!",
+		"That's {N} for me, want me to go easy? ...Too bad!",
 		"Again? I ain't even warmed up!",
-		"Ya came back. I like that, but still gonna win."
+		"Ya came back, I like that, but I'm still gonna win."
 	],
 	"boss_got": [
 		"Gotcha!",
@@ -233,6 +233,6 @@
 	],
 	"boss_half": [
 		"Hey! Watch the hat!",
-		"Okay. No more holdin' back!"
+		"Okay, no more holdin' back!"
 	]
 }

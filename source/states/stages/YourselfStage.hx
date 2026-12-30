@@ -90,7 +90,7 @@ class YourselfStage extends SonicStage
 		// YourselfStage.onStepHit del exe: la camara de los dos, retocada en estos pasos
 		stepSpeed = function(step:Int):Float return step == 768 ? 1000000 : 1;
 		cueAt(768, function() customCameraZoom('OGZoom', 0.65));
-		cueAt(1344, function() bfCam.set(boyfriend.getMidpoint().x, 1250));
+		cueAt(1344, function() bfCam.set(boyfriend.getMidpoint().x + BF_HALF[0], 1250));
 		cueAt(1472, function() bfCam.set(2090, 1190));
 		cueAt(1984, function() dadCam.set(dad.getMidpoint().x, dad.getMidpoint().y));
 		cueAt(2048, function() dadCam.set(1350, 1150));

@@ -210,7 +210,7 @@ class TripleTroubleStage extends SonicStage
 		glitchValue = noteShake = 0;
 		filterState = 0;
 		shaderFilters = new Map();
-		rings = 0;
+		play.ownScore = rings = 0;
 		ringReset = 0;
 		ringHeld = swapped = false;
 		phantomDrop = phantomTime = 0;
@@ -662,7 +662,7 @@ class TripleTroubleStage extends SonicStage
 
 	function setRings(value:Int)
 	{
-		rings = Std.int(FlxMath.bound(value, 0, 99));
+		play.ownScore = rings = Std.int(FlxMath.bound(value, 0, 99)); // mision 'own': acabar con 30 anillos o mas (el usuario, 30/12/2026)
 		ringText.text = Std.string(rings);
 	}
 

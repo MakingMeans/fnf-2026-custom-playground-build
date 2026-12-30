@@ -96,7 +96,7 @@ class MechanicsNotice extends MusicBeatSubstate
 			for (spr in row) page.add(spr);
 			top += heights[i];
 		}
-		var key:FlxText = UndertaleUI.text(x, y + high - 52, WIDE - 40, controls.controllerMode ? InputFormatter.actionName('accept').toUpperCase() : 'ENTER', 0xFFFFEC50, RIGHT, 32);
+		var key:FlxText = UndertaleUI.text(x, y + high - 52, WIDE - 40, controls.controllerMode ? InputFormatter.actionName('accept').toUpperCase() : 'ENTER / SPACE', 0xFFFFEC50, RIGHT, 32);
 		page.add(key);
 	}
 
@@ -125,7 +125,7 @@ class MechanicsNotice extends MusicBeatSubstate
 		super.update(elapsed);
 		time += elapsed;
 		view.alpha = Math.min(1, view.alpha + elapsed * 6);
-		if (time < WAIT || !(FlxG.keys.justPressed.ENTER || controls.controllerMode && controls.ACCEPT || auto())) return;
+		if (time < WAIT || !(FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.SPACE || controls.controllerMode && controls.ACCEPT || auto())) return;
 		FlxG.sound.play(Paths.sound('cards/key_press'));
 		MechanicsGuide.learn(shown, song);
 		if (at < list.length) turn();

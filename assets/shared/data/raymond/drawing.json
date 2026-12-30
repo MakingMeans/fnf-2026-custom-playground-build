@@ -22,7 +22,7 @@
 		["marisad", "", "Ladies and gentlemen! Tonight's surprise... YOU, ze!", "", "lift"]
 	],
 	"raymond_in": [
-		["raymond", "", "I'll admit it. This is a good plan.", "", "front"],
+		["raymond", "", "I'll admit it, this is a good plan.", "", "front"],
 		["marisad", "", "Did ya hear that?! She said GOOD!", "", "wave"],
 		["raymond", "", "Don't get used to it.", "", "idle"]
 	],
@@ -34,14 +34,14 @@
 	],
 	"buggy_known": [
 		["raymond", "", "You remember Buggy, right? He remembers you and wants to play with you again.", "", "front"],
-		["marisad", "", "He's gonna suck you STAR POWER dry!"],
+		["marisad", "", "He's gonna suck your STAR POWER dry!"],
 		["raymond", "", "Don't phrase it like that..."]
 	],
 	"cup": [
 		["marisad", "", "The capsule's just the cup, ze!", "", "point"]
 	],
 	"why": [
-		["raymond", "", "We made a list. First of all, she can't outrun you.", "", "idle"]
+		["raymond", "", "We made a list, and first of all, she can't outrun you.", "", "idle"]
 	],
 	"race_one": [
 		["marisad", "", "I-I let ya win!", "", "fall"]
@@ -58,10 +58,10 @@
 		["marisad", "", "I can draw, ze!", "", "lift"],
 		["raymond", "", "..."],
 		["raymond", "", "Yeah she can draw.", "", "front"],
-		["marisad", "", "I just never finish 'em. I get bored at the red parts.", "", "front"]
+		["marisad", "", "I just never finish 'em, I get bored at the red parts.", "", "front"]
 	],
 	"rules": [
-		["raymond", "", "Finish her drawings, I think are like thirty-eight of them.", "", "front"],
+		["raymond", "", "Finish her drawings, I think there are like thirty-eight of them.", "", "front"],
 		["raymond", "", "Anything under ninety percent, and Buggy takes a sip of your STAR POWER.", "", "idle"],
 		["raymond", "", "Let's see what you are without your stars.", "creepy", "front"]
 	],
@@ -84,7 +84,7 @@
 		["raymond", "", "You're just sitting down, doing nothing...", "", "idle"]
 	],
 	"act_4": [
-		["marisad", "", "Final act! I saved my best one for the end.", "", "lift"],
+		["marisad", "", "Final act! And I saved my best one for the end.", "", "lift"],
 		["raymond", "", "Please don't say the angry TERRARIAN grandmother.", "", "back"],
 		["marisad", "", "THE ANGRY TERRARIAN GRANDMOTHER, ze!", "", "lift"]
 	],

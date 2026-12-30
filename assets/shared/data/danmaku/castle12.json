@@ -29,24 +29,24 @@
 		"reimu": [
 			{"who": "boss", "face": "neutral", "text": "Did you knock? I may have slept through a decade."},
 			{"who": "player", "face": "neutral", "text": "The sky was open."},
-			{"who": "boss", "face": "happy", "text": "It always is. We keep meaning to have it fixed."},
+			{"who": "boss", "face": "happy", "text": "It always is, we keep meaning to have it fixed."},
 			{"who": "player", "face": "confused", "text": "Where are the stars?"},
-			{"who": "boss", "face": "confident", "text": "Put away. They were making the night look its age."},
-			{"who": "player", "face": "angry", "text": "Put them back. Some of us get up tomorrow."},
+			{"who": "boss", "face": "confident", "text": "Put away, they were making the night look its age."},
+			{"who": "player", "face": "angry", "text": "Put them back, some of us get up tomorrow."},
 			{"who": "boss", "face": "neutral", "text": "Tomorrow. Everyone speaks so highly of it."},
 			{"who": "player", "face": "determined", "text": "I'll introduce you."},
 			{"who": "boss", "face": "determined", "text": "Very well. Five gifts, and I will allow a sunrise."}
 		],
 		"marisa": [
 			{"who": "boss", "face": "confident", "text": "Kneel, state your name, and present your treasure."},
-			{"who": "player", "face": "happy", "text": "Marisa. I'm here to pick some up, actually."},
+			{"who": "player", "face": "happy", "text": "Marisa, and I'm here to pick some up, actually."},
 			{"who": "boss", "face": "confused", "text": "That is the wrong way around."},
 			{"who": "player", "face": "confident", "text": "Works for me every time, ze."},
 			{"who": "boss", "face": "neutral", "text": "Five princes failed to bring what I asked for."},
 			{"who": "player", "face": "confused", "text": "Ever try askin' for somethin' normal? Like soup?"},
 			{"who": "boss", "face": "surprised", "text": "...In a thousand years, no one has suggested soup."},
-			{"who": "player", "face": "happy", "text": "See? Free advice. That'll be one jewel."},
-			{"who": "boss", "face": "determined", "text": "Take it, then. It is the one heading for your forehead."}
+			{"who": "player", "face": "happy", "text": "See? Free advice, that'll be one jewel."},
+			{"who": "boss", "face": "determined", "text": "Take it, then, it is the one heading for your forehead."}
 		]
 	},
 	"win": {
@@ -64,11 +64,11 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 420, "time": 32, "drift": 50, "every": 3.8, "moveAt": 1.8, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH12_JEWELS", "SH12_SPLINTERS"]},
-		{"bar": 0, "name": "Impossible Request \"Bamboo, but Upside Down\"", "hp": 460, "time": 40, "drift": 30, "every": 4.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3}, "patterns": ["SH12_GROVE_A", "SH12_GROVE_B", "SH12_MOON", "SH12_GOLD"]},
+		{"bar": 0, "hp": 420, "time": 42, "drift": 50, "every": 3.8, "moveAt": 1.8, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH12_JEWELS", "SH12_SPLINTERS"]},
+		{"bar": 0, "name": "Impossible Request \"Bamboo, but Upside Down\"", "hp": 460, "time": 50, "drift": 30, "every": 4.2, "moveAt": 2.0, "keep": true, "drops": {"point": 3}, "patterns": ["SH12_GROVE_A", "SH12_GROVE_B", "SH12_MOON", "SH12_GOLD"]},
 		{"bar": 1, "hp": 420, "time": 32, "drift": 44, "every": 2.6, "moveAt": 1.3, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH12_TRADE_A", "SH12_TRADE_B", "SH12_GOLD"]},
-		{"bar": 1, "name": "Impossible Request \"Five Gifts and One Refund\"", "hp": 500, "time": 45, "move": "stops", "stops": [[128, 56], [92, 56], [128, 56], [164, 56], [128, 56]], "every": 3.0, "moveTime": 0.6, "cycle": [["SH12_GIFT_FIRE"], ["SH12_GIFT_DRAGON"], ["SH12_GIFT_BOWL"], ["SH12_GIFT_SHELL"], ["SH12_GIFT_BRANCH"]], "cycleTime": 3.0, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["SH12_GIFT_FIRE", "SH12_GIFT_DRAGON", "SH12_GIFT_BOWL", "SH12_GIFT_SHELL", "SH12_GIFT_BRANCH"]},
+		{"bar": 1, "name": "Impossible Request \"Five Gifts and One Refund\"", "hp": 500, "time": 60, "move": "stops", "stops": [[128, 56], [92, 56], [128, 56], [164, 56], [128, 56]], "every": 3.0, "moveTime": 0.6, "cycle": [["SH12_GIFT_FIRE"], ["SH12_GIFT_DRAGON"], ["SH12_GIFT_BOWL"], ["SH12_GIFT_SHELL"], ["SH12_GIFT_BRANCH"]], "cycleTime": 3.0, "drops": {"point": 3, "life": 1, "bomb": 1}, "patterns": ["SH12_GIFT_FIRE", "SH12_GIFT_DRAGON", "SH12_GIFT_BOWL", "SH12_GIFT_SHELL", "SH12_GIFT_BRANCH"]},
 		{"bar": 2, "name": "Impossible Request \"One Moon, Slightly Used\"", "hp": 440, "time": 34, "drift": 40, "every": 3.6, "moveAt": 1.8, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH12_PHASES", "SH12_USED"]},
-		{"bar": 3, "name": "Eternal Sign \"One More Minute of Moonlight\"", "hp": 580, "time": 55, "at": [128, 72], "last": true, "music": "danmaku/castle12_last", "musicTitle": "Voyage 1970 (Touhou 8: Imperishable Night)", "drops": {"point": 6}, "patterns": ["SH12_ETERNAL", "SH12_MINUTES", "SH12_SECOND_HAND"]}
+		{"bar": 3, "name": "Eternal Sign \"One More Minute of Moonlight\"", "hp": 580, "time": 56, "at": [128, 72], "last": true, "music": "danmaku/castle12_last", "musicTitle": "Voyage 1970 (Touhou 8: Imperishable Night)", "drops": {"point": 6}, "patterns": ["SH12_ETERNAL", "SH12_MINUTES", "SH12_SECOND_HAND"]}
 	]
 }

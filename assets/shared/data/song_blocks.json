@@ -570,18 +570,6 @@
 			"color": "brown"
 		}
 	],
-	"miles-de-likes": [
-		{
-			"time": 22500.0,
-			"lane": 2,
-			"color": "green"
-		},
-		{
-			"time": 268214.3,
-			"lane": 2,
-			"color": "green"
-		}
-	],
 	"hito-mania": [
 		{
 			"time": 50066.7,
@@ -1034,18 +1022,6 @@
 			"color": "red"
 		}
 	],
-	"demise": [
-		{
-			"time": 65447.3,
-			"lane": 1,
-			"color": "purple"
-		},
-		{
-			"time": 147158.0,
-			"lane": 3,
-			"color": "purple"
-		}
-	],
 	"triple-trouble": [
 		{
 			"time": 178304.8,
@@ -1085,14 +1061,14 @@
 			"color": "red"
 		},
 		{
-			"time": 564729.5,
-			"lane": 2,
-			"color": "blue"
-		},
-		{
 			"time": 590036.3,
 			"lane": 2,
 			"color": "purple"
+		},
+		{
+			"time": 592428.9,
+			"lane": 0,
+			"color": "blue"
 		}
 	],
 	"su-vecindad": [

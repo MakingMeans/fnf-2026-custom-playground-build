@@ -88,8 +88,10 @@ class SplitDanceStage extends VocaloidVideoStage
 		{
 			var beat:Float = step / 4;
 			var size:Float = 1 + 0.18 * Math.pow(1 - (beat - Math.floor(beat)), 3);
+			var age:Float = Conductor.stepCrochet * 12 / 1000 - warnTime;
+			size *= objects.SoftShow.pop(Math.min(1, age / 0.2));
 			warning.scale.set(size, size);
-			warning.alpha = Math.min(1, warnTime * 5);
+			warning.alpha = Math.min(1, Math.min(age / 0.12, warnTime * 5));
 		}
 	}
 

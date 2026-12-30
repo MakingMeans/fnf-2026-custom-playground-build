@@ -308,6 +308,11 @@ class HakureiStage extends CodenameStage
 		itemLife = new backend.ItemLife(69, 535);
 		play.healthGain /= 1 + backend.Items.OIL_GAIN * backend.Items.count(backend.Items.OIL);
 		play.itemHealRate = 0;
+		play.cutCounter = function() // las estrellas enteras; sin tocarla si ya esta muriendo
+		{
+			var stars:Int = Math.round(play.health / 2 * HakureiHUD.MAX_STARS);
+			if (play.health > DYING && stars > 1) play.health = Math.ceil(stars / 2) * 2 / HakureiHUD.MAX_STARS;
+		};
 		play.itemRevive = function()
 		{
 			play.health = 1;

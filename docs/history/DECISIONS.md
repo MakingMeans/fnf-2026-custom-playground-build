@@ -763,3 +763,24 @@ Las filas anteriores a la de «Números y nombres definitivos» usan los número
 | Las estatuas de W13 y W14, en los sitios que marcó él, sin pedestal | 30/12/2026 |
 | World Is Mine sale del mapa y se abre con NUMBER ONE; en su nodo, Ochame Kinou | 30/12/2026 |
 | En la historia, el candado de Alex solo deja pasar a quien juega; Raymond quiere a MariSAD aunque no lo admita; a Raymond le gusta Touhou, y por eso hay danmakus | 30/12/2026 |
+| Dibujos: 85 % o más no quita estrellas; de 70 a 85, 10; de 60 a 70, 20; de 50 a 60, 30; menos de 50, 50 | 30/12/2026 |
+| El Plan C se gana en Suffering Siblings y la Diplopia, en Cornered | 30/12/2026 |
+| Demise: menos de 18 fallos, más del 90 % y sin flechas de bloque. Triple Trouble: menos de 50 fallos y acabar con 30 anillos o más | 30/12/2026 |
+| Entrar en Unbeatable con una maldición acaba como en Broken Reality | 30/12/2026 |
+| Al final, un key item solo vale si su dueño lo ha visto: hay que haber conocido a los cuatro vendedores | 30/12/2026 |
+| Quitar una maldición con una ofrenda depende de la rareza del objeto: lo legendario, siempre (cambia lo de «los únicos nunca fallan») | 30/12/2026 |
+| Nada aparece ni desaparece de golpe: todo lo que sale en una canción lleva transición al entrar y al salir | 30/12/2026 |
+| Unbeatable pide un combo de 1000, no menos de 120 fallos; Perseverance, 85 % | 30/12/2026 |
+| Miles de Likes, sin bloques verdes | 30/12/2026 |
+| En el último minuto de Unbeatable Raymond habla y pone las mecánicas, con frases distintas al repetir | 30/12/2026 |
+| Lo que se escribe del código en el juego sale también en el exe, y esta vez carga de verdad | 30/12/2026 |
+| Freeplay: cada canción en el grupo de su mod de verdad, aunque sea el único (cambia lo de «Extras» del 18/12) | 30/12/2026 |
+| Hito Mania, Abandoned y Dictator, listas. Abandoned, menos de 10 fallos; Dictator, full combo; SteamUnlocked, 8 | 30/12/2026 |
+| Los trajes del danmaku sirven para algo: vida, daño o tiempo para la bomba. Los de siempre no cambian | 30/12/2026 |
+| Primero el aviso de las mecánicas y después el vídeo de entrada | 30/12/2026 |
+| Las diez de Friday Night Dustin' van con la velocidad de su mod, y se guarda la de antes para que las compare en 2027 (`tools/bat/dustin-comparar.bat`) | 30/12/2026 |
+| Sus frases también se pueden retocar para quitar puntos, avisándole de cuáles | 30/12/2026 |
+| Los avisos de mecánicas, también con ESPACIO | 30/12/2026 |
+| Danmaku: morir y reaparecer exactamente como en Touhou 11 | 30/12/2026 |
+| Las dos Ievan Polkka y Too Slow, listas (6, 3 y 5); Prey, 8. Too Slow, fallar 3 estáticas o menos | 30/12/2026 |
+| La lasaña mala de Cataclysm, sin ojos; todas las teclas del medio, con el anillo | 30/12/2026 |

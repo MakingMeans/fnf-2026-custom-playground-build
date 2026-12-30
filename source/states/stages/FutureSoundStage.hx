@@ -52,6 +52,9 @@ class FutureSoundStage extends ProjectFunkinStage
 		play.healthBar.alpha = play.iconP1.alpha = play.iconP2.alpha = 0;
 		play.scoreTxt.size = 27;
 		play.scoreTxt.y -= 25;
+		// donde estara al empezar; sin GF, Psych la dejaba en el (0, 0), muy arriba (el usuario, 30/12/2026)
+		moveCamera(false);
+		camGame.snapToTarget();
 	}
 
 	override function startSong() moveCamera(false);

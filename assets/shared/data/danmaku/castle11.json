@@ -32,26 +32,26 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "happy", "text": "Welcome, welcome. Mind the last step. It isn't there."},
+			{"who": "boss", "face": "happy", "text": "Welcome, welcome, mind the last step, it isn't there."},
 			{"who": "player", "face": "neutral", "text": "I noticed. I fly."},
-			{"who": "boss", "face": "neutral", "text": "How sensible. Most guests only learn to afterwards."},
+			{"who": "boss", "face": "neutral", "text": "How sensible, most guests only learn to afterwards."},
 			{"who": "player", "face": "worried", "text": "After what?"},
 			{"who": "boss", "face": "happy", "text": "After dinner, of course."},
 			{"who": "player", "face": "confused", "text": "Why are there petals in the snow?"},
-			{"who": "boss", "face": "confident", "text": "An old tree is dreaming. I came up to listen."},
-			{"who": "player", "face": "determined", "text": "Wake it up. People down there are freezing."},
+			{"who": "boss", "face": "confident", "text": "An old tree is dreaming, so I came up to listen."},
+			{"who": "player", "face": "determined", "text": "Wake it up, people down there are freezing."},
 			{"who": "boss", "face": "neutral", "text": "If it woke, dear, they would stop feeling the cold."}
 		],
 		"marisa": [
 			{"who": "boss", "face": "happy", "text": "Is that a mushroom in your hat, or a snack?"},
-			{"who": "player", "face": "confident", "text": "Mushroom. It ain't for eatin', ze."},
-			{"who": "boss", "face": "worried", "text": "Everything is for eating. Some things only once."},
+			{"who": "player", "face": "confident", "text": "Mushroom, and it ain't for eatin', ze."},
+			{"who": "boss", "face": "worried", "text": "Everything is for eating, some things only once."},
 			{"who": "player", "face": "surprised", "text": "You'd die!"},
 			{"who": "boss", "face": "neutral", "text": "I would have to get in line behind myself."},
 			{"who": "player", "face": "confused", "text": "I never know if you're jokin'."},
-			{"who": "boss", "face": "confident", "text": "Neither do the petals. They fall where I laugh."},
-			{"who": "player", "face": "determined", "text": "Then laugh this way. I brought a broom!"},
-			{"who": "boss", "face": "happy", "text": "Oh, good. Someone should sweep up when we finish."}
+			{"who": "boss", "face": "confident", "text": "Neither do the petals, they fall where I laugh."},
+			{"who": "player", "face": "determined", "text": "Then laugh this way, I brought a broom!"},
+			{"who": "boss", "face": "happy", "text": "Oh, good, someone should sweep up when we finish."}
 		]
 	},
 	"win": {
@@ -70,10 +70,10 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 390, "time": 32, "drift": 50, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH11_BUTTERFLIES", "SH11_SOULS", "SH11_INCENSE"]},
+		{"bar": 0, "hp": 310, "time": 90, "drift": 50, "every": 3.0, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4}, "patterns": ["SH11_BUTTERFLIES", "SH11_SOULS", "SH11_INCENSE"]},
 		{"bar": 0, "name": "Soul Sign \"An Evening Walk, One Way\"", "hp": 430, "time": 40, "drift": 40, "every": 5.6, "moveAt": 2.4, "keep": true, "drops": {"point": 3}, "patterns": ["SH11_STROLL", "SH11_ESCORT"]},
-		{"bar": 1, "hp": 400, "time": 32, "drift": 46, "every": 2.72, "moveAt": 1.8, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH11_WALTZ", "SH11_SLEEVE"]},
-		{"bar": 1, "name": "Blossom Sign \"The Tree That Blooms for Nobody\"", "hp": 540, "time": 48, "drift": 36, "every": 5.58, "moveAt": 1.7, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH11_CHERRY", "SH11_FALLING", "SH11_LAST_GUESTS"]},
+		{"bar": 1, "hp": 400, "time": 36, "drift": 46, "every": 2.72, "moveAt": 1.8, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH11_WALTZ", "SH11_SLEEVE"]},
+		{"bar": 1, "name": "Blossom Sign \"The Tree That Blooms for Nobody\"", "hp": 540, "time": 64, "drift": 36, "every": 5.58, "moveAt": 1.7, "keep": true, "drops": {"point": 6, "life": 1}, "patterns": ["SH11_CHERRY", "SH11_FALLING", "SH11_LAST_GUESTS"]},
 		{"bar": 2, "name": "Butterfly Sign \"Paper Lanterns Downstream\"", "hp": 410, "time": 34, "drift": 40, "every": 3.6, "moveAt": 2.6, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH11_LANTERNS", "SH11_MOTHS"]},
 		{"bar": 3, "name": "Farewell Sign \"Stay Until the Last Petal\"", "hp": 100, "time": 34, "at": [128, 76], "survive": true, "cycle": [["SH11_STAY"], ["SH11_STAY", "SH11_REMEMBER"], ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]], "cycleTime": [9.0, 12.0, 14.0], "drops": {"point": 8}, "patterns": ["SH11_STAY", "SH11_REMEMBER", "SH11_GOODBYE"]}
 	]

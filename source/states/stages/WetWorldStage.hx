@@ -529,6 +529,17 @@ class WetWorldStage extends MarioStage
 		FlxG.sound.play(Paths.sound(IMAGES + 'waterswitch'));
 	}
 
+	/** El rival quita vida al cantar (el usuario, 30/12/2026), sin matar por si solo: de quien ahoga ya se encarga el agua. Lo paran la carta y el bloque azules. */
+	static inline final DRAIN:Float = 0.015;
+	static inline final DRAIN_FLOOR:Float = 0.4;
+
+	override function opponentNoteHit(note:Note)
+	{
+		super.opponentNoteHit(note);
+		if (note.isSustainNote || play.isDead || play.endingSong) return;
+		if (play.health - DRAIN >= DRAIN_FLOOR || play.blockOn('blue')) play.drainHealth(DRAIN);
+	}
+
 	/** Una Water Note que se escapa. El agua es el contador de esta cancion (24/12/2026): con la carta amarilla, la mitad la bajan igual. */
 	override function noteMiss(note:Note)
 	{

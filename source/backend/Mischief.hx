@@ -307,7 +307,7 @@ class Mischief
 		var liveName:String = Path.withoutDirectory(live.replace('\\', '/'));
 		var out:Array<String> = [
 			'@echo off',
-			'rem FNF 2026 Playground: puts your PC back the way it was. Safe to run at any time, as many times as you want.',
+			'rem ' + Raymond.TITLE + ': puts your PC back the way it was. Safe to run at any time, as many times as you want.',
 			'setlocal',
 			'title Undo everything',
 			'echo Putting everything back...',

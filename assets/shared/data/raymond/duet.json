@@ -1,8 +1,8 @@
 {
 	"boss_watch": [
-		["raymond", "", "Don't mind me. I'm not stopping anyone today.", "", "front"],
+		["raymond", "", "Don't mind me, I'm not stopping anyone today.", "", "front"],
 		["marisad", "", "Landlady! Ya came to watch me win!", "", "point"],
-		["raymond", "", "I came to see what breaks first. You, or the wall.", "", "idle"]
+		["raymond", "", "I came to see what breaks first, you or the wall.", "", "idle"]
 	],
 	"boss_after": [
 		["raymond", "", "So the new laser works.", "", "front"],
@@ -18,10 +18,10 @@
 	],
 	"race_again": [
 		["marisad", "", "Watch this, landlady! I practiced the corners!", "", "point"],
-		["raymond", "", "It's a hallway. There are no corners."]
+		["raymond", "", "It's a hallway, there are no corners."]
 	],
 	"race_gloat": [
-		["raymond", "", "Stop bragging. You started before the music."],
+		["raymond", "", "Stop bragging, you started before the music."],
 		["marisad", "", "That's called strategy, ze!"]
 	],
 	"fight_spark": [
@@ -33,7 +33,7 @@
 		[["raymond", "", "I never taught you that one."], ["marisad", "", "I borrowed it from a game!"]]
 	],
 	"fight_food": [
-		[["raymond", "", "Eat. You look terrible."], ["marisad", "", "Thanks, honey!"], ["raymond", "", "Never call me that."]],
+		[["raymond", "", "Eat, you look terrible."], ["marisad", "", "Thanks, honey!"], ["raymond", "", "Never call me that."]],
 		[["raymond", "", "That's coming out of your allowance."], ["marisad", "", "I get an allowance?!"]]
 	],
 	"fight_stars": [
@@ -50,12 +50,12 @@
 		[["raymond", "", "You're losing to someone who only jumps."], ["marisad", "", "I'm warmin' up!"]]
 	],
 	"fight_got": [
-		[["marisad", "", "Did ya see that, landlady?!"], ["raymond", "", "Don't wave at me. Fight."]],
+		[["marisad", "", "Did ya see that, landlady?!"], ["raymond", "", "Don't wave at me, fight."]],
 		[["marisad", "", "That's one for beating me!"], ["raymond", "", "Didn't know you were THAT resentful..."]]
 	],
 	"fight_retry": [
 		[["raymond", "", "Back again? She was getting bored."], ["marisad", "", "Was not!"]],
-		[["marisad", "", "One more time, landlady!"], ["raymond", "", "Take your time. I brought snacks."]]
+		[["marisad", "", "One more time, landlady!"], ["raymond", "", "Take your time, I brought snacks."]]
 	],
 	"fight_final": [
 		[["marisad", "", "This is it! Full power, ze!"], ["raymond", "", "That one isn't finished."], ["marisad", "", "It's FINE!"]]

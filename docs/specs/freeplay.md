@@ -16,7 +16,8 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | `source/objects/MusicPlayer.hx` | El panel de «escuchando» (ESPACIO), abajo de la tabla |
 | `assets/shared/data/freeplay.json` | Grupos, su orden y los datos de cada canción (lo genera `tools/song_difficulty.py`) |
 | `assets/shared/images/freeplay/covers/<grupo>.png` | Portada de cada mod (400×400): logo oficial sobre arte del mod, o su álbum |
-| `assets/shared/images/freeplay/covers/extras/<mod>.png` | Portadas sueltas de los mods de Extras (aún sin usar) |
+| `tools/freeplay_mod_covers.py` | Portada de los mods que no traen ninguna: el dibujo de su canción y su nombre debajo (30/12/2026) |
+| `assets/shared/images/freeplay/covers/extras/<mod>.png` | De donde salen las de Hex, QT, Akage, Hakurei II, OEEA, Ghost Train y Atrocity (copiadas a `covers/<grupo>.png`) |
 | `assets/shared/images/freeplay/songs/<id>.png` | Portada de cada canción (300×300): arte oficial o captura de su escenario, siempre llenando el cuadro entero |
 | `assets/shared/images/freeplay/ui/locked.png` | La portada «?» de lo cerrado (`covers/stacks239` de Hakurei II) |
 | `assets/base_game/shared/shaders/hakurei-menu.frag` | El fondo de Hakurei II (luna, niebla, pétalos), sin cambios |
@@ -38,7 +39,7 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 ```
 
 - `groups`: en el orden del carrusel. `id` = nombre de su portada; `songs` = ids de canción (`Paths.formatToSongPath`).
-- Una canción de las semanas que no esté en ningún grupo ni en `hidden` va a `extras` (así no se pierde una nueva).
+- Una canción de las semanas que no esté en ningún grupo ni en `hidden` va a un grupo «Extras» que sale solo entonces (así no se pierde una nueva).
 - `songs.<id>`: `difficulty` 1-10 (0 o sin poner = sin estrellas), `length` en segundos (con la dificultad, también da la EXP del mapa,
   `SongRewards.firstXP`), `mechanics` (en inglés, lo ve el jugador) y `mod` (el mod de origen, el «from» del panel).
 - Sin `freeplay.json`, un grupo por semana (su `storyName`).
@@ -48,9 +49,9 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 
 - **Dentro de una colección**, el orden de su mod de origen: su lista de semanas, su Freeplay o su menú de historia. Un remix va siempre pegado a la canción de la que sale.
 - **Las colecciones**, por lo lejos que está del primer nodo de W1 la primera de sus canciones que se encuentra: cuántos niveles hay que pasar para llegar (el grafo de `tools/world_graph.py`) y, a igualdad, los pasos andando.
-  Evil B01-K1LL3R va la primera, porque TR-BK se juega con Raymond antes que el mapa. Extras cierra siempre, y sus mods van por la misma regla.
+  Evil B01-K1LL3R va la primera, porque TR-BK se juega con Raymond antes que el mapa.
 - El orden de cada colección está escrito en `GROUPS` de `tools/song_difficulty.py`; el de las colecciones se calcula solo. Tras mover canciones de nodo: `python tools/song_difficulty.py --orden` (solo cambia el orden, ni dificultades ni datos).
-- Hit Single va por carpetas, que su mod no trae una lista. Ievan Polkka BF Mix sigue en Extras, así que no está pegado a Ievan Polkka.
+- Hit Single va por carpetas, que su mod no trae una lista.
 
 ## Comportamiento
 
@@ -78,8 +79,7 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 
 - Solo salen abiertas las canciones de niveles ya superados, o abiertos en un mundo al que ya se ha llegado (un nodo que empieza abierto no basta: 23/12/2026), y los remixes cuya normal ya se ha superado (`OverworldData.lockedSongs()`) y las de códigos
   conseguidos (`CodesState.lockedCodeSongs()`); las demás cuentan en el total y se ven como «? ? ?» (decisión del 18/12).
-- Extras = los mods de una y dos canciones (decisión del 18/12; FNF 2024 Copy-Paste, con cinco, ya tiene su grupo); Markov va con Doki Doki Takeover. También están ahí, por decisión
-  suya, Laughing Fit e Ievan Polkka BF Mix, las dos del pack Vocaloid en el concierto de Project Funkin.
+- **Un grupo por cada mod de verdad, aunque sea de una canción** (él, 30/12/2026; cambia lo del 18/12): fuera «FNF 2024 Copy-Paste», que era una recopilación sin créditos, y «Extras». Son 39. De dónde sale cada canción, en `docs/CREDITS.md`; Night of Nights (Classic) y Laughing Fit son probables, no seguras. Markov va con Doki Doki Takeover e Ievan Polkka BF Mix con Ievan Polkka.
 - Las portadas de canción llenan el cuadro: ni franjas desenfocadas ni márgenes (pedido el 18/12).
 - La letra no junta las repetidas (EE, OO...): `Airnt.otf` se hace con `build_menu_font.py`, no se copia del mod.
 - MusicPlayer usa `songs`, `curSelected` y `holdTime` del estado: si se renombran, cambiarlo también allí.
@@ -110,3 +110,4 @@ mecánicas. Arriba, cuántas canciones hay desbloqueadas de cuántas. Lo aún ce
 | 21/12/2026 | Eligió «el rival de la partida» para las siete que quedaban: Test (con el BF pixel rival, que se había borrado con el juego base y vuelve: `bf-pixel-opponent`, `bfPixel`, su icono), Atrocity (`ah`) y Termination (`singUP`) desde su atlas, Future Sound con Miku (su rival es invisible), World of Chaos entera (`zoom`) y las dos Glitcher más claras, enteras y con un halo celeste (`brillo`, `halo`, `luz`; la 2026 con otra pose) |
 | 23/12/2026 | Las canciones de los nodos que empiezan abiertos en su mundo ya no salen abiertas sin haber llegado a él |
 | 24/12/2026 | Canciones en el orden de su mod, remixes pegados y colecciones por lo pronto que se llega a su primera canción |
+| 30/12/2026 | Un grupo por cada mod de verdad: diecisiete grupos nuevos con su portada, y fuera FNF 2024 Copy-Paste y Extras |

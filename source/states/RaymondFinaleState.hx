@@ -1,5 +1,6 @@
 package states;
 
+import backend.GameLines;
 import backend.Items;
 import backend.Raymond;
 import backend.RaymondFinale;
@@ -24,18 +25,19 @@ import objects.UndertaleUI;
  *   'cursed'    llegar a Broken Reality con una maldicion: le toma el alma. La primera vez, 'ending5'; despues, vuelta al mapa
  *   'ending4', 'ending5'   los dos finales malos secretos (perder contra Buggy, y el de la maldicion)
  *   'bow'       lo que se ve tras Daisuki, antes de los creditos
+ *   'friends'   lo ultimo del final bueno, tras los creditos: MariSAD y Buggy
  * **Los finales son como la intro de Undertale** (el usuario, 25/12/2026): vinetas de pocos colores, con una frase o varias cada una (28/12/2026), lo que ella dice debajo y, con la
  * ultima, el rotulo del final. Desde el 26/12/2026, las vinetas son las suyas de Gemini (images/raymond/vignettes); las de antes, en images/raymond/endings.
  */
 class RaymondFinaleState extends RaymondState
 {
 	public static final SCENES:Array<String> = ['survive', 'survived', 'code', 'battle', 'song', 'talk', 'ending1', 'ending2', 'ending3', 'good', 'daisuki',
-		'cursed', 'ending4', 'ending5', 'bow'];
+		'cursed', 'cursed_last', 'ending4', 'ending5', 'bow', 'friends'];
 
 	static inline final CODE_LENGTH:Int = 32;
 	static inline final PANEL_X:Int = 222;
 	static inline final PANEL_Y:Int = 318;
-	static final BUTTONS:Array<{name:String, x:Int, width:Int}> = [{name: 'PASTE', x: 286, width: 180}, {name: 'CLEAR', x: 498, width: 180}, {name: 'SHUT DOWN', x: 710, width: 284}];
+	static final BUTTONS:Array<{name:String, x:Int, width:Int}> = [{name: 'PASTE', x: 280, width: 180}, {name: 'CLEAR', x: 506, width: 180}, {name: 'SHUT DOWN', x: 732, width: 284}];
 
 	override function boxFrame():Array<Int>
 		return scene == 'code' ? [560, 140] : super.boxFrame();
@@ -47,13 +49,14 @@ class RaymondFinaleState extends RaymondState
 		{
 			case 'survive': lightsOn(resume(survive));
 			case 'survived': lightsOn(survived);
-			case 'cursed': lightsOn(cursed);
+			case 'cursed' | 'cursed_last': lightsOn(cursed);
 			case 'code': lightsOn(resume(code));
 			case 'battle': lightsOn(resume(say.bind('battle_again', lastBattle)));
 			case 'song': lightsOn(resume(herSong));
 			case 'talk': lastTalk();
 			case 'daisuki': playLast(RaymondFinale.LAST_SONG);
 			case 'bow': bow();
+			case 'friends': friends();
 			default: ending(scene);
 		}
 	}
@@ -73,6 +76,8 @@ class RaymondFinaleState extends RaymondState
 	override function openMusic()
 	{
 		if (scene == 'song' || scene == 'survived') theme('before_song');
+		else if (scene == 'survive' || scene == 'cursed') theme('after_reality'); // tras Broken Reality y tras Unbeatable, cada una la suya (el usuario, 30/12/2026)
+		else if (scene == 'code' || scene == 'cursed_last' || scene == 'battle') theme('after_unbeatable');
 		else super.openMusic();
 	}
 
@@ -127,7 +132,7 @@ class RaymondFinaleState extends RaymondState
 	function cursed()
 	{
 		var again:Bool = RaymondFinale.seen(5) > 0;
-		say(again ? 'cursed_again' : 'cursed', function()
+		say(again ? '${scene}_again' : scene, function()
 		{
 			dialogue.visible = false;
 			stopMusic(0.5);
@@ -180,7 +185,7 @@ class RaymondFinaleState extends RaymondState
 		say(intro, function()
 		{
 			dialogue.visible = false;
-			FlxTween.num(herY, -92, 0.45, {ease: FlxEase.quadInOut, onComplete: function(_) // sube para dejar sitio al cuadro
+			FlxTween.num(herY, -66, 0.45, {ease: FlxEase.quadInOut, onComplete: function(_) // sube para dejar sitio al cuadro
 			{
 				openPanel();
 				dialogue.visible = tremble = true;
@@ -188,6 +193,7 @@ class RaymondFinaleState extends RaymondState
 				// su programa, por la pagina de apagarla (el usuario, 25/12/2026): el codigo se puede escribir en ella o aqui, y se ve en los dos sitios
 				backend.OfferingBox.open('shop#shutdown');
 				backend.OfferingBox.hold(); // mientras espera el codigo, no se cierra
+				backend.OfferingBox.send('dock'); // a un lado, que se vean los dos, y el teclado se queda en el juego (el usuario, 30/12/2026)
 				backend.OfferingBox.send('code_on');
 				say('code_ask', waitCode);
 			}}, value -> herY = value);
@@ -201,14 +207,14 @@ class RaymondFinaleState extends RaymondState
 		insert(members.indexOf(dialogue), panel);
 		for (i in 0...26) // ella se pierde en lo negro por debajo del pecho
 		{
-			var shade:FlxSprite = new FlxSprite(0, 170 + i * 4).makeGraphic(1, 1, FlxColor.BLACK);
-			shade.scale.set(FlxG.width, 4);
+			var shade:FlxSprite = new FlxSprite(0, 196 + i * 3).makeGraphic(1, 1, FlxColor.BLACK);
+			shade.scale.set(FlxG.width, 3);
 			shade.updateHitbox();
 			shade.alpha = i / 25;
 			panel.add(shade);
 		}
 		var floor:FlxSprite = new FlxSprite(0, 274).makeGraphic(1, 1, FlxColor.BLACK);
-		floor.scale.set(FlxG.width, 240);
+		floor.scale.set(FlxG.width, FlxG.height - 274); // hasta abajo: entre los botones y el cuadro asomaba su falda
 		floor.updateHitbox();
 		panel.add(floor);
 		panel.add(UndertaleUI.text(PANEL_X, 276, 500, 'SHUTDOWN CODE', UndertaleUI.GRAY, LEFT, 32));
@@ -223,6 +229,7 @@ class RaymondFinaleState extends RaymondState
 				var spr:FlxSprite = new FlxSprite(x + part[0], y + part[1]).makeGraphic(part[2], part[3], part[4]);
 				panel.add(spr);
 			}
+			squares.push(cast panel.members[panel.members.length - 2]);
 			var letter:FlxText = UndertaleUI.text(x, y - 2, 46, '', FlxColor.WHITE, CENTER, 48);
 			cells.push(letter);
 			panel.add(letter);
@@ -238,12 +245,12 @@ class RaymondFinaleState extends RaymondState
 				panel.add(spr);
 			}
 			frames.push(pair);
-			var label:FlxText = UndertaleUI.text(data.x + (data.name == 'SHUT DOWN' ? 70 : 0), 441, data.width - (data.name == 'SHUT DOWN' ? 70 : 0), data.name, FlxColor.WHITE,
-				data.name == 'SHUT DOWN' ? LEFT : CENTER, 48);
+			var label:FlxText = UndertaleUI.text(data.x, 441, data.width, data.name, FlxColor.WHITE, CENTER, 48);
 			buttons.push(label);
 			panel.add(label);
 		}
 		panel.add(panelHeart = UndertaleUI.heart(2));
+		panel.add(advice = UndertaleUI.text(0, 508, FlxG.width, '', UndertaleUI.GRAY, CENTER, 32));
 		mark(0);
 		setCode('');
 	}
@@ -251,12 +258,13 @@ class RaymondFinaleState extends RaymondState
 	function mark(by:Int)
 	{
 		button = FlxMath.wrap(button + by, 0, BUTTONS.length - 1);
+		var full:Bool = typed.length == CODE_LENGTH;
 		for (i => label in buttons)
 		{
-			label.color = i == button ? UndertaleUI.YELLOW : FlxColor.WHITE;
-			frames[i][0].color = i == button && i == 2 ? RaymondState.RED : FlxColor.WHITE;
+			label.color = i == button ? UndertaleUI.YELLOW : i == 2 && !full ? UndertaleUI.GRAY : FlxColor.WHITE; // hasta que esta entero, apagado
+			frames[i][0].color = i == 2 ? (!full ? UndertaleUI.GRAY : i == button ? RaymondState.RED : FlxColor.WHITE) : FlxColor.WHITE;
 		}
-		panelHeart.setPosition(button == 2 ? BUTTONS[2].x + 18 : BUTTONS[button].x - 40, 453);
+		panelHeart.setPosition(BUTTONS[button].x - 40, 453);
 		if (by != 0) sound('squeak');
 	}
 
@@ -270,22 +278,45 @@ class RaymondFinaleState extends RaymondState
 		}
 		counter.text = '${text.length} / $CODE_LENGTH';
 		counter.color = text.length == CODE_LENGTH ? UndertaleUI.YELLOW : UndertaleUI.GRAY;
+		mark(0);
+		if (told == text) return;
+		told = text;
+		backend.OfferingBox.send('sync $text'); // lo mismo en su pagina
+	}
+
+	/** Lo ultimo que sabe la pagina. */
+	var told:String = '';
+	var squares:Array<FlxSprite> = [];
+	/** Lo que se puede hacer, debajo de los botones, o lo que falla. */
+	var advice:FlxText;
+	var adviceTime:Float = 0;
+	/** Lo pegado entra letra a letra, aqui y en la pagina. */
+	var pasting:String = '';
+	var pasteTime:Float = 0;
+
+	function advise(line:Int, ?bad:Bool)
+	{
+		advice.text = GameLines.at('code_help', line, ['N' => '${CODE_LENGTH - typed.length}']);
+		advice.color = bad == true ? RaymondState.RED : UndertaleUI.GRAY;
+		adviceTime = bad == true ? 2.5 : 0;
 	}
 
 	function waitCode()
 	{
 		typing = true;
+		dialogue.arrow = false; // aqui ENTER ya no es seguir leyendo
+		advise(0);
 		cool = 0.15;
 		FlxG.stage.window.textInputEnabled = true;
 		ClientPrefs.toggleVolumeKeys(false);
 		#if debug
-		// -raymond-type KEY: se pega el bueno y se pulsa solo; otra cosa, eso
+		// -raymond-type KEY: se pega el bueno (letra a letra, como con PASTE) y se pulsa solo; otra cosa, eso
 		if (Raymond.debugType != null)
 		{
 			var text:String = Raymond.debugType;
 			Raymond.debugType = null;
-			delay(1, () -> addLetters(text == 'KEY' ? Raymond.code() : text));
-			delay(2.2, submit);
+			delay(1, function() if (text == 'KEY') pasting = Raymond.code() else addLetters(text));
+			delay(3, submit);
 		}
 		#end
 	}
@@ -309,14 +340,19 @@ class RaymondFinaleState extends RaymondState
 		var text:String = lime.system.Clipboard.text;
 		var clean:String = text == null ? '' : ~/[^A-Za-z0-9]/g.replace(text, '');
 		setCode('');
-		addLetters(clean.length == CODE_LENGTH ? clean : Raymond.code());
+		pasting = clean.length == CODE_LENGTH ? clean : Raymond.code();
 		sound('select');
 	}
 
 	override function onTextInput(text:String)
 	{
-		if (typing) addLetters(text);
-		else super.onTextInput(text);
+		if (!typing) super.onTextInput(text);
+		else if (pasting == '')
+		{
+			var before:Int = typed.length;
+			addLetters(text);
+			if (typed.length == CODE_LENGTH && before < CODE_LENGTH) ready();
+		}
 	}
 
 	override function onKeyDown(key:KeyCode, modifier:KeyModifier)
@@ -328,7 +364,9 @@ class RaymondFinaleState extends RaymondState
 		}
 		switch (key)
 		{
-			case BACKSPACE: setCode(modifier.ctrlKey ? '' : typed.substr(0, typed.length - 1));
+			case BACKSPACE:
+				pasting = '';
+				setCode(modifier.ctrlKey ? '' : typed.substr(0, typed.length - 1));
 			case V if (modifier.ctrlKey || modifier.metaKey): paste();
 			default:
 		}
@@ -339,13 +377,34 @@ class RaymondFinaleState extends RaymondState
 		super.update(elapsed);
 		if (tremble) her.x += Math.sin(time * 47) * 2.4;
 		if (waitKey != null) updateKey();
+		updateCaret();
 		if (!typing || cool > 0) return;
+		if (pasting != '')
+		{
+			pasteTime -= elapsed;
+			if (pasteTime > 0) return;
+			pasteTime = 0.022;
+			addLetters(pasting.charAt(0));
+			pasting = pasting.substr(1);
+			if (typed.length % 4 == 0) FlxG.sound.play(Paths.sound('raymond/snd_squeak'), 0.4);
+			if (pasting == '') ready();
+			return;
+		}
+		if (adviceTime > 0 && (adviceTime -= elapsed) <= 0) advise(typed.length == CODE_LENGTH ? 1 : 0);
 		for (message in backend.OfferingBox.poll())
 		{
 			var code:String = ~/[^A-Z0-9]/g.replace(message.substr(message.indexOf(' ') + 1).toUpperCase(), '').substr(0, CODE_LENGTH);
-			if (message.startsWith('typing ')) setCode(code);
+			if (message.startsWith('typing'))
+			{
+				if (message.length < 8) code = '';
+				told = code; // lo ha escrito ella misma: no se le devuelve
+				var full:Bool = code.length == CODE_LENGTH && typed.length < CODE_LENGTH;
+				setCode(code);
+				if (full) ready();
+			}
 			else if (message.startsWith('code '))
 			{
+				told = code;
 				setCode(code);
 				submit();
 				return;
@@ -368,30 +427,56 @@ class RaymondFinaleState extends RaymondState
 		}
 	}
 
+	/** Ya estan las 32: el corazon va solo a SHUT DOWN. */
+	function ready()
+	{
+		mark(2 - button);
+		advise(1);
+	}
+
+	/** La casilla que toca parpadea. */
+	function updateCaret()
+	{
+		if (panel == null || squares.length < 1) return;
+		for (i => square in squares)
+			square.color = typing && pasting == '' && i == typed.length && UndertaleUI.blink(time) ? UndertaleUI.YELLOW : FlxColor.WHITE;
+	}
+
 	function submit()
 	{
 		if (typed.length < CODE_LENGTH)
 		{
 			sound('noise');
+			advise(2, true);
+			for (cell in squares) // un respingo de las casillas
+			{
+				cell.offset.x = 6;
+				FlxTween.tween(cell.offset, {x: 0}, 0.25, {ease: FlxEase.elasticOut});
+			}
 			return;
 		}
 		typing = false;
+		advice.text = '';
+		dialogue.arrow = true;
 		ClientPrefs.toggleVolumeKeys(true);
 		if (typed != Raymond.code())
 		{
 			FlxG.sound.play(Paths.sound('dustin/undertale/snd_hurt1'), 0.8);
 			for (cell in cells) cell.color = RaymondState.RED;
+			backend.OfferingBox.send('code_bad');
 			var lines:Array<RaymondLine> = Raymond.lines('code_wrong');
 			play([lines[wrong++ % lines.length]], function()
 			{
-				backend.OfferingBox.send('code_bad');
 				setCode('');
+				button = 0;
+				mark(0);
 				waitCode();
 			});
 			return;
 		}
 		sound('power');
 		for (cell in cells) cell.color = RaymondState.GREEN;
+		backend.OfferingBox.send('code_ok'); // la pagina: «sincronizando con el juego», y esta vez va de verdad
 		stopMusic(0.3);
 		say('code_right', shutDown);
 	}
@@ -414,7 +499,7 @@ class RaymondFinaleState extends RaymondState
 			Raymond.mood = 'scared';
 			percent.visible = false;
 			backend.OfferingBox.close(); // se la cierra en la cara
-			if (RaymondFinale.missingKeys().length > 0) missing('code_missing');
+			if (RaymondFinale.missingKeys().length > 0) missing(RaymondFinale.keysHeld() < 4 ? 'code_missing' : 'code_unblessed');
 			else if (RaymondFinale.canWin() && RaymondFinale.mustSee(2)) // lo tiene todo: esta vez lo engana para que los suelte
 			{
 				RaymondFinale.cheat(2, 'code');
@@ -428,6 +513,7 @@ class RaymondFinaleState extends RaymondState
 			if (now % 6 == 0) FlxG.sound.play(Paths.sound('raymond/snd_squeak'), 0.35);
 			last = now;
 			percent.text = 'SHUTTING DOWN RAYMOND...  $now%';
+			if (now % 3 == 0) backend.OfferingBox.send('load $now');
 			her.alpha = 1 - now / 160;
 		});
 	}
@@ -443,6 +529,7 @@ class RaymondFinaleState extends RaymondState
 			panel.add(UndertaleUI.box(x, 330, 132, 132));
 			var icon:FlxSprite = Items.hasKey(id) ? UndertaleUI.item(0, 0, id, 5) : UndertaleUI.text(0, 0, 0, '?', UndertaleUI.GRAY, LEFT, 64);
 			icon.setPosition(Math.round(x + 66 - icon.width / 2), Math.round(396 - icon.height / 2));
+			if (Items.hasKey(id) && !Items.keyWorks(id)) icon.color = 0xFF50505C; // sin el voto de su dueno, apagado
 			icon.visible = false;
 			icons.push(icon);
 			panel.add(icon);
@@ -456,7 +543,7 @@ class RaymondFinaleState extends RaymondState
 			delay(0.5 + i * 0.7, function()
 			{
 				icon.visible = true;
-				sound(Items.hasKey(Items.SECRET_KEYS[i]) ? 'bell' : 'noise');
+				sound(Items.keyWorks(Items.SECRET_KEYS[i]) ? 'bell' : 'noise');
 			});
 		delay(0.5 + icons.length * 0.7 + 0.4, function()
 		{
@@ -906,6 +993,103 @@ class RaymondFinaleState extends RaymondState
 		});
 	}
 
+	/**
+	 * Lo ultimo del final bueno, tras los creditos: MariSAD viene a devolverle el lazo, la espera con Buggy delante de la casa de W1 y se enciende la ventana
+	 * (el usuario, 30/12/2026: que se sepa algo de ellos en los ultimos finales). Las IAs menores no estan en la lista del TASK KILLER. Dibujos: tools/build_home_scene.py.
+	 */
+	function friends()
+	{
+		blackout();
+		var home:FlxSprite = pixel('raymond/home', 0, 0);
+		var lit:FlxSprite = pixel('raymond/home_lit', 0, 0);
+		var buggy:FlxSprite = pixel('raymond/buggy_small', -40, 21);
+		var her:FlxSprite = new FlxSprite();
+		her.loadGraphic(Paths.image(backend.platform.PlatformLevels.dressed('overworld/events/marisad_map')), true, 16, 16);
+		enlarge(her, -16, 31);
+		her.flipX = true;
+		for (spr in [home, lit, buggy, her]) top.add(spr);
+		home.alpha = lit.alpha = 0;
+		buggy.color = her.color = 0xFF9C94D8; // de noche
+		var float:FlxTween = FlxTween.tween(buggy, {y: buggy.y - 3 * PIXEL}, 0.9, {ease: FlxEase.sineInOut, type: PINGPONG});
+		var voice:RaymondDialogue = new RaymondDialogue(160, 500, 960, 196);
+		voice.setName(objects.platform.PlatformRace.NAME, objects.platform.PlatformRace.COLOR);
+		voice.samples = objects.platform.PlatformRace.VOICE;
+		voice.visible = false;
+		top.add(voice);
+		function tell(name:String, then:Void->Void)
+			play(Raymond.lines(name), function()
+			{
+				voice.visible = false;
+				then();
+			}, false, voice);
+		function look(frame:Int, right:Bool = true)
+		{
+			her.animation.frameIndex = frame;
+			her.flipX = right;
+		}
+		/** Los dos andan hasta ahi; el, detras. */
+		function stroll(x:Float, seconds:Float, then:Void->Void)
+		{
+			FlxTween.tween(buggy, {x: (x - 21) * PIXEL}, seconds + 0.3);
+			FlxTween.tween(her, {x: x * PIXEL}, seconds, {onUpdate: tween -> look(Std.int(tween.percent * seconds * 0.08) % 2), onComplete: _ -> then()});
+		}
+		delay(1.8, tell.bind('friends_dark', function()
+		{
+			FlxTween.tween(home, {alpha: 1}, 1.6);
+			delay(1.2, stroll.bind(36, 3, function()
+			{
+				look(2);
+				delay(0.7, tell.bind('friends_wait', () -> delay(2.4, function()
+				{
+					FlxG.sound.play(Paths.sound('events/tick'), 0.8);
+					lit.alpha = 1;
+					delay(0.07, () -> lit.alpha = 0);
+					delay(0.2, function()
+					{
+						lit.alpha = 1;
+						look(1);
+						theme('good_end');
+						delay(0.9, tell.bind('friends_light', stroll.bind(66, 2.4, function()
+						{
+							look(1);
+							for (spr in [her, buggy]) FlxTween.tween(spr, {alpha: 0}, 0.5);
+							FlxTween.tween(buggy, {x: 68 * PIXEL}, 0.5);
+							delay(0.4, () -> FlxG.sound.play(Paths.sound('events/tick'), 0.5)); // la puerta
+							delay(3, function()
+							{
+								stopMusic(1.6);
+								for (spr in [home, lit]) FlxTween.tween(spr, {alpha: 0}, 1.8);
+								delay(2.2, function()
+								{
+									float.cancel();
+									RaymondFinale.afterCredits();
+								});
+							});
+						})));
+					});
+				})));
+			}));
+		}));
+	}
+
+	static inline final PIXEL:Int = 8;
+
+	function pixel(key:String, x:Float, y:Float):FlxSprite
+	{
+		var spr:FlxSprite = new FlxSprite().loadGraphic(Paths.image(key));
+		enlarge(spr, x, y);
+		return spr;
+	}
+
+	/** En pixeles del mapa, que aqui se ven a x8. */
+	function enlarge(spr:FlxSprite, x:Float, y:Float)
+	{
+		spr.antialiasing = false;
+		spr.scale.set(PIXEL, PIXEL);
+		spr.updateHitbox();
+		spr.setPosition(x * PIXEL, y * PIXEL);
+	}
+
 	/** Este final ha salido porque ella ha hecho trampa. */
 	var tricked:Bool = false;
 	/** Los creditos de los secretos salen la primera vez; despues, del rotulo al mapa. */
@@ -920,6 +1104,8 @@ class RaymondFinaleState extends RaymondState
 			UndertaleUI.text(0, 546, FlxG.width, words[1].text, FlxColor.WHITE, CENTER, 48),
 			UndertaleUI.text(0, 612, FlxG.width, Raymond.fill(words[tricked ? 3 : 2].text), UndertaleUI.GRAY, CENTER, 32)
 		];
+		// con trampas ya tenia lo que hacia falta: que se sepa que toca volver a intentarlo (el usuario, 30/12/2026)
+		if (tricked && words.length > 4) texts.push(UndertaleUI.text(0, 656, FlxG.width, Raymond.fill(words[4].text), UndertaleUI.YELLOW, CENTER, 32));
 		if (!good) FlxG.sound.play(Paths.sound('raymond/scare'), 0.35);
 		for (i => text in texts)
 		{

@@ -58,7 +58,7 @@ Desde el 18/12/2026, al estilo de Hakurei II: primero el mod (carrusel), luego l
 | Tienda de Gaster | La del mod | `music/gaster_shop` |
 
 - Toda la música de Touhou sale de los juegos del usuario (`touhou_music.py`). Nunca descargar música.
-- Bucles: `music/loops.json` (punto de bucle en ms) y `backend/MusicLoops.hx` lo aplica a cualquier música.
+- Bucles: `music/loops.json` (punto de bucle en ms) y `backend/MusicLoops.hx` lo aplica a cualquier música. `music/starts.json` es el silencio de delante que se salta al empezar un tema del mapa (él, 30/12/2026: el de W5 llevaba 2,8 s); lo mide `python tools/music_starts.py`, que hay que repetir al cambiar una de esas músicas.
 - `MainMenuState.ensureMenuMusic()` vuelve a poner `freakyMenu` al volver al menú si sonaba otra.
 - `OptionsState.ensureMusic()` pone la de las opciones al entrar (desde el menú, la pausa o la pantalla de retardo) y al acabar la muestra de
   «Pause Music». En la pantalla de retardo sigue sonando `offsetSong`. Al volver a una canción desde la pausa, la canción empieza de nuevo.

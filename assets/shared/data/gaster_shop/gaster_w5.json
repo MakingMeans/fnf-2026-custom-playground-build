@@ -160,7 +160,7 @@
 							"face": "smile"
 						},
 						{
-							"text": "Nobody laughed like her. And then\none night she wanted to bet.",
+							"text": "Nobody laughed like her. And then\none night we made a bet.",
 							"face": "sad"
 						},
 						{
@@ -588,7 +588,7 @@
 				"voice": "c"
 			},
 			{
-				"text": "And if she leaves a mark on you,\ncome here, I can wash off most\nof them.",
+				"text": "And if she leaves a mark on you,\ncome here, I can wash off some\nof them.",
 				"face": "dizzy",
 				"voice": "c"
 			}
@@ -622,7 +622,7 @@
 				"face": "shock"
 			},
 			{
-				"text": "I bet it on one drink,\nshe asked so nicely.",
+				"text": "I bet it over drinks,\nshe asked so nicely.",
 				"face": "tears"
 			},
 			{
@@ -661,7 +661,7 @@
 			"text": "One more STAR POWER, sugar,\nno use to me, I have tried."
 		},
 		"outfit_marisa_purple": {
-			"text": "Purple, for Marisa, in the castles.\nShe isn't stronger, just prettier."
+			"text": "Purple, for Marisa. She gets longer\nto bomb after a hit, for two bombs."
 		},
 		"iron_plate": {
 			"text": "Under the dress, sugar, not over\nit. Misses hurt you 25% less."
@@ -683,7 +683,7 @@
 		"sell_unique": "There is no other like it.",
 		"buy": "See what she pours.",
 		"sell": "She pays in cash. Usually.",
-		"pray": "She washes curses off. Most of them.",
+		"pray": "She washes curses off, some of them.",
 		"talk": "She answers what she wants.",
 		"leave": "The door is where you left it.",
 		"cheap": "For you? Cheaper.",

@@ -167,7 +167,8 @@ class RayAttacks
 			beamTime += elapsed * play.playbackRate;
 			drawBeam();
 		}
-		if (alert.visible && alert.animation.finished) alert.visible = help.visible = false;
+		if (alert.visible && alert.animation.finished) alert.visible = helpOn = false;
+		if (!play.paused) objects.SoftShow.fade(help, helpOn, elapsed, 0.14);
 	}
 
 	/** Despues de que el juego coloque a BF: lo desplaza sobre su sitio. */
@@ -209,8 +210,10 @@ class RayAttacks
 		moveTime = -1;
 		place(0, 0);
 		beamTime = -1;
-		glow.visible = core.visible = alert.visible = help.visible = false;
+		glow.visible = core.visible = alert.visible = helpOn = help.visible = false;
 	}
+
+	var helpOn:Bool = false;
 
 	function warn(action:RayAction)
 	{
@@ -223,7 +226,7 @@ class RayAttacks
 		alert.updateHitbox();
 		alert.screenCenter(X);
 		alert.y = 232;
-		help.visible = action.teach;
+		helpOn = action.teach;
 		help.screenCenter(X);
 		help.y = alert.y + 236;
 		beamTime = 0; // un hilo de luz por donde va a ir

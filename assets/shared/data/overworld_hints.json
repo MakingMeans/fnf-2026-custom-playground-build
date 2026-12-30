@@ -7,8 +7,8 @@
 			"node": "w1-2",
 			"to": "palacio",
 			"lines": [
-				"THE BLUE HOUSE.\nYOU LEFT IT HALF DONE.",
-				"TAKE EVERY STAR.\nTHEN WALK WEST."
+				"THE BLUE HOUSE,\nYOU LEFT IT HALF DONE.",
+				"TAKE EVERY STAR,\nTHEN WALK WEST."
 			],
 			"clear": [
 				"YOU ASKED TWICE,\nHUMANS DO THAT.",
@@ -24,8 +24,8 @@
 			"node": "w1-8",
 			"to": "w1-9",
 			"lines": [
-				"THE WATER UP NORTH.\nBAD DAY. ALL OF IT.",
-				"A SWIM OPENS. EAST."
+				"THE WATER UP NORTH,\nBAD DAY, ALL OF IT.",
+				"THEN YOU CAN\nSWIM EAST."
 			],
 			"clear": [
 				"STILL ON DRY LAND?\nI SEE, TOO MUCH POETRY.",
@@ -41,7 +41,7 @@
 			"node": "w2-5",
 			"to": "palacio",
 			"lines": [
-				"GREEN. ON THE CLIFFS.\nRIGHT ABOVE VIVACIOUS.",
+				"GREEN, ON THE CLIFFS,\nRIGHT ABOVE VIVACIOUS.",
 				"IT WANTS EVERY STAR."
 			],
 			"clear": [
@@ -58,7 +58,7 @@
 			"node": "w4-1",
 			"to": "palacio",
 			"lines": [
-				"Red! MY color!\nIt's in the hot place.",
+				"Red! MY color, and\nit's in the hot place!",
 				"Do EVERYTHING in the\nfirst song there!"
 			],
 			"clear": [
@@ -75,7 +75,7 @@
 			"node": "w10-4",
 			"to": "palacio",
 			"lines": [
-				"Brown is SO in!\nThe swamp has one.",
+				"Brown is SO in,\nand the swamp has one!",
 				"That left-behind song?\nDon't leave it half done!"
 			],
 			"clear": [
@@ -110,7 +110,7 @@
 			"to": "palacio",
 			"lines": [
 				"Behind the waterfall\nshow, the second act!",
-				"Miss nothing.\nNot one star, SUSSY BAKA."
+				"Miss nothing, not\none star, SUSSY BAKA."
 			],
 			"clear": [
 				"You want the ending before\nthe intermission?\nShameless! I love it!",
@@ -126,8 +126,8 @@
 			"node": "w5-4",
 			"to": "palacio",
 			"lines": [
-				"My own backyard, sugar.\nFight, or fly.",
-				"All of it. The blue one\nsits right below."
+				"My own backyard, sugar,\nyou fight or you fly.",
+				"Give it everything, the blue\none sits right below."
 			],
 			"clear": [
 				"Twice, sugar? Fine, I'm too\ntired to be mysterious.",
@@ -178,8 +178,8 @@
 			"node": "w3-3",
 			"to": "rio",
 			"lines": [
-				"THE CAT BY THE RIVER.\nTHE WATER GOES FAR.",
-				"EVERY STAR.\nTHEN SWIM."
+				"THE CAT BY THE RIVER,\nTHE WATER GOES FAR.",
+				"EVERY STAR,\nTHEN SWIM."
 			],
 			"clear": [
 				"THE CAT AGAIN? IT ASKED\nABOUT YOU TOO.",
@@ -195,8 +195,8 @@
 			"node": "w4-4",
 			"to": "tuberia-w1x-b",
 			"lines": [
-				"THE ROCKS BY THE LAVA.\nTHEY HIDE A PIPE.",
-				"CRUCIFY. EVERY STAR.\nTHEN WALK WEST."
+				"THE ROCKS BY THE LAVA,\nTHEY HIDE A PIPE.",
+				"CRUCIFY, EVERY STAR,\nTHEN WALK WEST."
 			],
 			"clear": [
 				"YOU WALKED RIGHT PAST\nIT, EVERYBODY DOES.",
@@ -263,7 +263,7 @@
 			"node": "x2-4",
 			"to": "estrella-ws",
 			"lines": [
-				"And for my next trick:\nANOTHER star! In red!",
+				"And for my next trick:\nANOTHER star! In bones!",
 				"Same deal. The whole\nsong, and out it pops!"
 			],
 			"clear": [
@@ -280,8 +280,8 @@
 			"node": "x1-4",
 			"to": "tuberia-w11",
 			"lines": [
-				"A long climb, sugar.\nAnd a cold pipe after it.",
-				"Take it all up there.\nBring a coat."
+				"A long climb, sugar,\nand a cold pipe after it.",
+				"Take it all up there,\nand bring a coat."
 			],
 			"clear": [
 				"The climb, sugar, yes, that one,\nand I'm sorry in advance.",
@@ -298,7 +298,7 @@
 			"to": "estrella-w13",
 			"lines": [
 				"That road made of stars?\nIt has a peak, honey.",
-				"Leave nothing on the red\none. Then climb."
+				"Leave nothing on the red\none, then climb."
 			],
 			"clear": [
 				"You're stubborn, sugar,\nI like that in a customer.",

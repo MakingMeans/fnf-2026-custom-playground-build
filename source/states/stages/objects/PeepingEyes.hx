@@ -102,7 +102,8 @@ class PeepingEyes
 			else if (caught) frame = 5;
 			else frame = Std.int(Math.max(0, after * 9)); // se cierran
 			eye.animation.play('$frame');
-			eye.scale.set(sizes[i], sizes[i] * FlxEase.backOut(Math.min(1, mine * 6)));
+			var shut:Float = caught && cues.current < 0 ? FlxMath.bound(after / 0.18, 0, 1) : 1; // tambien se cierran si te han visto
+			eye.scale.set(sizes[i], sizes[i] * FlxEase.backOut(Math.min(1, mine * 6)) * shut);
 			eye.x = homes[i] + (caught && cues.current < 0 ? FlxG.random.float(-5, 5) : 0);
 		}
 	}

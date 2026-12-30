@@ -196,7 +196,7 @@ piden además haberse ganado la ayuda de su dueño (`help`).
 - Entre las cuatro venden todos los objetos corrientes (`items.md`) y la Star Shard, que da 1 de star power y no va al inventario.
 - **Steam Sale** (29/12/2026): con ella en marcha, BUY enseña cada precio a la mitad con el normal tachado, y el dueño lo comenta con una frase común (`steam_sale`, en `game_lines.json`). Se acaba con la primera compra (`Items.saleOn`, `endSale`). No rebaja los rezos.
 - SELL enseña el inventario, con lo que paga por cada objeto. Gaster pide ENTER dos veces; los demás preguntan sí o no. No hay vuelta atrás. Volver (ESC o BACK) deja en el menú principal.
-- **Los únicos no se venden** (él, 29/12/2026): la Steam Sale (Fatality, W9), el Plan C (Shotgun Shell, W13), la R Key (SteamUnlocked, W10) y la Diplopia (Kyu Kurarin, W5) se ganan una vez en su nodo. El **Spell Bookmark**, solo en la de Tetoling (antes, Gaster).
+- **Los únicos no se venden** (él, 29/12/2026): la Steam Sale (Fatality, W9), el Plan C (Suffering Siblings, W13), la R Key (SteamUnlocked, W10) y la Diplopia (Cornered, W5) se ganan una vez en su nodo. El **Spell Bookmark**, solo en la de Tetoling (antes, Gaster).
 - **El rango** de lo elegido (COMMON, RARE, EPIC o LEGENDARY, con su color) sale con su dibujo en las cuatro (`ShopSkin.rank`, `backend/Ranks`; la lista, en `items.md`). Trajes, hueco de carta y objeto glitcheado no llevan.
 - Mientras habla, ESC se salta lo que dice y va a lo que tocara después (el menú, los temas o la lista). Solo durante el saludo de entrada ESC es irse de la tienda (23/12/2026; antes se iba siempre).
 - Caben cinco filas; con más, la lista se desplaza.
@@ -251,3 +251,4 @@ ejecución), `run_songtest.ps1 -Song <canción> -Exp <s>` (pantalla de EXP sin s
 | 23/12/2026 | Menú BUY/SELL/TALK/LEAVE, cuatro temas de charla por tienda, `shop` en lista y el reparto por tienda con star power |
 | 23/12/2026 | Dos trajes más: Marisa azul (W3) y Reimu negra (W5) |
 | 21/12/2026 | Cantidad (`< N >`, tope 8) y bolsa llena (SELL o BACK) al comprar |
+| 30/12/2026 | La descripción de cada traje del danmaku dice qué habilidad tiene (`danmaku.md`) |

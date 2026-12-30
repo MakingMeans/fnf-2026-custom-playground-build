@@ -33,8 +33,8 @@
 	"dialogue": {
 		"reimu": [
 			{"who": "boss", "face": "surprised", "text": "Eep! A human! You didn't see any machines!"},
-			{"who": "player", "face": "neutral", "text": "I see nine machines. One of them is waving."},
-			{"who": "boss", "face": "worried", "text": "That one's shy. It's supposed to be a toaster."},
+			{"who": "player", "face": "neutral", "text": "I see nine machines, and one of them is waving."},
+			{"who": "boss", "face": "worried", "text": "That one's shy, it's supposed to be a toaster."},
 			{"who": "player", "face": "confused", "text": "Why does a toaster need a fire hose?"},
 			{"who": "boss", "face": "happy", "text": "Safety! Also offense. Mostly offense."},
 			{"who": "player", "face": "angry", "text": "It soaked me from across the lagoon."},
@@ -47,11 +47,11 @@
 			{"who": "player", "face": "confused", "text": "What wrench?"},
 			{"who": "boss", "face": "neutral", "text": "The one in your hat."},
 			{"who": "player", "face": "surprised", "text": "Huh! How'd that get there, ze?"},
-			{"who": "boss", "face": "angry", "text": "And my other wrench. And my good socks."},
+			{"who": "boss", "face": "angry", "text": "And my other wrench, and my good socks."},
 			{"who": "player", "face": "happy", "text": "They're really good socks."},
-			{"who": "boss", "face": "worried", "text": "Kappa socks are WATERPROOF. They take a year to knit!"},
-			{"who": "player", "face": "confident", "text": "Tell ya what. Win, and ya get one back."},
-			{"who": "boss", "face": "determined", "text": "One SOCK?! That's it. Open the valves!"}
+			{"who": "boss", "face": "worried", "text": "Kappa socks are WATERPROOF, they take a year to knit!"},
+			{"who": "player", "face": "confident", "text": "Tell ya what, win and ya get one back."},
+			{"who": "boss", "face": "determined", "text": "One SOCK?! That's it, open the valves!"}
 		]
 	},
 	"win": {
@@ -69,10 +69,10 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 360, "time": 32, "drift": 50, "every": 2.925, "moveAt": 2.3, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH8_HOSES", "SH8_BUBBLES"]},
-		{"bar": 0, "name": "Water Sign \"Do Not Turn This Valve\"", "hp": 400, "time": 38, "drift": 44, "every": 4.2, "moveAt": 1.4, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH8_VALVE", "SH8_LEAK"]},
-		{"bar": 1, "hp": 370, "time": 32, "drift": 40, "every": 2.98, "moveAt": 2.2, "cloak": {"every": 5.96, "at": 1.2, "time": 2.8}, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH8_GEYSERS", "SH8_SONAR"]},
+		{"bar": 0, "hp": 360, "time": 34, "drift": 50, "every": 2.925, "moveAt": 2.3, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH8_HOSES", "SH8_BUBBLES"]},
+		{"bar": 0, "name": "Water Sign \"Do Not Turn This Valve\"", "hp": 400, "time": 54, "drift": 44, "every": 4.2, "moveAt": 1.4, "keep": true, "drops": {"point": 3, "life": 1}, "patterns": ["SH8_VALVE", "SH8_LEAK"]},
+		{"bar": 1, "hp": 370, "time": 42, "drift": 40, "every": 2.98, "moveAt": 2.2, "cloak": {"every": 5.96, "at": 1.2, "time": 2.8}, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH8_GEYSERS", "SH8_SONAR"]},
 		{"bar": 1, "name": "Water Sign \"Garden Sprinkler, Military Grade\"", "hp": 390, "time": 34, "drift": 44, "every": 2.8, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH8_SPRINKLER", "SH8_PUDDLES"]},
-		{"bar": 2, "name": "Kappa Sign \"Warranty Void If Submerged\"", "hp": 460, "time": 44, "drift": 36, "every": 5.97, "moveAt": 2.0, "keep": true, "drops": {"point": 6}, "patterns": ["SH8_FLOOD", "SH8_FLOATS", "SH8_SPILL"]}
+		{"bar": 2, "name": "Kappa Sign \"Warranty Void If Submerged\"", "hp": 350, "time": 75, "drift": 36, "every": 5.97, "moveAt": 2.0, "keep": true, "drops": {"point": 6}, "patterns": ["SH8_FLOOD", "SH8_FLOATS", "SH8_SPILL"]}
 	]
 }

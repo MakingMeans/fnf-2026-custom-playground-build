@@ -32,12 +32,12 @@
 	],
 	"dialogue": {
 		"reimu": [
-			{"who": "boss", "face": "determined", "text": "Stop there. This path is being trimmed."},
+			{"who": "boss", "face": "determined", "text": "Stop there, this path is being trimmed."},
 			{"who": "player", "face": "confused", "text": "At midnight? In somebody else's forest?"},
-			{"who": "boss", "face": "neutral", "text": "The hedges looked at me. I acted first."},
+			{"who": "boss", "face": "neutral", "text": "The hedges looked at me, so I acted first."},
 			{"who": "player", "face": "neutral", "text": "You got lost on an errand, didn't you."},
 			{"who": "boss", "face": "worried", "text": "...I was sent for grilled lamprey. Four hours ago."},
-			{"who": "player", "face": "happy", "text": "The stall is behind you. It always was."},
+			{"who": "player", "face": "happy", "text": "The stall is behind you, it always was."},
 			{"who": "boss", "face": "surprised", "text": "THAT was the enemy I was circling?!"},
 			{"who": "player", "face": "confident", "text": "Want me to walk you there?"},
 			{"who": "boss", "face": "angry", "text": "A swordswoman does not need directions! Draw!"}
@@ -45,12 +45,12 @@
 		"marisa": [
 			{"who": "boss", "face": "determined", "text": "Who goes there? Answer, or be sliced!"},
 			{"who": "player", "face": "happy", "text": "Boo."},
-			{"who": "boss", "face": "worried", "text": "EEK! ...I mean. Nice try. I was ready."},
+			{"who": "boss", "face": "worried", "text": "EEK! ...I mean, nice try, I was ready."},
 			{"who": "player", "face": "confused", "text": "Ya just cut down a tree, ze."},
 			{"who": "boss", "face": "angry", "text": "It moved at the same time I did!"},
 			{"who": "player", "face": "confident", "text": "Relax! It's only me and whatever's standin' behind ya."},
 			{"who": "boss", "face": "surprised", "text": "W-what is standing behind me?"},
-			{"who": "player", "face": "happy", "text": "Your other half. Geez."},
+			{"who": "player", "face": "happy", "text": "Your other half, geez."},
 			{"who": "boss", "face": "determined", "text": "You will regret that! Both of us say so!"}
 		]
 	},
@@ -68,10 +68,10 @@
 		]
 	},
 	"phases": [
-		{"bar": 0, "hp": 340, "time": 30, "drift": 56, "every": 2.74, "moveAt": 1.85, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH6_PETALS", "SH6_SLASH"]},
-		{"bar": 0, "name": "Sword Sign \"The Cut Arrives Before the Sword\"", "hp": 380, "time": 36, "drift": 40, "every": 5.2, "moveAt": 1.6, "slow": {"every": 5.2, "at": 3.95, "time": 0.9, "to": 0.35, "dash": 84, "cut": "SH6_PARTED"}, "keep": true, "drops": {"point": 4}, "patterns": ["SH6_CUT_LONG", "SH6_CUT_SHORT", "SH6_GHOSTS"]},
-		{"bar": 1, "hp": 360, "time": 32, "drift": 50, "every": 2.7, "moveAt": 1.9, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH6_DRAFT", "SH6_QUICKDRAW"]},
-		{"bar": 1, "name": "Sword Sign \"Practice Swings Before Breakfast\"", "hp": 380, "time": 34, "drift": 44, "every": 4.2, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH6_SWING", "SH6_SHEATHE"]},
+		{"bar": 0, "hp": 340, "time": 32, "drift": 56, "every": 2.74, "moveAt": 1.85, "keep": true, "drops": {"point": 3, "powermini": 4, "life": 1}, "patterns": ["SH6_PETALS", "SH6_SLASH"]},
+		{"bar": 0, "name": "Sword Sign \"The Cut Arrives Before the Sword\"", "hp": 380, "time": 60, "drift": 40, "every": 5.2, "moveAt": 1.6, "slow": {"every": 5.2, "at": 3.95, "time": 0.9, "to": 0.35, "dash": 84, "cut": "SH6_PARTED"}, "keep": true, "drops": {"point": 4}, "patterns": ["SH6_CUT_LONG", "SH6_CUT_SHORT", "SH6_GHOSTS"]},
+		{"bar": 1, "hp": 360, "time": 42, "drift": 50, "every": 2.7, "moveAt": 1.9, "keep": true, "drops": {"point": 2, "powermini": 6}, "patterns": ["SH6_DRAFT", "SH6_QUICKDRAW"]},
+		{"bar": 1, "name": "Sword Sign \"Practice Swings Before Breakfast\"", "hp": 320, "time": 75, "drift": 44, "every": 4.2, "moveAt": 2.2, "keep": true, "drops": {"point": 3, "powermini": 4, "bomb": 1}, "patterns": ["SH6_SWING", "SH6_SHEATHE"]},
 		{"bar": 2, "name": "Half-Ghost Sign \"One Gardener, Two Shifts\"", "hp": 440, "time": 42, "drift": 36, "every": 6.2, "moveAt": 2.8, "partners": [{"boss": "ghosthalf", "frames": "youmu_fantasma_", "x": 46, "y": 0, "spin": 1.1, "patterns": ["SH6_OTHER"]}], "slow": {"every": 6.2, "at": 2.85, "time": 0.8, "to": 0.4}, "keep": true, "drops": {"point": 6}, "patterns": ["SH6_WHOLE", "SH6_CROSS"]}
 	]
 }
